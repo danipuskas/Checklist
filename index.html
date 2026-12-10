@@ -3113,7 +3113,7 @@ function normDest(d){
   if(!d||typeof d!=='object'||typeof d.tz!=='string'||!d.tz) return null;
   return {icao:str(d.icao).toUpperCase().slice(0,4),tz:d.tz,name:str(d.name).slice(0,80)};
 }
-var APP_VERSION='122';
+var APP_VERSION='123';
 var TEXT_SIZES=[[0.7,'Extra small',10],[0.8,'Small',12],[0.9,'Medium',14],[1,'Default',16],[1.2,'Large',20]];
 var THEMES=[['auto','Auto','Follows the iPad, light or dark'],['light','Light','Always light'],['dark','Dark','Always dark'],['night','Night','Dimmed colours for the flight deck at night'],['red','Red','Red only, to keep your night vision']],themeMeta=null;
 function applyTheme(){
@@ -3152,7 +3152,7 @@ function normAltMin(o){
 function normSettings(st){
   st=st||{};
   var ts=+st.textScale;
-  return {csign:str(st.csign||st.fno).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8),theme:['light','dark','night','red'].indexOf(st.theme)>=0?st.theme:'auto',fingerDraw:!!st.fingerDraw,sound:st.sound!==false,dest:normDest(st.dest),dep:normDest(st.dep),routes:normRoutes(st),alts:normIcaoList(st.alts,4),wxUrl:normWxUrl(st.wxUrl),wxWatch:normIcaoList(st.wxWatch,6),textScale:ts>0?TEXT_SIZES.reduce(function(a,x){return Math.abs(x[0]-ts)<Math.abs(a-ts)?x[0]:a;},1):1,
+  return {csign:str(st.csign||st.fno).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8),theme:['light','dark','night','red'].indexOf(st.theme)>=0?st.theme:'auto',fingerDraw:!!st.fingerDraw,sound:st.sound!==false,alarms:st.alarms!==false,dest:normDest(st.dest),dep:normDest(st.dep),routes:normRoutes(st),alts:normIcaoList(st.alts,4),wxUrl:normWxUrl(st.wxUrl),wxWatch:normIcaoList(st.wxWatch,6),textScale:ts>0?TEXT_SIZES.reduce(function(a,x){return Math.abs(x[0]-ts)<Math.abs(a-ts)?x[0]:a;},1):1,
     recent:Array.isArray(st.recent)?st.recent.map(normDest).filter(Boolean).slice(0,6):[],
     etdT:numT(st.etdT),etaT:numT(st.etaT),altMin:normAltMin(st.altMin),ntKw:normNtKw(st.ntKw),ntSum:!!st.ntSum,wxWind:!!st.wxWind,wxTrend:!!st.wxTrend,maps:st.maps==='google'?'google':'apple',
     tabs:Array.isArray(st.tabs)&&st.tabs.length?st.tabs.filter(function(k,i,a){return ['list','tm','wx','apn','prep','flog','evt'].indexOf(k)>=0&&a.indexOf(k)===i;}).slice(0,5):null};
@@ -8058,6 +8058,7 @@ function openSettings(){
       THEMES.map(function(t){var on=state.settings.theme===t[0];return '<button type="button" role="radio" aria-checked="'+on+'" class="'+(on?'on':'')+'" data-sact="theme" data-v="'+t[0]+'">'+t[1]+'</button>';}).join('')+'</div></div>'+
     '<button type="button" data-sact="finger" role="switch" aria-checked="'+fd+'">'+I.hand+'<span class="mt">Draw with finger<small>'+(fd?'On: one finger draws in notepads':'Off: Apple Pencil draws, finger scrolls')+'</small></span><span class="tog'+(fd?' on':'')+'"></span></button>'+
     '<button type="button" data-sact="sound" role="switch" aria-checked="'+snd+'">'+I.bell+'<span class="mt">Alert sound<small>'+(snd?'On: alerts beep while the app is open':'Off: alerts are silent')+'</small></span><span class="tog'+(snd?' on':'')+'"></span></button>'+
+    (natOn()?'<button type="button" data-sact="alarms" role="switch" aria-checked="'+(state.settings.alarms!==false)+'">'+IX.alarm+'<span class="mt">Alarms on the lock screen<small>'+(state.settings.alarms!==false?'On: countdown ends, wake-up, pick-up and maximum holdover time ring like an alarm, even in Silent mode':'Off: they come as notifications')+'</small></span><span class="tog'+(state.settings.alarms!==false?' on':'')+'"></span></button>':'')+
     '<button type="button" data-sact="tabs">'+I.list+'<span class="mt">Tab bar<small>'+esc(tabsOn().map(function(k){return TAB_K[k][0];}).join(', '))+', More</small></span></button>'+
     (natOn()?'':'<button type="button" data-sact="icon"><img class="mi-ic" src="'+APP_ICONS[appIcon()][1]+'" alt=""><span class="mt">App icon<small>'+esc(APP_ICONS[appIcon()][0])+'</small></span></button>')+ // the iPhone and iPad app has its own icon
     '</div><div class="set-h">Backup</div><div class="menu">'+
@@ -8081,6 +8082,8 @@ function openSettings(){
         break;
       case 'sound':
         state.settings.sound=!snd;save();if(state.settings.sound){audioUnlock();beep(1);}openSettings();break;
+      case 'alarms':
+        state.settings.alarms=state.settings.alarms===false;save();natSync(true);openSettings();break;
       case 'finger':
         state.settings.fingerDraw=!fd;save();document.body.classList.toggle('finger',state.settings.fingerDraw);openSettings();break;
       case 'cloud': openCloud();break;
@@ -8996,20 +8999,30 @@ if(syn.on) synBaseLoad().then(function(){synCheckLocal(Date.now());setTimeout(fu
 function natOn(){return !!(window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.native);}
 function natPost(o){if(!natOn()) return;try{window.webkit.messageHandlers.native.postMessage(o);}catch(e){}}
 // every alert still to come in the next two days: countdowns, holdover times and reminders
+// alarm: true rings like an alarm in the app (iOS 26), through Silent mode; the rest come as notifications
 function natAlerts(now){
   var out=[],H=now+48*3600000;
-  function add(id,t,title,body){if(t>now+5000&&t<H) out.push({id:id,t:Math.round(t),title:title,body:body||''});}
+  function add(id,t,title,body,alarm){if(t>now+5000&&t<H) out.push({id:id,t:Math.round(t),title:title,body:body||'',alarm:!!alarm});}
   state.tools.cds.forEach(function(c){
     if(c.target===null) return;
     var nm=cdName(c);
     if(c.lead&&!c.aL) add(c.id+':lead',c.target-c.lead*60000,c.lead+' min to '+nm,'At '+hmOf(c.target));
-    if(!c.aZ) add(c.id+':zero',c.target,nm.charAt(0).toUpperCase()+nm.slice(1)+' now','');
+    if(!c.aZ) add(c.id+':zero',c.target,nm.charAt(0).toUpperCase()+nm.slice(1)+' now','',true);
+  });
+  // Layover: wake-up and pick-up for a flight out
+  Object.keys(state.prep||{}).forEach(function(id){
+    var d=state.prep[id];if(!d) return;
+    var tr=(state.trips||[]).filter(function(x){return x.id===id;})[0],rec=tr&&apRecOf(tr.dep),tz=rec&&rec.tz;
+    function at(t){return tz?hmAt(tz,t):hmOf(t);}
+    var fl=tr?(tr.fno?tr.fno+' ':'')+(tr.dep||'')+(tr.dest?' → '+tr.dest:''):'';
+    if(d.wake) add('prep:'+id+':wake',d.wake,'Wake-up',(d.pick?'Pick-up at '+at(d.pick):'')+(fl?(d.pick?' · ':'')+fl:''),true);
+    if(d.pick) add('prep:'+id+':pick',d.pick,'Pick-up now',fl,true);
   });
   state.lists.forEach(function(L){L.sections.forEach(function(s){s.items.forEach(function(n){
     if(n.type!=='hot') return;
     var T=hotTimes(n);if(!T) return;
     if(!n.aMin) add(n.id+':min',T.min,'Minimum HOT expired','If precipitation has occurred since the start of the fluid: PCI within 5 min of take-off.');
-    if(T.max&&!n.aMax) add(n.id+':max',T.max,'Maximum HOT expired','External PCI (minimum HOT 20 min or more) or return for treatment.');
+    if(T.max&&!n.aMax) add(n.id+':max',T.max,'Maximum HOT expired','External PCI (minimum HOT 20 min or more) or return for treatment.',true);
   });});});
   remWalk(function(it){
     var r=it.rem,name=it.text||'Reminder';
@@ -9030,9 +9043,9 @@ function natAlerts(now){
 var natSig='';
 function natSync(force){
   if(!natOn()) return;
-  var L=natAlerts(Date.now()),sig=JSON.stringify([state.settings.sound!==false,L.map(function(a){return [a.id,a.t,a.title];})]);
+  var L=natAlerts(Date.now()),al=state.settings.alarms!==false,sig=JSON.stringify([state.settings.sound!==false,al,L.map(function(a){return [a.id,a.t,a.title,a.body];})]);
   if(sig===natSig&&!force) return;
-  natSig=sig;natPost({type:'alerts',sound:state.settings.sound!==false,list:L});
+  natSig=sig;natPost({type:'alerts',sound:state.settings.sound!==false,alarms:al,list:L});
 }
 function natTheme(){
   if(!natOn()) return;
@@ -9341,6 +9354,7 @@ function cdName(m){return m.title&&m.title!=='Countdown'?m.title:'the set time';
 function cdFire(m,msg){
   alerting.delete(m.id);alerting.set(m.id,msg); // newest alert last
   paintAlert();beep(3);
+  if(natOn()) setTimeout(function(){natSync(true);},300);
 }
 function paintAlert(){
   var ids=Array.from(alerting.keys());
