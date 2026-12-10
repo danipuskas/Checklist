@@ -205,7 +205,8 @@ so there's no ceiling row or VFR/IFR bar.
 ALARMS IN THE IPHONE AND IPAD APP (v123): a countdown's end (TOD…), the Layover's wake-up and pick-up, and the
 maximum holdover time ring like the Clock app's alarms on the lock screen, even in Silent mode and Focus (iOS 26;
 iOS asks once whether the app may set alarms). Early warnings ("10 min to TOD"), the minimum holdover time and
-reminders come as notifications. Settings → "Alarms on the lock screen" turns the alarms into notifications too.
+reminders come as notifications. Since v124 all of them pop up as notifications unless you turn on Settings →
+"Ring like an alarm". The notifications are Time Sensitive: they show through Focus.
 When the page shows an alert itself while open, the app's alarm for it stops, so it doesn't ring twice.
 IN THE IPHONE AND IPAD APP (v122): live weather needs no relay: the app fetches METAR, TAF and D-ATIS itself and
 does what the relay does, so Briefing has live weather from the start and the relay settings aren't shown there.
