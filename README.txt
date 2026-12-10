@@ -202,6 +202,10 @@ it uses Open-Meteo's model forecast and says so. Online, it loads a fresh one wh
 the last one stays on the device (12 airports) and keeps working offline, e.g. in flight: the columns start from the
 time now, up to about 3½ days after it was loaded, and the footer says when. Update on the package card loads it again. It needs no weather relay. Not in it yet: the cloud ceiling (Bright Sky doesn't give it),
 so there's no ceiling row or VFR/IFR bar.
+THE FLIGHT'S DAY (v131): the Flight sheet shows the day of departure (UTC) with ‹ › to move it a day at a time; the
+ETA follows. A new time you type still lands on the nearest day first, so after a layover type the return times and
+step to the right day. Above the airports, Roster lists your next flights from Layover: one tap fills the route,
+the times, the call sign (EK → UAE) and the day. Waits of a day or more read as days ("in 2d 21:05").
 A MORE NATIVE LOOK (v129): the tab bar is a glass capsule with More as its own round button, as in iOS 26 (since
 v130 it no longer shrinks when you scroll). Sheets such as Settings come up from the bottom on the iPhone with a
 grabber; swipe one down to close it (as tapping beside it does), and while you type it sits above the keyboard. Swipe
