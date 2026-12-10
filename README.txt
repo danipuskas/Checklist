@@ -202,6 +202,26 @@ it uses Open-Meteo's model forecast and says so. Online, it loads a fresh one wh
 the last one stays on the device (12 airports) and keeps working offline, e.g. in flight: the columns start from the
 time now, up to about 3½ days after it was loaded, and the footer says when. Update on the package card loads it again. It needs no weather relay. Not in it yet: the cloud ceiling (Bright Sky doesn't give it),
 so there's no ceiling row or VFR/IFR bar.
+THE CHECKLIST AS AN IOS LIST (v134): the checklist's title is in the text colour with a teal arrow; sections are round
+white cards with no border, 16 pt from the edges on an iPhone; rows are a little tighter (sub-items tighter still), the
+tick circles a little smaller, and a countdown in a checklist shows its time at 30 pt. The bar at the top (clock, flight,
+the plane's line) and the tab bar are as they were.
+
+APPLE MAPS IN THE APP (v134, needs the app's build 4): in Layover > Your places, the map is a picture from Apple Maps
+with your pins drawn on it (the page scrolls over it). Tap it, or a pin, for the full-screen Apple map: your pins, your
+location (the first time you tap the arrow it asks), satellite view, and a card for the pin you tap: the walking time
+from the hotel (tap it for directions; over 45 min it's Directions by public transport), Call and Website (from Apple
+Maps), your note, and Open in Apple Maps (or Google Maps, as set). Find a place searches Apple Maps (names, addresses,
+phone, website are kept with the place), with Nearby kinds around the hotel: Coffee, Restaurants, Supermarket,
+Pharmacy, ATM, Gym, Laundry. Add with nothing typed opens them. Pick on the map is Apple's map with a pin in the middle;
+the spot gets its name from what Apple Maps has there (or what you searched for). Apple doesn't let apps keep its map
+offline, so with no internet it's the saved OpenStreetMap map, marked "Offline · saved map". In Safari, and in the
+app's build 3, it's OpenStreetMap as before. The map also no longer stays empty when Layover opens before it's laid out.
+
+THE APP ICON'S QUICK ACTIONS (v134, build 4): hold the app icon for Next flight (with its flight, city and report
+time; opens it in Layover), Paste briefing package (Briefing, then reads the PDF you copied), Crew rest and Timers.
+The app's icon also has its Dark and Tinted looks (build 4): iOS shows them with the Home Screen's dark or tinted style.
+
 LOCK SCREEN COUNTDOWN, WIDGETS, HAPTICS (v133, page side; the app's next build does the rest): the page tells the app
 the next countdown within 8 hours and your crew rest (a Live Activity on the Lock Screen and in the Dynamic Island that
 counts by itself, switchable in Settings), your next flights from Layover (Home Screen and Lock Screen widgets), and

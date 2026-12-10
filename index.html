@@ -2466,6 +2466,44 @@ mark.kwq{--k:var(--accent)}
   html.pg-crew .cbrief{--text:#17202b;--muted:#56606c;--line:#cfd6de;--line-soft:#e1e6ec;--paper:#fff;--surface2:#eef2f5;--accent:#0b6e8a;--warn:#a35c00;--ts:.9;border:0;border-radius:0;padding:0;margin:0;color:#17202b;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   html.pg-crew .cb-ap,html.pg-crew .cb-row{break-inside:avoid}
 }
+/* ---------- The checklist as an iOS list (v134): plain title, round cards with no border, tighter rows ---------- */
+@media (max-width:600px){#app{padding-left:16px;padding-right:16px}#app .list-title{padding-left:4px}}
+#app .list-title{color:var(--text)}
+#app .list-title svg{color:var(--accent);opacity:1;width:21px;height:21px;stroke-width:2.6}
+#app .sec{border:0;border-radius:22px}
+#app .sec-toggle{padding:calc(14px*var(--sp)) 10px calc(11px*var(--sp)) 16px}
+#app .sec-body{border-top:1px solid var(--line-soft)}
+#app .row{padding:calc(12px*var(--sp)) 10px calc(12px*var(--sp)) 16px;min-height:calc(48px*var(--sp))}
+#app .d1 > .row{padding-left:calc(52px*var(--sp))}
+#app .kids .row{padding-top:calc(11px*var(--sp));padding-bottom:calc(11px*var(--sp));min-height:calc(44px*var(--sp))}
+#app .d2 > .row{padding-left:calc(86px*var(--sp))}
+#app .d3 > .row{padding-left:calc(120px*var(--sp))}
+#app .box{width:calc(24px*var(--sp));height:calc(24px*var(--sp))}
+#app .box svg{width:calc(15px*var(--sp));height:calc(15px*var(--sp))}
+#app .d1 > .row .box,#app .d2 > .row .box,#app .d3 > .row .box{width:calc(21px*var(--sp));height:calc(21px*var(--sp))}
+#app .d1 > .row .box svg,#app .d2 > .row .box svg,#app .d3 > .row .box svg{width:calc(13px*var(--sp));height:calc(13px*var(--sp))}
+#app .kid-toggle{padding:calc(3px*var(--sp)) 6px calc(3px*var(--sp)) 10px}
+#app .sec-body > .module .mod-toggle{padding:calc(12px*var(--sp)) 4px calc(12px*var(--sp)) 16px}
+#app .rd .cd-row{padding:calc(11px*var(--sp)) 14px calc(11px*var(--sp)) 16px;gap:12px}
+#app .rd .cd-row > svg{width:22px;height:22px}
+#app .rd .cd-rem{font-size:calc(30px*var(--ts))}
+/* Apple Maps in the app (v134): the picture of the map, its pins, and Nearby in Find a place */
+.pl-map.nm{touch-action:auto;cursor:pointer;background:var(--surface2)}
+.nm-img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.nm-wait{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:calc(14px*var(--ts))}
+.nm-pin{appearance:none;position:absolute;width:28px;height:35px;margin:-35px 0 0 -14px;padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
+.nm-pin svg{position:absolute;inset:0;width:100%;height:100%}
+.nm-pin path{fill:var(--c);stroke:#fff;stroke-width:1.6}
+.nm-pin b{position:absolute;left:0;right:0;top:6px;text-align:center;color:#fff;font:800 12.5px/1 -apple-system,system-ui,sans-serif}
+.nm-full{position:absolute;right:8px;top:8px;width:34px;height:34px;border-radius:17px;background:rgba(255,255,255,.88);color:#111820;display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.2);pointer-events:none}
+.nm-full svg{width:16px;height:16px}
+.nm-cr{position:absolute;left:8px;bottom:5px;font-size:10px;font-weight:600;color:rgba(17,24,32,.6);text-shadow:0 0 3px rgba(255,255,255,.9);pointer-events:none}
+.mm-off{position:absolute;left:50%;top:8px;transform:translateX(-50%);z-index:6;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;background:rgba(17,24,32,.78);color:#fff;border-radius:999px;padding:5px 10px 5px 8px;font-size:12.5px;font-weight:600;pointer-events:none}
+.mm-off svg{width:14px;height:14px}
+.fd-cats{display:flex;gap:6px;overflow-x:auto;margin:2px -2px 8px;padding:2px;scrollbar-width:none;align-items:center}
+.fd-cats::-webkit-scrollbar{display:none}
+.fd-cats span{flex:none;font-size:calc(12px*var(--ts));font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+.fd-cats .opt{flex:none}
 </style>
 <script>/* night themes apply before the first paint, so there's no bright flash */try{var t0=localStorage.getItem('flightChecklist.theme');if(t0&&t0!=='auto')document.documentElement.setAttribute('data-theme',t0);}catch(e){}if(/iPhone/.test(navigator.userAgent)&&!window.NATIVE_APP)document.documentElement.classList.add('iphone');</script>
 </head>
@@ -3159,7 +3197,7 @@ function normDest(d){
   if(!d||typeof d!=='object'||typeof d.tz!=='string'||!d.tz) return null;
   return {icao:str(d.icao).toUpperCase().slice(0,4),tz:d.tz,name:str(d.name).slice(0,80)};
 }
-var APP_VERSION='133';
+var APP_VERSION='134';
 var TEXT_SIZES=[[0.7,'Extra small',10],[0.8,'Small',12],[0.9,'Medium',14],[1,'Default',16],[1.2,'Large',20]];
 var THEMES=[['auto','Auto','Follows the iPad, light or dark'],['light','Light','Always light'],['dark','Dark','Always dark'],['night','Night','Dimmed colours for the flight deck at night'],['red','Red','Red only, to keep your night vision']],themeMeta=null;
 function applyTheme(){
@@ -9285,6 +9323,15 @@ function natClipPdf(){
     return r.blob().then(function(b){return b&&b.size?new File([b],r.headers.get('X-Name')||'package.pdf',{type:'application/pdf'}):null;});
   }).catch(function(){return null;});
 }
+// the app icon's quick actions (hold the icon): the next flight in Layover, paste the briefing package, crew rest, Timers
+window.nativeQuick=function(k){
+  if(!state||!state.settings){setTimeout(function(){window.nativeQuick(k);},300);return;}
+  if(sheetWrap.classList.contains('show')) closeSheet();
+  if(k==='next'){var L=prepTrips(Date.now()),f=prepFocus(L,Date.now());prepSel=f?f.id:null;openTool('prep');toolWrap.scrollTop=0;return;}
+  if(k==='paste'){openTool('wx');setTimeout(function(){pkgPaste('brief');},350);return;}
+  if(k==='rest'){openTool('rest');return;}
+  if(k==='timers'){openTool('tm');return;}
+};
 // a PDF shared to the app, e.g. the LIDO package from Lido
 window.nativeOpenFile=function(url,name){
   fetch(url).then(function(r){if(!r.ok) throw new Error(String(r.status));return r.blob();}).then(function(b){
@@ -10753,12 +10800,15 @@ function prepPlacesHTML(t,h){
   if(prepPlF&&ks.indexOf(prepPlF)<0) prepPlF='';
   // the map: the hotel, and the places you pinned, numbered as in the list
   var pts=[],num={},n=0;
-  if(hg) pts.push({lat:hg.lat,lon:hg.lon,lbl:'H',cls:'h',name:h.n,sub:h.a||''});
+  if(hg) pts.push({lat:hg.lat,lon:hg.lon,lbl:'H',cls:'h',name:h.n,sub:h.a||'',go:mapsSpot(hg,h.n)});
   pl.items.forEach(function(x){var g=geoPt(x);if(!g) return;num[x.id]=++n;var K=PLACE_K[x.k]||PLACE_K.other;
-    pts.push({lat:g.lat,lon:g.lon,lbl:String(n),bg:K[2],name:x.t,sub:(x.n||K[0])+(from&&!from.ap?' · '+kmTxt(geoKm(from,g)):''),go:mapsPlace(t.dest,x)});});
+    var P={lat:g.lat,lon:g.lon,lbl:String(n),bg:K[2],name:x.t,sub:(x.n||K[0])+(from&&!from.ap?' · '+kmTxt(geoKm(from,g)):''),go:mapsPlace(t.dest,x)};
+    // for the full-screen Apple map in the app: its kind, your note, phone and website, and directions from the hotel
+    if(natHas('maps')){P.kind=K[0];P.note=x.n||'';P.dist=from&&!from.ap?kmTxt(geoKm(from,g))+' from the hotel':'';P.addr=x.a||'';if(x.ph) P.ph=x.ph;if(x.web) P.web=x.web;if(hg){P.dirW=mapsDir(hg,g,x.t,'w');P.dirT=mapsDir(hg,g,x.t,'t');}}
+    pts.push(P);});
   var L=pl.items.filter(function(x){return !prepPlF||(PLACE_K[x.k]?x.k:'other')===prepPlF;});
   var s='<div class="lv-card pl-card"><div class="pc-h"><span class="lv-l">'+I.pin+'Your places in '+esc(city)+'</span></div>';
-  if(pts.length) s+='<div class="pl-map" data-k="'+t.dest+'" data-pts="'+esc(JSON.stringify(pts))+'"></div>';
+  if(pts.length) s+='<div class="pl-map" data-k="'+t.dest+'" data-city="'+esc(city)+'" data-pts="'+esc(JSON.stringify(pts))+'"></div>';
   else if(pl.items.length||h) s+='<div class="pl-nomap">'+I.pin+'<span>Pin '+(h?'the hotel and ':'')+'your places to see them on a map.</span>'+(h?'<button type="button" class="lv-more" data-act="prepHoFind" data-id="'+esc(t.id)+'" data-v="'+esc(h.id)+'">Pin the hotel</button>':'')+'</div>';
   if(ks.length>1) s+='<div class="pl-f"><button type="button" class="'+(prepPlF?'':'on')+'" data-act="prepPlF" data-v="">All '+pl.items.length+'</button>'+Object.keys(PLACE_K).filter(function(k){return ks.indexOf(k)>=0;}).map(function(k){return '<button type="button" class="'+(prepPlF===k?'on':'')+'" data-act="prepPlF" data-v="'+k+'">'+PLACE_K[k][0]+'</button>';}).join('')+'</div>';
   s+=L.map(function(x){var K=PLACE_K[x.k]||PLACE_K.other,g=geoPt(x);
@@ -10883,8 +10933,10 @@ function mapLink(s){
 // find a place (or the hotel) on the map: the matches nearest first; tap one, or paste a link
 function prepFindSheet(o){
   var res=[],busy=false,pend=null,where=o.from?(o.from.ap?'the airport':o.fromName||'the hotel'):'';
-  openSheet('<h3>'+esc(o.title)+'</h3><p class="hint">'+(o.from?'Searching around '+esc(where)+' first. ':'')+'From OpenStreetMap.</p>'+
+  var apple=natMapsOn();
+  openSheet('<h3>'+esc(o.title)+'</h3><p class="hint">'+(o.from?'Searching around '+esc(where)+' first. ':'')+(apple?'From Apple Maps.':'From OpenStreetMap.')+'</p>'+
     '<div class="fd-q"><input type="search" id="fdQ" maxlength="120" value="'+esc(o.q||'')+'" placeholder="A name or an address" autocomplete="off"><button type="button" class="btn small" data-sact="go">Search</button></div>'+
+    (apple&&o.from&&!o.hotel?'<div class="fd-cats"><span>Nearby</span>'+NAT_CATS.map(function(c){return '<button type="button" class="opt" data-sact="cat" data-v="'+c[0]+'">'+c[1]+'</button>';}).join('')+'</div>':'')+
     '<p class="hint fd-note" id="fdN" hidden></p><div class="fd-r" id="fdR"></div>'+
     '<div class="fd-pick" id="fdP" hidden><div class="fd-map" id="fdM"></div><p class="hint">Move the map until the pin sits on the place.</p></div>'+
     '<div class="fld fd-lk"><span class="fl">Or paste a link from Apple Maps or Google Maps</span><div class="fd-q"><input type="url" id="fdL" maxlength="500" placeholder="Share → Copy in Maps, then paste here" autocomplete="off"><button type="button" class="btn small" data-sact="link">Use</button></div></div>'+
@@ -10902,7 +10954,8 @@ function prepFindSheet(o){
     }
     if(act==='lnkonly'){if(!pend) return;var nm=String($('#fdQ').value||'').trim();closeSheet();o.pick(Object.assign({},pend,{n:pend.n||nm||''}));return;}
     if(act==='plain'){closeSheet();o.pick(null);return;}
-    if(act==='map'){mapMode(true);return;}
+    if(act==='cat'){var cv=btn.getAttribute('data-v');document.querySelectorAll('.sheet .fd-cats .opt').forEach(function(x){x.classList.toggle('on',x===btn);});mapMode(false);run(cv);return;}
+    if(act==='map'){if(natMapsOn()&&(o.at||o.from)){natPick();return;}mapMode(true);return;}
     if(act==='list'){mapMode(false);return;}
     if(act==='spot'){var v=mmView.fdpick,g=v&&geoPt(v);if(!g) return;closeSheet();o.pick(Object.assign({lat:g.lat,lon:g.lon,k:''},pend?{url:pend.url}:{}));return;}
     closeSheet();
@@ -10919,17 +10972,33 @@ function prepFindSheet(o){
     var M=$('#fdM');miniMap(M,pts,'fdpick');
     var x=document.createElement('div');x.className='fd-x';x.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7z" fill="#e5484d" stroke="#fff" stroke-width="1.4"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg>';M.appendChild(x);
   }
-  function run(){
-    var v=String($('#fdQ').value||'').trim(),box=$('#fdR');if(!v||busy||!box) return;
+  function run(cat){
+    var v=String($('#fdQ').value||'').trim(),box=$('#fdR');if(!v&&!cat||busy||!box) return;
     if(navigator.onLine===false){box.innerHTML='<p class="hint">No internet. Paste a link, or save it by name and find it later.</p>';return;}
+    if(!cat) document.querySelectorAll('.sheet .fd-cats .opt.on').forEach(function(x){x.classList.remove('on');});
     busy=true;box.innerHTML='<p class="hint">Searching…</p>';
-    geoSearch(v,o.from,{hotel:o.hotel,alt:o.alt,city:o.city,step:function(i){var b=$('#fdR');if(b&&i) b.innerHTML='<p class="hint">Nothing by that name near '+esc(where)+'. Looking wider…</p>';}}).then(function(L){
+    var ap=natMapsOn(),cn=cat?(NAT_CATS.filter(function(c){return c[0]===cat;})[0]||[cat,cat])[1].toLowerCase():'';
+    (ap?natGeoSearch(cat?'':v,o.from,cat):geoSearch(v,o.from,{hotel:o.hotel,alt:o.alt,city:o.city,step:function(i){var b=$('#fdR');if(b&&i) b.innerHTML='<p class="hint">Nothing by that name near '+esc(where)+'. Looking wider…</p>';}})).then(function(L){
       res=L;busy=false;var b=$('#fdR');if(!b) return;
       var w=L.where,hd=w==='loose'?'No exact match near '+where+'. The closest names:':w==='addr'?'Nothing by that name near '+where+'. This is the address:':w==='far'&&L.length?'Nothing by that name within '+GEO_KM+' km of '+where+'. Further away:':'';
-      var tip=w==='near'||w==='any'&&L.length?'':'<p class="hint fd-tip">'+(L.length?'Not it? ':'Nothing found. ')+'OpenStreetMap may know it by another name. Try the street or the postcode, paste a link from Maps'+(o.from?', or pick the spot on the map':'')+'.</p>';
+      if(cat&&!L.length) hd='No '+cn+' found near '+where+'.';
+      var tip=cat||w==='near'||w==='any'&&L.length?'':'<p class="hint fd-tip">'+(L.length?'Not it? ':'Nothing found. ')+(ap?'Try the street or the postcode':'OpenStreetMap may know it by another name. Try the street or the postcode')+', paste a link from Maps'+(o.from?', or pick the spot on the map':'')+'.</p>';
       b.innerHTML=(hd?'<p class="hint fd-hd">'+esc(hd)+'</p>':'')+L.map(function(r,i){var K=PLACE_K[r.k];
-        return '<button type="button" class="fd-it'+(w==='far'?' far':'')+'" data-sact="pick" data-i="'+i+'">'+(K?'<i style="background:'+K[2]+'">'+K[1]+'</i>':'<i>'+I.pin+'</i>')+'<span><b>'+esc(r.n)+'</b><small>'+esc(r.a||'')+'</small></span>'+(r.km!=null?'<em>'+kmTxt(r.km)+'</em>':'')+'</button>';}).join('')+tip;
+        return '<button type="button" class="fd-it'+(w==='far'?' far':'')+'" data-sact="pick" data-i="'+i+'">'+(K?'<i style="background:'+K[2]+'">'+K[1]+'</i>':'<i>'+I.pin+'</i>')+'<span><b>'+esc(r.n)+'</b><small>'+esc([r.cat,r.a].filter(Boolean).join(' · '))+'</small></span>'+(r.km!=null?'<em>'+kmTxt(r.km)+'</em>':'')+'</button>';}).join('')+tip;
     },function(){busy=false;var b=$('#fdR');if(b) b.innerHTML='<p class="hint">The search didn’t answer. Try again, paste a link'+(o.from?', or pick the spot on the map':'')+'.</p>';});
+  }
+  // pick the spot on the full-screen Apple map
+  function natPick(){
+    var c=o.at||o.from;
+    natMaps({op:'pick',lat:c.lat,lon:c.lon,close:!!o.at,title:o.hotel?'Move the map to the hotel':'Move the map to the place',dark:natDark(),
+      from:o.from?{lat:o.from.lat,lon:o.from.lon,lbl:o.from.ap?'\u2708\ufe0e':'H',name:o.from.ap?'Airport':o.fromName||'Hotel',color:natAccent()}:null}).then(function(r){
+      var g=r&&geoPt(r);if(!g) return;
+      // its name: what you searched for, else what Apple Maps has at that spot (a place or the street)
+      var qv=String(($('#fdQ')||{}).value||'').trim(),nm=(qv||String(r.n||'')).slice(0,200);
+      // the phone and website only when it's the place Apple Maps has there (not one you searched for by name)
+      var mine=!qv&&r.n?{ph:String(r.ph||'').slice(0,40),web:String(r.web||'').slice(0,300)}:{};
+      closeSheet();o.pick(Object.assign({lat:g.lat,lon:g.lon,k:PLACE_K[r.k]?r.k:''},nm?{n:nm}:{},r.a?{a:String(r.a).slice(0,200)}:{},mine,pend?{url:pend.url}:{}));
+    },function(){mapMode(true);});
   }
   // a link without its spot: it's kept (it opens the place in Maps); the pin comes from the list or the map
   function linkOnly(L){
@@ -10949,7 +11018,7 @@ function prepFindPlace(ic,pid,tid){
   prepFindSheet({title:'Which '+p.t+'?',q:p.t,from:geoFrom(h,ic),fromName:h&&h.n,city:prepCity(ic),alt:p.a,at:geoPt(p),link:!geoPt(p)&&p.url?{url:p.url}:null,pick:function(r){
     if(!r) return;var g=geoPt(r);
     if(g){p.lat=g.lat;p.lon=g.lon;}else{delete p.lat;delete p.lon;}
-    if(r.a) p.a=r.a;if(r.url) p.url=r.url;
+    if(r.a) p.a=r.a;if(r.url) p.url=r.url;if(r.ph) p.ph=r.ph;if(r.web) p.web=r.web;
     if((!p.k||p.k==='other')&&r.k) p.k=r.k;
     save();refreshTool();toast(g?'Pinned on the map':'Link kept');
   }});
@@ -11058,10 +11127,73 @@ function mmFit(pts,W,H){
   var c=mmLL(cx,cy,z);return {lat:c.lat,lon:c.lon,z:z,sig:sig};
 }
 // after the page is drawn: the map in Your places
-function prepMapBind(){
+function prepMapBind(n){
   var box=toolPanel.querySelector('.pl-map');if(!box) return;
-  try{miniMap(box,JSON.parse(box.getAttribute('data-pts')||'[]'),box.getAttribute('data-k'));}catch(_){}
+  // the page may not be laid out yet (it's just opening): try again in a moment
+  if(!box.clientWidth||!box.clientHeight){if((n|0)<30) setTimeout(function(){if(box.isConnected) prepMapBind((n|0)+1);},50);return;}
+  var pts;try{pts=JSON.parse(box.getAttribute('data-pts')||'[]');}catch(_){return;}
+  var key=box.getAttribute('data-k');
+  if(natMapsOn()&&pts.length){natSnapMap(box,pts,key,box.getAttribute('data-city')||'');return;}
+  try{miniMap(box,pts,key);}catch(_){}
+  if(natHas('maps')&&navigator.onLine===false&&box.firstChild){var c=document.createElement('span');c.className='mm-off';c.innerHTML=IX.wifiOff+'Offline · saved map';box.appendChild(c);}
 }
+/* ---------- Apple Maps, in the app (v134): a picture of the map here, the full-screen map, search and picking a spot are native.
+   Apple doesn't let apps keep its map offline, so without internet it's the saved OpenStreetMap map as before. ---------- */
+IX.wifiOff=sv('<path d="M2 8.8a15 15 0 0 1 4.2-2.9M10.7 5.1A15 15 0 0 1 22 8.8M5 12.9a10 10 0 0 1 4-2.3M15.9 11.4a10 10 0 0 1 3.1 1.5M8.5 16.4a5 5 0 0 1 7 0M12 20h.01M3 3l18 18"/>');
+function natMapsOn(){return natHas('maps')&&!!(window.webkit.messageHandlers.maps)&&navigator.onLine!==false;}
+function natMaps(o){var p;try{p=Promise.resolve(window.webkit.messageHandlers.maps.postMessage(o));}catch(e){p=Promise.reject(e);}return p.then(function(a){return a||{};});}
+function natDark(){var t=(state&&state.settings&&state.settings.theme)||'auto';return t==='dark'||t==='night'||t==='red'||(t==='auto'&&!!window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);}
+function natAccent(){var a='';try{a=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();}catch(e){}return /^#[0-9a-f]{6}$/i.test(a)?a:'#0a7699';}
+// directions from the hotel, walking ('w') or by public transport ('t'), in the Maps app you chose
+function mapsDir(a,b,name,m){
+  if(mapsG()) return 'https://www.google.com/maps/dir/?api=1&origin='+a.lat+','+a.lon+'&destination='+b.lat+','+b.lon+'&travelmode='+(m==='w'?'walking':'transit');
+  return 'https://maps.apple.com/?saddr='+a.lat+','+a.lon+'&daddr='+b.lat+','+b.lon+'&dirflg='+(m==='w'?'w':'r');
+}
+var natSnapC={};
+function natSnapMap(box,pts,key,city){
+  var W=box.clientWidth,H=box.clientHeight;if(!W||!H) return;
+  var dark=natDark(),sig=pts.map(function(p){return p.lat+','+p.lon+','+p.lbl;}).join('|')+'|'+W+'x'+H+'|'+(dark?1:0),c=natSnapC[key];
+  box.classList.add('nm');
+  if(c&&c.sig===sig){natSnapDraw(box,pts,c,city);return;}
+  box.innerHTML='<span class="nm-wait">'+(c?'':'Loading the map…')+'</span>';
+  natMaps({op:'snapshot',w:W,h:H,dark:dark,pts:pts.map(function(p){return {lat:p.lat,lon:p.lon};})}).then(function(r){
+    if(!r.img) throw new Error(r.error||'no map');
+    natSnapC[key]={sig:sig,img:r.img,pos:r.pos||[]};
+    if(box.isConnected) natSnapDraw(box,pts,natSnapC[key],city);
+  }).catch(function(){
+    if(!box.isConnected) return;
+    box.classList.remove('nm');box.innerHTML='';try{miniMap(box,pts,key);}catch(_){}
+  });
+}
+function natSnapDraw(box,pts,c,city){
+  var acc=natAccent();
+  box.innerHTML='<img class="nm-img" alt="Map of the hotel and your places" src="'+c.img+'">'+pts.map(function(p,i){var q=c.pos[i];if(!q) return '';
+      return '<button type="button" class="nm-pin" data-i="'+i+'" style="left:'+q[0]+'px;top:'+q[1]+'px;--c:'+(p.cls==='h'?acc:p.bg||acc)+'" aria-label="'+esc(p.name)+'"><svg viewBox="0 0 30 37" aria-hidden="true"><path d="M15 36C15 36 3 23.5 3 14.5a12 12 0 0 1 24 0C27 23.5 15 36 15 36z"/></svg><b>'+esc(p.lbl)+'</b></button>';}).join('')+
+    '<span class="nm-full" aria-hidden="true">'+IX.fit+'</span><span class="nm-cr">Apple Maps</span>';
+  box.onclick=function(e){var b=e.target.closest('.nm-pin');natMapShow(pts,b?+b.getAttribute('data-i'):-1,city);};
+}
+// the full-screen Apple map: your pins, a card for the one you tap (walking time, call, website, your note, open in Maps)
+function natMapShow(pts,sel,city){
+  var acc=natAccent(),hp=pts.filter(function(p){return p.cls==='h';})[0],n=pts.filter(function(p){return p.cls!=='h';}).length;
+  natMaps({op:'show',title:city||'Your places',sub:n?n+' place'+(n===1?'':'s'):'',sel:sel,openIn:'Open in '+mapsName(),dark:natDark(),
+    from:hp?{lat:hp.lat,lon:hp.lon}:null,
+    pins:pts.map(function(p){return {lat:p.lat,lon:p.lon,lbl:p.lbl,color:p.cls==='h'?acc:(p.bg||acc),name:p.name||'',sub:p.sub||'',kind:p.cls==='h'?'Hotel':(p.kind||''),
+      note:p.note||'',dist:p.dist||'',addr:p.addr||'',go:p.go||'',ph:p.ph||'',web:p.web||'',dirW:p.dirW||'',dirT:p.dirT||'',hotel:p.cls==='h'};})}).catch(function(){});
+}
+// search Apple Maps: by name or address, or a kind of place near the hotel (cat)
+function natGeoSearch(q,near,cat){
+  return natMaps({op:'search',q:q||'',cat:cat||'',lat:near?near.lat:null,lon:near?near.lon:null}).then(function(r){
+    if(r.error&&!r.items) throw new Error(r.error);
+    var L=(r.items||[]).filter(function(x){return x&&x.n&&geoOk(+x.lat,+x.lon);}).map(function(x){
+      return {n:String(x.n).slice(0,200),a:String(x.a||'').slice(0,200),lat:+x.lat,lon:+x.lon,k:PLACE_K[x.k]?x.k:'',cat:String(x.cat||''),ph:String(x.ph||'').slice(0,40),web:String(x.web||'').slice(0,300)};});
+    L.forEach(function(x){x.km=near?geoKm(near,x):null;});
+    L.sort(function(a,b){return (a.km==null?1e9:a.km)-(b.km==null?1e9:b.km);});
+    var N=near?L.filter(function(x){return x.km<=GEO_KM;}):L;
+    if(N.length){N.where=near?'near':'any';return N;}
+    L.where=near?'far':'any';return L;
+  });
+}
+var NAT_CATS=[['cafe','Coffee'],['restaurant','Restaurants'],['market','Supermarket'],['pharmacy','Pharmacy'],['atm','ATM'],['gym','Gym'],['laundry','Laundry']];
 
 // to buy here: stays on the list until you tick it, on every trip to the city
 function prepBuyHTML(t){
@@ -11408,10 +11540,11 @@ function prepAct(act,el){
       var dp=prepData(id),tp=prepTripOf(id);if(!dp.pickup||!tp) return;
       var c=newCd();c.title='Pick-up '+ap3(tp.dest);c.target=dp.pickup;state.tools.cds.push(c);save();toast('Added to Timers');return;
     case 'prepPlAdd':
-      var pi=$('#prepPlIn'),pv=String(pi&&pi.value||'').trim();if(!pv) return;
-      var tp=prepTripOf(prepSel),hp=tp&&tp.dest===v?tripHotel(tp).h:null;
+      var pi=$('#prepPlIn'),pv=String(pi&&pi.value||'').trim(),tp=prepTripOf(prepSel),hp=tp&&tp.dest===v?tripHotel(tp).h:null;
       var isU=/^https?:\/\//i.test(pv),nm0=isU?'':pv;
-      var addP=function(r){var t0=(r&&r.n||nm0||'Place from Maps').slice(0,200),it={id:uid(),t:t0,k:(r&&r.k)||placeGuess(t0),n:''},g=r&&geoPt(r);if(g){it.lat=g.lat;it.lon=g.lon;}if(r&&r.a) it.a=r.a.slice(0,200);if(r&&r.url) it.url=r.url;prepPlace(v).items.push(it);save();refreshTool();};
+      var addP=function(r){var t0=(r&&r.n||nm0||'Place from Maps').slice(0,200),it={id:uid(),t:t0,k:(r&&r.k)||placeGuess(t0),n:''},g=r&&geoPt(r);if(g){it.lat=g.lat;it.lon=g.lon;}if(r&&r.a) it.a=r.a.slice(0,200);if(r&&r.url) it.url=r.url;if(r&&r.ph) it.ph=r.ph;if(r&&r.web) it.web=r.web;prepPlace(v).items.push(it);save();refreshTool();};
+      // nothing typed: in the app, Apple Maps' nearby places to pick from
+      if(!pv){if(natMapsOn()&&geoFrom(hp,v)) prepFindSheet({title:'Add a place',q:'',from:geoFrom(hp,v),fromName:hp&&hp.n,city:prepCity(v),pick:function(r){if(r) addP(r);}});return;}
       // the exact one: search and pick (or paste a link); offline it's saved by name to pin later
       if(isU){var Lk=mapLink(pv);
         if(Lk.lat!=null){addP(Lk);toast('Pinned on the map');return;}

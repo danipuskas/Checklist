@@ -1,24 +1,19 @@
-# Next native build (build 3): haptics, no keyboard bar, Lock Screen countdown, widgets
+# Native build 4: Apple Maps, the app icon's quick actions, Dark and Tinted icons
 
-The page side is live already (v133): it sends `haptic`, `live` and `widgets` messages only when the app says it can
-(`window.NATIVE_FEATURES`), so today's build ignores them.
+The page side is live (v134). It uses Apple Maps only when the app says it can (`window.NATIVE_FEATURES.maps`), so
+build 3 keeps OpenStreetMap. Quick actions call `window.nativeQuick('next'|'paste'|'rest'|'timers')`.
 
-## At the Mac (user, in Xcode, ~5 min)
-1. File > New > Target… > Widget Extension. Product name **ChecklistsWidgets**. Tick **Include Live Activity**;
-   untick Include Control and Include Configuration App Intent. Finish; "Activate" the scheme or not, either is fine.
-2. Target **Checklists** > Signing & Capabilities > + Capability > **App Groups** > + `group.com.danipuskas.checklists`.
-   Same for target **ChecklistsWidgets** (tick the same group).
+## Files (all in the app target, Checklists/)
+- `MapsBridge.swift` — the "maps" message handler: `snapshot` (MKMapSnapshotter picture + pin positions), `search`
+  (MKLocalSearch by name, or MKLocalPointsOfInterestRequest by kind near the hotel), `show` (full-screen map),
+  `pick` (pick a spot; names it from the nearest Apple Maps place, else reverse geocoding).
+- `MapScreens.swift` — PlacesMapController (pins, place card with walking ETA, Call, Website, note, Open in Maps,
+  satellite toggle, your location), PickSpotController, MapChrome (glass buttons on iOS 26).
+- `QuickActions.swift` — the four Home Screen quick actions; Next flight's subtitle from the widgets' trips.
+- `WebViewController.swift` — NATIVE_FEATURES maps/quick, the "maps" handler, `quickAction(_:)`, quick actions updated
+  with the widgets' trips.
+- `SceneDelegate.swift` — quick action at launch and while running.
+- `AppIcon.appiconset/` — Contents.json with Any, Dark (transparent background) and Tinted (grey on black) 1024 px PNGs.
 
-## Then me (bridge)
-3. Commit Checklists/{FlightShared,Haptics,KeyboardBar,LiveFlight,WidgetData}.swift into ~/Documents/Checklists-iOS/Checklists/
-   and ChecklistsWidgets/{ChecklistsWidgetsBundle,ChecklistsWidgets,ChecklistsWidgetsLiveActivity,FlightShared}.swift
-   over the generated ones in ~/Documents/Checklists-iOS/ChecklistsWidgets/ (stage them first for expectedMtimeMs).
-4. Copy web/index.html (current version) into ~/Documents/Checklists-iOS/web/.
-5. Re-stage project.pbxproj (Xcode changed it), then run apply.py in device bash from the project folder.
-   Check the widget target folder is a synchronized group (PBXFileSystemSynchronizedRootGroup) so FlightShared.swift is in.
-6. Bump CURRENT_PROJECT_VERSION to 3 (app and widget targets).
-
-## User
-7. ▶ once on the iPhone to check it builds; then Any iOS Device > Product > Archive > Distribute App > App Store Connect.
-8. TestFlight: add build 3 to the group, update on iPhone and iPad. Long-press the Home Screen > + > Checklists to add the
-   widget; Lock Screen widget via Customize.
+No new capabilities or Info.plist keys: MapKit needs none, and NSLocationWhenInUseUsageDescription is already there.
+Build number 4 (CURRENT_PROJECT_VERSION in all targets).
