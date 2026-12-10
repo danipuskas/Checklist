@@ -3121,7 +3121,7 @@ function normDest(d){
   if(!d||typeof d!=='object'||typeof d.tz!=='string'||!d.tz) return null;
   return {icao:str(d.icao).toUpperCase().slice(0,4),tz:d.tz,name:str(d.name).slice(0,80)};
 }
-var APP_VERSION='127';
+var APP_VERSION='128';
 var TEXT_SIZES=[[0.7,'Extra small',10],[0.8,'Small',12],[0.9,'Medium',14],[1,'Default',16],[1.2,'Large',20]];
 var THEMES=[['auto','Auto','Follows the iPad, light or dark'],['light','Light','Always light'],['dark','Dark','Always dark'],['night','Night','Dimmed colours for the flight deck at night'],['red','Red','Red only, to keep your night vision']],themeMeta=null;
 function applyTheme(){
@@ -11453,7 +11453,8 @@ function rosterDiff(list){
     if(mine.some(function(x){return x.dep===t.dep&&x.dest===t.dest&&Math.abs(x.std-t.std)<3*3600000;})) return {t:t,st:'mine'};
     var o=old.filter(function(x){return x.fno===t.fno&&x.dep===t.dep&&Math.abs(x.std-t.std)<18*3600000;})[0];
     if(!o) return {t:t,st:'new'};
-    return {t:t,st:o.std===t.std&&o.sta===t.sta&&(o.rep||0)===(t.rep||0)?'same':'changed',o:o};
+    // no report time (CrewPulse's calendar has one per trip, for its first flight): the one you have stays, so it isn't a change
+    return {t:t,st:o.std===t.std&&o.sta===t.sta&&(!t.rep||(o.rep||0)===t.rep)?'same':'changed',o:o};
   });
 }
 function rosterImport(list){
@@ -11485,7 +11486,7 @@ function rosterSheet(){
     }).join(''):'';
     $('#riRes').innerHTML=h;
     var b=sheetEl.querySelector('[data-sact="save"]');b.disabled=!(nn+nc);
-    b.textContent=nn+nc?['Add '+nn,'update '+nc].filter(function(s){return !/ 0$/.test(s);}).join(' · '):found.length?'Nothing new':'Add';
+    b.textContent=nn+nc?(nn?'Add '+nn+(nc?' · update '+nc:''):'Update '+nc):found.length?'Nothing new':'Add';
   }
   function got(txt){
     var L=rosterAny(txt);
