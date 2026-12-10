@@ -3113,7 +3113,7 @@ function normDest(d){
   if(!d||typeof d!=='object'||typeof d.tz!=='string'||!d.tz) return null;
   return {icao:str(d.icao).toUpperCase().slice(0,4),tz:d.tz,name:str(d.name).slice(0,80)};
 }
-var APP_VERSION='124';
+var APP_VERSION='125';
 var TEXT_SIZES=[[0.7,'Extra small',10],[0.8,'Small',12],[0.9,'Medium',14],[1,'Default',16],[1.2,'Large',20]];
 var THEMES=[['auto','Auto','Follows the iPad, light or dark'],['light','Light','Always light'],['dark','Dark','Always dark'],['night','Night','Dimmed colours for the flight deck at night'],['red','Red','Red only, to keep your night vision']],themeMeta=null;
 function applyTheme(){
@@ -8061,7 +8061,8 @@ function openSettings(){
     (natOn()?'<button type="button" data-sact="alarms" role="switch" aria-checked="'+(state.settings.alarms===true)+'">'+IX.alarm+'<span class="mt">Ring like an alarm<small>'+(state.settings.alarms===true?'On: countdown ends, wake-up, pick-up and maximum holdover time ring like the Clock app, even in Silent mode':'Off: all alerts pop up as notifications')+'</small></span><span class="tog'+(state.settings.alarms===true?' on':'')+'"></span></button>':'')+
     '<button type="button" data-sact="tabs">'+I.list+'<span class="mt">Tab bar<small>'+esc(tabsOn().map(function(k){return TAB_K[k][0];}).join(', '))+', More</small></span></button>'+
     (natOn()?'':'<button type="button" data-sact="icon"><img class="mi-ic" src="'+APP_ICONS[appIcon()][1]+'" alt=""><span class="mt">App icon<small>'+esc(APP_ICONS[appIcon()][0])+'</small></span></button>')+ // the iPhone and iPad app has its own icon
-    '</div><div class="set-h">Backup</div><div class="menu">'+
+    '</div><div class="set-h">'+(natCloudOn()?'Sync and backup':'Backup')+'</div><div class="menu">'+
+    (natCloudOn()?'<button type="button" data-sact="icloud">'+I.swap+'<span class="mt">iCloud sync<small'+(syn.on&&synIC()&&synStatus().bad?' class="warn"':'')+'>'+esc(icMenuText())+'</small></span></button>':'')+
     '<button type="button" data-sact="cloud">'+I.cloud+'<span class="mt">Online backup<small'+(cloud.on&&cloud.err?' class="warn"':'')+'>'+esc(cloudMenuText())+'</small></span></button>'+
     '<button type="button" data-sact="export">'+I.share+'<span class="mt">Back up<small>Copy or share everything as a backup</small></span></button>'+
     '<button type="button" data-sact="import">'+I.restore+'<span class="mt">Restore<small>Load a backup</small></span></button>'+
@@ -8087,6 +8088,7 @@ function openSettings(){
       case 'finger':
         state.settings.fingerDraw=!fd;save();document.body.classList.toggle('finger',state.settings.fingerDraw);openSettings();break;
       case 'cloud': openCloud();break;
+      case 'icloud': openICloud();break;
       case 'tabs': openTabsEdit('settings');break;
       case 'icon': openIconPick();break;
       case 'export': openExport();break;
@@ -8260,15 +8262,15 @@ function cloudStatus(){
 }
 function cloudMenuText(){
   if(!cloud.on) return 'Off: back up and sync through GitHub';
-  var s=cloudStatus(),y=syn.on?synStatus():null;
+  var gs=syn.on&&!synIC(),s=cloudStatus(),y=gs?synStatus():null;
   if(s.bad||(y&&y.bad)) return 'Needs attention';
-  return syn.on?'Backup and sync on · '+y.txt:s.txt;
+  return gs?'Backup and sync on · '+y.txt:s.txt;
 }
 function cloudPaint(){
   var el=$('#cloudStat');if(!el) return;
   var s=cloudStatus();
   el.className='cl-stat'+(s.bad?' bad':'')+(s.busy?' busy':'');
-  el.innerHTML='<b>'+(syn.on?'Backup':'Status')+'</b>'+esc(s.txt);
+  el.innerHTML='<b>'+(syn.on&&!synIC()?'Backup':'Status')+'</b>'+esc(s.txt);
 }
 function ghOwnerGuess(){var m=/^([a-z0-9-]+)\.github\.io$/i.exec(location.hostname);return m?m[1]+'/checklist-backup':'';}
 function openCloud(){
@@ -8299,10 +8301,11 @@ function openCloud(){
     });
     return;
   }
+  var gsOn=syn.on&&!synIC();
   openSheet('<h3>Online backup and sync</h3><div class="cl-stat" id="cloudStat"></div><p class="cl-repo">To the private repository <b>'+esc(cloud.repo)+'</b> on GitHub.</p>'+
     '<div class="cl-row"><button type="button" class="btn" data-sact="now">'+I.cloud+'Back up now</button><button type="button" class="btn" data-sact="restore">'+I.restore+'Restore…</button></div>'+
     '<div class="menu cl-sw"><button type="button" data-sact="photos" role="switch" aria-checked="'+cloud.photos+'">'+I.photo+'<span class="mt">Include photos<small>Each photo is uploaded once</small></span><span class="tog'+(cloud.photos?' on':'')+'"></span></button>'+
-    '<button type="button" data-sact="sync" role="switch" aria-checked="'+syn.on+'">'+I.swap+'<span class="mt">Sync with your other devices<small id="synSub"></small></span><span class="tog'+(syn.on?' on':'')+'"></span></button>'+
+    '<button type="button" data-sact="sync" role="switch" aria-checked="'+gsOn+'">'+I.swap+'<span class="mt">Sync with your other devices<small'+(syn.on&&synIC()?'>Off: this '+devName()+' syncs through iCloud':' id="synSub">')+'</small></span><span class="tog'+(gsOn?' on':'')+'"></span></button>'+
     (cloud.kind==='auth'||cloud.kind==='access'?'<button type="button" data-sact="token">'+I.edit+'<span class="mt">Enter a new token</span></button>':'')+
     '<button type="button" data-sact="off">'+I.x+'<span class="mt">Turn off<small>Removes the token from this '+devName()+'. Your backups stay on GitHub.</small></span></button></div>'+
     '<div class="sh-actions"><button type="button" class="btn" data-sact="cancel">Close</button></div>',
@@ -8314,15 +8317,19 @@ function openCloud(){
         cloudRun(true).then(function(ok){toast(ok?'Backed up':(cloud.kind==='net'?'No internet connection':'Backup didn’t work'));});break;
       case 'restore': openCloudRestore();break;
       case 'sync':
-        if(!syn.on){if(navigator.onLine===false){toast('Sync needs the internet to start');break;}synEnable();break;}
+        if(!gsOn){
+          if(navigator.onLine===false){toast('Sync needs the internet to start');break;}
+          if(syn.on){confirmSheet('Sync this '+devName()+' through GitHub instead of iCloud? Your other devices need to sync through GitHub too.','Use GitHub',function(){synDisable();syn.via='';saveSyn();synEnable();},openCloud);break;}
+          syn.via='';saveSyn();synEnable();break;
+        }
         confirmSheet('Stop syncing this '+devName()+'? Its checklists stay as they are. Your other devices keep syncing with each other.','Stop syncing',function(){synDisable();toast('Sync is off on this '+devName());},openCloud);break;
       case 'photos':
         cloud.photos=!cloud.photos;saveCloud();btn.setAttribute('aria-checked',String(cloud.photos));btn.querySelector('.tog').classList.toggle('on',cloud.photos);cloudPaint();
         if(cloud.photos) cloudMaybe();break;
       case 'token': cloud.on=false;cloud.token='';saveCloud();openCloud();break;
       case 'off':
-        confirmSheet('Turn off online backup'+(syn.on?' and sync':'')+'? The token is removed from this '+devName()+'. The backups stay in your GitHub repository.','Turn off',function(){
-          cloud.on=false;cloud.token='';cloud.err='';cloud.kind='';saveCloud();if(syn.on) synDisable();toast('Online backup is off');
+        confirmSheet('Turn off online backup'+(gsOn?' and sync':'')+'? The token is removed from this '+devName()+'. The backups stay in your GitHub repository.','Turn off',function(){
+          cloud.on=false;cloud.token='';cloud.err='';cloud.kind='';saveCloud();if(gsOn) synDisable();toast('Online backup is off');
         },openCloud);break;
       default: closeSheet();
     }
@@ -8347,7 +8354,9 @@ function cloudConnect(repo,tok,photos){
     cloud={repo:repo,token:tok,on:true,photos:photos,sha:'',hash:'',last:0,err:'',kind:'',up:[]};
     if(!keepUp) cloudUp=new Set();
     cloudRetryAt=0;saveCloud();
+    if(syn.on&&synIC()){closeSheet();cloudRun(true).then(function(ok){toast(ok?'Online backup is on':'Online backup is on, but the first backup didn’t work yet',3000);});return;} // syncing through iCloud: GitHub only backs up
     if(syn.on){closeSheet();synRetryAt=0;synPollAt=0;toast('Online backup and sync are on',3000);cloudMaybe();return;} // a new token for the same set-up
+    syn.via='';saveSyn(); // not syncing: look for a copy synced through this repository
     return synMeta(false).then(function(m){
       if(m.none) return backupFlow();
       return synGet(m).then(function(R){openSyncFound(m,R,backupFlow);});
@@ -8439,11 +8448,53 @@ var SYKEY='flightChecklist.sync',SYNC_FILE='sync.json',SYNC_POLL=20000,SYNC_QUIE
 function loadSyn(){
   var c=null;try{c=JSON.parse(localStorage.getItem(SYKEY)||'null');}catch(e){}
   c=c&&typeof c==='object'?c:{};
-  return {on:!!c.on,sha:str(c.sha),etag:str(c.etag),at:+c.at||0,n:+c.n||0,last:+c.last||0,lastDev:str(c.lastDev),bUp:str(c.bUp),bClean:!!c.bClean};
+  return {on:!!c.on,via:c.via==='icloud'?'icloud':'',sha:str(c.sha),etag:str(c.etag),at:+c.at||0,n:+c.n||0,last:+c.last||0,lastDev:str(c.lastDev),bUp:str(c.bUp),bClean:!!c.bClean,
+    up:Array.isArray(c.up)?c.up.filter(function(x){return typeof x==='string';}):[]};
 }
-var syn=loadSyn(),synBase=null,synBaseHash='',synSeenHash='',synDirty=false,synBusy=false,synErr='',synKind='',synRetryAt=0,
+var syn=loadSyn(),icUp=new Set(syn.up),synBase=null,synBaseHash='',synSeenHash='',synDirty=false,synBusy=false,synErr='',synKind='',synRetryAt=0,
     synPollAt=0,synPushAt=0,synNudgeAt=0,synProg='',synPhotoTry={},synDl=false;
-function saveSyn(){try{localStorage.setItem(SYKEY,JSON.stringify(syn));}catch(e){}}
+function saveSyn(){syn.up=Array.from(icUp);try{localStorage.setItem(SYKEY,JSON.stringify(syn));}catch(e){}}
+/* In the iPhone and iPad app, sync can go through the user's own iCloud instead of GitHub. The app keeps each file
+   (sync.json, briefs/…, photos/…) as a record in its private iCloud database and answers like the few GitHub calls
+   sync makes: a version tag for each file, a write only over the version last seen, delete, and a folder's list. */
+function natCloudOn(){return !!(window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.cloud);}
+function synIC(){return syn.via==='icloud';}
+function synReady(){return synIC()?natCloudOn():cloud.on;}
+function synUpSet(){return synIC()?icUp:cloudUp;}
+function synSaveUp(){if(synIC()) saveSyn();else saveCloud();}
+function b64bytes(s){var bin=atob(String(s).replace(/\s+/g,'')),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i);return u;}
+// one call to the app, answered as GitHub would answer it, so the code below works the same for both
+function natCloud(method,path,body,accept,tag){
+  var key=String(path).replace(/^\/contents\//,''),op=method==='PUT'?'put':method==='DELETE'?'del':key.indexOf('.')<0?'list':'get',msg={op:op,key:key};
+  if(op==='put'){msg.data=(body&&body.content)||'';msg.tag=(body&&body.sha)||'';}
+  else if(op==='get'&&tag) msg.tag=tag; // like If-None-Match: 304 when it hasn't changed
+  var p;try{p=Promise.resolve(window.webkit.messageHandlers.cloud.postMessage(msg));}catch(e){p=Promise.reject(e);}
+  return p.then(function(a){
+    a=a||{};var st=+a.status||0,h={};
+    if(!st) throw new TypeError(a.error||'No connection to iCloud'); // like fetch without a connection
+    if(a.tag) h['ETag']=a.tag;
+    if(a.retry) h['Retry-After']=String(a.retry);
+    if(st===304||st===204) return new Response(null,{status:st,headers:h});
+    if(st>=300) return new Response(JSON.stringify({message:a.error||''}),{status:st,headers:h});
+    var b='{}';
+    if(op==='get') b=/raw/.test(accept||'')?b64bytes(a.data||''):JSON.stringify({sha:a.tag||'',encoding:'base64',content:a.data||''});
+    else if(op==='list') b=JSON.stringify((a.list||[]).map(function(x){return {name:x.name,sha:x.tag};}));
+    else if(op==='put') b=JSON.stringify({content:{sha:a.tag||''}});
+    return new Response(b,{status:st,headers:h});
+  },function(e){throw new TypeError((e&&e.message)||'No connection to iCloud');});
+}
+// sync's calls go to iCloud or to the GitHub repository, whichever this device syncs through
+function sg(method,path,body,accept){return synIC()?natCloud(method,path,body,accept):gh(method,path,body,accept);}
+function synPhotoPut(id){
+  if(!synIC()) return cloudPutPhoto(id);
+  return imgGet(id).then(function(v){
+    if(!v||typeof v.f!=='string'){icUp.add(id);return;}
+    return natCloud('PUT','/contents/photos/'+id+'.jpg',{content:v.f.slice(v.f.indexOf(',')+1)}).then(function(r){
+      if(r.ok||r.status===422){icUp.add(id);return;} // 422: it is already there
+      throw ghErr(r);
+    });
+  });
+}
 function devName(){
   var u=navigator.userAgent||'';
   if(/iPhone/.test(u)) return 'iPhone';
@@ -8727,7 +8778,7 @@ function synBriefNeed(F){var p=F&&F.e&&F.e.BP;return p&&p.o.id&&!(brief&&String(
 function synBriefGet(F){
   var id=synBriefNeed(F);if(!id) return Promise.resolve(null);
   synProg='Getting the briefing…';synPaint();
-  return gh('GET','/contents/briefs/'+id+'.json',null,'application/vnd.github.raw+json').then(function(r){
+  return sg('GET','/contents/briefs/'+id+'.json',null,'application/vnd.github.raw+json').then(function(r){
     if(r.status===404){var e=new Error('conflict');e.conflict=true;throw e;} // replaced on the other device meanwhile: look again
     if(!r.ok) throw ghErr(r);return r.text();
   }).then(function(t){
@@ -8748,7 +8799,7 @@ function synUpBrief(F){
   if(!p&&syn.bUp){syn.bUp='';syn.bClean=true;saveSyn();} // removed: the copies online can go
   if(!p||!brief||String(brief.at)!==p.o.id||syn.bUp===p.o.id) return Promise.resolve();
   synProg='Sending the briefing…';synPaint();
-  return gh('PUT','/contents/briefs/'+p.o.id+'.json',{message:'Briefing '+(p.o.fno||'')+' '+p.o.id,content:b64utf8(synBriefPack())}).then(function(r){
+  return sg('PUT','/contents/briefs/'+p.o.id+'.json',{message:'Briefing '+(p.o.fno||'')+' '+p.o.id,content:b64utf8(synBriefPack())}).then(function(r){
     if(!r.ok&&r.status!==422) throw ghErr(r); // 422: it is already there
     syn.bUp=p.o.id;syn.bClean=true;saveSyn();
   });
@@ -8757,10 +8808,10 @@ function synUpBrief(F){
 function synBriefClean(F){
   if(!syn.bClean) return;
   var id=F.e.BP?F.e.BP.o.id:'';
-  gh('GET','/contents/briefs').then(function(r){return r.ok?r.json():[];}).then(function(L){
+  sg('GET','/contents/briefs').then(function(r){return r.ok?r.json():[];}).then(function(L){
     var chain=Promise.resolve(),old=(Array.isArray(L)?L:[]).filter(function(x){return x&&/^\d+\.json$/.test(x.name||'')&&x.name!==id+'.json';})
       .sort(function(a,b){return parseInt(b.name,10)-parseInt(a.name,10);}).slice(id?4:0);
-    old.forEach(function(x){chain=chain.then(function(){return gh('DELETE','/contents/briefs/'+x.name,{message:'Older briefing',sha:x.sha});});});
+    old.forEach(function(x){chain=chain.then(function(){return sg('DELETE','/contents/briefs/'+x.name,{message:'Older briefing',sha:x.sha});});});
     return chain;
   }).then(function(){syn.bClean=false;saveSyn();},function(){});
 }
@@ -8786,12 +8837,17 @@ function synIdle(){
   if(ae&&ae!==document.body&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) return false;
   return true;
 }
-function b64dec(s){var bin=atob(String(s).replace(/\s+/g,'')),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i);return new TextDecoder().decode(u);}
+function b64dec(s){return new TextDecoder().decode(b64bytes(s));}
 // a cheap look at the online copy: GitHub answers 304 when it hasn't changed
 function synMeta(useTag){
-  var h={'Authorization':'Bearer '+cloud.token,'Accept':'application/vnd.github.object+json'};
-  if(useTag&&syn.etag) h['If-None-Match']=syn.etag;
-  return fetch('https://api.github.com/repos/'+cloud.repo+'/contents/'+SYNC_FILE,{cache:'no-store',headers:h}).then(function(r){
+  var p;
+  if(synIC()) p=natCloud('GET','/contents/'+SYNC_FILE,null,'application/vnd.github.object+json',useTag?(syn.etag||syn.sha):''); // iCloud's tag is the version itself
+  else{
+    var h={'Authorization':'Bearer '+cloud.token,'Accept':'application/vnd.github.object+json'};
+    if(useTag&&syn.etag) h['If-None-Match']=syn.etag;
+    p=fetch('https://api.github.com/repos/'+cloud.repo+'/contents/'+SYNC_FILE,{cache:'no-store',headers:h});
+  }
+  return p.then(function(r){
     if(r.status===304) return {same:true};
     if(r.status===404) return {none:true};
     if(!r.ok) throw ghErr(r);
@@ -8800,7 +8856,7 @@ function synMeta(useTag){
   });
 }
 function synGet(m){
-  var p=m.content?Promise.resolve(b64dec(m.content)):gh('GET','/git/blobs/'+m.sha,null,'application/vnd.github.raw+json').then(function(r){if(!r.ok) throw ghErr(r);return r.text();});
+  var p=m.content||synIC()?Promise.resolve(b64dec(m.content||'')):gh('GET','/git/blobs/'+m.sha,null,'application/vnd.github.raw+json').then(function(r){if(!r.ok) throw ghErr(r);return r.text();});
   return p.then(function(txt){
     var d=null;try{d=JSON.parse(txt);}catch(e){}
     // format 2 (v100) holds Previous flights, format 3 (v102) Prepare, format 5 (v119) the flight, its briefing and ticks:
@@ -8811,17 +8867,17 @@ function synGet(m){
 }
 function synImgIds(F){var s={};Object.keys(F.e).forEach(function(k){var o=F.e[k].o;if((k.charAt(0)==='I'||k.charAt(0)==='V')&&Array.isArray(o.imgs)) o.imgs.forEach(function(i){s[i]=1;});});return Object.keys(s);}
 function synUpPhotos(F){
-  var ids=synImgIds(F).filter(function(id){return !cloudUp.has(id);}),chain=Promise.resolve();
+  var up=synUpSet(),ids=synImgIds(F).filter(function(id){return !up.has(id);}),chain=Promise.resolve();
   ids.forEach(function(id,i){
-    chain=chain.then(function(){return i?new Promise(function(res){setTimeout(res,1200);}):null;})
-      .then(function(){synProg='Sending photo '+(i+1)+' of '+ids.length;synPaint();return cloudPutPhoto(id);});
+    chain=chain.then(function(){return i&&!synIC()?new Promise(function(res){setTimeout(res,1200);}):null;}) // GitHub limits uploads per minute
+      .then(function(){synProg='Sending photo '+(i+1)+' of '+ids.length;synPaint();return synPhotoPut(id);});
   });
-  return chain.then(function(){if(ids.length) saveCloud();});
+  return chain.then(function(){if(ids.length) synSaveUp();});
 }
 function synPut(text,sha){
   var body={message:'Sync from '+devName()+' '+new Date().toISOString().slice(0,16).replace('T',' ')+'Z',content:b64utf8(text)};
   if(sha) body.sha=sha;
-  return gh('PUT','/contents/'+SYNC_FILE,body).then(function(r){
+  return sg('PUT','/contents/'+SYNC_FILE,body).then(function(r){
     if(r.status===409||r.status===422){var e=new Error('conflict');e.conflict=true;throw e;}
     return okJson(r);
   }).then(function(j){return (j.content&&j.content.sha)||'';});
@@ -8841,13 +8897,19 @@ function synFail(e){
   synKind='';synErr='';
   if(e&&e.busy){synRetryAt=now+3000;return;}
   if(!st&&!(e&&e.message&&/can’t be read/.test(e.message))){synKind='net';synRetryAt=now+60000;return;}
+  if(synIC()){
+    if(st===429){synKind='wait';synRetryAt=now+120000;return;}
+    if(st===401){synKind='auth';synErr='iCloud isn’t available. Check you’re signed in to iCloud in Settings, and that iCloud is on for Checklists.';synRetryAt=now+300000;return;}
+    if(st===507){synKind='full';synErr='Your iCloud storage is full. Free up some space to keep syncing.';synRetryAt=now+1800000;return;}
+    synKind='other';synErr=st?'iCloud had a problem ('+st+'). Sync will try again.':(e&&e.message)||'Sync didn’t work. It will try again.';synRetryAt=now+300000;return;
+  }
   if(st===429){synKind='wait';synRetryAt=now+900000;return;}
   if(st===401){synKind='auth';synErr='GitHub no longer accepts the access token. Enter a new one in Online backup.';synRetryAt=now+1800000;return;}
   if(st===403||st===404){synKind='access';synErr='The token can’t write to '+cloud.repo+'. It needs Contents: Read and write.';synRetryAt=now+1800000;return;}
   synKind='other';synErr=st?'GitHub had a problem ('+st+'). Sync will try again.':(e&&e.message)||'Sync didn’t work. It will try again.';synRetryAt=now+300000;
 }
 function synRun(){
-  if(synBusy||!syn.on||!cloud.on) return Promise.resolve(false);
+  if(synBusy||!syn.on||!synReady()) return Promise.resolve(false);
   synBusy=true;synProg='Syncing…';synPaint();
   var tries=0,news=false,from='';
   function cycle(){
@@ -8899,30 +8961,30 @@ function synRun(){
 }
 // photos that arrived with synced items
 function synFetchPhotos(){
-  if(synDl||!syn.on||!cloud.on||navigator.onLine===false) return;
-  var ids=Array.from(allImgIds()),now=Date.now();
+  if(synDl||!syn.on||!synReady()||navigator.onLine===false) return;
+  var ids=Array.from(allImgIds()),now=Date.now(),up=synUpSet();
   synDl=true;
   Promise.all(ids.map(function(id){return imgGet(id).then(function(v){return v?null:id;},function(){return null;});})).then(function(miss){
     var chain=Promise.resolve();
     miss.filter(function(id){return id&&!(synPhotoTry[id]>now-600000);}).forEach(function(id){
       chain=chain.then(function(){
         synPhotoTry[id]=Date.now();
-        return gh('GET','/contents/photos/'+id+'.jpg',null,'application/vnd.github.raw+json').then(function(r){if(!r.ok) throw ghErr(r);return r.blob();}).then(photoFromBlob).then(function(v){
+        return sg('GET','/contents/photos/'+id+'.jpg',null,'application/vnd.github.raw+json').then(function(r){if(!r.ok) throw ghErr(r);return r.blob();}).then(photoFromBlob).then(function(v){
           return imgPut(id,v).then(function(){
-            thumbCache.set(id,v.t);cloudUp.add(id);
+            thumbCache.set(id,v.t);up.add(id);
             document.querySelectorAll('img[data-img="'+id+'"]').forEach(function(im){im.src=v.t;if(im.parentElement) im.parentElement.classList.remove('missing');});
           });
         }).catch(function(){});
       });
     });
     return chain;
-  }).then(function(){synDl=false;saveCloud();},function(){synDl=false;});
+  }).then(function(){synDl=false;synSaveUp();},function(){synDl=false;});
 }
 function synTick(flush){
   if(!syn||!syn.on) return;
   var now=Date.now();
   if(synNudgeAt&&(flush||now-synNudgeAt>=1500)){synNudgeAt=0;synCheckLocal(now);}
-  if(!cloud.on||synBusy||cloudBusy||navigator.onLine===false||now<synRetryAt) return;
+  if(!synReady()||synBusy||(cloudBusy&&!synIC())||navigator.onLine===false||now<synRetryAt) return;
   if(!flush&&document.visibilityState==='hidden') return;
   var due=now-synPollAt>=SYNC_POLL||(synDirty&&(flush||(now-syn.at>=SYNC_QUIET&&now-synPushAt>=SYNC_GAP)));
   if(due&&synIdle()) synRun();
@@ -8932,7 +8994,7 @@ function synStatus(){
   if(synBusy) return {txt:synProg||'Syncing…',busy:true};
   if(synErr) return {txt:synErr,bad:true};
   if(navigator.onLine===false||synKind==='net') return {txt:'Waiting for internet'+(synDirty?' · changes to send':''),bad:false};
-  if(synKind==='wait') return {txt:'GitHub asked to slow down. Sync will try again later.',bad:false};
+  if(synKind==='wait') return {txt:(synIC()?'iCloud asked to wait. Sync will try again shortly.':'GitHub asked to slow down. Sync will try again later.'),bad:false};
   return {txt:syn.last?'Synced '+whenZ(syn.last)+(synDirty?' · sending changes':''):'Not synced yet',bad:false};
 }
 function synPaint(){
@@ -8942,7 +9004,7 @@ function synPaint(){
 // turning sync on: start the online copy, or take or combine with the one your other devices made
 function synStart(mode,m,R){
   closeSheet();
-  syn.on=true;syn.sha='';syn.etag='';syn.at=0;syn.n=0;saveSyn();
+  syn.on=true;syn.sha='';syn.etag='';syn.at=0;syn.n=0;if(synIC()) icUp.clear();saveSyn();
   synErr='';synKind='';synRetryAt=0;
   if(mode==='use'){
     var Rs=sj(R.flat);
@@ -8962,7 +9024,7 @@ function synStart(mode,m,R){
 }
 function openSyncFound(m,R,other){
   var dn=devName(),when=R.at?' · last change '+whenZ(+R.at):'';
-  openSheet('<h3>Sync with your other devices</h3><p class="hint">Your '+esc(R.dev&&R.dev!==dn?R.dev:'other device')+' already syncs through '+esc(cloud.repo)+esc(when)+'. The checklists sync with their ticks and answers, and so do the flight, its briefing and the timers.</p>'+
+  openSheet('<h3>Sync with your other devices</h3><p class="hint">Your '+esc(R.dev&&R.dev!==dn?R.dev:'other device')+' already syncs through '+esc(synIC()?'iCloud':cloud.repo)+esc(when)+'. The checklists sync with their ticks and answers, and so do the flight, its briefing and the timers.</p>'+
     '<div class="menu"><button type="button" data-sact="use">'+I.restore+'<span class="mt">Use the synced checklists<small>Replaces the checklists, the flight and its briefing, airport notes and previous flights on this '+dn+'</small></span></button>'+
     '<button type="button" data-sact="merge">'+I.swap+'<span class="mt">Combine with this '+dn+'’s<small>Keeps both. Nothing is deleted, so you may see some twice</small></span></button>'+
     (other?'<button type="button" data-sact="bk">'+I.cloud+'<span class="mt">Only back up, don’t sync<small>You can turn sync on later</small></span></button>':'')+'</div>'+
@@ -8974,12 +9036,42 @@ function openSyncFound(m,R,other){
     else{closeSheet();if(other){cloud.on=false;cloud.token='';saveCloud();}}
   });
 }
+function icMenuText(){
+  if(!(syn.on&&synIC())) return syn.on?'Off: this '+devName()+' syncs through GitHub':'Off: keep your iPhone and iPad the same';
+  var y=synStatus();return y.bad?'Needs attention':'On · '+y.txt;
+}
+function openICloud(){
+  var on=syn.on&&synIC(),dn=devName();
+  openSheet('<h3>iCloud sync</h3><p class="hint">Keeps this '+dn+' and your other devices the same through your own iCloud. Only you can see it, and there’s no account or token to set up: turn it on on each device signed in to the same Apple Account.</p>'+
+    (!on&&syn.on?'<p class="hint">This '+dn+' syncs through GitHub now. Turning on iCloud sync stops that. Online backup to GitHub carries on.</p>':'')+
+    '<div class="menu cl-sw"><button type="button" data-sact="ic" role="switch" aria-checked="'+on+'">'+I.swap+'<span class="mt">Sync through iCloud<small'+(on||!syn.on?' id="synSub">':'>Off')+'</small></span><span class="tog'+(on?' on':'')+'"></span></button>'+
+    (on?'<button type="button" data-sact="now">'+I.restore+'<span class="mt">Sync now</span></button>':'')+'</div>'+
+    '<div class="sh-actions"><button type="button" class="btn" data-sact="cancel">Close</button></div>',
+  function(act){
+    if(act==='ic'){
+      if(on){confirmSheet('Stop syncing this '+dn+' through iCloud? Its checklists stay as they are. Your other devices keep syncing with each other.','Stop syncing',function(){synDisable();toast('Sync is off on this '+dn);},openICloud);return;}
+      if(navigator.onLine===false){toast('Sync needs the internet to start');return;}
+      closeSheet();if(syn.on) synDisable();
+      syn.via='icloud';saveSyn();synEnable();return;
+    }
+    if(act==='now'){
+      if(synBusy){toast('Already syncing');return;}
+      synRetryAt=0;synRun().then(function(ok){toast(ok?'Synced':synKind==='net'?'No connection to iCloud':'Sync didn’t work');});return;
+    }
+    closeSheet();
+  });
+  synPaint();
+}
+
 function synEnable(){
   toast('Looking for your other devices…',20000);
   synMeta(false).then(function(m){
     if(m.none){toastOff();synStart('new');return;}
     return synGet(m).then(function(R){toastOff();openSyncFound(m,R,null);});
-  }).catch(function(e){toast(e&&e.status===401?'GitHub didn’t accept the token':'No connection to GitHub. Try again when online.',3500);});
+  }).catch(function(e){
+    if(synIC()) toast(e&&e.status===401?'iCloud isn’t available. Check you’re signed in to iCloud in Settings, and that iCloud is on for Checklists.':e&&e.status?'iCloud had a problem ('+e.status+'). Try again in a moment.':'No connection to iCloud. Try again when online.',4500);
+    else toast(e&&e.status===401?'GitHub didn’t accept the token':'No connection to GitHub. Try again when online.',3500);
+  });
 }
 function synDisable(){
   syn.on=false;syn.sha='';syn.etag='';syn.at=0;syn.n=0;saveSyn();synBaseSave('');synDirty=false;synErr='';synKind='';

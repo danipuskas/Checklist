@@ -202,6 +202,13 @@ it uses Open-Meteo's model forecast and says so. Online, it loads a fresh one wh
 the last one stays on the device (12 airports) and keeps working offline, e.g. in flight: the columns start from the
 time now, up to about 3½ days after it was loaded, and the footer says when. Update on the package card loads it again. It needs no weather relay. Not in it yet: the cloud ceiling (Bright Sky doesn't give it),
 so there's no ceiling row or VFR/IFR bar.
+ICLOUD SYNC IN THE IPHONE AND IPAD APP (v125): Settings → iCloud sync keeps the iPhone and iPad the same through your
+own iCloud, with no GitHub repository or token: the same things as GitHub sync (checklists with ticks and answers, the
+flight and its briefing package, timers, event log, airport notes, previous flights, Layover, photos). Turn it on on
+each device signed in to the same Apple Account; the second one offers to use the synced checklists or combine them.
+The app keeps each file as a record in its private iCloud database, and the page syncs with it exactly as it does
+with GitHub (same merge, same format). A device syncs through iCloud or GitHub, not both; Online backup to GitHub
+carries on either way. The web page in Safari can't reach iCloud, so it keeps GitHub sync.
 ALARMS IN THE IPHONE AND IPAD APP (v123): a countdown's end (TOD…), the Layover's wake-up and pick-up, and the
 maximum holdover time ring like the Clock app's alarms on the lock screen, even in Silent mode and Focus (iOS 26;
 iOS asks once whether the app may set alarms). Early warnings ("10 min to TOD"), the minimum holdover time and
