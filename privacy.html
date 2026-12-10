@@ -30,9 +30,13 @@ a{color:#0a7699}
 <li><b>Weather:</b> airport codes and airport positions go to the weather services the app reads (your own weather relay if you set one up, Bright Sky with Deutscher Wetterdienst data, and Open-Meteo).</li>
 <li><b>Maps and places:</b> what you search for, and the map area shown, go to OpenStreetMap services. Tapping Go hands the place to Apple Maps or Google Maps.</li>
 <li><b>Layover information:</b> public holidays (the country code goes to Nager.Date), exchange rates (from public rate services) and a picture of the city (from Wikipedia). Only the country, currency or city name is sent.</li>
-<li><b>Sync and online backup</b> (off unless you turn them on): your data goes to a GitHub repository of your own, with an access key you create. Only you can reach it.</li>
+<li><b>iCloud sync</b> (in the iPhone and iPad app, off unless you turn it on): your data goes to the app's private storage in your own iCloud, so your devices signed in to the same Apple Account stay the same. It's kept by Apple under your account; the developer can't see it.</li>
+<li><b>Online backup and GitHub sync</b> (off unless you turn them on): your data goes to a GitHub repository of your own, with an access key you create. Only you can reach it.</li>
 <li><b>App updates:</b> the app checks GitHub Pages for a newer version of its pages. Nothing about you is sent.</li>
 </ul>
+
+<h2>Calendar</h2>
+<p>In the iPhone and iPad app, if you choose a calendar to read your roster from, the app reads the flights in that calendar on the device to fill in Layover. It never changes the calendar and sends nothing from it anywhere.</p>
 
 <h2>Location</h2>
 <p>If you allow it, your location is used on the device to show how far places are and to note where an event in the log happened. It isn't sent anywhere, except to a maps app when you ask for directions.</p>
