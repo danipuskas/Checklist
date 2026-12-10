@@ -1999,6 +1999,13 @@ line.tl-tk{opacity:.5}line.tl-tk.mid{opacity:.9;stroke-width:1.6}text.tl-tk{stro
 .prep-more{margin:0 0 10px}.prep-more>.lv-more{display:flex;align-items:center;gap:6px;margin:0 0 8px 2px}.prep-more>.lv-more svg{width:16px;height:16px}
 .ho-in .prep-sh{margin:10px 0 2px}.ho-in .prep-items{padding:0}
 .ri-pick{display:flex;gap:10px;margin:0 0 12px}
+.ri-row>i.rc-dot{border:0;border-radius:50%;width:14px;height:14px;margin:0 4px}
+.rc-st{display:flex;align-items:flex-start;gap:10px;margin:0 0 12px;padding:10px 12px;border-radius:12px;background:var(--accent-weak);font-size:calc(14px*var(--ts));line-height:1.35}
+.rc-st svg{width:18px;height:18px;color:var(--accent);flex:none;margin-top:1px}
+.rc-st>div{flex:1;min-width:0}
+.rc-st p{display:flex;gap:18px;margin:6px 0 0}
+.rc-st .lnkbtn{font-size:inherit}
+
 .ri-b{appearance:none;flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;font:inherit;font-size:calc(14.5px*var(--ts));font-weight:700;color:var(--accent);background:var(--accent-weak);border:1px solid var(--line);border-radius:14px;padding:12px 8px;cursor:pointer}
 .ri-b svg{width:22px;height:22px}
 #riP{margin:0 0 10px}#riP .btn{margin-top:6px}
@@ -3113,7 +3120,7 @@ function normDest(d){
   if(!d||typeof d!=='object'||typeof d.tz!=='string'||!d.tz) return null;
   return {icao:str(d.icao).toUpperCase().slice(0,4),tz:d.tz,name:str(d.name).slice(0,80)};
 }
-var APP_VERSION='125';
+var APP_VERSION='126';
 var TEXT_SIZES=[[0.7,'Extra small',10],[0.8,'Small',12],[0.9,'Medium',14],[1,'Default',16],[1.2,'Large',20]];
 var THEMES=[['auto','Auto','Follows the iPad, light or dark'],['light','Light','Always light'],['dark','Dark','Always dark'],['night','Night','Dimmed colours for the flight deck at night'],['red','Red','Red only, to keep your night vision']],themeMeta=null;
 function applyTheme(){
@@ -11484,8 +11491,31 @@ function rosterSheet(){
     if(!L.length){$('#riRes').innerHTML='<p class="pa-err">No flights found in it. It needs the roster report (“Emirates Crew Roster”) or CrewPulse notes.</p>';return;}
     found=L;on=L.map(function(){return true;});res();
   }
-  openSheet('<h3>Import your roster</h3><p class="hint">The roster report from the crew portal, as the PDF or its text. Times are local at each airport. Only the flights are read: days off, standby, training and names are left out.</p>'+
-    '<div class="ri-pick"><input type="file" id="riFile" class="vh" accept="application/pdf,.pdf"><label for="riFile" class="ri-b">'+IX.file+'Choose the PDF</label><button type="button" class="ri-b" data-sact="paste">'+I.copy+'Paste text</button></div>'+
+  var cals=[],cal=natCalOn();
+  // the calendars on this device, the likeliest roster calendar first
+  function calList(){
+    $('#riRes').innerHTML='<p class="hint">Looking at your calendars…</p>';
+    natCal({op:'calendars'}).then(function(a){
+      if(a.denied||!Array.isArray(a.list)){$('#riRes').innerHTML='<p class="pa-err">'+esc(rcDeniedText(a.status))+'</p>';return;}
+      cals=a.list.slice().sort(function(x,y){return rcLikely(y)-rcLikely(x);});
+      if(!cals.length){$('#riRes').innerHTML='<p class="pa-err">There are no calendars on this '+devName()+'. CrewPulse puts the roster in the calendar of the iPhone it runs on.</p>';return;}
+      $('#riRes').innerHTML='<div class="ri-h">Which calendar has your roster?</div>'+cals.map(function(c,i){
+        return '<button type="button" class="ri-row rc-row" data-sact="calPick" data-v="'+i+'"><i class="rc-dot" style="background:'+esc(/^#[0-9a-f]{6}$/i.test(c.color||'')?c.color:'var(--accent)')+'"></i><span><b>'+esc(c.title||'Calendar')+'</b><small>'+esc(c.source||'')+'</small></span>'+(c.id===rcal.id?'<em class="new">in use</em>':'')+'</button>';
+      }).join('');
+    },function(){$('#riRes').innerHTML='<p class="pa-err">The calendar couldn’t be read. Try again.</p>';});
+  }
+  function calRead(c){
+    $('#riRes').innerHTML='<p class="hint">Reading '+esc(c.title||'the calendar')+'…</p>';
+    rcRead(c.id).then(function(L){
+      if(!L.length){$('#riRes').innerHTML='<p class="pa-err">No flights found in “'+esc(c.title||'')+'” for the next 60 days. Is it the calendar CrewPulse writes to?</p><button type="button" class="lnkbtn" data-sact="cal">Choose another calendar</button>';return;}
+      rcal={id:c.id,title:c.title||'Calendar',auto:true,at:Date.now()};rcSave();
+      found=L;on=L.map(function(){return true;});res();paintRc();
+    },function(e){$('#riRes').innerHTML='<p class="pa-err">'+esc(e&&e.denied?rcDeniedText(e.denied):e&&e.missing?'That calendar isn’t on this '+devName()+' any more.':'The calendar couldn’t be read. Try again.')+'</p>';});
+  }
+  function paintRc(){var el=$('#riCal');if(el) el.innerHTML=rcStatusHTML();}
+  openSheet('<h3>Import your roster</h3><p class="hint">'+(cal?'From the calendar CrewPulse writes to, or the roster report from the crew portal (the PDF or its text).':'The roster report from the crew portal, as the PDF or its text.')+' Times are local at each airport. Only the flights are read: days off, standby, training and names are left out.</p>'+
+    (cal?'<div id="riCal">'+rcStatusHTML()+'</div>':'')+
+    '<div class="ri-pick">'+(cal?'<button type="button" class="ri-b" data-sact="cal">'+IX.cal+'From Calendar</button>':'')+'<input type="file" id="riFile" class="vh" accept="application/pdf,.pdf"><label for="riFile" class="ri-b">'+IX.file+'Choose the PDF</label><button type="button" class="ri-b" data-sact="paste">'+I.copy+'Paste text</button></div>'+
     '<div id="riP" hidden><textarea id="riTx" class="ev-in" rows="6" placeholder="25-FRI 201 07:05 08:30-14:05 EK201 [DXB-JFK] …"></textarea><button type="button" class="btn small" data-sact="read">Read it</button></div>'+
     '<div id="riRes"></div>'+
     '<div class="sh-actions"><button type="button" class="btn" data-sact="cancel">Cancel</button><button type="button" class="btn primary" data-sact="save" disabled>Add</button></div>',
@@ -11495,6 +11525,10 @@ function rosterSheet(){
         if(navigator.clipboard&&navigator.clipboard.readText) navigator.clipboard.readText().then(function(t){if(t&&!ta.value){ta.value=t;got(t);}},function(){});
         break;
       case 'read': got($('#riTx').value);break;
+      case 'cal': $('#riP').hidden=true;calList();break;
+      case 'calPick': var c=cals[+btn.getAttribute('data-v')];if(c) calRead(c);break;
+      case 'calNow': if(rcal.id) calRead({id:rcal.id,title:rcal.title});break;
+      case 'calOff': rcal={id:'',title:'',auto:true,at:0};rcSave();paintRc();toast('The app no longer reads your calendar');break;
       case 'tog': var i=+btn.getAttribute('data-v');on[i]=!on[i];res();break;
       case 'save':
         var D=rosterDiff(found),pick=found.filter(function(t,i){return on[i]&&D[i].st!=='same'&&D[i].st!=='mine';});
@@ -11513,6 +11547,7 @@ function rosterSheet(){
   });
 }
 IX.file=sv('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>');
+IX.cal=sv('<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M8 14h2M14 14h2M8 17h2"/>');
 function prepAddSheet(){
   var d=new Date();
   openSheet('<h3>Add a trip</h3><div class="pa-grid">'+
@@ -11571,6 +11606,72 @@ window.addEventListener('resize',function(){
   if(toolOpen&&toolKind==='prep'&&prepWide!==(window.innerWidth>=900)) refreshTool();
   else if(toolOpen&&(toolKind==='wx'||toolKind==='apn')&&toolWrap.classList.contains('wide')!==(wideNow()&&(toolKind==='apn'||!!brief))) refreshTool();
 });
+/* ---------- The roster from the Calendar (iPhone and iPad app) ----------
+   CrewPulse puts the roster into a calendar on the iPhone. The app reads the calendar you choose, here only, never
+   changing it, and adds or updates the flights in Layover each time it opens. The trips then sync to your other devices. */
+var RCKEY='flightChecklist.rosterCal';
+function natCalOn(){return !!(window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.calendar);}
+function natCal(o){var p;try{p=Promise.resolve(window.webkit.messageHandlers.calendar.postMessage(o));}catch(e){p=Promise.reject(e);}return p.then(function(a){return a||{};});}
+function rcLoad(){var c=null;try{c=JSON.parse(localStorage.getItem(RCKEY)||'null');}catch(e){}c=c&&typeof c==='object'?c:{};return {id:str(c.id),title:str(c.title),auto:c.auto!==false,at:+c.at||0};}
+var rcal=rcLoad(),rcBusy=false;
+function rcSave(){try{localStorage.setItem(RCKEY,JSON.stringify(rcal));}catch(e){}}
+function rcLikely(c){var t=(c&&(c.title+' '+c.source))||'';return /crew ?pulse/i.test(t)?3:/roster|duty|emirates|\bek\b/i.test(t)?2:0;}
+function rcDeniedText(st){return st==='restricted'?'Calendar access is turned off on this '+devName()+' (Screen Time or your company’s settings).':'Checklists can’t read your calendars. Allow it in Settings → Apps → Checklists → Calendars → Full Access, then try again.';}
+function rcStatusHTML(){
+  if(!rcal.id) return '';
+  return '<div class="rc-st">'+IX.cal+'<div><span>Reads <b>'+esc(rcal.title)+'</b> each time the app opens and adds new and changed flights by itself'+(rcal.at?' · last read '+esc(whenZ(rcal.at)):'')+'</span>'+
+    '<p><button type="button" class="lnkbtn" data-sact="calNow">Read now</button><button type="button" class="lnkbtn" data-sact="calOff">Stop reading it</button></p></div></div>';
+}
+// a flight number as the roster writes it: EK201 from "EK 201", "UAE201" or just "201"
+function rcFno(txt){
+  var m=/\b(?:EK|UAE)\s?0*(\d{1,4}[A-Z]?)\b/.exec(txt);if(m) return 'EK'+m[1];
+  m=/(?:^|\s)(\d{3,4})(?=\s|$)/.exec(txt);return m?'EK'+m[1]:'';
+}
+// the flights in calendar events: CrewPulse's notes (local times at each airport), or else the title with the event's own times
+function calFlights(evs){
+  var out=[],seen={};
+  function add(t){var k=t.fno+'|'+t.dep+'|'+Math.round(t.std/3600000);if(seen[k]) return;seen[k]=1;out.push(t);}
+  (Array.isArray(evs)?evs:[]).forEach(function(ev){
+    if(!ev||ev.allDay) return;
+    var s=+ev.start,e=+ev.end,notes=String(ev.notes||'').replace(/[ \t]+\/[ \t]+/g,'\n'),L=rosterParse(notes);
+    if(L.length){
+      // the event starts at report time when the notes don't say it
+      if(!L[0].rep&&isFinite(s)&&s<L[0].std&&L[0].std-s<5*3600000) L[0].rep=s;
+      L.forEach(add);return;
+    }
+    var txt=[ev.title,ev.location].join(' ').toUpperCase().replace(/\s+/g,' ');
+    var r=/\b([A-Z]{3,4}) ?(?:-|–|—|→|>|\/|TO) ?([A-Z]{3,4})\b/.exec(txt)||/\b(?:EK|UAE)? ?\d{1,4}[A-Z]? ([A-Z]{3}) ([A-Z]{3})\b/.exec(txt);
+    if(!r||!isFinite(s)||!isFinite(e)||e<=s||e-s>20*3600000) return;
+    var dep=apCode(r[1]),dest=apCode(r[2]);if(!apRecOf(dep)||!apRecOf(dest)||dep===dest) return;
+    add({fno:rcFno(txt)||'',dep:dep,dest:dest,std:s,sta:e});
+  });
+  return out.filter(function(t){return t.fno;}).sort(function(a,b){return a.std-b.std;});
+}
+// the flights in the chosen calendar, from yesterday to 60 days ahead
+function rcRead(id){
+  return natCal({op:'events',ids:[id||rcal.id],back:1,days:60}).then(function(a){
+    if(a.denied){var e=new Error('denied');e.denied=a.status||'denied';throw e;}
+    if(a.missing){var m=new Error('missing');m.missing=true;throw m;}
+    return (window.AIRPORT_DATA?Promise.resolve():loadAirports()).then(function(){return calFlights(a.list);});
+  });
+}
+// each time the app opens (at most every 20 minutes): new and changed flights go in, ones taken off the roster go
+function rcAuto(force){
+  if(!natCalOn()||!rcal.id||!rcal.auto||rcBusy) return Promise.resolve(0);
+  if(!force&&Date.now()-rcal.at<20*60000) return Promise.resolve(0);
+  rcBusy=true;
+  return rcRead().then(function(L){
+    rcal.at=Date.now();rcSave();
+    if(!L.length) return 0; // nothing read: leave Layover as it is
+    var before=sj(state.trips||[]),n=rosterImport(L),moved=sj(state.trips||[])!==before;
+    if(moved&&toolOpen&&toolKind==='prep') refreshTool();
+    if(n) toast('Roster: '+n+' flight'+(n>1?'s':'')+' added or updated from your calendar',3000);
+    return n;
+  },function(){return 0;}).then(function(n){rcBusy=false;return n;});
+}
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible') setTimeout(function(){rcAuto(false);},1200);});
+setTimeout(function(){rcAuto(false);},2500);
+setInterval(function(){if(document.visibilityState==='visible') rcAuto(false);},5*60000);
 // Roster in: the native app hands over calendar events; each becomes a trip (the flight number and the two airports read from the event)
 window.checklistsRoster=function(list){
   if(!Array.isArray(list)) return 0;

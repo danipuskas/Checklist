@@ -202,6 +202,13 @@ it uses Open-Meteo's model forecast and says so. Online, it loads a fresh one wh
 the last one stays on the device (12 airports) and keeps working offline, e.g. in flight: the columns start from the
 time now, up to about 3½ days after it was loaded, and the footer says when. Update on the package card loads it again. It needs no weather relay. Not in it yet: the cloud ceiling (Bright Sky doesn't give it),
 so there's no ceiling row or VFR/IFR bar.
+YOUR ROSTER FROM THE CALENDAR IN THE IPHONE AND IPAD APP (v126): Layover → Import roster → From Calendar lists the
+device's calendars (the CrewPulse one first) and reads the flights in the one you pick: CrewPulse's notes (local times
+at each airport, the report time), or else a title like "EK201 DXB-JFK" with the event's own times. Days off,
+standby and anything without a route are left out. After that the app reads that calendar each time it opens (at
+most every 20 minutes): new and changed flights go into Layover by themselves, keeping your wake-up and plans, and
+flights taken off the roster go. "Stop reading it" ends that. iOS asks once for calendar access; the calendar is
+only read. The trips sync to your other devices, so the iPad gets them from the iPhone.
 ICLOUD SYNC IN THE IPHONE AND IPAD APP (v125): Settings → iCloud sync keeps the iPhone and iPad the same through your
 own iCloud, with no GitHub repository or token: the same things as GitHub sync (checklists with ticks and answers, the
 flight and its briefing package, timers, event log, airport notes, previous flights, Layover, photos). Turn it on on
