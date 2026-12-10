@@ -202,6 +202,9 @@ it uses Open-Meteo's model forecast and says so. Online, it loads a fresh one wh
 the last one stays on the device (12 airports) and keeps working offline, e.g. in flight: the columns start from the
 time now, up to about 3½ days after it was loaded, and the footer says when. Update on the package card loads it again. It needs no weather relay. Not in it yet: the cloud ceiling (Bright Sky doesn't give it),
 so there's no ceiling row or VFR/IFR bar.
+THE IPHONE AND IPAD APP (v121): the same page inside a small native app (Documents/Checklists-iOS on the Mac).
+There the App icon setting is hidden: the app has its own icon. privacy.html is the privacy policy the App Store
+listing links to.
 YOUR NOTES ON THE LAYOVER PAGE (v120): "Your notes for <city>" shows the Layover section of that airport's notes in
 full, as in Airports: each note with the text under it, its links and photos, the notes under it (a bus or train
 route under the hotel, say) and filled-in answers. Nothing to tick there; Airports opens them to edit.
