@@ -3159,7 +3159,7 @@ function normDest(d){
   if(!d||typeof d!=='object'||typeof d.tz!=='string'||!d.tz) return null;
   return {icao:str(d.icao).toUpperCase().slice(0,4),tz:d.tz,name:str(d.name).slice(0,80)};
 }
-var APP_VERSION='132';
+var APP_VERSION='133';
 var TEXT_SIZES=[[0.7,'Extra small',10],[0.8,'Small',12],[0.9,'Medium',14],[1,'Default',16],[1.2,'Large',20]];
 var THEMES=[['auto','Auto','Follows the iPad, light or dark'],['light','Light','Always light'],['dark','Dark','Always dark'],['night','Night','Dimmed colours for the flight deck at night'],['red','Red','Red only, to keep your night vision']],themeMeta=null;
 function applyTheme(){
@@ -3198,7 +3198,7 @@ function normAltMin(o){
 function normSettings(st){
   st=st||{};
   var ts=+st.textScale;
-  return {csign:str(st.csign||st.fno).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8),theme:['light','dark','night','red'].indexOf(st.theme)>=0?st.theme:'auto',fingerDraw:!!st.fingerDraw,sound:st.sound!==false,alarms:st.alarms===true,dest:normDest(st.dest),dep:normDest(st.dep),routes:normRoutes(st),alts:normIcaoList(st.alts,4),wxUrl:normWxUrl(st.wxUrl),wxWatch:normIcaoList(st.wxWatch,6),textScale:ts>0?TEXT_SIZES.reduce(function(a,x){return Math.abs(x[0]-ts)<Math.abs(a-ts)?x[0]:a;},1):1,
+  return {csign:str(st.csign||st.fno).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8),theme:['light','dark','night','red'].indexOf(st.theme)>=0?st.theme:'auto',fingerDraw:!!st.fingerDraw,sound:st.sound!==false,alarms:st.alarms===true,live:st.live!==false,dest:normDest(st.dest),dep:normDest(st.dep),routes:normRoutes(st),alts:normIcaoList(st.alts,4),wxUrl:normWxUrl(st.wxUrl),wxWatch:normIcaoList(st.wxWatch,6),textScale:ts>0?TEXT_SIZES.reduce(function(a,x){return Math.abs(x[0]-ts)<Math.abs(a-ts)?x[0]:a;},1):1,
     recent:Array.isArray(st.recent)?st.recent.map(normDest).filter(Boolean).slice(0,6):[],
     etdT:numT(st.etdT),etaT:numT(st.etaT),altMin:normAltMin(st.altMin),ntKw:normNtKw(st.ntKw),ntSum:!!st.ntSum,wxWind:!!st.wxWind,wxTrend:!!st.wxTrend,maps:st.maps==='google'?'google':'apple',
     tabs:Array.isArray(st.tabs)&&st.tabs.length?st.tabs.filter(function(k,i,a){return ['list','tm','wx','apn','prep','flog','evt'].indexOf(k)>=0&&a.indexOf(k)===i;}).slice(0,5):null};
@@ -8106,6 +8106,7 @@ function openSettings(){
       THEMES.map(function(t){var on=state.settings.theme===t[0];return '<button type="button" role="radio" aria-checked="'+on+'" class="'+(on?'on':'')+'" data-sact="theme" data-v="'+t[0]+'">'+t[1]+'</button>';}).join('')+'</div></div>'+
     '<button type="button" data-sact="finger" role="switch" aria-checked="'+fd+'">'+I.hand+'<span class="mt">Draw with finger<small>'+(fd?'On: one finger draws in notepads':'Off: Apple Pencil draws, finger scrolls')+'</small></span><span class="tog'+(fd?' on':'')+'"></span></button>'+
     '<button type="button" data-sact="sound" role="switch" aria-checked="'+snd+'">'+I.bell+'<span class="mt">Alert sound<small>'+(snd?'On: alerts beep while the app is open':'Off: alerts are silent')+'</small></span><span class="tog'+(snd?' on':'')+'"></span></button>'+
+    (natHas('live')?'<button type="button" data-sact="live" role="switch" aria-checked="'+(state.settings.live!==false)+'">'+I.timer+'<span class="mt">Lock Screen countdown<small>'+(state.settings.live!==false?'On: the next countdown and your crew rest count down on the Lock Screen and in the Dynamic Island':'Off')+'</small></span><span class="tog'+(state.settings.live!==false?' on':'')+'"></span></button>':'')+
     (natOn()?'<button type="button" data-sact="alarms" role="switch" aria-checked="'+(state.settings.alarms===true)+'">'+IX.alarm+'<span class="mt">Ring like an alarm<small>'+(state.settings.alarms===true?'On: countdown ends, wake-up, pick-up and maximum holdover time ring like the Clock app, even in Silent mode':'Off: all alerts pop up as notifications')+'</small></span><span class="tog'+(state.settings.alarms===true?' on':'')+'"></span></button>':'')+
     '<button type="button" data-sact="tabs">'+I.list+'<span class="mt">Tab bar<small>'+esc(tabsOn().map(function(k){return TAB_K[k][0];}).join(', '))+', More</small></span></button>'+
     (natOn()?'':'<button type="button" data-sact="icon"><img class="mi-ic" src="'+APP_ICONS[appIcon()][1]+'" alt=""><span class="mt">App icon<small>'+esc(APP_ICONS[appIcon()][0])+'</small></span></button>')+ // the iPhone and iPad app has its own icon
@@ -8131,6 +8132,8 @@ function openSettings(){
         break;
       case 'sound':
         state.settings.sound=!snd;save();if(state.settings.sound){audioUnlock();beep(1);}openSettings();break;
+      case 'live':
+        state.settings.live=state.settings.live===false;save();natLive(true);openSettings();break;
       case 'alarms':
         state.settings.alarms=state.settings.alarms!==true;save();natSync(true);openSettings();break;
       case 'finger':
@@ -9137,6 +9140,8 @@ if(syn.on) synBaseLoad().then(function(){synCheckLocal(Date.now());setTimeout(fu
    The app delivers the alerts below as notifications when it's closed or the screen is locked,
    opens a PDF shared from another app (e.g. Lido), and fetches new versions of this page from GitHub. */
 function natOn(){return !!(window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.native);}
+// what this build of the app can do beyond the basics (it says so before the page's scripts run)
+function natHas(k){return natOn()&&!!(window.NATIVE_FEATURES&&window.NATIVE_FEATURES[k]);}
 function natPost(o){if(!natOn()) return;try{window.webkit.messageHandlers.native.postMessage(o);}catch(e){}}
 // every alert still to come in the next two days: countdowns, holdover times and reminders
 // alarm: true rings like an alarm in the app (iOS 26), through Silent mode; the rest come as notifications
@@ -9186,6 +9191,45 @@ function natSync(force){
   var L=natAlerts(Date.now()),al=state.settings.alarms===true,sig=JSON.stringify([state.settings.sound!==false,al,L.map(function(a){return [a.id,a.t,a.title,a.body];})]);
   if(sig===natSig&&!force) return;
   natSig=sig;natPost({type:'alerts',sound:state.settings.sound!==false,alarms:al,list:L});
+}
+/* The Lock Screen and Dynamic Island countdown (a Live Activity): the next countdown within 8 hours and your own crew
+   rest. The app counts them down by itself, also with the app closed; the page only says what and until when. */
+var natLiveSig='',natWidSig='';
+function natRoute(){var st=state.settings;return [st.csign||'',st.dep&&st.dest?ap3(st.dep.icao)+' → '+ap3(st.dest.icao):''].filter(Boolean).join(' · ');}
+function natLiveItems(now){
+  var out=[],H=now+8*3600000,MIN=60000;
+  var cd=state.tools.cds.filter(function(c){return c.target!==null&&c.target>now&&c.target<=H;}).sort(function(a,b){return a.target-b.target;})[0];
+  if(cd){var nm=cdName(cd);out.push({kind:'cd',title:nm.charAt(0).toUpperCase()+nm.slice(1),sub:'at '+hmOf(cd.target),end:Math.round(cd.target)});}
+  var m=restSource(),r=m&&restCalc(m),me=r&&!r.err?restMineIdx(m,r):-1,tp=me>=0?restTop(m,now):null;
+  if(tp&&tp.mine){
+    var y=r.rows[me],len=(y.e-y.s)*MIN,s0,e0;
+    if(tp.mode==='on'){e0=Math.round((now+tp.min*MIN)/MIN)*MIN;s0=e0-len;}else{s0=Math.round((now+tp.min*MIN)/MIN)*MIN;e0=s0+len;}
+    // the whole break: the app counts to its start, then what is left of it, by itself
+    if(s0<=H) out.push({kind:'rest',title:'Your rest',sub:hmOf(s0)+' – '+hmOf(e0),start:s0,end:e0});
+  }
+  return out;
+}
+function natLive(force){
+  if(!natHas('live')||!window.AIRPORT_DATA) return; // natWidgets loads the airports, then sends this
+  var items=state.settings.live===false?[]:natLiveItems(Date.now()),route=natRoute(),sig=JSON.stringify([route,items]);
+  if(sig===natLiveSig&&!force) return;
+  natLiveSig=sig;natPost({type:'live',route:route,items:items});
+}
+// The Home Screen and Lock Screen widgets: your next flights from Layover (and the flight that's set)
+function natWidgets(force){
+  if(!natHas('widgets')) return;
+  if(!window.AIRPORT_DATA){loadAirports().then(function(){natWidgets(true);natLive(true);},function(){});return;} // codes, cities and time zones need it
+  var now=Date.now(),st=state.settings,L=(state.trips||[]).filter(function(t){return t.dep&&t.dest&&t.std&&(t.sta||t.std)>now;}).slice();
+  if(st.dep&&st.dest&&st.etdT&&(st.etaT||st.etdT)>now&&!L.some(function(t){return t.dep===st.dep.icao&&t.dest===st.dest.icao&&Math.abs(t.std-st.etdT)<3600000;}))
+    L.push({id:'cur',fno:st.csign||'',dep:st.dep.icao,dest:st.dest.icao,std:st.etdT,sta:st.etaT||0,rep:0});
+  L.sort(function(a,b){return a.std-b.std;});
+  var out=L.slice(0,4).map(function(t){
+    var d=apRecOf(t.dep),p=(state.prep&&state.prep[t.id])||{};
+    return {fno:t.fno||'',dep:ap3(t.dep),dest:ap3(t.dest),depCity:prepCity(t.dep)||ap3(t.dep),city:prepCity(t.dest)||ap3(t.dest),
+      std:Math.round(t.std),sta:Math.round(t.sta||0),rep:Math.round(t.rep||0),pick:Math.round(p.pick||0),depTz:(d&&d.tz)||''};
+  });
+  var sig=JSON.stringify(out);if(sig===natWidSig&&!force) return;
+  natWidSig=sig;natPost({type:'widgets',trips:out});
 }
 function natTheme(){
   if(!natOn()) return;
@@ -9251,9 +9295,17 @@ window.nativeOpenFile=function(url,name){
 // a new version of this page arrived: the Update button switches to it
 window.nativeUpdateReady=function(){updReady();};
 if(natOn()){
-  setInterval(function(){natSync(false);},5000);
-  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden') natSync(true);});
-  setTimeout(function(){natSync(true);natTheme();},800);
+  setInterval(function(){natSync(false);natLive(false);natWidgets(false);},5000);
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'){natSync(true);natLive(false);natWidgets(false);}});
+  setTimeout(function(){natSync(true);natTheme();natLive(true);natWidgets(true);},800);
+  // in the app the bar above the keyboard is gone: a tap beside the field puts the keyboard away
+  document.addEventListener('touchstart',function(e){
+    if(!natHas('nobar')) return;
+    var a=document.activeElement,t=e.target;
+    if(!a||!/^(INPUT|TEXTAREA)$/.test(a.tagName)||!t||!t.closest) return;
+    if(t.closest('input,textarea,select,button,label,a,[data-act],[data-sact],[contenteditable="true"],.seg')) return;
+    a.blur();
+  },{passive:true});
   if(window.matchMedia){var nmq=window.matchMedia('(prefers-color-scheme: dark)');if(nmq.addEventListener) nmq.addEventListener('change',natTheme);}
 }
 

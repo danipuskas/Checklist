@@ -202,6 +202,11 @@ it uses Open-Meteo's model forecast and says so. Online, it loads a fresh one wh
 the last one stays on the device (12 airports) and keeps working offline, e.g. in flight: the columns start from the
 time now, up to about 3½ days after it was loaded, and the footer says when. Update on the package card loads it again. It needs no weather relay. Not in it yet: the cloud ceiling (Bright Sky doesn't give it),
 so there's no ceiling row or VFR/IFR bar.
+LOCK SCREEN COUNTDOWN, WIDGETS, HAPTICS (v133, page side; the app's next build does the rest): the page tells the app
+the next countdown within 8 hours and your crew rest (a Live Activity on the Lock Screen and in the Dynamic Island that
+counts by itself, switchable in Settings), your next flights from Layover (Home Screen and Lock Screen widgets), and
+when to tap (a tick, an alert, a gesture). In that build the bar above the keyboard is gone: tap beside the field or
+drag down to put the keyboard away. Today's app build ignores all this. The Swift for it waits in ios/next/.
 THE FLIGHT'S DAY (v131): the Flight sheet shows the day of departure (UTC) with ‹ › to move it a day at a time; the
 ETA follows. A new time you type still lands on the nearest day first, so after a layover type the return times and
 step to the right day. Above the airports, Roster lists your next flights from Layover: one tap fills the route,
