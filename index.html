@@ -1327,6 +1327,7 @@ body.pkgdrag .pkg-drop,.pkg-box.busy .pkg-drop{border-color:var(--accent);backgr
 .pkg-box.busy .pkg-lab b{color:var(--accent)}
 .pkg-box.busy .pkg-lab small{visibility:hidden}
 .pkg-files{width:100%;cursor:pointer}
+.pkg-paste{margin-bottom:8px}
 .pkg-how{display:block;margin:10px auto 0;font-size:calc(13.5px*var(--ts));font-weight:600;color:var(--muted)}
 .pkg-help{margin:0 0 12px;padding-left:22px;font-size:calc(14.5px*var(--ts));line-height:1.45}
 .pkg-help li{margin:0 0 10px}
@@ -3112,7 +3113,7 @@ function normDest(d){
   if(!d||typeof d!=='object'||typeof d.tz!=='string'||!d.tz) return null;
   return {icao:str(d.icao).toUpperCase().slice(0,4),tz:d.tz,name:str(d.name).slice(0,80)};
 }
-var APP_VERSION='121';
+var APP_VERSION='122';
 var TEXT_SIZES=[[0.7,'Extra small',10],[0.8,'Small',12],[0.9,'Medium',14],[1,'Default',16],[1.2,'Large',20]];
 var THEMES=[['auto','Auto','Follows the iPad, light or dark'],['light','Light','Always light'],['dark','Dark','Always dark'],['night','Night','Dimmed colours for the flight deck at night'],['red','Red','Red only, to keep your night vision']],themeMeta=null;
 function applyTheme(){
@@ -4416,8 +4417,10 @@ function wxIdsAll(){
   brWxIds().forEach(function(c){if(o.indexOf(c)<0) o.push(c);});
   return o;
 }
+// where live weather comes from: built into the iPhone and iPad app, or your relay in the web app
+function wxRelay(){return natOn()?'app':(state.settings.wxUrl||'');}
 function wxMaybe(force){
-  var url=state.settings.wxUrl,now=Date.now();
+  var url=wxRelay(),now=Date.now();
   if(!url||wxSt.busy) return;
   if(!force&&(navigator.onLine===false||now<wxSt.retry)) return;
   var ids=wxIdsAll();
@@ -4427,14 +4430,14 @@ function wxMaybe(force){
 }
 function wxFetch(ids){
   ids=(ids||[]).filter(function(c,i,a){return /^[A-Z0-9]{4}$/.test(c||'')&&a.indexOf(c)===i;});
-  if(!ids.length||!state.settings.wxUrl) return Promise.resolve();
+  if(!ids.length||!wxRelay()) return Promise.resolve();
   wxSt.busy=true;wxPaint();
   var ac=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ac) ac.abort();},25000),parts=[];
   for(var i=0;i<ids.length;i+=12) parts.push(ids.slice(i,i+12));
   return Promise.all(parts.map(function(q){
-    return fetch(state.settings.wxUrl+'/?ids='+q.join(','),{cache:'no-store',signal:ac?ac.signal:undefined}).then(function(r){
+    return (natOn()?natWx(q):fetch(state.settings.wxUrl+'/?ids='+q.join(','),{cache:'no-store',signal:ac?ac.signal:undefined}).then(function(r){
       return r.json().catch(function(){return {ok:false,error:'The relay answered '+r.status};});
-    }).then(function(j){
+    })).then(function(j){
       if(!j||!j.ok) throw new Error(j&&j.error?j.error:'The relay didn’t answer properly');
       return j;
     });
@@ -4455,10 +4458,10 @@ function wxFetch(ids){
     wxSt.retry=Date.now()+60000;
   }).then(function(){clearTimeout(tm);wxSt.busy=false;wxUpdateViews();});
 }
-function wxUpdHTML(ic){return state.settings.wxUrl?' <button type="button" class="lnkbtn" data-act="wxOneNow" data-v="'+esc(ic)+'">Update</button>':'';}
+function wxUpdHTML(ic){return wxRelay()?' <button type="button" class="lnkbtn" data-act="wxOneNow" data-v="'+esc(ic)+'">Update</button>':'';}
 function wxOne(ic){
   var now=Date.now();
-  if(!state.settings.wxUrl||wxSt.busy||navigator.onLine===false||now<wxSt.retry||!/^[A-Z0-9]{4}$/.test(ic||'')) return;
+  if(!wxRelay()||wxSt.busy||navigator.onLine===false||now<wxSt.retry||!/^[A-Z0-9]{4}$/.test(ic||'')) return;
   if(wx[ic]&&now-(wx[ic].f||0)<WX_EVERY) return;
   wxFetch([ic]);
 }
@@ -4529,7 +4532,7 @@ function wxRefreshViews(){
 function wxPaint(){
   var now=Date.now();
   document.querySelectorAll('[data-etaw]').forEach(function(el){var x=el.querySelector('[data-etain]');if(x) x.textContent=relT(+el.getAttribute('data-etaw'),now);});document.querySelectorAll('[data-wxst]').forEach(function(el){el.innerHTML=wxStatusInner();el.classList.toggle('old',wxStale());});
-  if(brief) document.querySelectorAll('[data-brwx]').forEach(function(el){el.innerHTML=brWxInner();var f=brWxLast();el.classList.toggle('old',!!state.settings.wxUrl&&(!f||Date.now()-f>60*60000));});}
+  if(brief) document.querySelectorAll('[data-brwx]').forEach(function(el){el.innerHTML=brWxInner();var f=brWxLast();el.classList.toggle('old',!!wxRelay()&&(!f||Date.now()-f>60*60000));});}
 function ageText(ms){var m=Math.max(0,Math.round(ms/60000));return m<60?m+' min':m<48*60?Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':''):Math.floor(m/1440)+' days';}
 // a time with its date when it isn't today's
 function dayHm(t){var d=new Date(t);return (Math.abs(Date.now()-t)>20*3600000?d.getUTCDate()+' '+MON[d.getUTCMonth()]+' ':'')+hmOf(t);}
@@ -4545,13 +4548,13 @@ function wxStatusInner(){
 function wxStatusHTML(){return '<div class="wxst'+(wxStale()?' old':'')+'" data-wxst>'+wxStatusInner()+'</div>';}
 function brWxLast(){return wxLastFetch(brWxIds());}
 function brWxInner(){
-  if(!state.settings.wxUrl) return '<span>Weather from the package'+(brief.wxMade?' ('+hmOf(brief.wxMade)+')':'')+'</span><button type="button" class="lnkbtn" data-act="brSetup">Live weather</button>';
+  if(!wxRelay()) return '<span>Weather from the package'+(brief.wxMade?' ('+hmOf(brief.wxMade)+')':'')+'</span><button type="button" class="lnkbtn" data-act="brSetup">Live weather</button>';
   if(wxSt.busy) return '<span>'+I.reset+'Updating the weather…</span>';
   var f=brWxLast(),now=Date.now();
   return '<span>'+(f?'Live weather · updated '+hmOf(f)+' · '+(now-f<60000?'just now':ageText(now-f)+' ago'):'Weather from the package · not updated yet')+(wxSt.err?'<em> · '+esc(wxSt.err)+'</em>':'')+'</span>'+
     '<button type="button" class="lnkbtn" data-act="wxRefresh">'+I.reset+'Update</button>';
 }
-function brWxStatusHTML(){var f=brWxLast();return '<div class="brwx'+(state.settings.wxUrl&&(!f||Date.now()-f>60*60000)?' old':'')+'" data-brwx>'+brWxInner()+'</div>';}
+function brWxStatusHTML(){var f=brWxLast();return '<div class="brwx'+(wxRelay()&&(!f||Date.now()-f>60*60000)?' old':'')+'" data-brwx>'+brWxInner()+'</div>';}
 function wxObsTime(raw,fallback){
   // the DDHHMMZ group in the report, placed in the current or previous month
   var m=/\b(\d{2})(\d{2})(\d{2})Z\b/.exec(raw||'');if(!m) return fallback||null;
@@ -4637,7 +4640,7 @@ function wxCardHTML(a,removable,bare){
   var h=bare?'<div class="wxc bare"'+da+'>':'<div class="wxc"'+da+'><div class="wxh"><b>'+esc(a.ic)+'</b><span class="wxn">'+esc(nm)+'</span>'+
     (d&&d.m&&/^(VFR|MVFR|IFR|LIFR)$/.test(d.m.cat)?'<span class="wxcat '+d.m.cat+'">'+d.m.cat+'</span>':'')+(a.role?'<span class="wxrole">'+a.role+'</span>':'')+(d&&!a.notg?wxTgHTML():'')+
     (removable?'<button type="button" class="wxx" data-act="wxUnwatch" data-v="'+a.ic+'" aria-label="Stop watching '+a.ic+'">'+I.x+'</button>':'')+'</div>';
-  if(!d) return h+'<div class="wxnone"'+(bare?'':' style="margin-top:6px"')+'>'+(state.settings.wxUrl?'No weather yet. It loads when you’re online.':brief?'No weather for it in the package.':'Load the LIDO package or set up the weather relay in Briefing.')+'</div></div>';
+  if(!d) return h+'<div class="wxnone"'+(bare?'':' style="margin-top:6px"')+'>'+(wxRelay()?'No weather yet. It loads when you’re online.':brief?'No weather for it in the package.':'Load the LIDO package or set up the weather relay in Briefing.')+'</div></div>';
   var w=wxWin(a),tf=d.t?wxTafHTML(d.t,w):null;
   if(w) h+=wxStripHTML(w,tf&&tf.outside);
   h+='<div class="wxcols"><div class="wxcol">';
@@ -5082,7 +5085,7 @@ function wxTrendHTML(ic,d){
   if(!d||!d.m) return h+'<div class="wxl">Trend</div><div class="wxnone">No current METAR.</div></div>';
   var L=wxHist(ic,d);
   if(L.length<2){
-    var tip=!state.settings.wxUrl?' Set up the live weather relay to follow it.':wxSt.relayV&&wxSt.relayV<3?' Update your weather relay to get the last 3 hours at once (see the README).':' It fills in as the weather updates.';
+    var tip=!wxRelay()?' Set up the live weather relay to follow it.':wxSt.relayV&&wxSt.relayV<3?' Update your weather relay to get the last 3 hours at once (see the README).':' It fills in as the weather updates.';
     return h+'<div class="wxl">Trend</div><div class="wxnone">Only the latest METAR so far.'+tip+'</div></div>';
   }
   var R=L.map(function(x){var p=metarParse(x.raw);p.at=x.t;return p;}),n=R.length;
@@ -5119,12 +5122,12 @@ function wxBlockAirports(m){
 function renderWx(m){
   var h='<div class="module wx'+(m.collapsed?' collapsed':'')+'" data-mod="'+m.id+'"><div class="mod-head"><button type="button" class="mod-toggle" data-act="modToggle" data-id="'+m.id+'">'+I.wx+
     '<span class="mod-title">Weather</span><span class="chev">'+I.chev+'</span></button>'+
-    (state.settings.wxUrl?'<button type="button" class="ib" data-act="wxRefresh" aria-label="Update weather">'+I.reset+'</button>':'')+
+    (wxRelay()?'<button type="button" class="ib" data-act="wxRefresh" aria-label="Update weather">'+I.reset+'</button>':'')+
     (editMode?'<button type="button" class="ib" data-act="editMod" data-id="'+m.id+'" aria-label="Edit weather block">'+I.edit+'</button><span class="grip" data-drag="item" data-id="'+m.id+'" aria-hidden="true">'+I.grip+'</span>':'')+'</div><div class="mod-body">';
-  if(!state.settings.wxUrl&&!brHasWx()) return h+'<div class="apn-empty" style="padding:6px 2px 4px">Load the LIDO package or set up the weather relay. <button type="button" class="lnkbtn" data-act="wxOpen">Open Briefing</button></div></div></div>';
+  if(!wxRelay()&&!brHasWx()) return h+'<div class="apn-empty" style="padding:6px 2px 4px">Load the LIDO package or set up the weather relay. <button type="button" class="lnkbtn" data-act="wxOpen">Open Briefing</button></div></div></div>';
   var aps=wxBlockAirports(m);
   if(!aps.length) return h+'<div class="apn-empty" style="padding:6px 2px 4px">Set the flight to see its weather. <button type="button" class="lnkbtn" data-act="openFlight">Set flight</button></div></div></div>';
-  return h+(state.settings.wxUrl?wxStatusHTML():'')+aps.map(function(a){return wxCardHTML(a,false);}).join('')+'</div></div>';
+  return h+(wxRelay()?wxStatusHTML():'')+aps.map(function(a){return wxCardHTML(a,false);}).join('')+'</div></div>';
 }
 function openWxBlockEditor(id){
   var f=find(id);if(!f) return;
@@ -5155,7 +5158,7 @@ function openWxBlockEditor(id){
 }
 function wxPanelHTML(){
   var st=state.settings;
-  if(!st.wxUrl) return '<div class="wxsetup"><b>Set up the free weather relay once</b><ol>'+
+  if(!wxRelay()) return '<div class="wxsetup"><b>Set up the free weather relay once</b><ol>'+
       '<li>Make a free Cloudflare Worker with the relay code from Claude (Workers &amp; Pages → Create → Hello World → Edit code → paste → Deploy).</li>'+
       '<li>Paste its address here, e.g. https://metar.yourname.workers.dev</li></ol>'+
       '<input type="text" class="fl-in" id="wxUrlIn" placeholder="https://…workers.dev" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" inputmode="url">'+
@@ -5166,7 +5169,7 @@ function wxPanelHTML(){
   if(!aps.length) h+='<p class="hint">Set the flight (tap the clock) or add an airport below.</p>';
   h+=aps.map(function(a){return wxCardHTML(a,a.role==='Watching')+(a.role==='Watching'?'':mxHTML(a.ic,''));}).join('');
   h+='<div class="wxadd"><input type="text" class="fl-in" id="wxAddIn" maxlength="4" placeholder="Add ICAO or IATA" autocapitalize="characters" autocorrect="off" spellcheck="false" autocomplete="off"><button type="button" class="btn" data-act="wxWatch">'+I.plus+'Add</button></div>';
-  h+='<p class="wxset">Relay: '+esc(st.wxUrl)+' · <button type="button" class="lnkbtn" data-act="wxChangeUrl">Change</button></p>';
+  if(!natOn()) h+='<p class="wxset">Relay: '+esc(st.wxUrl)+' · <button type="button" class="lnkbtn" data-act="wxChangeUrl">Change</button></p>';
   return h;
 }
 // ---------------- Briefing: the LIDO package (OFP, NOTAMs, weather, SIGMETs) read on the iPad ----------------
@@ -5470,13 +5473,14 @@ function brPanelHTML(){
         h+='<div class="nt-in">'+ar.order.map(function(c){var g=ar.map[c][0].g,nm=g.name&&g.name!==g.code?g.name.replace(new RegExp('^'+g.code+'\\s+'),''):'';return ntFilt()&&!ar.map[c].some(ntPass)?'':brApBlockHTML(c,ar.map[c],{name:nm===c?'':nm,sec:'area',mid:true});}).join('')+'</div>';
       }
     }
-    if(st.wxUrl){
+    if(wxRelay()){
       var wa=wxAirports().filter(function(a){return a.role==='Watching';});
       h+='<div class="nt-sec"><b>Watching</b><span>live weather for any airport</span></div>'+wa.map(function(a){return wxCardHTML(a,true);}).join('')+wxAddHTML();
     }
   }
   if(!wide) h+='</div>';
-  if(st.wxUrl) h+='<p class="wxset">Live weather relay: '+esc(st.wxUrl)+' · <button type="button" class="lnkbtn" data-act="wxChangeUrl">Change</button></p>';
+  if(natOn()) h+='';
+  else if(st.wxUrl) h+='<p class="wxset">Live weather relay: '+esc(st.wxUrl)+' · <button type="button" class="lnkbtn" data-act="wxChangeUrl">Change</button></p>';
   else h+=brSetup?'<div class="nt-sec"><b>Live weather</b></div>'+wxPanelHTML():'<p class="wxset">The weather is from the package. For live METAR and TAF, <button type="button" class="lnkbtn" data-act="brSetup">set up the relay</button>.</p>';
   ntFull=false;
   if(wide) return '<div class="wl"><aside class="wl-side">'+side+'</aside><section class="wl-main br-main">'+h+'</section></div>';
@@ -5687,12 +5691,13 @@ function pkgDropHTML(mode){
   var id='pkgIn'+(++pkgSeq);
   return '<div class="pkg-box"><div class="pkg-drop" contenteditable="true" inputmode="none" autocorrect="off" autocapitalize="off" spellcheck="false" role="textbox" aria-label="Paste the LIDO package here" data-mode="'+mode+'"></div>'+
     '<div class="pkg-lab" aria-hidden="true">'+I.paste+'<b>Touch and hold here, then Paste</b><small>Copy the PDF or its text first, or drop the PDF here.</small></div></div>'+
+    (natOn()?'<button type="button" class="btn primary pkg-files pkg-paste" data-act="pkgPaste" data-sact="pkgpaste" data-v="'+mode+'">'+I.paste+'Paste the PDF</button>':'')+
     '<label class="btn pkg-files" for="'+id+'">'+I.folder+'Open from Files</label><input type="file" id="'+id+'" class="vh" accept="application/pdf,.pdf" data-pkg="'+mode+'">'+
     '<button type="button" class="lnkbtn pkg-how" data-sact="pkghelp" data-act="pkgHelp">How to paste the PDF from Lido</button>';
 }
 function openPkgSheet(){
   openSheet('<h3>Load the LIDO package</h3><p class="hint">A newer copy of the same flight keeps what you kept. NOTAMs or weather on their own update the briefing.</p>'+pkgDropHTML('brief')+
-    '<div class="sh-actions"><button type="button" class="btn" data-sact="cancel">Cancel</button></div>',function(act){if(act==='pkghelp') pkgHelp(null,openPkgSheet);else closeSheet();});
+    '<div class="sh-actions"><button type="button" class="btn" data-sact="cancel">Cancel</button></div>',function(act){if(act==='pkghelp') pkgHelp(null,openPkgSheet);else if(act==='pkgpaste') pkgPaste('brief');else closeSheet();});
 }
 function brStatus(msg){
   var boxes=Array.prototype.filter.call(document.querySelectorAll('.pkg-box'),function(b){return !!b.offsetParent;});
@@ -5746,11 +5751,16 @@ document.addEventListener('paste',function(e){
   if(f){brReadFile(f,m);return;}
   var t=dt?dt.getData('text/plain')||dt.getData('text'):'';
   if(!t&&dt) types.forEach(function(x){if(!t&&!/^Files$|image\//i.test(x)){try{t=dt.getData(x)||'';}catch(er){}}});
+  // in the app: the PDF itself, when the clipboard has one, rather than the text that came with it
+  if(natOn()){natClipPdf().then(function(pf){if(pf) brReadFile(pf,m);else pkgPasteText(t,types,z,m);});return;}
+  pkgPasteText(t,types,z,m);
+});
+function pkgPasteText(t,types,z,m){
   var pdf=pdfB64(t);
   if(pdf){brRead(loadPdfJs().then(function(lib){return pdfText(lib,pdf);}),m,'');return;}
   if(!t||!t.trim()){pkgHelp(types,sheetEl.contains(z)?(m==='new'?openNewFlight:openPkgSheet):null);return;}
   brRead(Promise.resolve(t),m,'');
-});
+}
 // the PDF copied as Base64 text (the "Copy for Checklists" shortcut), or as a data: URL
 function pdfB64(t){
   var x=String(t||'').replace(/^\s+/,'').replace(/^data:application\/pdf;base64,/i,'');
@@ -5758,8 +5768,23 @@ function pdfB64(t){
   try{var bin=atob(x.replace(/[^A-Za-z0-9+\/=]/g,'')),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i);return u;}catch(er){return null;}
 }
 var pkgLastTypes='';
+function pkgPaste(m){
+  natClipPdf().then(function(f){
+    if(f){if(m!=='new'&&sheetWrap.classList.contains('show')) closeSheet();brReadFile(f,m||'brief');return;}
+    toast('There’s no PDF on the clipboard. In Lido: Share → Copy, then try again.',5000);
+  });
+}
 function pkgHelp(types,back){
   if(types) pkgLastTypes=types.length?types.join(', '):'nothing';
+  if(natOn()){
+    openSheet('<h3>Loading the LIDO package</h3><ol class="pkg-help">'+
+      '<li><b>Copy and paste.</b> In Lido, Share → <i>Copy</i>. Here, tap <i>Paste the PDF</i>, or touch and hold the box and Paste. iOS asks once to allow pasting from another app: Settings → Apps → Checklists → <i>Paste from Other Apps</i> → <i>Allow</i> stops it asking.</li>'+
+      '<li><b>Share it to the app.</b> In Lido, Share → <i>Checklists</i>. If it isn’t in the row of apps, tap <i>More</i>.</li>'+
+      '<li><b>Drag it in</b> with Lido side by side on the iPad, or <b>open it from Files</b>.</li></ol>'+
+      (pkgLastTypes?'<p class="pkg-dbg">Last paste offered: '+esc(pkgLastTypes)+'</p>':'')+
+      '<div class="sh-actions"><button type="button" class="btn primary" data-sact="cancel">OK</button></div>',function(){if(back) back();else closeSheet();});
+    return;
+  }
   openSheet('<h3>Pasting the PDF</h3><p class="hint">iPadOS gives web apps copied text, but not a copied PDF file. These ways work:</p>'+
     '<ol class="pkg-help">'+
       '<li><b>A shortcut, once.</b> In the Shortcuts app tap +, name it <i>Copy for Checklists</i>. In its details (ⓘ) turn on <i>Show in Share Sheet</i> and let it receive <i>PDFs</i>. Add the action <i>Base64 Encode</i> (Line Breaks: None), then <i>Copy to Clipboard</i>.<br>From then on: in Lido tap Share → <i>Copy for Checklists</i>, come back here and paste.</li>'+
@@ -5878,6 +5903,7 @@ function openNewFlight(){
     '<div class="sh-actions"><button type="button" class="btn" data-sact="cancel">Cancel</button></div>',
   function(act){
     if(act==='pkghelp'){pkgHelp(null,openNewFlight);return;}
+    if(act==='pkgpaste'){pkgPaste('new');return;}
     if(act==='empty'){
       var before=JSON.stringify(state),oldB=brief;
       closeSheet();newFlight();brief=null;brRv=null;brSave();save();render();clockTick();window.scrollTo(0,0);
@@ -6320,7 +6346,7 @@ function crewApHTML(o){
 }
 function crewHTML(){
   if(!crewOK()) return '<p class="hint">Load a LIDO package with an OFP in the Briefing first.</p>';
-  var D=crewData(),f=D.f,t=D.t,d=new Date(t.etd),wl=state.settings.wxUrl?brWxLast():0;
+  var D=crewData(),f=D.f,t=D.t,d=new Date(t.etd),wl=wxRelay()?brWxLast():0;
   var h='<article class="cbrief"><div class="cb-top"><div><h1>'+esc([f.fno,(f.dep||'?')+' → '+(f.dest||'?')].filter(Boolean).join(' · '))+'</h1>'+
     '<div class="cb-s">'+esc([['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getUTCDay()]+' '+d.getUTCDate()+' '+MON[d.getUTCMonth()],[f.type,f.reg].filter(Boolean).join(' '),'crew brief'].filter(Boolean).join(' · '))+'</div></div>'+
     '<div class="cb-rr">'+(brief.wxMade?'Package weather '+hmOf(brief.wxMade)+'<br>':'')+(wl?'Live weather '+hmOf(wl)+'<br>':'')+'Made '+hmOf(D.now)+'</div></div>';
@@ -6745,7 +6771,7 @@ function wxSetUrl(){
   });
 }
 function wxSummary(){
-  if(!state.settings.wxUrl) return 'METAR and TAF when online. Set up once';
+  if(!wxRelay()) return 'METAR and TAF when online. Set up once';
   var f=wxLastFetch(wxAirports().map(function(x){return x.ic;}));
   return f?'Updated '+hmOf(f)+' · '+ageText(Date.now()-f)+' ago':'METAR and TAF for your flight';
 }
@@ -6959,7 +6985,7 @@ function modSubHTML(n){
   if(t==='hot'){var HT=hotTimes(n);return HT?'Min '+hmZ(utcMinOf(HT.min))+(HT.max?' · Max '+hmZ(utcMinOf(HT.max)):''):'Not set';}
   if(t==='nt') return ntBlockSub(n);
   if(t==='wx'){
-    if(!state.settings.wxUrl&&!brHasWx()) return 'Not set up';
+    if(!wxRelay()&&!brHasWx()) return 'Not set up';
     var aps=wxBlockAirports(n);if(!aps.length) return 'Set the flight';
     var cat=function(ic){var d=wxData(ic);return d&&d.m&&WXRANK[d.m.cat]?d.m.cat:'';};
     var first=aps[0],rest=aps.slice(1).sort(function(a,b){return (WXRANK[cat(b.ic)]||0)-(WXRANK[cat(a.ic)]||0);});
@@ -7885,9 +7911,9 @@ function menuTileVals(now){
   o.fl=[String(nf),lf?'last: '+lf.ic+' '+k2w(lf.k)+' · '+fmtDay(lf.date):'Log arrivals and departures on an airport’s page'];
   var cat=function(ic){var d=wxData(ic);return d&&d.m&&/^(VFR|MVFR|IFR|LIFR)$/.test(d.m.cat)?d.m.cat:'';};
   if(brief){
-    var bd=brief.flight.dest||(st.dest&&st.dest.icao),c1=bd?cat(bd):'',kn=brKeptCount(),wf=st.wxUrl&&wxLastFetch(wxAirports().map(function(x){return x.ic;}));
+    var bd=brief.flight.dest||(st.dest&&st.dest.icao),c1=bd?cat(bd):'',kn=brKeptCount(),wf=wxRelay()&&wxLastFetch(wxAirports().map(function(x){return x.ic;}));
     o.wx=[bd?esc(bd)+(c1?' <span class="wxcat '+c1+'">'+c1+'</span>':''):'–',(kn?kn+' NOTAM'+(kn===1?'':'s')+' kept':'No NOTAMs kept yet')+' · '+(wf?'weather '+ageText(now-wf)+' ago':brief.wxMade?'weather '+hmOf(brief.wxMade):brief.notams.count+' NOTAMs'),true];
-  }else if(!st.wxUrl) o.wx=['–','NOTAMs and weather from the LIDO package'];
+  }else if(!wxRelay()) o.wx=['–','NOTAMs and weather from the LIDO package'];
   else{
     var dst=st.dest&&st.dest.icao,f=wxLastFetch(wxAirports().map(function(x){return x.ic;})),age=f?ageText(now-f)+' ago':'Not updated yet';
     if(dst){
@@ -9013,6 +9039,54 @@ function natTheme(){
   var t=(state&&state.settings&&state.settings.theme)||'auto',dark=t==='dark'||t==='night'||t==='red'||(t==='auto'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);
   var bg='';try{bg=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();}catch(e){}
   natPost({type:'theme',dark:dark,bg:bg});
+}
+// the app fetches for the page what Safari wouldn't let it: '__net?u=' is answered by the app (same origin, so no CORS)
+function natNet(u){return fetch('__net?u='+encodeURIComponent(u),{cache:'no-store'});}
+// what the weather relay does, done here: METAR (with the last 3 hours) and TAF from aviationweather.gov, D-ATIS for US airports
+function natWx(ids){
+  var AWC='https://aviationweather.gov/api/data/',q='ids='+ids.join(',')+'&format=json',us=ids.filter(function(x){return /^[KP]/.test(x);});
+  function when(v){
+    if(typeof v==='number') return v<1e12?v*1000:v;
+    if(typeof v!=='string') return null;
+    var t=Date.parse(/Z$|[+-]\d\d:?\d\d$/.test(v)?v:v.replace(' ','T')+'Z');return isFinite(t)?t:null;
+  }
+  function get(u){
+    return natNet(u).then(function(r){
+      if(r.status===204) return '';
+      if(!r.ok) throw new Error('aviationweather.gov answered '+r.status);
+      return r.text();
+    }).then(function(t){if(!t||!t.trim()) return [];var j=JSON.parse(t);return Array.isArray(j)?j:[];});
+  }
+  function atis(id){
+    return natNet('https://atis.info/api/'+id).then(function(r){return r.ok?r.json():[];}).then(function(j){
+      return (Array.isArray(j)?j:[]).filter(function(x){return x&&x.datis;}).map(function(x){
+        return {type:x.type||'combined',code:String(x.code||''),text:String(x.datis),time:String(x.time||''),updated:when(x.updatedAt)};
+      });
+    }).catch(function(){return [];}); // a missing D-ATIS never stops the weather
+  }
+  return Promise.all([get(AWC+'metar?'+q+'&hours=3'),get(AWC+'taf?'+q),Promise.all(us.map(atis))]).then(function(r){
+    var out={ok:true,v:3,at:Date.now(),metar:{},taf:{},atis:{},hist:{}};
+    r[0].forEach(function(x){
+      var id=x.icaoId||x.stationId,raw=x.rawOb||x.rawText||x.raw_text;if(!id||!raw) return;
+      var time=when(x.obsTime!=null?x.obsTime:x.reportTime),cur=out.metar[id];
+      if(!cur||(time||0)>(cur.time||0)) out.metar[id]={raw:raw,time:time,cat:x.fltCat||''};
+      (out.hist[id]=out.hist[id]||[]).push({raw:raw,time:time});
+    });
+    Object.keys(out.hist).forEach(function(id){out.hist[id]=out.hist[id].sort(function(a,b){return (b.time||0)-(a.time||0);}).slice(0,8);});
+    r[1].forEach(function(x){
+      var id=x.icaoId||x.stationId,raw=x.rawTAF||x.rawText||x.raw_text;
+      if(id&&raw&&!out.taf[id]) out.taf[id]={raw:raw,time:when(x.issueTime!=null?x.issueTime:x.bulletinTime)};
+    });
+    us.forEach(function(id,i){if(r[2][i].length) out.atis[id]=r[2][i];});
+    return out;
+  },function(e){return {ok:false,error:String(e&&e.message||e)};});
+}
+// a PDF copied in another app (e.g. Lido): the app reads it from the clipboard; '__clip' answers with the PDF, or 404
+function natClipPdf(){
+  return fetch('__clip',{cache:'no-store'}).then(function(r){
+    if(!r.ok) return null;
+    return r.blob().then(function(b){return b&&b.size?new File([b],r.headers.get('X-Name')||'package.pdf',{type:'application/pdf'}):null;});
+  }).catch(function(){return null;});
 }
 // a PDF shared to the app, e.g. the LIDO package from Lido
 window.nativeOpenFile=function(url,name){
@@ -11062,7 +11136,7 @@ function prepWxHTML(t,now){
     .concat(alts.map(function(ic){return {ic:ic,role:'Alternate',win:{k:'ETA',approx:true,t:t.sta,s:t.sta-3600000,e:t.sta+7200000}};}))
     .concat([{ic:t.dep,role:'From',win:{k:'ETD',t:t.std,s:t.std-3600000,e:t.std+3600000}}]);
   if(!d.seen.wx&&wxData(t.dest)){d.seen.wx=true;saveSoon();}
-  var h=st.wxUrl?'<div class="lv-acts"><button type="button" class="btn" data-act="prepWx">'+I.reset+(wxSt.busy?'Updating…':'Update the weather')+'</button></div>':
+  var h=wxRelay()?'<div class="lv-acts"><button type="button" class="btn" data-act="prepWx">'+I.reset+(wxSt.busy?'Updating…':'Update the weather')+'</button></div>':
     '<p class="hint">For live weather, set up the weather relay in Briefing. Until then you see what the LIDO package has.</p>';
   h+=A.map(function(a){return wxCardHTML(a,false);}).join('');
   h+='<div class="prep-alt">'+alts.map(function(ic){return '<button type="button" class="lvc" data-act="prepAltDel" data-v="'+ic+'">'+ic+' '+I.x+'</button>';}).join('')+
@@ -11465,7 +11539,7 @@ function openTool(kind){
       '<button type="button" class="ib round" data-act="apnAdd" aria-label="Add note">'+I.plus+'</button>'):'')+
     (kind==='flog'?'<button type="button" class="ib round" data-act="flNew" aria-label="Add a flight">'+I.plus+'</button>':'')+
     (kind==='rest'?restPillHTML(T):'')+
-    (kind==='wx'&&state.settings.wxUrl?'<button type="button" class="ib round" data-act="wxRefresh" aria-label="Update weather">'+I.reset+'</button>':'')+
+    (kind==='wx'&&wxRelay()?'<button type="button" class="ib round" data-act="wxRefresh" aria-label="Update weather">'+I.reset+'</button>':'')+
     (kind==='wx'&&brief&&!wideNow()?'<button type="button" class="ib round'+(brQOpen||brQ?' on':'')+'" data-act="brQOpen" aria-label="Search every NOTAM" aria-pressed="'+!!(brQOpen||brQ)+'">'+IC_SEARCH+'</button>':'')+
     (kind==='wx'&&brief?'<button type="button" class="ib round" data-act="brLoad" aria-label="Load or update the LIDO package">'+I.paste+'</button>':'')+
     (kind==='crew'&&crewOK()&&crewCanPrint()?'<button type="button" class="pill crew-b" data-act="crewPrint" aria-label="Print or save as PDF">'+IC_PRINT+'<span>Print or PDF</span></button>':'')+
@@ -13234,11 +13308,11 @@ function onAct(e){
     case 'mxRetry': c=el.getAttribute('data-v');mxGet(c,true);mxPaint(c);break;
     case 'wxRefresh':
       document.querySelectorAll('.mx-card').forEach(function(el){mxGet(el.getAttribute('data-mx'),true);});
-      if(!state.settings.wxUrl) break;
+      if(!wxRelay()) break;
       if(!wxIdsAll().length){toast('Set the flight or load a package first');break;}
       wxSt.retry=0;wxFetch(wxIdsAll());break;
     case 'wxOpen': openTool('wx');break;
-    case 'wxOneNow': if(state.settings.wxUrl&&!wxSt.busy){wxSt.retry=0;wxFetch([el.getAttribute('data-v')]);}break;
+    case 'wxOneNow': if(wxRelay()&&!wxSt.busy){wxSt.retry=0;wxFetch([el.getAttribute('data-v')]);}break;
     case 'wxAtis':
       var ak=el.getAttribute('data-v');if(wxAtisOpen.has(ak)) wxAtisOpen.delete(ak);else wxAtisOpen.add(ak);
       el.classList.toggle('clamp',!wxAtisOpen.has(ak));
@@ -13271,6 +13345,7 @@ function onAct(e){
     case 'brEnr': var nte=el.getAttribute('data-v');if(brEnrOpen.has(nte)) brEnrOpen.delete(nte);else{brEnrOpen.add(nte);wxOne(nte);}refreshTool();break;
     case 'brLoad': openPkgSheet();break;
     case 'pkgHelp': pkgHelp(null,null);break;
+    case 'pkgPaste': if(!el.closest('#sheet')) pkgPaste(el.getAttribute('data-v')||'brief');break;
     case 'brSetup': brSetup=true;refreshTool();break;
     case 'brGo': brGo(el.getAttribute('data-v'));break;
     case 'brRemove': confirmSheet('Remove the LIDO package? Its NOTAMs and weather leave the briefing.','Remove',function(){brief=null;brRv=null;brSave();wxRefreshViews();toast('Package removed');});break;

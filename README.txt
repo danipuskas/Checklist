@@ -202,6 +202,11 @@ it uses Open-Meteo's model forecast and says so. Online, it loads a fresh one wh
 the last one stays on the device (12 airports) and keeps working offline, e.g. in flight: the columns start from the
 time now, up to about 3½ days after it was loaded, and the footer says when. Update on the package card loads it again. It needs no weather relay. Not in it yet: the cloud ceiling (Bright Sky doesn't give it),
 so there's no ceiling row or VFR/IFR bar.
+IN THE IPHONE AND IPAD APP (v122): live weather needs no relay: the app fetches METAR, TAF and D-ATIS itself and
+does what the relay does, so Briefing has live weather from the start and the relay settings aren't shown there.
+Pasting the LIDO package: the app reads the PDF on the clipboard itself (Lido: Share → Copy), instead of the text
+that came with it, and the package box has a "Paste the PDF" button. iOS asks once to allow pasting from another
+app; Settings → Apps → Checklists → Paste from Other Apps → Allow stops it asking. Share → Checklists works too.
 THE IPHONE AND IPAD APP (v121): the same page inside a small native app (Documents/Checklists-iOS on the Mac).
 There the App icon setting is hidden: the app has its own icon. privacy.html is the privacy policy the App Store
 listing links to.
