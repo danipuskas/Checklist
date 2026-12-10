@@ -202,9 +202,8 @@ it uses Open-Meteo's model forecast and says so. Online, it loads a fresh one wh
 the last one stays on the device (12 airports) and keeps working offline, e.g. in flight: the columns start from the
 time now, up to about 3½ days after it was loaded, and the footer says when. Update on the package card loads it again. It needs no weather relay. Not in it yet: the cloud ceiling (Bright Sky doesn't give it),
 so there's no ceiling row or VFR/IFR bar.
-A MORE NATIVE LOOK (v129): the tab bar is a glass capsule with More as its own round button, as in iOS 26. On the
-iPhone it shrinks to the tab you're on when you scroll down, with the next countdown (or your crew rest) beside it;
-tap either to bring it back or open Timers. Sheets such as Settings come up from the bottom on the iPhone with a
+A MORE NATIVE LOOK (v129): the tab bar is a glass capsule with More as its own round button, as in iOS 26 (since
+v130 it no longer shrinks when you scroll). Sheets such as Settings come up from the bottom on the iPhone with a
 grabber; swipe one down to close it (as tapping beside it does), and while you type it sits above the keyboard. Swipe
 from the left edge to go back (a trip in Layover, All airports, Settings → More, the decision and crew steps). On
 Briefing, pull down at the top to update the weather. The top bar stays as it is. In the iPhone/iPad app a tick, a
