@@ -1649,8 +1649,9 @@ html.more-open .tabbar{z-index:55}
 @media (max-width:340px){.tabbar{width:calc(100% - 16px);padding:0 3px}.tabbar .tl{font-size:10px}}
 /* iPhone: sheets come up from the bottom, with a grabber; they sit above the keyboard while you type */
 #sheetWrap.bs:not(.at-bottom){align-items:flex-end;padding:calc(env(safe-area-inset-top,0px) + 12px) 0 0;overflow:hidden}
-#sheetWrap.bs:not(.at-bottom) .sheet{max-width:none;max-height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border-radius:26px 26px 0 0;border-bottom:0;padding:8px 16px calc(env(safe-area-inset-bottom,0px) + 18px);transform:translateY(100%);transition:transform .22s cubic-bezier(.2,.85,.25,1)}
+#sheetWrap.bs:not(.at-bottom) .sheet{max-width:none;max-height:100%;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border-radius:26px 26px 0 0;border-bottom:0;padding:8px 16px calc(env(safe-area-inset-bottom,0px) + 18px);transform:translateY(100%);transition:transform .22s cubic-bezier(.2,.85,.25,1)}
 #sheetWrap.bs.show:not(.at-bottom) .sheet{transform:none}
+#sheetWrap.bs:not(.at-bottom) .recent.top{margin-left:-16px;margin-right:-16px;padding:0 16px}
 #sheetWrap.bs:not(.at-bottom) .sheet::before{content:"";display:block;width:38px;height:5px;border-radius:3px;background:var(--line-strong);margin:0 auto 12px}
 html.kb #sheetWrap.bs:not(.at-bottom){top:var(--vvt,0px);bottom:auto;height:var(--vvh,100%)}
 html.kb #sheetWrap.bs:not(.at-bottom) .sheet{border-radius:26px;padding-bottom:16px}
@@ -3158,7 +3159,7 @@ function normDest(d){
   if(!d||typeof d!=='object'||typeof d.tz!=='string'||!d.tz) return null;
   return {icao:str(d.icao).toUpperCase().slice(0,4),tz:d.tz,name:str(d.name).slice(0,80)};
 }
-var APP_VERSION='131';
+var APP_VERSION='132';
 var TEXT_SIZES=[[0.7,'Extra small',10],[0.8,'Small',12],[0.9,'Medium',14],[1,'Default',16],[1.2,'Large',20]];
 var THEMES=[['auto','Auto','Follows the iPad, light or dark'],['light','Light','Always light'],['dark','Dark','Always dark'],['night','Night','Dimmed colours for the flight deck at night'],['red','Red','Red only, to keep your night vision']],themeMeta=null;
 function applyTheme(){
