@@ -202,6 +202,10 @@ it uses Open-Meteo's model forecast and says so. Online, it loads a fresh one wh
 the last one stays on the device (12 airports) and keeps working offline, e.g. in flight: the columns start from the
 time now, up to about 3½ days after it was loaded, and the footer says when. Update on the package card loads it again. It needs no weather relay. Not in it yet: the cloud ceiling (Bright Sky doesn't give it),
 so there's no ceiling row or VFR/IFR bar.
+NO ZOOMING IN THE APP (v135): in the iPhone and iPad app the page no longer zooms in when you touch and hold the
+paste box in Briefing (or tap a small field) and then stays zoomed; like a native app, it doesn't zoom at all. Photos
+still zoom in the photo viewer. In Safari nothing changes (you can still pinch).
+
 THE CHECKLIST AS AN IOS LIST (v134): the checklist's title is in the text colour with a teal arrow; sections are round
 white cards with no border, 16 pt from the edges on an iPhone; rows are a little tighter (sub-items tighter still), the
 tick circles a little smaller, and a countdown in a checklist shows its time at 30 pt. The bar at the top (clock, flight,

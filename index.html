@@ -1326,7 +1326,7 @@ a.rtag.rl svg{width:.95em;height:.95em;vertical-align:-.12em;margin-left:2px;str
 .br-load-t p{margin:3px 0 0;color:var(--muted);font-size:calc(14px*var(--ts));line-height:1.4}
 .br-load .btn{width:100%;cursor:pointer}
 .pkg-box{position:relative;margin:12px 0 8px}
-.pkg-drop{position:absolute;inset:0;z-index:1;border:2px dashed var(--line-strong);border-radius:14px;background:var(--paper);outline:none;caret-color:transparent;color:transparent;overflow:hidden;cursor:text;-webkit-user-select:text;user-select:text}
+.pkg-drop{position:absolute;inset:0;z-index:1;font-size:16px;border:2px dashed var(--line-strong);border-radius:14px;background:var(--paper);outline:none;caret-color:transparent;color:transparent;overflow:hidden;cursor:text;-webkit-user-select:text;user-select:text}
 .pkg-drop:focus{border-style:solid;border-color:var(--accent)}
 body.pkgdrag .pkg-drop,.pkg-box.busy .pkg-drop{border-color:var(--accent);background:var(--accent-weak)}
 .pkg-lab{position:relative;z-index:2;min-height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:14px 16px;text-align:center;pointer-events:none;color:var(--muted)}
@@ -2505,7 +2505,7 @@ mark.kwq{--k:var(--accent)}
 .fd-cats span{flex:none;font-size:calc(12px*var(--ts));font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:2px}
 .fd-cats .opt{flex:none}
 </style>
-<script>/* night themes apply before the first paint, so there's no bright flash */try{var t0=localStorage.getItem('flightChecklist.theme');if(t0&&t0!=='auto')document.documentElement.setAttribute('data-theme',t0);}catch(e){}if(/iPhone/.test(navigator.userAgent)&&!window.NATIVE_APP)document.documentElement.classList.add('iphone');</script>
+<script>/* night themes apply before the first paint, so there's no bright flash */try{var t0=localStorage.getItem('flightChecklist.theme');if(t0&&t0!=='auto')document.documentElement.setAttribute('data-theme',t0);}catch(e){}if(/iPhone/.test(navigator.userAgent)&&!window.NATIVE_APP)document.documentElement.classList.add('iphone');/* in the app the page never zooms, as in a native app: not when you touch and hold or tap a field (iOS zooms into small fields and stays there) */if(window.NATIVE_APP){var vpm=document.querySelector('meta[name="viewport"]');if(vpm&&!/maximum-scale/.test(vpm.content))vpm.setAttribute('content',vpm.content+', maximum-scale=1');}</script>
 </head>
 <body>
 <header class="topbar">
@@ -3197,7 +3197,7 @@ function normDest(d){
   if(!d||typeof d!=='object'||typeof d.tz!=='string'||!d.tz) return null;
   return {icao:str(d.icao).toUpperCase().slice(0,4),tz:d.tz,name:str(d.name).slice(0,80)};
 }
-var APP_VERSION='134';
+var APP_VERSION='135';
 var TEXT_SIZES=[[0.7,'Extra small',10],[0.8,'Small',12],[0.9,'Medium',14],[1,'Default',16],[1.2,'Large',20]];
 var THEMES=[['auto','Auto','Follows the iPad, light or dark'],['light','Light','Always light'],['dark','Dark','Always dark'],['night','Night','Dimmed colours for the flight deck at night'],['red','Red','Red only, to keep your night vision']],themeMeta=null;
 function applyTheme(){
