@@ -2000,6 +2000,7 @@ line.tl-tk{opacity:.5}line.tl-tk.mid{opacity:.9;stroke-width:1.6}text.tl-tk{stro
 .ho-in .prep-sh{margin:10px 0 2px}.ho-in .prep-items{padding:0}
 .ri-pick{display:flex;gap:10px;margin:0 0 12px}
 .ri-row>i.rc-dot{border:0;border-radius:50%;width:14px;height:14px;margin:0 4px}
+.rc-row.rc-none b{font-weight:500;color:var(--muted)}
 .rc-st{display:flex;align-items:flex-start;gap:10px;margin:0 0 12px;padding:10px 12px;border-radius:12px;background:var(--accent-weak);font-size:calc(14px*var(--ts));line-height:1.35}
 .rc-st svg{width:18px;height:18px;color:var(--accent);flex:none;margin-top:1px}
 .rc-st>div{flex:1;min-width:0}
@@ -3120,7 +3121,7 @@ function normDest(d){
   if(!d||typeof d!=='object'||typeof d.tz!=='string'||!d.tz) return null;
   return {icao:str(d.icao).toUpperCase().slice(0,4),tz:d.tz,name:str(d.name).slice(0,80)};
 }
-var APP_VERSION='126';
+var APP_VERSION='127';
 var TEXT_SIZES=[[0.7,'Extra small',10],[0.8,'Small',12],[0.9,'Medium',14],[1,'Default',16],[1.2,'Large',20]];
 var THEMES=[['auto','Auto','Follows the iPad, light or dark'],['light','Light','Always light'],['dark','Dark','Always dark'],['night','Night','Dimmed colours for the flight deck at night'],['red','Red','Red only, to keep your night vision']],themeMeta=null;
 function applyTheme(){
@@ -11492,17 +11493,27 @@ function rosterSheet(){
     found=L;on=L.map(function(){return true;});res();
   }
   var cals=[],cal=natCalOn();
-  // the calendars on this device, the likeliest roster calendar first
+  // the calendars on this device, the one with your flights first (CrewPulse may write into one called Work, say)
   function calList(){
     $('#riRes').innerHTML='<p class="hint">Looking at your calendars…</p>';
     natCal({op:'calendars'}).then(function(a){
       if(a.denied||!Array.isArray(a.list)){$('#riRes').innerHTML='<p class="pa-err">'+esc(rcDeniedText(a.status))+'</p>';return;}
-      cals=a.list.slice().sort(function(x,y){return rcLikely(y)-rcLikely(x);});
-      if(!cals.length){$('#riRes').innerHTML='<p class="pa-err">There are no calendars on this '+devName()+'. CrewPulse puts the roster in the calendar of the iPhone it runs on.</p>';return;}
-      $('#riRes').innerHTML='<div class="ri-h">Which calendar has your roster?</div>'+cals.map(function(c,i){
-        return '<button type="button" class="ri-row rc-row" data-sact="calPick" data-v="'+i+'"><i class="rc-dot" style="background:'+esc(/^#[0-9a-f]{6}$/i.test(c.color||'')?c.color:'var(--accent)')+'"></i><span><b>'+esc(c.title||'Calendar')+'</b><small>'+esc(c.source||'')+'</small></span>'+(c.id===rcal.id?'<em class="new">in use</em>':'')+'</button>';
-      }).join('');
-    },function(){$('#riRes').innerHTML='<p class="pa-err">The calendar couldn’t be read. Try again.</p>';});
+      if(!a.list.length){$('#riRes').innerHTML='<p class="pa-err">There are no calendars on this '+devName()+'. CrewPulse puts the roster in the calendar of the iPhone it runs on.</p>';return;}
+      var ready=window.AIRPORT_DATA?Promise.resolve():loadAirports();
+      return ready.then(function(){return Promise.all(a.list.map(function(c){
+        return natCal({op:'events',ids:[c.id],back:1,days:60}).then(function(r){
+          var L=Array.isArray(r.list)?r.list:[];
+          return {c:c,n:calFlights(L).length,cp:L.filter(function(e){return /@crew ?pulse/i.test(String(e&&e.notes||''));}).length};
+        },function(){return {c:c,n:0,cp:0};});
+      }));}).then(function(R){
+        R.sort(function(x,y){return (y.n-x.n)||(y.cp-x.cp)||(rcLikely(y.c)-rcLikely(x.c));});
+        cals=R.map(function(x){return x.c;});
+        $('#riRes').innerHTML='<div class="ri-h">Which calendar has your roster?</div>'+R.map(function(x,i){
+          var c=x.c,sub=x.n?x.n+' flight'+(x.n>1?'s':'')+' in the next 60 days'+(x.cp?' · from CrewPulse':''):'No flights in the next 60 days';
+          return '<button type="button" class="ri-row rc-row'+(x.n?'':' rc-none')+'" data-sact="calPick" data-v="'+i+'"><i class="rc-dot" style="background:'+esc(/^#[0-9a-f]{6}$/i.test(c.color||'')?c.color:'var(--accent)')+'"></i><span><b>'+esc(c.title||'Calendar')+'</b><small>'+esc(sub+(c.source?' · '+c.source:''))+'</small></span>'+(c.id===rcal.id?'<em class="new">in use</em>':x.n&&i===0?'<em class="new">roster</em>':'')+'</button>';
+        }).join('');
+      });
+    }).catch(function(){$('#riRes').innerHTML='<p class="pa-err">The calendar couldn’t be read. Try again.</p>';});
   }
   function calRead(c){
     $('#riRes').innerHTML='<p class="hint">Reading '+esc(c.title||'the calendar')+'…</p>';
@@ -11615,7 +11626,7 @@ function natCal(o){var p;try{p=Promise.resolve(window.webkit.messageHandlers.cal
 function rcLoad(){var c=null;try{c=JSON.parse(localStorage.getItem(RCKEY)||'null');}catch(e){}c=c&&typeof c==='object'?c:{};return {id:str(c.id),title:str(c.title),auto:c.auto!==false,at:+c.at||0};}
 var rcal=rcLoad(),rcBusy=false;
 function rcSave(){try{localStorage.setItem(RCKEY,JSON.stringify(rcal));}catch(e){}}
-function rcLikely(c){var t=(c&&(c.title+' '+c.source))||'';return /crew ?pulse/i.test(t)?3:/roster|duty|emirates|\bek\b/i.test(t)?2:0;}
+function rcLikely(c){var t=(c&&(c.title+' '+c.source))||'';return /crew ?pulse/i.test(t)?3:/roster|duty|emirates|\bek\b/i.test(t)?2:/work/i.test(t)?1:0;}
 function rcDeniedText(st){return st==='restricted'?'Calendar access is turned off on this '+devName()+' (Screen Time or your company’s settings).':'Checklists can’t read your calendars. Allow it in Settings → Apps → Checklists → Calendars → Full Access, then try again.';}
 function rcStatusHTML(){
   if(!rcal.id) return '';
