@@ -2611,6 +2611,9 @@ mark.kwq{--k:var(--accent)}
 .nts-acts button.on{background:var(--accent-weak)}
 .nts-acts button.on svg{fill:currentColor}
 .nts-acts svg{width:19px;height:19px}
+/* v139: no tip under the buttons (it ran into them); Done a plain grey button with room above it */
+.nts-end{margin-top:16px}
+.nts-end .btn{height:50px;border:0;border-radius:14px;background:var(--surface2);color:var(--text);font-weight:650;font-size:calc(17px*var(--ts))}
 /* Briefing (v136): the flight card, the list under it, the airport tabs and the runway */
 .nt-pkg.bf{background:var(--surface);border:0;border-radius:22px;padding:14px 16px 14px}
 .bf-sub{font-size:calc(13px*var(--ts));font-weight:650;color:var(--muted)}
@@ -3403,7 +3406,7 @@ function normDest(d){
   if(!d||typeof d!=='object'||typeof d.tz!=='string'||!d.tz) return null;
   return {icao:str(d.icao).toUpperCase().slice(0,4),tz:d.tz,name:str(d.name).slice(0,80)};
 }
-var APP_VERSION='138';
+var APP_VERSION='139';
 var TEXT_SIZES=[[0.7,'Extra small',10],[0.8,'Small',12],[0.9,'Medium',14],[1,'Default',16],[1.2,'Large',20]];
 var THEMES=[['auto','Auto','Follows the iPad, light or dark'],['light','Light','Always light'],['dark','Dark','Always dark'],['night','Night','Dimmed colours for the flight deck at night'],['red','Red','Red only, to keep your night vision']],themeMeta=null;
 function applyTheme(){
@@ -6578,9 +6581,8 @@ function ntSheet(key){
     '<div class="nts-b">'+ntHL(body,rw).replace(/\n/g,'<br>')+'</div>'+
     '<div class="nts-acts"><button type="button" class="'+(kept?'on':'')+'" data-sact="keep" aria-pressed="'+kept+'">'+I.bm+(kept?'Kept':'Keep')+'</button>'+
       '<button type="button" data-sact="copy">'+I.copy+'Copy</button><button type="button" data-sact="share">'+I.share+'Share</button>'+
-      '<button type="button" data-sact="hide">'+(hid?NT_EYE:NT_EYEOFF)+(hid?'Show':'Hide')+'</button></div>'+
-    '<p class="hint">Readable title above, the NOTAM as issued under it. In the list, swipe a NOTAM right to keep it, left to hide it.</p></div>'+
-    '<div class="sh-actions"><button type="button" class="btn" data-sact="cancel">Done</button></div>',function(act){
+      '<button type="button" data-sact="hide">'+(hid?NT_EYE:NT_EYEOFF)+(hid?'Show':'Hide')+'</button></div></div>'+
+    '<div class="sh-actions nts-end"><button type="button" class="btn" data-sact="cancel">Done</button></div>',function(act){
     if(act==='keep'){brKeepToggle(k);ntSheet(key);natHaptic('tick');}
     else if(act==='copy') copyText(txt);
     else if(act==='share') shareText(txt,n.id);

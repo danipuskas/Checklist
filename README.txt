@@ -202,6 +202,9 @@ it uses Open-Meteo's model forecast and says so. Online, it loads a fresh one wh
 the last one stays on the device (12 airports) and keeps working offline, e.g. in flight: the columns start from the
 time now, up to about 3½ days after it was loaded, and the footer says when. Update on the package card loads it again. It needs no weather relay. Not in it yet: the cloud ceiling (Bright Sky doesn't give it),
 so there's no ceiling row or VFR/IFR bar.
+THE NOTAM SHEET (v139): the tip under Keep, Copy, Share and Hide is gone (it ran into the buttons), and Done is a plain
+grey button with room above it. Swiping in the list still keeps (right) and hides (left).
+
 A PLAN OF YOUR FLIGHT FROM ANOTHER DAY (v138): load today's (or last week's) LIDO package of a flight you fly in a
 few days, to prepare, and tap Fill the flight too: when your roster in Layover has the same flight number and route
 within 14 days (it was 4), the flight is set for your day and times, and the sheet says so ("This OFP is from Fri 11 Dec.
