@@ -202,6 +202,23 @@ it uses Open-Meteo's model forecast and says so. Online, it loads a fresh one wh
 the last one stays on the device (12 airports) and keeps working offline, e.g. in flight: the columns start from the
 time now, up to about 3½ days after it was loaded, and the footer says when. Update on the package card loads it again. It needs no weather relay. Not in it yet: the cloud ceiling (Bright Sky doesn't give it),
 so there's no ceiling row or VFR/IFR bar.
+THE LAYOVER TIMELINE, LINE OR DAY (v142): Layover's timeline card has Line and Day at the top (each device remembers
+which you picked). Under the title: the layover and how far ahead or behind home is.
+- Line (the slide-to-scrub strip, lighter): small icons for the lanes (weather, the city, your plan, home) instead of
+  WX / BCN / PLAN / DXB; thinner lanes, and the sun rises and sets with a soft orange fade. The two clocks sit in one
+  grey box with what each place is doing (the weather there; "you'd be asleep" or "awake" at home). When landing or
+  departing is off the strip, its edge says so ("← Land 12:50", "Depart 14:35 →"). The middle line is teal now.
+- Day: the whole layover top to bottom like the Calendar app. Local hours on the left, home hours on the right, a thin
+  strip for day and night here and one for when you'd be awake at home; Land, Depart, Wake-up and Pick-up, your plan
+  (sleep, nap, workout…) as blocks, good weather and rain as dashed bands, the red line for now. Tap an empty hour to
+  add something at that time; tap a block to change it.
+- Your body clock (both views): when it's dark here and night at home (22:00–07:00 there) for 4 hours or more, the card
+  says when ("Dark here and night in Dubai: 19:00–04:00"). With no sleep planned: "Best time to sleep" with Add (it
+  opens the sheet at that time). With sleep planned: a tick when your sleep covers most of it, or a note when it
+  doesn't. Far from home (no real overlap) it says when night at home is in local time instead.
+- Fixed: the strip sometimes jumped back to landing a moment after Layover opened (a strip being replaced still counted
+  its scroll); it now starts at the time it should (now, during the layover).
+
 THE REST IN THE SAME LOOK (v141): nothing changes in how anything works.
 - Sheets: Cancel, Done, Close and the other buttons are grey with no outline (the main one stays in the accent colour,
   Delete in red); fields are grey and filled; the segmented controls (Text size, Appearance, Early alert…) are the iOS

@@ -1816,10 +1816,10 @@ body.editing .toast,html.kb .toast{bottom:calc(env(safe-area-inset-bottom,0px) +
   .wl.ap3 .wl-ap .n small{display:block}
 }
 /* Prepare, one page: times, the layover timeline and the cards */
-:root{--tl-day:#fbefcf;--tl-dayt:#6b5a2e;--tl-night:#24406a;--tl-nightt:#dbe6f5;--tl-cur:#d64545}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--tl-day:#4a4227;--tl-dayt:#f1e2b5;--tl-night:#142338;--tl-nightt:#c9d6ea}}
-:root[data-theme="dark"],:root[data-theme="night"]{--tl-day:#4a4227;--tl-dayt:#f1e2b5;--tl-night:#142338;--tl-nightt:#c9d6ea}
-:root[data-theme="red"]{--tl-day:#3a160c;--tl-dayt:#ff9a7a;--tl-night:#160705;--tl-nightt:#d9765a;--tl-cur:#ff5a3c}
+:root{--tl-day:#fbefcf;--tl-dayt:#6b5a2e;--tl-night:#24406a;--tl-nightt:#dbe6f5;--tl-cur:#d64545;--tl-dusk:#efb184}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--tl-day:#4a4227;--tl-dayt:#f1e2b5;--tl-night:#142338;--tl-nightt:#c9d6ea;--tl-dusk:#7a4b36}}
+:root[data-theme="dark"],:root[data-theme="night"]{--tl-day:#4a4227;--tl-dayt:#f1e2b5;--tl-night:#142338;--tl-nightt:#c9d6ea;--tl-dusk:#7a4b36}
+:root[data-theme="red"]{--tl-day:#3a160c;--tl-dayt:#ff9a7a;--tl-night:#160705;--tl-nightt:#d9765a;--tl-cur:#ff5a3c;--tl-dusk:#5a200e}
 .prep-pg{overflow-x:hidden;overflow-x:clip;max-width:100%}
 .pt-flag{width:40px;height:40px;flex:none;border-radius:50%;background:var(--surface2);display:grid;place-items:center;font-size:24px;line-height:1}
 .lo-ban{position:relative;border-radius:18px;overflow:hidden;min-height:calc(150px*var(--ts));margin:0 0 10px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;
@@ -2898,6 +2898,82 @@ mark.kwq{--k:var(--accent)}
 #toolPanel .wxadd .fl-in:focus{box-shadow:0 0 0 2px var(--accent)}
 #toolPanel .wxadd .btn{border:0;border-radius:12px;background:var(--surface);color:var(--accent);box-shadow:none}
 #toolPanel .fl-pg .tcd-add{width:100%;min-height:48px;margin-top:12px;border:0;border-radius:14px;background:var(--surface);color:var(--accent);font-weight:650;font-size:calc(15px*var(--ts));justify-content:center;box-shadow:none}
+
+/* The layover timeline (v142): Line, lighter and with your body clock; Day, the layover top to bottom like the Calendar app */
+.prep-pg .tl-hd{align-items:flex-start;margin-bottom:0}
+.prep-pg .tl-hd .lv-l{display:block}
+.tl-sub{display:block;font-size:calc(13px*var(--ts));font-weight:500;color:var(--muted);margin-top:2px;letter-spacing:0;text-transform:none}
+.tl-add{appearance:none;border:0;width:30px;height:30px;border-radius:15px;background:var(--accent-weak);color:var(--accent);display:grid;place-items:center;flex:none;cursor:pointer;padding:0}
+.tl-add svg{width:17px;height:17px;stroke-width:2.4}
+.tl-vw{display:flex;gap:2px;margin:12px 0 4px;background:rgba(118,118,128,.12);border-radius:10px;padding:2px}
+.tl-vw button{flex:1;appearance:none;border:0;background:none;color:var(--text);font:600 calc(13.5px*var(--ts)) -apple-system,system-ui,sans-serif;padding:6px 0;border-radius:8px;cursor:pointer}
+.tl-vw button.on{background:var(--surface);box-shadow:0 1px 3px rgba(0,0,0,.16);font-weight:700}
+:root[data-theme="dark"] .tl-vw{background:rgba(118,118,128,.24)}:root[data-theme="dark"] .tl-vw button.on{background:#3a434e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tl-vw{background:rgba(118,118,128,.24)}:root:not([data-theme="light"]) .tl-vw button.on{background:#3a434e}}
+/* the two clocks in one box */
+.tlr{display:flex;align-items:center;gap:6px;margin:10px 0 6px;border-radius:16px;background:var(--surface2);padding:10px 12px}
+.tlr-c{flex:1;min-width:0}
+.tlr-c.r{text-align:right}
+.tlr-c small{display:block;font-size:calc(12px*var(--ts));font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tlr-c b{display:block;font-size:calc(28px*var(--ts));font-weight:750;letter-spacing:-.01em;font-variant-numeric:tabular-nums;line-height:1.15}
+.tlr-c span{display:block;font-size:calc(12.5px*var(--ts));color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:1.2em}
+.tlr-c span em{font-style:normal;font-weight:700;color:#6a4fc8}
+.tlr-c span.s{color:#6a4fc8;font-weight:650}
+:root[data-theme="dark"] .tlr-c span.s,:root[data-theme="dark"] .tlr-c span em{color:#a993ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tlr-c span.s,:root:not([data-theme="light"]) .tlr-c span em{color:#a993ff}}
+.tlr > i{flex:none;color:var(--muted);display:grid;place-items:center}
+.tlr > i svg{width:18px;height:18px}
+/* the strip */
+.prep-pg .tl-tape{border-top:0;margin-top:14px}
+.tl-cl{border-left-color:var(--accent);border-left-width:2px}
+.tl-cl::before{content:"";position:absolute;top:-7px;left:-7px;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--surface)}
+.tl-ln{position:absolute;left:8px;z-index:3;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;color:#fff;background:#4b5563;box-shadow:0 0 0 2px var(--surface)}
+.tl-ln svg{width:13px;height:13px;stroke-width:2.2}
+.tl-ln.w{background:#d39a14}.tl-ln.c{background:var(--accent)}.tl-ln.p{background:#6a4fc8}
+.tl-edge{position:absolute;top:-6px;z-index:3;font-size:calc(11.5px*var(--ts));font-weight:700;color:var(--accent);background:var(--surface);padding:0 4px;border-radius:6px}
+.tl-edge.l{left:36px}.tl-edge.r{right:10px}
+.tl-edge[hidden]{display:none}
+.tl-lane{fill:rgba(106,79,200,.07);stroke:none}
+.tl-wg{fill:rgba(26,158,92,.13);stroke:none}
+.tl-sc .tl-svg text{font-size:11px;font-weight:600}
+.tl-sc .tl-tk.dl{font-weight:750}
+/* your body clock */
+.tl-body{display:flex;align-items:center;gap:10px;margin-top:12px;border-radius:14px;padding:10px 12px;background:var(--surface2)}
+.tl-body > svg{width:20px;height:20px;flex:none;stroke-width:2.3}
+.tl-body span{flex:1;min-width:0;font-size:calc(13.5px*var(--ts));line-height:1.3}
+.tl-body small{display:block;color:var(--muted);font-size:calc(13px*var(--ts))}
+.tl-body.ok{background:rgba(26,158,92,.11)}.tl-body.ok > svg{color:var(--done)}
+.tl-body.tip{background:var(--accent-weak)}.tl-body.tip > svg{color:var(--accent)}
+.tl-body.warn{background:var(--warn-weak)}.tl-body.warn > svg{color:var(--warn)}
+.tl-body.info > svg{color:#6a4fc8}
+.tl-body-add{appearance:none;border:0;border-radius:10px;background:var(--accent);color:var(--on-accent);font:650 calc(14px*var(--ts)) -apple-system,system-ui,sans-serif;padding:7px 14px;cursor:pointer;flex:none}
+/* Day */
+.tld{position:relative;margin:18px 0 6px;cursor:copy}
+.tld-l{position:absolute;left:38px;right:30px;height:0;border-top:1px solid var(--line-soft)}
+.tld-l.mid{border-top-color:var(--line)}
+.tld-a{position:absolute;left:0;width:36px;transform:translateY(-50%);font-size:calc(11px*var(--ts));font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none}
+.tld-a.mid{color:var(--text);font-weight:750;font-size:calc(10.5px*var(--ts))}
+.tld-b{position:absolute;right:0;width:26px;text-align:right;transform:translateY(-50%);font-size:calc(10.5px*var(--ts));color:var(--muted);font-variant-numeric:tabular-nums;pointer-events:none}
+.tld-sun,.tld-home{position:absolute;top:0;bottom:0;width:5px;border-radius:3px;background:var(--tl-night);overflow:hidden;pointer-events:none}
+.tld-sun{left:42px}.tld-home{right:32px;opacity:.75}
+.tld-sun i,.tld-home i{position:absolute;left:0;right:0;background:var(--tl-day)}
+.tld-g{position:absolute;left:54px;right:42px;box-sizing:border-box;border:1.5px dashed rgba(26,158,92,.55);background:rgba(26,158,92,.05);border-radius:10px;color:#1a7f4b;padding:3px 9px;display:flex;gap:8px;align-items:baseline;overflow:hidden;pointer-events:none;font-size:calc(12.5px*var(--ts));font-weight:700}
+.tld-g small{margin-left:auto;font-weight:500;white-space:nowrap}
+.tld-g.r{border-color:rgba(10,118,153,.45);background:rgba(10,118,153,.05);color:var(--accent)}
+:root[data-theme="dark"] .tld-g:not(.r){color:#5fd394}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tld-g:not(.r){color:#5fd394}}
+.tld-p{position:absolute;left:54px;right:42px;z-index:1;appearance:none;border:0;border-radius:10px;color:#fff;font:inherit;padding:4px 9px;box-sizing:border-box;display:flex;align-items:flex-start;gap:8px;text-align:left;overflow:hidden;cursor:pointer}
+.tld-p b{font-size:calc(13.5px*var(--ts));font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tld-p small{margin-left:auto;font-size:calc(12px*var(--ts));opacity:.9;white-space:nowrap}
+.tld-m{position:absolute;left:54px;right:42px;z-index:2;height:22px;box-sizing:border-box;appearance:none;border:0;border-radius:8px;display:flex;align-items:center;gap:6px;padding:0 9px;font:inherit;font-size:calc(12.5px*var(--ts));overflow:hidden;white-space:nowrap}
+.tld-m svg{width:14px;height:14px;flex:none}
+.tld-m small{margin-left:auto;font-size:calc(12px*var(--ts));opacity:.9}
+.tld-m.a{background:var(--accent);color:var(--on-accent)}
+.tld-m.w{background:rgba(106,79,200,.14);color:#6a4fc8;cursor:pointer}
+.tld-m.k{background:var(--accent-weak);color:var(--accent);cursor:pointer}
+.tld-m.half{left:calc(50% + 6px)}
+.tld-now{position:absolute;left:40px;right:30px;z-index:3;height:2px;background:var(--tl-cur);pointer-events:none}
+.tld-now::before{content:"";position:absolute;left:-4px;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--tl-cur)}
 </style>
 <script>/* night themes apply before the first paint, so there's no bright flash */try{var t0=localStorage.getItem('flightChecklist.theme');if(t0&&t0!=='auto')document.documentElement.setAttribute('data-theme',t0);}catch(e){}if(/iPhone/.test(navigator.userAgent)&&!window.NATIVE_APP)document.documentElement.classList.add('iphone');/* in the app the page never zooms, as in a native app: not when you touch and hold or tap a field (iOS zooms into small fields and stays there) */if(window.NATIVE_APP){var vpm=document.querySelector('meta[name="viewport"]');if(vpm&&!/maximum-scale/.test(vpm.content))vpm.setAttribute('content',vpm.content+', maximum-scale=1');}</script>
 </head>
@@ -3591,7 +3667,7 @@ function normDest(d){
   if(!d||typeof d!=='object'||typeof d.tz!=='string'||!d.tz) return null;
   return {icao:str(d.icao).toUpperCase().slice(0,4),tz:d.tz,name:str(d.name).slice(0,80)};
 }
-var APP_VERSION='141';
+var APP_VERSION='142';
 var TEXT_SIZES=[[0.7,'Extra small',10],[0.8,'Small',12],[0.9,'Medium',14],[1,'Default',16],[1.2,'Large',20]];
 var THEMES=[['auto','Auto','Follows the iPad, light or dark'],['light','Light','Always light'],['dark','Dark','Always dark'],['night','Night','Dimmed colours for the flight deck at night'],['red','Red','Red only, to keep your night vision']],themeMeta=null;
 function applyTheme(){
@@ -10976,14 +11052,20 @@ function prepTlSVG(D,o){
   if(fit){W=760;x0=lab;x1=W-10;}else{x0=o.pad;x1=o.pad+span/3600000*o.pxh;W=x1+o.pad;}
   function X(t){return x0+(t-D.a)/span*(x1-x0);}
   var pxh=(x1-x0)/(span/3600000),step=pxh>=12?3:pxh>=6?6:12,yS=28+oy,hS=38,yL=78+oy,hL=24,yH=112+oy,hH=38;
+  if(!fit){yS=26+oy;hS=24;yL=yS+hS+12;yH=yL+hL+12;hH=24;H=yH+hH+30;} // v142: thin lanes on the phone
   var o2=['<svg class="tl-svg" viewBox="0 0 '+W+' '+H+'" style="'+(fit?'width:100%;height:auto':'width:'+W+'px;height:'+H+'px')+'" data-x0="'+x0+'" data-x1="'+x1+'" data-w="'+W+'" aria-label="Timeline of the layover">'];
-  o2.push('<defs><clipPath id="tlcS"><rect x="'+x0+'" y="'+yS+'" width="'+(x1-x0)+'" height="'+hS+'" rx="9"/></clipPath><clipPath id="tlcH"><rect x="'+x0+'" y="'+yH+'" width="'+(x1-x0)+'" height="'+hH+'" rx="9"/></clipPath></defs>');
-  function band(days,y,h,clip){
+  var rr=fit?9:8;
+  o2.push('<defs><clipPath id="tlcS"><rect x="'+x0+'" y="'+yS+'" width="'+(x1-x0)+'" height="'+hS+'" rx="'+rr+'"/></clipPath><clipPath id="tlcH"><rect x="'+x0+'" y="'+yH+'" width="'+(x1-x0)+'" height="'+hH+'" rx="'+rr+'"/></clipPath>'+
+    '<linearGradient id="tlSet"><stop offset="0" style="stop-color:var(--tl-day)"/><stop offset=".5" style="stop-color:var(--tl-dusk)"/><stop offset="1" style="stop-color:var(--tl-night)"/></linearGradient>'+
+    '<linearGradient id="tlRise"><stop offset="0" style="stop-color:var(--tl-night)"/><stop offset=".5" style="stop-color:var(--tl-dusk)"/><stop offset="1" style="stop-color:var(--tl-day)"/></linearGradient></defs>');
+  function band(days,y,h,clip,sun){
     var g='<g clip-path="url(#'+clip+')"><rect class="tl-n" x="'+x0+'" y="'+y+'" width="'+(x1-x0)+'" height="'+h+'"/>';
-    days.forEach(function(p){var xa=Math.max(X(p[0]),x0-2),xb=Math.min(X(p[1]),x1+2);if(xb>xa) g+='<rect class="tl-d" x="'+xa.toFixed(1)+'" y="'+y+'" width="'+(xb-xa).toFixed(1)+'" height="'+h+'"/>';});
+    days.forEach(function(p){var xa=Math.max(X(p[0]),x0-2),xb=Math.min(X(p[1]),x1+2);if(xb>xa) g+='<rect class="tl-d" x="'+xa.toFixed(1)+'" y="'+y+'" width="'+(xb-xa).toFixed(1)+'" height="'+h+'"/>';
+      // the sun rises and sets over 50 minutes, not at a line
+      if(sun) [[p[0],'tlRise'],[p[1],'tlSet']].forEach(function(q){var ta=X(q[0]-1500000),tb=X(q[0]+1500000);if(tb>x0&&ta<x1) g+='<rect fill="url(#'+q[1]+')" x="'+ta.toFixed(1)+'" y="'+y+'" width="'+(tb-ta).toFixed(1)+'" height="'+h+'"/>';});});
     return g+'</g>';
   }
-  o2.push(band(D.day,yS,hS,'tlcS'),band(D.home,yH,hH,'tlcH'));
+  o2.push(band(D.day,yS,hS,'tlcS',true),band(D.home,yH,hH,'tlcH',false));
   if(D.wx){
     // the weather lane: temperature and sky every few hours, rain shaded blue, good hours outside outlined green
     var Wx=D.wx,yW=22,hW=34,stw=fit?3:2;
@@ -11004,13 +11086,13 @@ function prepTlSVG(D,o){
   }
   function isDay(days,t){return days.some(function(p){return t>=p[0]&&t<p[1];});}
   function ticks(tz,days,y,h){
-    var g='',off=tzOffAt(tz,D.a),t=Math.ceil((D.a+off*60000)/3600000)*3600000-off*60000,n=0;
+    var g='',off=tzOffAt(tz,D.a),t=Math.ceil((D.a+off*60000)/3600000)*3600000-off*60000,n=0,lastMid=-1e9;
     while(t<D.b&&n++<400){
       off=tzOffAt(tz,t);var lh=new Date(t+off*60000),hr=lh.getUTCHours(),x=X(t),cl=isDay(days,t)?'tl-tk':'tl-tk n';
-      if(hr===0){g+='<line class="'+cl+' mid" x1="'+x.toFixed(1)+'" y1="'+y+'" x2="'+x.toFixed(1)+'" y2="'+(y+h)+'"/><text class="'+cl+' dl" x="'+(x+4).toFixed(1)+'" y="'+(y+14)+'">'+WDS[lh.getUTCDay()]+' '+lh.getUTCDate()+'</text>';
-        if(pxh>=6) g+='<text class="'+cl+'" x="'+(x+4).toFixed(1)+'" y="'+(y+h-7)+'">00</text>';}
+      if(hr===0){lastMid=x;g+='<line class="'+cl+' mid" x1="'+x.toFixed(1)+'" y1="'+y+'" x2="'+x.toFixed(1)+'" y2="'+(y+h)+'"/><text class="'+cl+' dl" x="'+(x+4).toFixed(1)+'" y="'+(h<30?y+h-7:y+14)+'">'+WDS[lh.getUTCDay()]+' '+lh.getUTCDate()+'</text>';
+        if(pxh>=6&&h>=30) g+='<text class="'+cl+'" x="'+(x+4).toFixed(1)+'" y="'+(y+h-7)+'">00</text>';}
       else if(hr%step===0){g+='<line class="'+cl+'" x1="'+x.toFixed(1)+'" y1="'+(y+h-5)+'" x2="'+x.toFixed(1)+'" y2="'+(y+h)+'"/>';
-        if(x-x0>10&&x1-x>10) g+='<text class="'+cl+'" x="'+x.toFixed(1)+'" y="'+(y+h-7)+'" text-anchor="middle">'+pad2(hr)+'</text>';}
+        if(x-x0>10&&x1-x>10&&!(h<30&&x-lastMid<60)) g+='<text class="'+cl+'" x="'+x.toFixed(1)+'" y="'+(y+h-7)+'" text-anchor="middle">'+pad2(hr)+'</text>';}
       t+=3600000;
     }
     return g;
@@ -11048,17 +11130,91 @@ function prepTlSVG(D,o){
 }
 function inTxt(ms){var m=Math.round(ms/60000),d=Math.floor(m/1440),h=Math.floor(m%1440/60),r=m%60;return d?d+' d '+h+' h':h?h+' h '+r+' min':r+' min';}
 function durTxt(ms){var m=Math.round(ms/60000),h=Math.floor(m/60),r=m%60;return h?(r?h+' h '+pad2(r):h+' h'):r+' min';}
+var TL_ICO={wx:sv('<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/>'),
+  pin:sv('<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>'),
+  bed:sv('<path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.6"/>'),
+  home:sv('<path d="M4 11l8-7 8 7M6 10v10h12V10"/>'),swap:sv('<path d="M7 7h11l-3-3M17 17H6l3 3"/>'),
+  ok:sv('<path d="M5 12l5 5 9-10"/>'),tip:sv('<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/>'),
+  warn:sv('<path d="M12 4l9 16H3zM12 10v4M12 17h.01"/>')};
+// Line or Day (v142): kept on this device
+var TLV_KEY='flightChecklist.tlView';
+function tlView(){try{return localStorage.getItem(TLV_KEY)==='day'?'day':'line';}catch(_){return 'line';}}
+function tlViewSet(v){try{localStorage.setItem(TLV_KEY,v==='day'?'day':'line');}catch(_){}}
+// the longest stretch when it's dark here and you'd be asleep at home (22:00–07:00 there), and whether your sleep sits in it
+function tlBodyWin(D){
+  var step=300000,best=null,run=null;
+  function dark(x){return !D.day.some(function(p){return x>=p[0]&&x<p[1];});}
+  function asleep(x){return !D.home.some(function(p){return x>=p[0]&&x<p[1];});}
+  for(var x=D.a;x<D.b;x+=step){
+    if(dark(x)&&asleep(x)){if(!run) run={s:x,e:x+step};else run.e=x+step;}
+    else if(run){if(!best||run.e-run.s>best.e-best.s) best=run;run=null;}
+  }
+  if(run&&(!best||run.e-run.s>best.e-best.s)) best=run;
+  return best&&best.e-best.s>=3600000?best:null;
+}
+function tlBodyHTML(t,D){
+  if(!D.tz) return '';
+  var N=tlBodyWin(D);
+  if(!N||N.e-N.s<4*3600000){
+    // a big time difference: no real night in both places, so say when your body thinks it's night, in local time
+    var hn=null;for(var x=D.a;x<D.b;x+=300000){var as=!D.home.some(function(p){return x>=p[0]&&x<p[1];});if(as){if(!hn) hn={s:x,e:x};hn.e=x+300000;}else if(hn&&hn.e-hn.s>=3600000) break;else hn=null;}
+    if(!hn||hn.e-hn.s<3600000) return '';
+    return '<div class="tl-body info">'+TL_ICO.home+'<span><b>Night in '+esc(D.hcity)+' is '+hmAt(D.tz,hn.s)+'–'+hmAt(D.tz,hn.e)+' here</b><small>That’s when your body clock wants to sleep ('+hmAt(D.htz,hn.s)+'–'+hmAt(D.htz,hn.e)+' at home)</small></span></div>';
+  }
+  var sl=D.plan.filter(function(p){return p.k==='sleep';}),cov=sl.reduce(function(s,p){return s+Math.max(0,Math.min(p.e,N.e)-Math.max(p.s,N.s));},0);
+  var when=hmAt(D.tz,N.s)+'–'+hmAt(D.tz,N.e),k,tt;
+  if(!sl.length){k='tip';tt='Best time to sleep';}
+  else if(cov>=0.75*(N.e-N.s)){k='ok';tt='Your sleep fits your body clock';}
+  else{k='warn';tt='Your sleep is mostly outside your body clock’s night';}
+  return '<div class="tl-body '+k+'">'+TL_ICO[k]+'<span><b>'+tt+'</b><small>Dark here and night in '+esc(D.hcity)+': '+when+'</small></span>'+
+    (k==='tip'?'<button type="button" class="tl-body-add" data-act="tlBodyAdd" data-id="'+esc(t.id)+'" data-v="'+N.s+'">Add</button>':'')+'</div>';
+}
+// the layover as a day, like the Calendar app: local hours on the left, home on the right; your plan, wake-up, pick-up, good weather
+function prepDayHTML(t,nx,D,now){
+  var tz=D.tz,htz=D.htz,H=3600000;
+  var s0=Math.floor((D.a+tzOffAt(tz,D.a)*60000)/H)*H-tzOffAt(tz,D.a)*60000,s1=Math.ceil((D.b+tzOffAt(tz,D.b)*60000)/H)*H-tzOffAt(tz,D.b)*60000;
+  var n=Math.max(1,Math.round((s1-s0)/H)),ROW=n<=30?26:n<=50?18:13,step=ROW>=24?1:ROW>=18?2:3;
+  function Y(x){return Math.round((x-s0)/H*ROW*10)/10;}
+  function cl(x){return Math.max(s0,Math.min(s1,x));}
+  var h='<div class="tld" style="height:'+(n*ROW)+'px" data-act="tldAdd" data-id="'+esc(t.id)+'" data-s0="'+s0+'" data-row="'+ROW+'" data-a="'+D.a+'" data-b="'+D.b+'">';
+  for(var i=0;i<=n;i++){
+    var x=s0+i*H,lh=new Date(x+tzOffAt(tz,x)*60000),hh=lh.getUTCHours(),dh=new Date(x+tzOffAt(htz,x)*60000).getUTCHours();
+    h+='<div class="tld-l'+(hh===0?' mid':'')+'" style="top:'+(i*ROW)+'px"></div>';
+    if(hh===0||hh%step===0) h+='<span class="tld-a'+(hh===0?' mid':'')+'" style="top:'+(i*ROW)+'px">'+(hh===0?WDS[lh.getUTCDay()]+' '+lh.getUTCDate():pad2(hh))+'</span><span class="tld-b" style="top:'+(i*ROW)+'px">'+pad2(dh)+'</span>';
+  }
+  // the sun here, and when you'd be awake at home
+  h+='<div class="tld-sun">'+D.day.map(function(p){var a=cl(p[0]),b=cl(p[1]);return b>a?'<i style="top:'+Y(a)+'px;height:'+(Y(b)-Y(a))+'px"></i>':'';}).join('')+'</div>';
+  h+='<div class="tld-home">'+D.home.map(function(p){var a=cl(p[0]),b=cl(p[1]);return b>a?'<i style="top:'+Y(a)+'px;height:'+(Y(b)-Y(a))+'px"></i>':'';}).join('')+'</div>';
+  var w=D.win||{good:[],rain:[]};
+  (w.good||[]).forEach(function(g){var a=cl(g.s),b=cl(g.e);if(b-a<H/2) return;h+='<div class="tld-g" style="top:'+Y(a)+'px;height:'+(Y(b)-Y(a))+'px"><span>Good outside</span><small>'+(g.lo===g.hi?g.lo:g.lo+'–'+g.hi)+'° · dry</small></div>';});
+  (w.rain||[]).forEach(function(r){var a=cl(r.s),b=cl(r.e);if(b-a<H/2) return;h+='<div class="tld-g r" style="top:'+Y(a)+'px;height:'+(Y(b)-Y(a))+'px"><span>'+(r.snow?'Snow':'Rain')+'</span><small>'+(r.p?r.p+'%':'')+'</small></div>';});
+  var P=D.plan.slice().sort(function(p,q){return p.s-q.s;});
+  P.forEach(function(p){var a=cl(p.s),b=cl(p.e);if(b<=a) return;var K=PLAN_K[p.k];
+    h+='<button type="button" class="tld-p" data-act="prepPlan" data-id="'+esc(t.id)+'" data-v="'+p.id+'" style="top:'+Y(a)+'px;height:'+Math.max(22,Y(b)-Y(a)-2)+'px;background:'+K[2]+'"><b>'+esc(p.t||K[0])+'</b><small>'+hmAt(tz,p.s)+'–'+hmAt(tz,p.e)+' · '+durTxt(p.e-p.s)+'</small></button>';});
+  function inPlan(x){return P.some(function(p){return x>=p.s-H/2&&x<=p.e;});}
+  function mk(x,cls,txt,act){if(!x||x<s0||x>s1) return '';return (act?'<button type="button" '+act:'<div')+' class="tld-m '+cls+(inPlan(x)?' half':'')+'" style="top:'+Math.max(0,Y(x)-11)+'px">'+txt+(act?'</button>':'</div>');}
+  h+=mk(D.a,'a',IX.land+'<b>Land</b><small>'+hmAt(tz,D.a)+(tz!==htz?' · '+hmAt(htz,D.a)+' '+esc(D.hcity):'')+'</small>');
+  h+=mk(D.wake,'w',IX.alarm+'<b>Wake-up</b><small>'+hmAt(tz,D.wake)+'</small>','data-act="prepTime" data-id="'+esc(nx.id)+'" data-v="wake"');
+  h+=mk(D.pick,'k',IX.car+'<b>Pick-up</b><small>'+hmAt(tz,D.pick)+'</small>','data-act="prepTime" data-id="'+esc(nx.id)+'" data-v="pick"');
+  h+=mk(D.b,'a',IX.dep+'<b>Depart</b><small>'+hmAt(tz,D.b)+(nx.fno?' · '+esc(nx.fno):'')+'</small>');
+  if(now>=s0&&now<=s1) h+='<div class="tld-now" style="top:'+Y(now)+'px"></div>';
+  return h+'</div><p class="tl-hint">Tap an empty hour to add sleep, a nap, a workout…</p>';
+}
 function prepTlHTML(t,nx,wide){
   var D=prepTlData(t,nx),cur=prepCur[t.id],oy=D.wx?40:0;prepTlW=D.wx;
   if(!cur||cur<D.a||cur>D.b){
     var pl=D.plan.slice().sort(function(p,q){return p.s-q.s;}).filter(function(p){return p.k==='sleep'&&p.e>D.a&&p.e<D.b;})[0],now=Date.now();
     cur=now>D.a&&now<D.b?now:pl?pl.e:Math.min(D.b,Math.round((D.a+12*3600000)/3600000)*3600000);
   }
-  var h='<div class="lv-card tl-box" data-trip="'+esc(t.id)+'" data-nx="'+esc(nx.id)+'" data-a="'+D.a+'" data-b="'+D.b+'" data-tz="'+esc(D.tz||'')+'" data-htz="'+esc(D.htz)+'" data-city="'+esc(D.city)+'" data-hcity="'+esc(D.hcity)+'" data-cur="'+cur+'" data-fit="'+(wide?1:0)+'">'+
-    '<div class="tl-hd"><span class="lv-l">'+esc(D.city)+' and '+esc(D.hcity)+(wide?' through the layover':'')+'</span><button type="button" class="lv-more" data-act="prepPlan" data-id="'+esc(t.id)+'">'+I.plus+'Add</button></div>';
+  var vw=tlView(),hm0=tzOffAt(D.htz,D.a)-tzOffAt(D.tz,D.a),sub='Layover '+layTxt(layRest(t,nx))+' · '+(hm0===0?'same time as '+D.hcity:D.hcity+' '+hDiff(hm0)+(hm0>0?' ahead':' behind'));
+  var h='<div class="lv-card tl-box tl-'+vw+'" data-trip="'+esc(t.id)+'" data-nx="'+esc(nx.id)+'" data-a="'+D.a+'" data-b="'+D.b+'" data-tz="'+esc(D.tz||'')+'" data-htz="'+esc(D.htz)+'" data-city="'+esc(D.city)+'" data-hcity="'+esc(D.hcity)+'" data-cur="'+cur+'" data-fit="'+(wide?1:0)+'">'+
+    '<div class="tl-hd"><span class="lv-l">'+esc(D.city)+' and '+esc(D.hcity)+'<small class="tl-sub">'+esc(sub)+'</small></span><button type="button" class="tl-add" data-act="prepPlan" data-id="'+esc(t.id)+'" aria-label="Add to your layover">'+I.plus+'</button></div>'+
+    '<div class="tl-vw" role="tablist"><button type="button" role="tab" data-act="tlView" data-v="line" class="'+(vw==='line'?'on':'')+'" aria-selected="'+(vw==='line')+'">Line</button><button type="button" role="tab" data-act="tlView" data-v="day" class="'+(vw==='day'?'on':'')+'" aria-selected="'+(vw==='day')+'">Day</button></div>';
+  if(vw==='day') return h+prepDayHTML(t,nx,D,Date.now())+tlBodyHTML(t,D)+'</div>';
   if(wide) h+='<div class="tl-read" id="tlRead"></div>'+prepTlSVG(D,{fit:true})+wxWinHTML(D);
-  else h+='<div class="tl-big" id="tlRead"></div><div class="tl-tape"><div class="tl-cl"></div>'+(D.wx?'<span class="tl-tg w" style="top:31px">WX</span>':'')+'<span class="tl-tg" style="top:'+(31+oy)+'px">'+esc(ap3(t.dest))+'</span><span class="tl-tg p" style="top:'+(82+oy)+'px">PLAN</span><span class="tl-tg" style="top:'+(115+oy)+'px">'+esc(ap3(prepHome()||'OMDB'))+'</span>'+
+  else h+='<div class="tlr" id="tlRead"></div><div class="tl-tape"><div class="tl-cl"></div><span class="tl-edge l" hidden></span><span class="tl-edge r" hidden></span>'+(D.wx?'<span class="tl-ln w" style="top:28px" aria-hidden="true">'+TL_ICO.wx+'</span>':'')+'<span class="tl-ln c" style="top:'+(27+oy)+'px" aria-hidden="true">'+TL_ICO.pin+'</span><span class="tl-ln p" style="top:'+(63+oy)+'px" aria-hidden="true">'+TL_ICO.bed+'</span><span class="tl-ln h" style="top:'+(99+oy)+'px" aria-hidden="true">'+TL_ICO.home+'</span>'+
     '<div class="tl-sc">'+prepTlSVG(D,{fit:false,pxh:17,pad:200})+'</div></div>'+wxWinHTML(D)+'<p class="tl-hint">Slide the timeline · tap the purple lane to add sleep, a nap, a workout…</p>';
+  h+=tlBodyHTML(t,D);
   var P=D.plan.slice().sort(function(p,q){return p.s-q.s;});
   if(P.length) h+='<div class="tl-list">'+P.map(function(p){var K=PLAN_K[p.k];
     return '<button type="button" class="tl-it" data-act="prepPlan" data-id="'+esc(t.id)+'" data-v="'+p.id+'"><i style="background:'+K[2]+'"></i><b>'+esc(p.t||K[0])+'</b><span>'+wdHm(D.tz,p.s)+'–'+hmAt(D.tz,p.e)+'</span><em><span class="tl-lg">'+esc(D.hcity)+' '+wdHm(D.htz,p.s)+'</span><span class="tl-sh">'+esc(ap3(prepHome()||'OMDB'))+' '+hmAt(D.htz,p.s)+'</span>–'+hmAt(D.htz,p.e)+'</em></button>';}).join('')+
@@ -11080,7 +11236,19 @@ function prepTlBind(){
     var wi=prepTlW?wxIdx(prepTlW,t):-1;
     var chip='<span class="tl-chip'+(asleep?' s':'')+'">'+(asleep?'home asleep':'home awake')+'</span>'+(inP?'<span class="tl-chip p">'+esc(inP.t||PLAN_K[inP.k][0])+'</span>':'')+(wi>=0&&prepTlW.T[wi]!=null?'<span class="tl-chip w">'+esc(wxDesc(prepTlW,wi))+'</span>':'');
     if(fit) rd.innerHTML='<b>'+wdHm(tz,t)+'</b> in '+esc(city)+' <span class="eq">=</span> <b>'+wdHm(htz,t)+'</b> in '+esc(hcity)+chip;
-    else rd.innerHTML='<div><span>'+esc(city)+'</span><b>'+wdHm(tz,t)+'</b></div><i>=</i><div><span>'+esc(hcity)+'</span><b>'+wdHm(htz,t)+'</b></div><p>'+chip+'</p>';
+    else{
+      var wa=wdHm(tz,t),wb=wdHm(htz,t),ia=wa.indexOf(' '),ib=wb.indexOf(' '),wt=wi>=0&&prepTlW.T[wi]!=null?wxDesc(prepTlW,wi):'';
+      rd.innerHTML='<div class="tlr-c"><small>'+esc(city)+' · '+wa.slice(0,ia)+'</small><b>'+wa.slice(ia+1)+'</b><span>'+(inP?'<em>'+esc(inP.t||PLAN_K[inP.k][0])+'</em>'+(wt?' · ':''):'')+esc(wt)+'</span></div><i>'+TL_ICO.swap+'</i>'+
+        '<div class="tlr-c r"><small>'+esc(hcity)+' · '+wb.slice(0,ib)+'</small><b>'+wb.slice(ib+1)+'</b><span class="'+(asleep?'s':'a')+'">'+(asleep?'you’d be asleep':'you’d be awake')+'</span></div>';
+      edges(t);
+    }
+  }
+  // the phone: when landing or leaving is off the strip, a hint at its edge says how far
+  function edges(t){
+    var sc2=box.querySelector('.tl-sc'),el=box.querySelector('.tl-edge.l'),er=box.querySelector('.tl-edge.r');if(!sc2||!el||!er) return;
+    var half=(sc2.clientWidth/2)/((x1-x0)/(b-a));
+    el.hidden=!(t-a>half);if(!el.hidden) el.textContent='← Land '+hmAt(tz,a);
+    er.hidden=!(b-t>half);if(!er.hidden) er.textContent='Depart '+hmAt(tz,b)+' →';
   }
   function set(t){
     t=Math.round(t/300000)*300000;prepCur[tid]=t;read(t);
@@ -11106,8 +11274,10 @@ function prepTlBind(){
   }else{
     var sc=box.querySelector('.tl-sc');
     function mid(){return tOf(sc.scrollLeft+sc.clientWidth/2);}
-    sc.scrollLeft=Math.max(0,xOf(start)-sc.clientWidth/2);read(start);prepCur[tid]=start;
-    var raf=0;sc.addEventListener('scroll',function(){if(raf) return;raf=requestAnimationFrame(function(){raf=0;var t=mid();prepCur[tid]=t;read(t);});},{passive:true});
+    // (v142) the page may not be laid out yet when it opens: wait for it, so the strip starts at now and not at landing
+    var tries=0,placed=false;read(start);prepCur[tid]=start;
+    (function place(){if(!sc.isConnected) return;var want=Math.max(0,xOf(start)-sc.clientWidth/2);if((!sc.clientWidth||sc.scrollWidth<want+sc.clientWidth-1)&&tries++<90){requestAnimationFrame(place);return;}sc.scrollLeft=want;placed=true;read(start);prepCur[tid]=start;})();
+    var raf=0;sc.addEventListener('scroll',function(){if(raf||!placed) return;raf=requestAnimationFrame(function(){raf=0;if(!sc.isConnected||!sc.clientWidth) return;var t=mid();prepCur[tid]=t;read(t);});},{passive:true}); // a strip just replaced by a new one doesn't count
     svg.addEventListener('click',function(e){
       var h=hit(e),x=svgX(e);
       if(h&&h.pl) prepPlanSheet(tid,h.pl);
@@ -14676,6 +14846,12 @@ function onAct(e){
     case 'prepOpen': prepSel=id;refreshTool();toolWrap.scrollTop=0;break;
     case 'prepBack': prepSel=null;refreshTool();toolWrap.scrollTop=0;break;
     case 'prepAp': prepAp=el.getAttribute('data-v');refreshTool();break;
+    case 'tlView': tlViewSet(el.getAttribute('data-v'));refreshTool();break;
+    case 'tlBodyAdd': prepPlanSheet(id,null,+el.getAttribute('data-v'));break;
+    case 'tldAdd':
+      var tr=el.getBoundingClientRect(),ta=+el.getAttribute('data-s0')+(e.clientY-tr.top)/(+el.getAttribute('data-row'))*3600000;
+      ta=Math.max(+el.getAttribute('data-a'),Math.min(+el.getAttribute('data-b')-1800000,Math.floor(ta/1800000)*1800000));
+      prepPlanSheet(id,null,ta);break;
     default: if(act0.indexOf('prep')===0) prepAct(act0,el);break;
     case 'apbWx': if(!wxSt.busy) wxFetch([el.getAttribute('data-v')]);refreshTool();break;
     case 'apnPFold': var ps=el.getAttribute('data-apsec');toolApnFold[ps]=!toolApnFold[ps];refreshTool();break;
