@@ -202,6 +202,15 @@ it uses Open-Meteo's model forecast and says so. Online, it loads a fresh one wh
 the last one stays on the device (12 airports) and keeps working offline, e.g. in flight: the columns start from the
 time now, up to about 3½ days after it was loaded, and the footer says when. Update on the package card loads it again. It needs no weather relay. Not in it yet: the cloud ceiling (Bright Sky doesn't give it),
 so there's no ceiling row or VFR/IFR bar.
+IOS COLOURS, MENUS BY THE BUTTON, SWIPE A ROW (v143):
+- Dark: Apple's own dark mode, a black background with Apple's dark grey cards and fills (was navy-grey). Light: Apple's
+  grey background (#f2f2f7) and fills. Night and Red stay as they were.
+- Lines between rows are hairlines (half a point) on the iPhone and iPad, as in iOS. Switches are the iOS size and green.
+- Menus: Briefing's More (⋯) and a countdown's ⋯ open a small menu right by the button, like Mail or Photos, instead of
+  a sheet from the bottom (tap beside it to close). The press-and-hold menu on an item looks the same: frosted, no outline.
+- Swipe a row to the left for its actions, like iOS: an Airports note (Edit, Delete), a flight log entry (Edit, Delete),
+  a trip in Layover's list (Delete, with Undo). Swipe back or tap the row to close it.
+
 THE LAYOVER TIMELINE, LINE OR DAY (v142): Layover's timeline card has Line and Day at the top (each device remembers
 which you picked). Under the title: the layover and how far ahead or behind home is.
 - Line (the slide-to-scrub strip, lighter): small icons for the lanes (weather, the city, your plan, home) instead of
