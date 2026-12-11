@@ -2487,6 +2487,154 @@ mark.kwq{--k:var(--accent)}
 #app .rd .cd-row{padding:calc(11px*var(--sp)) 14px calc(11px*var(--sp)) 16px;gap:12px}
 #app .rd .cd-row > svg{width:22px;height:22px}
 #app .rd .cd-rem{font-size:calc(30px*var(--ts))}
+/* Briefing before a package (v136, app): one card to load it, the weather as rows */
+.pkg-box.bl2{background:var(--surface);border-radius:22px;padding:24px 18px 14px;margin:0 0 6px;text-align:center}
+.bl2 > .pkg-drop{border:0;border-radius:22px;background:transparent}
+.bl2 > .pkg-drop:focus{box-shadow:inset 0 0 0 2px var(--accent)}
+.pkg-box.busy.bl2 > .pkg-drop{background:var(--accent-weak)}
+.bl2 > .bl2-in{min-height:0;padding:0 4px 4px;gap:4px}
+.bl2-ic{width:62px;height:62px;border-radius:31px;background:var(--accent-weak);display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.bl2-ic svg{width:30px!important;height:30px!important;margin:0!important}
+.bl2 > .bl2-in b{font-size:calc(20px*var(--ts));font-weight:750}
+.bl2 > .bl2-in small{font-size:calc(14px*var(--ts));line-height:1.4;max-width:300px}
+.bl2-b{position:relative;z-index:2;width:100%;height:52px;border-radius:26px!important;margin-top:16px;font-size:calc(17px*var(--ts));gap:8px}
+.bl2-b.f{margin-top:10px;height:48px;background:var(--surface2);border:0;color:var(--accent)}
+.bl2-b svg{width:19px;height:19px}
+.bl2-h{position:relative;z-index:2;margin:12px 0 0;font-size:calc(12.5px*var(--ts));color:var(--muted);pointer-events:none}
+.bl2-h .lnkbtn{pointer-events:auto;font-size:inherit}
+.wxs{background:var(--surface);border-radius:22px;overflow:hidden;margin:6px 0 10px}
+.wxs-r{appearance:none;width:100%;display:flex;align-items:center;gap:10px;border:0;background:none;padding:12px 14px;color:var(--text);font:inherit;text-align:left;cursor:pointer}
+.wxs-r + .wxs-r,.wxs-c + .wxs-r{border-top:1px solid var(--line-soft)}
+.wxs-r b{font-size:calc(16px*var(--ts));width:48px;flex:none}
+.wxs-r span:not(.wxcat){flex:1;min-width:0;font-size:calc(14px*var(--ts));color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wxs-r small{display:block;font-size:calc(11.5px*var(--ts));color:var(--muted)}
+.wxs-r > svg{width:15px;height:15px;color:var(--muted);flex:none;transition:transform .15s}
+.wxs-r.open > svg{transform:rotate(90deg)}
+.wxs-c{border-top:1px solid var(--line-soft);padding:0 12px 10px}
+.wxs-c .wxc,.wxs-c .mx-card{background:none;border:0;border-radius:0;margin:0;padding-left:2px;padding-right:2px}
+.wxs-c .wxh > b,.wxs-c .wxh > .wxn,.wxs-c .wxh > .wxcat,.wxs-c .wxh > .wxrole{display:none}
+.wxs-c .wxh{justify-content:flex-end;padding-top:6px}
+/* NOTAMs as grouped rows (v136, iPhone), the NOTAM sheet, swiping */
+.nt-gh{display:flex;align-items:center;gap:6px;margin:14px 4px 6px;font-size:11.5px;font-weight:750;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.nt-gh svg{width:14px;height:14px;color:var(--accent)}
+.nt-grp{background:var(--surface);border-radius:18px;overflow:hidden;margin:0 0 10px}
+.nt-grp > .nt-card{position:relative;margin:0!important;border:0!important;border-radius:0!important;background:var(--surface)!important;padding:11px 10px 11px 16px;transform:translateX(var(--sx,0));transition:transform .2s}
+.nt-grp > .nt-card.sw{transition:none}
+.nt-grp > .nt-card + .nt-card{box-shadow:0 -1px 0 var(--line-soft)}
+.nt-grp > .nt-card.kept::before,.nt-grp > .nt-card.kwm::before,.nt-grp > .nt-card.nw::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:var(--accent)}
+.nt-grp > .nt-card.kwm::before{background:var(--k)}.nt-grp > .nt-card.nw::before{background:var(--nw)}
+.nt-grp .nt-top{gap:2px 9px;margin-bottom:3px}
+.nt-grp .nt-cat,.nt-grp .nt-why,.nt-grp .nt-kw,.nt-grp .nt-new{background:none!important;border:0!important;padding:0!important;border-radius:0;font-size:10.5px;font-weight:800;letter-spacing:.07em}
+.nt-grp .nt-new{color:var(--nw)}
+.nt-grp .nt-head{font-size:calc(15px*var(--ts));font-weight:620}
+.nt-grp .nt-keep{color:var(--line-strong)}
+.nt-grp .nt-keep.on{color:var(--accent)}
+.nt-grp > .nt-card.sw-r{background:color-mix(in srgb,var(--accent) 10%,var(--surface))!important}
+.nt-grp > .nt-card.sw-l{background:color-mix(in srgb,var(--muted) 14%,var(--surface))!important}
+.nt-grp > .nt-card.sw-go.sw-r{background:color-mix(in srgb,var(--accent) 22%,var(--surface))!important}
+.nt-grp > .nt-card.sw-go.sw-l{background:color-mix(in srgb,var(--muted) 26%,var(--surface))!important}
+.nt-more{appearance:none;width:100%;display:flex;align-items:center;justify-content:center;gap:4px;border:0;border-top:1px solid var(--line-soft);background:none;padding:11px;color:var(--accent);font:inherit;font-size:calc(14.5px*var(--ts));font-weight:650;cursor:pointer}
+.nt-more svg{width:14px;height:14px}
+.nt-fold.g{background:var(--surface);border:0;border-radius:18px;padding:12px 16px;color:var(--muted);margin:0 0 10px}
+.nt-fold.g.open{margin-bottom:6px}
+.nt-qf{appearance:none;width:100%;display:flex;align-items:center;gap:8px;border:0;border-radius:12px;background:var(--surface2);color:var(--muted);padding:9px 12px;margin:0 0 4px;font:inherit;font-size:calc(15px*var(--ts));cursor:text;text-align:left}
+.nt-qf svg{width:16px;height:16px}
+.br-body .kw-chip{border:0;background:var(--surface2)}
+.br-body .kw-chip.add{border:1.5px dashed var(--line);background:none}
+.br-body .wxc,.br-body .mx-card,.br-body .nt-ap + .wxc{background:var(--surface);border:0;border-radius:22px}
+.br-body .wxc{padding:12px 14px 12px}
+.nts .nt-top{display:flex;flex-wrap:wrap;gap:2px 10px;margin:4px 0 4px}
+.nts .nt-cat,.nts .nt-why{background:none;border:0;padding:0;font-size:11px;font-weight:800;letter-spacing:.07em}
+.nts-t{margin:2px 0 4px;font-size:calc(21px*var(--ts));line-height:1.25}
+.nts-w{font-size:calc(13px*var(--ts));color:var(--muted);font-variant-numeric:tabular-nums}
+.nts-b{margin-top:12px;background:var(--bg);border-radius:14px;padding:11px 12px;font:calc(13.5px*var(--ts))/1.5 ui-monospace,"SF Mono",Menlo,monospace;overflow-wrap:anywhere;max-height:42vh;overflow:auto}
+.nts-acts{display:flex;gap:8px;margin-top:12px}
+.nts-acts button{flex:1;min-width:0;height:54px;border:0;border-radius:14px;background:var(--surface2);color:var(--accent);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:650 calc(12px*var(--ts)) -apple-system,system-ui,sans-serif;cursor:pointer}
+.nts-acts button.on{background:var(--accent-weak)}
+.nts-acts button.on svg{fill:currentColor}
+.nts-acts svg{width:19px;height:19px}
+/* Briefing (v136): the flight card, the list under it, the airport tabs and the runway */
+.nt-pkg.bf{background:var(--surface);border:0;border-radius:22px;padding:14px 16px 14px}
+.bf-sub{font-size:calc(13px*var(--ts));font-weight:650;color:var(--muted)}
+.bf-r{display:flex;align-items:center;gap:10px;margin-top:8px}
+.bf-ap b{display:block;font-size:calc(28px*var(--ts));font-weight:800;letter-spacing:.01em;line-height:1.1}
+.bf-ap span{display:block;font-size:calc(13px*var(--ts));color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:110px}
+.bf-ap.r{text-align:right}.bf-ap.r span{margin-left:auto}
+.bf-mid{flex:1;min-width:0;text-align:center}
+.bf-mid small{display:block;font-size:calc(12px*var(--ts));font-weight:700;color:var(--muted);white-space:nowrap}
+.bf-mid small:first-child{color:var(--accent)}
+.bf-ln{position:relative;display:block;height:18px;margin:2px 0}
+.bf-ln::before{content:"";position:absolute;left:4px;right:4px;top:50%;border-top:2px dotted var(--line)}
+.bf-ln svg{position:relative;width:16px;height:16px;padding:1px 4px;background:var(--surface);color:var(--accent);transform:rotate(90deg);box-sizing:content-box}
+.bf-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.bf-tags > span{display:inline-flex;align-items:center;gap:5px;font-size:calc(12.5px*var(--ts));font-weight:700;background:var(--surface2);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.bf-tags > span svg{width:13px;height:13px;color:var(--accent)}
+.bf-wx i{width:7px;height:7px;border-radius:4px;background:currentColor;display:inline-block}
+.bf-wx.ok{color:var(--done);background:color-mix(in srgb,var(--done) 14%,transparent)!important}
+.bf-wx.old,.bf-wx.pk{color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent)!important}
+.bf-wx.busy{color:var(--accent)}
+.bf-err{margin-top:6px;font-size:calc(12.5px*var(--ts));color:var(--warn)}
+.bf-acts{display:flex;gap:8px;margin-top:12px}
+.wl-side .bf-ap b{font-size:calc(21px*var(--ts))}.wl-side .bf-ap span{max-width:72px}.wl-side .bf-mid small{font-size:10.5px}
+.bf-acts button{flex:1;min-width:0;height:56px;border:0;border-radius:14px;background:var(--surface2);color:var(--accent);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:650 calc(12px*var(--ts)) -apple-system,system-ui,sans-serif;cursor:pointer}
+.bf-acts button.on{background:var(--accent-weak)}
+.bf-acts svg{width:19px;height:19px}
+.nt-pkg.bf .chg-ban,.nt-pkg.bf .nt-other{border-top:0;padding-top:0;margin-top:10px}
+.br-acts{display:flex;flex-direction:column;gap:8px;margin:12px 0 4px}
+.br-acts .btn{justify-content:flex-start;gap:10px;width:100%}
+.br-acts .btn svg{width:19px;height:19px}
+.br-grp{background:var(--surface);border-radius:22px;overflow:hidden;margin:0 0 12px}
+.bg-row{appearance:none;width:100%;display:flex;align-items:center;gap:12px;border:0;background:none;padding:11px 14px 11px 14px;color:var(--text);font:inherit;text-align:left;cursor:pointer}
+.bg-row + .bg-row{border-top:1px solid var(--line-soft)}
+.bg-ic{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex:none;color:#fff}
+.bg-ic svg{width:17px;height:17px}
+.bg-ic.co{background:#e5484d}.bg-ic.kp{background:#0a7699}.bg-ic.kw{background:#8b5cf6}
+.bg-t{flex:1;min-width:0;font-size:calc(16px*var(--ts))}
+.bg-t small{display:block;font-size:calc(12.5px*var(--ts));color:var(--muted);margin-top:1px}
+.bg-row em{font-style:normal;color:var(--muted);font-size:calc(15px*var(--ts));font-variant-numeric:tabular-nums}
+.bg-row em.bg-n{min-width:22px;height:22px;border-radius:11px;background:#e5484d;color:#fff;font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;padding:0 6px;box-sizing:border-box}
+.bg-row em.bg-w{max-width:42%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bg-row > svg:last-child{width:15px;height:15px;color:var(--muted);flex:none;transition:transform .15s}
+.bg-row.open > svg:last-child{transform:rotate(90deg)}
+.bg-row.on > svg:last-child{color:var(--accent);width:18px;height:18px}
+.br-body .nt-tabs{background:var(--surface2);border:0;border-radius:11px;padding:2px;gap:2px;margin:4px 0 12px}
+.br-body .nt-tabs button{border:0!important;border-radius:9px!important;background:none!important;color:var(--text)!important;font-weight:600!important;padding:7px 2px!important;box-shadow:none}
+.br-body .nt-tabs button.on{background:var(--surface)!important;color:var(--text)!important;font-weight:750!important;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+:root[data-theme="dark"] .br-body .nt-tabs button.on{background:#3a434e!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .br-body .nt-tabs button.on{background:#3a434e!important}}
+.seg-dot{width:8px;height:8px;border-radius:4px;display:inline-block;flex:none;margin-left:2px}
+.seg-dot.VFR{background:#1f9d55}.seg-dot.MVFR{background:#2b6fd6}.seg-dot.IFR{background:#d63a2f}.seg-dot.LIFR{background:#b0279f}
+.br-body .rw-row{background:var(--surface);border:0;border-radius:18px;padding:10px 14px}
+.br-body .rw-row > svg:first-child{width:18px;height:18px;padding:6px;background:var(--surface2);border-radius:8px;color:var(--accent);box-sizing:content-box}
+.br-body .rw-row.ch{box-shadow:inset 0 0 0 1.5px var(--warn)}
+/* The weather decoded (v136) */
+.wxd-m,.wxd-th{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:calc(12px*var(--ts));font-weight:650;color:var(--muted);margin:8px 0 6px}
+.wxd-m .old{color:var(--warn)}
+.wxd-th{margin-top:12px;text-transform:none}
+.wxd-sw{appearance:none;border:0;background:none;padding:2px 0;color:var(--accent);font:inherit;font-weight:650;cursor:pointer;white-space:nowrap}
+.wxl .wxd-sw{float:right;font-size:calc(12px*var(--ts));letter-spacing:0}
+.wxts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.wxt{background:var(--surface2);border-radius:13px;padding:8px 9px 9px;min-width:0}
+.wxt-l{display:flex;align-items:center;gap:4px;font-size:10px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.wxt-l svg{width:12px;height:12px;flex:none}
+.wxt b{display:block;font-size:calc(18px*var(--ts));font-weight:750;line-height:1.2;margin-top:3px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wxt b .g{color:var(--warn)}
+.wxt small{display:block;font-size:calc(11px*var(--ts));line-height:1.3;color:var(--muted);margin-top:1px}
+.wxt.w b{color:var(--warn)}
+.wxd-raw{margin-top:8px;background:var(--bg);border-radius:10px;padding:7px 9px;font:500 calc(12.5px*var(--ts))/1.42 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--text);overflow-wrap:anywhere}
+.tafl{position:relative;padding-top:22px;margin-bottom:2px}
+.tafl-bar{position:relative;height:14px;border-radius:7px;overflow:hidden;background:var(--surface2)}
+.tafl-bar i{position:absolute;top:0;bottom:0}
+.tafl-bar i.VFR{background:#1f9d55}.tafl-bar i.MVFR{background:#2b6fd6}.tafl-bar i.IFR{background:#d63a2f}.tafl-bar i.LIFR{background:#b0279f}
+.tafl-bar i.tmp{top:3px;bottom:3px;background-image:repeating-linear-gradient(135deg,rgba(0,0,0,.28) 0 3px,transparent 3px 6px);border-radius:3px}
+.tafl-win{position:absolute;top:15px;height:28px;border:2px solid var(--text);border-radius:7px;box-sizing:border-box;min-width:6px}
+.tafl-now{position:absolute;top:15px;height:28px;width:2px;margin-left:-1px;background:var(--text);border-radius:1px}
+.tafl-wl{position:absolute;top:0;transform:translateX(-50%);font-size:10.5px;font-weight:750;color:var(--text);white-space:nowrap}
+.tafl-tk{position:relative;height:15px;margin-top:4px}
+.tafl-tk span{position:absolute;transform:translateX(-50%);font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums}
+.tafl-at{margin-top:8px;background:var(--surface2);border-radius:11px;padding:8px 10px;font-size:calc(13.5px*var(--ts));line-height:1.4}
+.tafl-at .wxcat{font-size:10px;padding:1px 5px;vertical-align:1px}
+.tafl-tm{font-size:calc(12.5px*var(--ts));color:var(--muted);margin-top:3px}
 /* Apple Maps in the app (v134): the picture of the map, its pins, and Nearby in Find a place */
 .pl-map.nm{touch-action:auto;cursor:pointer;background:var(--surface2)}
 .nm-img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
@@ -3197,7 +3345,7 @@ function normDest(d){
   if(!d||typeof d!=='object'||typeof d.tz!=='string'||!d.tz) return null;
   return {icao:str(d.icao).toUpperCase().slice(0,4),tz:d.tz,name:str(d.name).slice(0,80)};
 }
-var APP_VERSION='135';
+var APP_VERSION='136';
 var TEXT_SIZES=[[0.7,'Extra small',10],[0.8,'Small',12],[0.9,'Medium',14],[1,'Default',16],[1.2,'Large',20]];
 var THEMES=[['auto','Auto','Follows the iPad, light or dark'],['light','Light','Always light'],['dark','Dark','Always dark'],['night','Night','Dimmed colours for the flight deck at night'],['red','Red','Red only, to keep your night vision']],themeMeta=null;
 function applyTheme(){
@@ -3236,7 +3384,7 @@ function normAltMin(o){
 function normSettings(st){
   st=st||{};
   var ts=+st.textScale;
-  return {csign:str(st.csign||st.fno).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8),theme:['light','dark','night','red'].indexOf(st.theme)>=0?st.theme:'auto',fingerDraw:!!st.fingerDraw,sound:st.sound!==false,alarms:st.alarms===true,live:st.live!==false,dest:normDest(st.dest),dep:normDest(st.dep),routes:normRoutes(st),alts:normIcaoList(st.alts,4),wxUrl:normWxUrl(st.wxUrl),wxWatch:normIcaoList(st.wxWatch,6),textScale:ts>0?TEXT_SIZES.reduce(function(a,x){return Math.abs(x[0]-ts)<Math.abs(a-ts)?x[0]:a;},1):1,
+  return {csign:str(st.csign||st.fno).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8),theme:['light','dark','night','red'].indexOf(st.theme)>=0?st.theme:'auto',fingerDraw:!!st.fingerDraw,sound:st.sound!==false,alarms:st.alarms===true,live:st.live!==false,wxDec:st.wxDec!==false,dest:normDest(st.dest),dep:normDest(st.dep),routes:normRoutes(st),alts:normIcaoList(st.alts,4),wxUrl:normWxUrl(st.wxUrl),wxWatch:normIcaoList(st.wxWatch,6),textScale:ts>0?TEXT_SIZES.reduce(function(a,x){return Math.abs(x[0]-ts)<Math.abs(a-ts)?x[0]:a;},1):1,
     recent:Array.isArray(st.recent)?st.recent.map(normDest).filter(Boolean).slice(0,6):[],
     etdT:numT(st.etdT),etaT:numT(st.etaT),altMin:normAltMin(st.altMin),ntKw:normNtKw(st.ntKw),ntSum:!!st.ntSum,wxWind:!!st.wxWind,wxTrend:!!st.wxTrend,maps:st.maps==='google'?'google':'apple',
     tabs:Array.isArray(st.tabs)&&st.tabs.length?st.tabs.filter(function(k,i,a){return ['list','tm','wx','apn','prep','flog','evt'].indexOf(k)>=0&&a.indexOf(k)===i;}).slice(0,5):null};
@@ -4581,6 +4729,7 @@ function wxUpdateViews(asked){
   app.querySelectorAll('.module.wx,.module.ntb').forEach(function(el){refreshModule(el.getAttribute('data-mod'));});
   wxPaint();
   if(!toolOpen) return;
+  if(toolKind==='wx'&&toolPanel.querySelector('.wxs')){refreshTool();return;}
   if(toolKind==='crew'){refreshTool();return;}
   if(toolKind==='apn'){var gl=toolPanel.querySelector('.wl-glance'),ic=apnPanelIcao();if(gl&&ic) gl.innerHTML=apGlanceHTML(ic);}
   if(asked===true) wxRepaint(toolPanel);else keepPlace(function(){wxRepaint(toolPanel);});
@@ -4616,7 +4765,9 @@ function wxRefreshViews(){
 function wxPaint(){
   var now=Date.now();
   document.querySelectorAll('[data-etaw]').forEach(function(el){var x=el.querySelector('[data-etain]');if(x) x.textContent=relT(+el.getAttribute('data-etaw'),now);});document.querySelectorAll('[data-wxst]').forEach(function(el){el.innerHTML=wxStatusInner();el.classList.toggle('old',wxStale());});
-  if(brief) document.querySelectorAll('[data-brwx]').forEach(function(el){el.innerHTML=brWxInner();var f=brWxLast();el.classList.toggle('old',!!wxRelay()&&(!f||Date.now()-f>60*60000));});}
+  if(brief) document.querySelectorAll('[data-brwx]').forEach(function(el){el.innerHTML=brWxInner();var f=brWxLast();el.classList.toggle('old',!!wxRelay()&&(!f||Date.now()-f>60*60000));});
+  if(brief) document.querySelectorAll('[data-brwxp]').forEach(function(el){el.outerHTML=brWxPillHTML();});
+  document.querySelectorAll('[data-brwxe]').forEach(function(el){el.textContent=wxSt.err||'';el.hidden=!wxSt.err;});}
 function ageText(ms){var m=Math.max(0,Math.round(ms/60000));return m<60?m+' min':m<48*60?Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':''):Math.floor(m/1440)+' days';}
 // a time with its date when it isn't today's
 function dayHm(t){var d=new Date(t);return (Math.abs(Date.now()-t)>20*3600000?d.getUTCDate()+' '+MON[d.getUTCMonth()]+' ':'')+hmOf(t);}
@@ -4728,10 +4879,11 @@ function wxCardHTML(a,removable,bare){
   if(!d) return h+'<div class="wxnone"'+(bare?'':' style="margin-top:6px"')+'>'+(wxRelay()?'No weather yet. It loads when you’re online.':brief?'No weather for it in the package.':'Load the LIDO package or set up the weather relay in Briefing.')+'</div></div>';
   var w=wxWin(a),tf=d.t?wxTafHTML(d.t,w):null;
   if(w) h+=wxStripHTML(w,tf&&tf.outside);
+  if(wxDecOn()&&(d.m||d.t)) return h+wxDecHTML(a,d,w,tf)+(a.noext?'':wxExtHTML(a,d))+(bare&&!a.notg?'<div class="wxtg-f">'+wxTgHTML()+'</div>':'')+'</div>';
   h+='<div class="wxcols"><div class="wxcol">';
   if(d.m){
     var ot=wxObsTime(d.m.raw,d.m.time),age=ot?now-ot:0;
-    h+='<div class="wxl">METAR</div><div class="wxraw">'+wxSig(d.m.raw)+'</div>'+(ot?'<div class="wxm'+(age>75*60000?' old':'')+'">'+hmOf(ot)+' · '+ageText(age)+' old'+(d.m.pkg?' · LIDO package':d.f?' · live':'')+'</div>':'');
+    h+='<div class="wxl">METAR<button type="button" class="wxd-sw" data-act="wxDecSw">Decode</button></div><div class="wxraw">'+wxSig(d.m.raw)+'</div>'+(ot?'<div class="wxm'+(age>75*60000?' old':'')+'">'+hmOf(ot)+' · '+ageText(age)+' old'+(d.m.pkg?' · LIDO package':d.f?' · live':'')+'</div>':'');
   }else if(d.mOld){
     var oo=wxObsTime(d.mOld.raw,d.mOld.time);
     h+='<div class="wxl">METAR</div><div class="wxnone old">No recent METAR. The last one here is from '+dayHm(oo)+' ('+ageText(now-oo)+' old).'+wxUpdHTML(a.ic)+'</div>';
@@ -4889,6 +5041,161 @@ function mxDraw(root){
 // ---- wind on your runway and the weather trend: off until you tap their buttons on a weather card ----
 var IC_WIND=sv('<path d="M3 8.5h10.5a2.7 2.7 0 1 0-2.6-3.5M3 12.5h15.5a2.7 2.7 0 1 1-2.6 3.5M3 16.5h7"/>');
 var IC_TREND=sv('<path d="M3.5 17.5l5-5.5 4 3 7.5-8"/><path d="M15 7h5v5"/>');
+/* ---------- The weather decoded (v136): the METAR as tiles like the iOS Weather app (wind with your runway's
+   components, visibility, cloud, temperature, QNH, trend) with the report under them, and the TAF as a coloured
+   time line with your ETD/ETA window and what it says for your time. Settings > Decode the weather turns it off. ---------- */
+var wxTafOpen=new Set(),wxRowOpen=new Set();
+function wxDecOn(){return state.settings.wxDec!==false;}
+var WX_CR=['VFR','MVFR','IFR','LIFR'];
+function wxCatOf(vis,ceil){vis=vis==null?9999:vis;ceil=ceil==null?99999:ceil;return vis<1600||ceil<500?'LIFR':vis<4800||ceil<1000?'IFR':vis<=8000||ceil<=3000?'MVFR':'VFR';}
+function pad3(n){return ('00'+n).slice(-3);}
+function wxVisTxt(vis,visT){
+  if(visT==='CAVOK') return 'CAVOK';
+  if(vis==null) return '–';
+  if(/SM$/.test(visT||'')) return visT.replace(/SM$/,' SM');
+  return vis>=9999?'10 km+':vis>=5000?Math.round(vis/1000)+' km':vis+' m';
+}
+var WX_W={BR:'mist',FG:'fog',HZ:'haze',RA:'rain',DZ:'drizzle',SN:'snow',DU:'dust',SA:'sand',FU:'smoke',GR:'hail',GS:'small hail',SQ:'squalls',VA:'volcanic ash',PL:'ice pellets',SG:'snow grains',IC:'ice crystals',SS:'sandstorm',DS:'duststorm',FC:'funnel cloud',PO:'dust whirls',UP:'precipitation',PY:'spray'};
+var WX_D={MI:'shallow',BC:'patches of',PR:'partial',DR:'low drifting',BL:'blowing',FZ:'freezing'};
+function wxWords(t){
+  var m=WX_RE.exec(t);if(!m) return t;
+  var ph=(m[3].match(/.{2}/g)||[]).map(function(x){return WX_W[x]||x;}).join(' and '),i=m[1]==='-'?'light ':m[1]==='+'?'heavy ':'';
+  if(m[2]==='TS') return (i+'thunderstorm'+(ph?' with '+ph:'')).trim()+(m[1]==='VC'?' nearby':'');
+  var s=i+(WX_D[m[2]]?WX_D[m[2]]+' ':'')+ph+(m[2]==='SH'?' showers':'');
+  return (s.trim()||t)+(m[1]==='VC'?' nearby':'');
+}
+function wxCloudTxt(cl){
+  // the ceiling layer if there is one, else the lowest; "None" for no significant cloud
+  if(!cl.length) return null;
+  if(/^(NSC|NCD|SKC|CLR)$/.test(cl[0])) return {b:'None',s:'no significant cloud'};
+  var L=cl.map(function(x){var m=/^(FEW|SCT|BKN|OVC|VV)(\d{3})?(CB|TCU)?$/.exec(x);return m?{c:m[1],h:m[2]?+m[2]*100:null,t:m[3]||'',raw:x}:null;}).filter(Boolean);
+  if(!L.length) return {b:cl[0],s:''};
+  var c=L.filter(function(x){return /BKN|OVC|VV/.test(x.c);})[0],x=c||L[0];
+  return {b:x.c+' '+(x.raw.slice(x.c.length,x.c.length+3)||'///')+(x.t?' '+x.t:''),s:(x.h!==null?x.h+' ft':'')+(c?' · ceiling':' · no ceiling')+(L.length>1?' · '+L.length+' layers':''),sig:!!x.t};
+}
+function wxTile(k,lab,b,sm,cls){return '<div class="wxt'+(cls?' '+cls:'')+'"><div class="wxt-l">'+k+lab+'</div><b>'+b+'</b>'+(sm?'<small>'+sm+'</small>':'')+'</div>';}
+function wxTilesHTML(a,d){
+  var p=metarParse(d.m.raw),w=p.w,rw=wxRwFor(a),you=rw&&w&&w.dir!==null&&w.spd?rwHdg(a.ic,rw):null,raw=String(d.m.raw||'');
+  var wb='–',ws='';
+  if(w){
+    wb=w.spd===0?'Calm':(w.dir===null?'VRB':pad3(w.dir))+'/'+w.spd+(w.gst?'<span class="g">G'+w.gst+'</span>':'');
+    ws=w.spd===0?'':'kt';
+    if(w.vf!==undefined) ws+=' · '+pad3(w.vf)+'V'+pad3(w.vt);
+    if(you){var c=rwComp(w.dir,w.gst||w.spd,you.h);ws+=(ws?' · ':'')+hwTxt(c.hw)+', XW '+xwTxt(c.xw)+' on '+esc(you.n);}
+  }
+  var vb=wxVisTxt(p.vis,p.visT),vs=p.wx.map(wxWords).join(', ');
+  if(p.visT==='CAVOK') vs='10 km+, no cloud below 5000 ft';
+  var cl=p.visT==='CAVOK'?{b:'None',s:'CAVOK'}:wxCloudTxt(p.cl)||{b:'–',s:''};
+  var sp=p.t!==null&&p.td!==null?p.t-p.td:null;
+  var tr=/\b(NOSIG|BECMG|TEMPO)\b(.*?)(?=\bRMK\b|=|$)/.exec(raw.replace(/^.*?\d{6}Z/,'')),tb='–',ts='none given';
+  if(tr){tb=tr[1];ts=tr[1]==='NOSIG'?'no change in 2 h':esc(tr[2].trim()).slice(0,40)||'';}
+  return '<div class="wxts">'+
+    wxTile(IC_WIND,'Wind',wb,ws,w&&(w.gst>=25||w.spd>=25)?'w':'')+
+    wxTile(WXI_EYE,'Visibility',esc(vb),esc(vs),p.vis!==null&&p.vis<5000?'w':'')+
+    wxTile(WXI_CLOUD,'Cloud',esc(cl.b),esc(cl.s),cl.sig||/ceiling/.test(cl.s)&&!/no ceiling/.test(cl.s)&&parseInt(cl.s,10)<1500?'w':'')+
+    wxTile(WXI_TEMP,'Temp',p.t!==null?p.t+'°':'–',p.td!==null?'dew point '+p.td+'°'+(sp!==null&&sp<=2?' · close':''):'',sp!==null&&sp<=2?'w':'')+
+    wxTile(WXI_GAUGE,'QNH',p.q!==null?String(p.q):'–',p.q!==null?'hPa':'')+
+    wxTile(IC_TREND,'Trend',tb,ts)+'</div>';
+}
+// what a TAF line changes: wind, visibility, weather, cloud
+function tafLineParse(l){
+  var T=l.split(/\s+/),o={},cl=[],wx=[],i0=/^(FM\d{6}|BECMG|TEMPO|INTER|PROB\d{2})/.test(l)?1:0;
+  for(var i=i0;i<T.length;i++){
+    var x=T[i],m;
+    if(/^(TEMPO|INTER)$/.test(x)) continue;
+    if(/^RMK$/.test(x)) break;
+    if(/^\d{4}\/\d{4}$/.test(x)||/^\d{6}Z$/.test(x)||/^T[XN]/.test(x)||/^(TAF|AMD|COR)$/.test(x)) continue;
+    if(!o.w&&(m=wxWindTok(x))){o.w=m;continue;}
+    if(x==='CAVOK'){o.vis=9999;o.visT='CAVOK';o.cl=['NSC'];o.ceil=null;continue;}
+    if(o.vis===undefined&&/^\d{4}$/.test(x)){o.vis=+x;o.visT=x;continue;}
+    if(o.vis===undefined&&/^[PM]?(\d+ )?\d+(\/\d+)?SM$/.test(x)){o.vis=smM(x);o.visT=x;continue;}
+    if(x==='NSW'){o.wx=[];continue;}
+    if((m=/^(FEW|SCT|BKN|OVC|VV)(\d{3})(CB|TCU)?$/.exec(x))){cl.push(x);continue;}
+    if(/^(NSC|SKC|NCD|CLR)$/.test(x)){cl.push(x);continue;}
+    m=WX_RE.exec(x);if(m&&(m[2]||m[3])) wx.push(x);
+  }
+  if(cl.length){o.cl=cl;o.ceil=null;cl.forEach(function(c){var q=/^(BKN|OVC|VV)(\d{3})/.exec(c);if(q&&(o.ceil===null||+q[2]*100<o.ceil)) o.ceil=+q[2]*100;});}
+  if(wx.length) o.wx=wx;
+  return o;
+}
+function tafApply(st,o,fresh){
+  var n=fresh?{w:null,vis:9999,visT:'',wx:[],cl:[],ceil:null}:{w:st.w,vis:st.vis,visT:st.visT,wx:st.wx,cl:st.cl,ceil:st.ceil};
+  ['w','vis','visT','wx','cl'].forEach(function(k){if(o[k]!==undefined) n[k]=o[k];});
+  if(o.cl!==undefined) n.ceil=o.ceil===undefined?null:o.ceil;
+  n.cat=wxCatOf(n.vis,n.ceil);return n;
+}
+// the TAF over its validity: the prevailing conditions (FM, BECMG) and the temporary ones (TEMPO, PROB, INTER)
+function tafBars(t){
+  var pl=wxTafLines(t.raw).split('\n'),sp=tafSpans(pl,t.time||Date.now());if(!sp.v) return null;
+  var base=[],tmp=[],st=null;
+  pl.forEach(function(l,i){
+    var x=sp[i];if(!x) return;
+    var o=tafLineParse(l);
+    if(/^(TEMPO|INTER|PROB)/.test(l)){var s2=tafApply(st||tafApply(null,{},true),o,false);tmp.push({s:x.s,e:x.e,st:s2,cat:s2.cat,k:(/^(PROB\d{2}(?:\s+(?:TEMPO|INTER))?|TEMPO|INTER)/.exec(l)||[''])[0],l:l});return;}
+    st=tafApply(st,o,i===0||/^FM/.test(l));base.push({s:x.s,e:x.e,st:st,cat:st.cat});
+  });
+  function at(t2){var r=null;base.forEach(function(b){if(b.s<=t2&&t2<b.e) r=b;});return r;}
+  var cuts=[sp.v.s,sp.v.e];base.forEach(function(b){cuts.push(Math.max(sp.v.s,Math.min(sp.v.e,b.s)),Math.max(sp.v.s,Math.min(sp.v.e,b.e)));});
+  cuts=cuts.filter(function(v,i,A){return A.indexOf(v)===i;}).sort(function(a,b){return a-b;});
+  var segs=[];
+  for(var i=0;i+1<cuts.length;i++){var b=at((cuts[i]+cuts[i+1])/2),c=b?b.cat:'VFR';if(segs.length&&segs[segs.length-1].cat===c) segs[segs.length-1].e=cuts[i+1];else segs.push({s:cuts[i],e:cuts[i+1],cat:c});}
+  var worse=tmp.filter(function(x){var b=at((x.s+x.e)/2);return WX_CR.indexOf(x.cat)>WX_CR.indexOf(b?b.cat:'VFR');});
+  return {s:sp.v.s,e:sp.v.e,segs:segs,tmp:tmp,worse:worse,at:at};
+}
+function tafStateTxt(st){
+  var w=st.w,bits=[];
+  if(w) bits.push(w.spd===0?'calm':(w.dir===null?'VRB':pad3(w.dir)+'°')+' '+w.spd+(w.gst?'G'+w.gst:'')+' kt');
+  if(st.visT==='CAVOK') bits.push('CAVOK');
+  else{
+    bits.push(st.vis>=9999?'10 km or more':wxVisTxt(st.vis,st.visT));
+    if(st.wx&&st.wx.length) bits.push(st.wx.map(wxWords).join(', '));
+    var c=wxCloudTxt(st.cl||[]);bits.push(c?(c.b==='None'?'no cloud':c.b):'no cloud');
+  }
+  return bits.join(', ');
+}
+function tafLineHTML(t,w){
+  var B=tafBars(t);if(!B) return '';
+  var span=B.e-B.s,pc=function(v){return ((Math.max(B.s,Math.min(B.e,v))-B.s)/span*100).toFixed(2)+'%';};
+  var h='<div class="tafl"><div class="tafl-bar">'+B.segs.map(function(g){return '<i class="'+g.cat+'" style="left:'+pc(g.s)+';width:calc('+pc(g.e)+' - '+pc(g.s)+')"></i>';}).join('')+
+    B.worse.map(function(g){return '<i class="tmp '+g.cat+'" style="left:'+pc(g.s)+';width:calc('+pc(g.e)+' - '+pc(g.s)+')"></i>';}).join('')+'</div>';
+  var ref=w?w.t:Date.now();
+  if(w&&w.e>B.s&&w.s<B.e) h+='<span class="tafl-win" style="left:'+pc(w.s)+';width:calc('+pc(w.e)+' - '+pc(w.s)+')"></span><span class="tafl-wl" style="left:calc(('+pc(w.s)+' + '+pc(w.e)+') / 2)">'+w.k+' ±1 h</span>';
+  else if(!w&&ref>B.s&&ref<B.e) h+='<span class="tafl-now" style="left:'+pc(ref)+'"></span><span class="tafl-wl" style="left:'+pc(ref)+'">Now</span>';
+  var tk='',d0=new Date(B.s);d0.setUTCMinutes(0,0,0);
+  for(var t2=Math.ceil(B.s/(3*3600000))*3*3600000;t2<=B.e;t2+=3*3600000){var hh=new Date(t2).getUTCHours();if(hh%6) continue;tk+='<span style="left:'+pc(t2)+'">'+(hh===0?['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date(t2).getUTCDay()]:pad2(hh))+'</span>';}
+  h+='<div class="tafl-tk">'+tk+'</div></div>';
+  var b=B.at(ref),win=w?{s:w.s,e:w.e}:{s:ref,e:ref+1};
+  if(b&&ref>=B.s&&ref<B.e){
+    var tm=B.tmp.filter(function(x){return x.s<win.e&&x.e>win.s;});
+    h+='<div class="tafl-at"><b>'+(w?'At your '+w.k+' '+hmOf(w.t):'Now')+':</b> '+esc(tafStateTxt(b.st))+' · <span class="wxcat '+b.cat+'">'+b.cat+'</span>'+
+      tm.map(function(x){return '<div class="tafl-tm">'+esc(x.k)+' '+hmOf(x.s).slice(0,4)+'–'+hmOf(x.e)+': '+esc(tafStateTxt(x.st))+' · <span class="wxcat '+x.cat+'">'+x.cat+'</span></div>';}).join('')+'</div>';
+  }
+  return h;
+}
+function wxDecHTML(a,d,w,tf){
+  var now=Date.now(),h='<div class="wxd">';
+  if(d.m){
+    var ot=wxObsTime(d.m.raw,d.m.time),age=ot?now-ot:0;
+    h+='<div class="wxd-m"><span'+(age>75*60000?' class="old"':'')+'>METAR '+(ot?hmOf(ot)+' · '+ageText(age)+' old':'')+(d.m.pkg?' · LIDO package':d.f?' · live':'')+'</span><button type="button" class="wxd-sw" data-act="wxDecSw">As issued</button></div>'+
+      wxTilesHTML(a,d)+'<div class="wxd-raw">'+wxSig(d.m.raw)+'</div>';
+  }else if(d.mOld){
+    var oo=wxObsTime(d.mOld.raw,d.mOld.time);
+    h+='<div class="wxl">METAR</div><div class="wxnone old">No recent METAR. The last one here is from '+dayHm(oo)+' ('+ageText(now-oo)+' old).'+wxUpdHTML(a.ic)+'</div>';
+  }else h+='<div class="wxl">METAR</div><div class="wxnone">None available</div>';
+  if(Array.isArray(d.a)) h+=wxAtisHTML(a.ic,d.a);
+  if(tf){
+    var open=wxTafOpen.has(a.ic);
+    h+='<div class="wxd-th"><span>TAF'+(d.t.time?' · issued '+hmOf(d.t.time)+(d.t.pkg?' · LIDO package':d.f?' · live':''):'')+'</span><button type="button" class="wxd-sw" data-act="wxTafTxt" data-v="'+esc(a.ic)+'" aria-expanded="'+open+'">'+(open?'Hide text':'Show text')+'</button></div>'+
+      tafLineHTML(d.t,w)+(open?tf.html.replace(/^<div class="wxl">[\s\S]*?<\/div>/,''):'');
+  }else if(d.tOld) h+='<div class="wxl">TAF</div><div class="wxnone old">No current TAF. The last one here ended '+dayHm(d.tOld.end)+'.'+(d.mOld?'':wxUpdHTML(a.ic))+'</div>';
+  else h+='<div class="wxl">TAF</div><div class="wxnone">None available</div>';
+  return h+'</div>';
+}
+var WXI_EYE=sv('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>');
+var WXI_CLOUD=sv('<path d="M7 18a5 5 0 1 1 1.2-9.9A6 6 0 0 1 19.5 11 3.5 3.5 0 0 1 18 18z"/>');
+var WXI_TEMP=sv('<path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z"/>');
+var WXI_GAUGE=sv('<path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-5"/>');
+function wxDecSw(){state.settings.wxDec=!wxDecOn();save();wxRefreshViews();toast(wxDecOn()?'Weather decoded':'Weather as issued');}
 function wxTgHTML(){
   var st=state.settings;
   return '<span class="wxtg"><button type="button" class="wxtgb'+(st.wxWind?' on':'')+'" data-act="wxWind" aria-pressed="'+!!st.wxWind+'" aria-label="Wind on the runway">'+IC_WIND+'<span>Wind</span></button>'+
@@ -5252,7 +5559,15 @@ function wxPanelHTML(){
   var h=wxStatusHTML();
   if(wxSt.oldRelay&&aps.some(function(a){return wxUS(a.ic);})) h+='<div class="wxhint">For D-ATIS at US airports, update your relay: paste the new relay code from Claude into your Cloudflare Worker and deploy.</div>';
   if(!aps.length) h+='<p class="hint">Set the flight (tap the clock) or add an airport below.</p>';
-  h+=aps.map(function(a){return wxCardHTML(a,a.role==='Watching')+(a.role==='Watching'?'':mxHTML(a.ic,''));}).join('');
+  if(!brief&&!wideNow()&&aps.length) h+='<div class="wxs">'+aps.map(function(a){
+      var d=wxData(a.ic),p=d&&d.m?metarParse(d.m.raw):null,c=d&&d.m&&/^(VFR|MVFR|IFR|LIFR)$/.test(d.m.cat)?d.m.cat:'',op=wxRowOpen.has(a.ic),sm=[brShortName(a.ic)];
+      if(p&&p.w) sm.push(p.w.spd===0?'calm':(p.w.dir===null?'VRB':pad3(p.w.dir))+'/'+p.w.spd+(p.w.gst?'G'+p.w.gst:''));
+      if(p&&p.vis!==null) sm.push(wxVisTxt(p.vis,p.visT));
+      if(!d) sm.push('no weather yet');
+      return '<button type="button" class="wxs-r'+(op?' open':'')+'" data-act="wxRow" data-v="'+a.ic+'" aria-expanded="'+op+'"><b>'+a.ic+'</b><span>'+esc(sm.filter(Boolean).join(' · '))+(a.role?'<small>'+esc(a.role)+'</small>':'')+'</span>'+(c?'<span class="wxcat '+c+'">'+c+'</span>':'')+I.right+'</button>'+
+        (op?'<div class="wxs-c">'+wxCardHTML(a,a.role==='Watching')+(a.role==='Watching'?'':mxHTML(a.ic,''))+'</div>':'');
+    }).join('')+'</div>';
+  else h+=aps.map(function(a){return wxCardHTML(a,a.role==='Watching')+(a.role==='Watching'?'':mxHTML(a.ic,''));}).join('');
   h+='<div class="wxadd"><input type="text" class="fl-in" id="wxAddIn" maxlength="4" placeholder="Add ICAO or IATA" autocapitalize="characters" autocorrect="off" spellcheck="false" autocomplete="off"><button type="button" class="btn" data-act="wxWatch">'+I.plus+'Add</button></div>';
   if(!natOn()) h+='<p class="wxset">Relay: '+esc(st.wxUrl)+' · <button type="button" class="lnkbtn" data-act="wxChangeUrl">Change</button></p>';
   return h;
@@ -5389,17 +5704,65 @@ function ntFoldHTML(key,title,count,badge){
 }
 function ntCards(L,rw){return L.map(function(x){return ntCardHTML(x,rw);}).join('');}
 // ---- the panel ----
+function brShortName(ic){return String(ic&&apName(ic)||'').replace(/\s+(International|Intl\.?|Airport|Arpt|Apt)\b.*$/i,'').trim();}
+// the flight (v136): one card with the route big, the times, small tags and the actions as buttons; Remove is under More
 function brFlightHTML(){
-  var f=brief.flight,n=brief.notams,d=f.etd?new Date(f.etd):null,same=brSame();
-  var t1=(f.fno||'LIDO package')+(f.dep||f.dest?' · '+(f.dep||'?')+' → '+(f.dest||'?'):'');
+  var f=brief.flight,n=brief.notams,d=f.etd?new Date(f.etd):null,same=brSame(),t=brTimes(),WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
   var st=state.settings,moved=same&&f.etd&&st.etdT&&Math.abs(st.etdT-f.etd)>=6*3600000,my=same&&!moved?brTripFor(f):null;
-  var t2=[d?d.getUTCDate()+' '+MON[d.getUTCMonth()]+(moved?' OFP, for your flight '+brDay(st.etdT):''):'',f.type?f.type.split('-')[0]:'',f.reg||''].filter(Boolean).join(' · ');
-  var t3=n.count+' NOTAM'+(n.count===1?'':'s')+(brief.wxMade?' · weather '+hmOf(brief.wxMade):'');
-  return '<div class="nt-pkg"><div class="nt-pkg-t"><b>'+esc(t1)+'</b><span>'+esc(t2)+'</span></div>'+
-    '<small>'+esc(t3)+' · <button type="button" class="lnkbtn" data-act="brRemove">Remove</button></small>'+brChgBanHTML()+brWxStatusHTML()+
-    (crewOK()?'<button type="button" class="crew-go" data-act="crewOpen">'+IC_DOC+'<span>Crew brief<small>The flight on one page: show it, print it or send it</small></span>'+I.right+'</button>':'')+
+  var sub=[f.fno||'LIDO package',f.type?f.type.split('-')[0]:'',f.reg||'',d?'OFP '+d.getUTCDate()+' '+MON[d.getUTCMonth()]:''].filter(Boolean).join(' · ')+(moved?' · for your flight '+brDay(st.etdT):'');
+  var fl=t.eta-t.etd,et=new Date(t.etd),kn=brKeptCount();
+  var h='<div class="nt-pkg bf"><div class="bf-sub">'+esc(sub)+'</div>';
+  if(f.dep||f.dest) h+='<div class="bf-r"><div class="bf-ap"><b>'+esc(f.dep||'?')+'</b><span>'+esc(brShortName(f.dep))+'</span></div>'+
+    '<div class="bf-mid"><small>ETD '+WD[et.getUTCDay()]+' '+hmOf(t.etd)+'</small><span class="bf-ln">'+I.plane+'</span><small>'+(fl>0&&fl<24*3600000?durM(fl,false).replace(':',' h '):'')+'</small></div>'+
+    '<div class="bf-ap r"><b>'+esc(f.dest||'?')+'</b><span>'+esc(brShortName(f.dest))+'</span></div></div>';
+  h+='<div class="bf-tags"><span>'+n.count+' NOTAM'+(n.count===1?'':'s')+'</span>'+brWxPillHTML()+(kn?'<span>'+I.bm+kn+' kept</span>':'')+'</div>'+
+    '<div class="bf-err" data-brwxe'+(wxSt.err?'':' hidden')+'>'+esc(wxSt.err||'')+'</div>'+brChgBanHTML()+
+    '<div class="bf-acts">'+(crewOK()?'<button type="button" class="on" data-act="crewOpen">'+IC_DOC+'Crew brief</button>':'')+
+      (wxRelay()?'<button type="button" data-act="wxRefresh">'+I.reset+'Update</button>':'<button type="button" data-act="brSetup">'+I.reset+'Live weather</button>')+
+      '<button type="button" data-act="brMore">'+BR_DOTS+'More</button></div>'+
     (!same&&f.dest?'<p class="nt-other">Your flight isn’t set to this route. <button type="button" class="lnkbtn" data-act="brFill">Fill the flight from it</button></p>':'')+
     (my&&Math.abs((st.etdT||0)-f.etd)<6*3600000?'<p class="nt-other">This OFP is from '+brDay(f.etd)+'. Your '+esc(fnoKey(my.fno)||f.fno)+' is on '+brDay(my.std)+'. <button type="button" class="lnkbtn" data-act="brMine">Set the flight to '+brDay(my.std)+'</button></p>':'')+'</div>';
+  return h;
+}
+var BR_DOTS=sv('<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>');
+function brWxPillHTML(){
+  var c,tx,f=wxRelay()?brWxLast():0,now=Date.now(),pk='Package weather'+(brief&&brief.wxMade?' '+hmOf(brief.wxMade):'');
+  if(!wxRelay()){tx=pk;c='pk';}
+  else if(wxSt.busy){tx='Updating the weather…';c='busy';}
+  else if(f){tx='Weather '+hmOf(f)+(now-f>60*60000?' · '+ageText(now-f)+' ago':'');c=now-f>60*60000?'old':'ok';}
+  else{tx=pk;c='old';}
+  return '<span class="bf-wx '+c+'" data-brwxp><i></i>'+esc(tx)+'</span>';
+}
+// More: the package's other actions
+function brMoreSheet(){
+  if(!brief) return;
+  var f=brief.flight,same=brSame();
+  openSheet('<h3>'+esc((f.fno?f.fno+' · ':'')+(f.dep||'?')+' → '+(f.dest||'?'))+'</h3><div class="br-acts">'+
+    '<button type="button" class="btn" data-sact="load">'+I.paste+'Load a newer copy</button>'+
+    (wxRelay()?'<button type="button" class="btn" data-sact="wx">'+I.reset+'Update the weather</button>':'')+
+    (!same&&f.dest?'<button type="button" class="btn" data-sact="fill">'+I.plane+'Fill the flight from it</button>':'')+
+    (crewOK()?'<button type="button" class="btn" data-sact="crew">'+IC_DOC+'Crew brief</button>':'')+
+    '<button type="button" class="btn danger" data-sact="remove">'+I.trash+'Remove the package</button></div>'+
+    '<div class="sh-actions"><button type="button" class="btn" data-sact="cancel">Cancel</button></div>',function(act){
+    closeSheet();
+    if(act==='load') openPkgSheet();
+    else if(act==='wx'){if(wxIdsAll().length){wxSt.retry=0;wxFetch(wxIdsAll());}}
+    else if(act==='crew') openTool('crew');
+    else if(act==='fill') confirmSheet('Fill the flight from the package? From, To, alternates, ETD, ETA and the call sign are replaced.','Fill',function(){brApply({flight:brief.flight});save();render();wxMaybe();clockTick();refreshTool();toast('Flight filled in');});
+    else if(act==='remove') confirmSheet('Remove the LIDO package? Its NOTAMs and weather leave the briefing.','Remove',function(){brief=null;brRv=null;brSave();wxRefreshViews();toast('Package removed');});
+  });
+}
+// company alerts, kept NOTAMs and keywords as one list
+function brGrpHTML(){
+  var A=brief.alerts||[],E=A.map(brAlertEntry),kn=brKeptCount(),W=[],u={},h='<div class="br-grp">';
+  kwAll().forEach(function(k){if(!u[k.w]){u[k.w]=1;W.push(k.w);}});
+  if(A.length){var ak=brKeptIn(E),op=brFold.has('co');
+    h+='<button type="button" class="bg-row'+(op?' open':'')+'" data-act="ntFold" data-v="co" aria-expanded="'+op+'"><i class="bg-ic co">'+I.bell+'</i><span class="bg-t">Company alerts'+(ak?'<small>'+ak+' kept</small>':'')+'</span><em class="bg-n">'+A.length+'</em>'+I.right+'</button>';}
+  h+='<button type="button" class="bg-row'+(brKeptOnly?' on':'')+'" data-act="ntKeptOnly" aria-pressed="'+brKeptOnly+'"><i class="bg-ic kp">'+I.bm+'</i><span class="bg-t">Kept NOTAMs<small>'+
+      (brKeptOnly?'Showing only the ones you kept':kn?'They show in the NOTAMs block of your checklists':'Bookmark one, or swipe it right')+'</small></span><em>'+kn+'</em>'+(brKeptOnly?I.check:I.right)+'</button>'+
+    '<button type="button" class="bg-row" data-act="kwList"><i class="bg-ic kw">'+IC_TAG+'</i><span class="bg-t">Keywords</span><em class="bg-w">'+(W.length?esc(W.slice(0,3).join(', '))+(W.length>3?' …':''):'None')+'</em>'+I.right+'</button></div>';
+  if(A.length&&brFold.has('co')) h+='<div class="nt-gh">Company alerts · '+A.length+'</div><div class="nt-grp">'+E.map(function(x){return ntCardHTML(x,'');}).join('')+'</div>';
+  return h;
 }
 // ---- the runway in use: the OFP's, or the one you pick when it changes ----
 // Setting one keeps the OFP's in depRwyOfp / arrRwyOfp, so you can go back. Everything that reads depRwy / arrRwy follows it.
@@ -5486,8 +5849,7 @@ function brPanelHTML(){
   ntFull=false;
   var st=state.settings,f=brief.flight,t=brTimes(),rv=brReview(),by=brBy(rv),sg=brSigs(),same=brSame(),h=brFlightHTML(),wide=wideNow();
   if(wide) pgWide=true;
-  if(!brKeptCount()) h+='<p class="nt-tip">'+I.bm+'<span>Keep the NOTAMs that matter with the bookmark. They show in the NOTAMs block of your checklists (Edit → NOTAMs).</span></p>';
-  if((brief.alerts||[]).length) h+=brAlertsHTML();
+  h+=brGrpHTML();
   h+=kwSumHTML(by);
   var tabs=[['dep',f.dep||'DEP',brKeptIn(by.dep)+brKeptIn(by.toalt),brNewIn(by.dep.concat(by.toalt))],['dest',f.dest||'DEST',brKeptIn(by.dest),brNewIn(by.dest)],['altn','ALTN',brKeptIn(by.altn),brNewIn(by.altn)],
     ['enr','ENR',brKeptIn(by.enr)+brKeptIn(by.area),brNewIn(by.enr.concat(by.area))]],QT=brQToks();
@@ -5504,7 +5866,8 @@ function brPanelHTML(){
     h+='<div class="br-body">';
     if(!QT.length) h+='<div class="seg big nt-tabs" role="tablist">'+tabs.map(function(x){
       var on=x[0]===brTab;
-      return '<button type="button" role="tab" aria-selected="'+on+'" class="'+(on?'on':'')+'" data-act="brTab" data-v="'+x[0]+'">'+esc(x[1])+(x[2]?'<small class="nt-badge k" aria-label=", '+x[2]+' kept">'+I.bm+x[2]+'</small>':'')+(x[3]?'<small class="nt-nn" aria-label=", '+x[3]+' new">+'+x[3]+'</small>':'')+'</button>';
+      var tic=x[0]==='dep'?f.dep:x[0]==='dest'?f.dest:'',td=tic&&wxData(tic),tc=td&&td.m&&/^(VFR|MVFR|IFR|LIFR)$/.test(td.m.cat)?td.m.cat:'';
+      return '<button type="button" role="tab" aria-selected="'+on+'" class="'+(on?'on':'')+'" data-act="brTab" data-v="'+x[0]+'">'+esc(x[1])+(tc?'<i class="seg-dot '+tc+'" aria-label=", '+tc+'"></i>':'')+(x[2]?'<small class="nt-badge k" aria-label=", '+x[2]+' kept">'+I.bm+x[2]+'</small>':'')+(x[3]?'<small class="nt-nn" aria-label=", '+x[3]+' new">+'+x[3]+'</small>':'')+'</button>';
     }).join('')+'</div>';
   }
   if(QT.length) h+=brQResHTML(rv,QT,wide);
@@ -5765,6 +6128,16 @@ function brApply(P){
 }
 function brTodCd(){return state.tools.cds.filter(function(c){return /^TOD\b/i.test(c.title);})[0];}
 function brEmptyHTML(){
+  // in the app (v136): one card with Paste the PDF and Open from Files; touch and hold anywhere on it to paste text
+  if(natOn()){
+    var id='pkgIn'+(++pkgSeq);
+    return '<div class="pkg-box bl2"><div class="pkg-drop" contenteditable="true" inputmode="none" autocorrect="off" autocapitalize="off" spellcheck="false" role="textbox" aria-label="Paste the LIDO package here" data-mode="brief"></div>'+
+      '<div class="pkg-lab bl2-in" aria-hidden="true"><span class="bl2-ic">'+I.paste+'</span><b>Load the LIDO package</b><small>Copy the PDF in Lido, then paste it here. NOTAMs, weather and SIGMETs for your times and runways.</small></div>'+
+      '<button type="button" class="btn primary bl2-b" data-act="pkgPaste" data-v="brief">'+I.paste+'Paste the PDF</button>'+
+      '<label class="btn bl2-b f" for="'+id+'">'+I.folder+'Open from Files</label><input type="file" id="'+id+'" class="vh" accept="application/pdf,.pdf" data-pkg="brief">'+
+      '<p class="bl2-h">or touch and hold anywhere on this card to paste text · <button type="button" class="lnkbtn" data-act="pkgHelp">How to</button></p></div>'+
+      '<div class="nt-sec"><b>Weather</b></div>';
+  }
   return '<div class="br-load"><div class="br-load-t"><span class="ic">'+I.brief+'</span><div><b>Load the LIDO package</b>'+
       '<p>The flight, NOTAMs for every airport on the way, weather and SIGMETs, with what matters for your times and runways first.</p></div></div>'+
     pkgDropHTML('brief')+'</div>'+
@@ -6101,6 +6474,89 @@ function brKeepToggle(k){
   brSave();refreshTool();
   app.querySelectorAll('.module.ntb').forEach(function(el){refreshModule(el.getAttribute('data-mod'));});
 }
+/* ---------- One NOTAM in a sheet (v136, on the iPhone): a readable title, the times, the NOTAM as issued, Keep, Copy, Share, Hide ---------- */
+var NT_AB={AD:'aerodrome',ACFT:'aircraft',APCH:'approach',APN:'apron',ARR:'arrival',AVBL:'available',BTN:'between',CLSD:'closed',DEP:'departure',
+  FLW:'following',FLWG:'following',HGT:'height',INFO:'information',LGT:'lights',LGTD:'lit',MAINT:'maintenance',OBST:'obstacle',OPS:'operations',PSN:'position',
+  RWY:'runway',SECN:'section',TWY:'taxiway',TXL:'taxilane','U/S':'unserviceable',WI:'within',WIP:'work in progress',WEF:'from',TIL:'until',
+  EXC:'except',ABV:'above',BLW:'below',MNM:'minimum',MAX:'maximum',FREQ:'frequency',TEMPO:'temporary',TEMPY:'temporary',DLY:'daily',INSTL:'installed',
+  OPR:'operating',PRKG:'parking',THR:'threshold',DTHR:'displaced threshold',RESTR:'restricted',REQ:'required',PPR:'prior permission required',
+  CTN:'caution',EXER:'exercise',DRG:'during',ERECTED:'erected',BLDG:'building',CONST:'construction',PROC:'procedure',PROCS:'procedures',
+  NML:'normal',SVC:'service',SER:'service',RTE:'route',AUTH:'authorised',ACT:'active',DIST:'distance',ELEV:'elevation',UNL:'unlimited',
+  CHG:'changed',REF:'see',CHART:'chart',U:'',AMDT:'amendment',SUP:'supplement',WKN:'weekends',AVB:'available',MNT:'monitor',RQRD:'required'};
+var NT_LOW=('A AN AND ARE AS AT BE BEEN BUT BY DUE FOR FROM HAS IF IN INTO IS IT ITS MAY NO NOT OF ON ONLY OR OUT OFF THE THIS TO UP USE WILL WITH ALL ANY '+
+  'NEW ONE TWO OVER UNTIL WHEN WHERE WHICH ARE BEHIND ALONG NEAR AREA AREAS').split(' ');
+var NT_UP=('GNSS GPS RNAV RNP ILS LOC VOR DME NDB PAPI VASIS ATIS ATC SID SIDS STAR STARS IFR VFR AIP AIRAC NOTAM ACC APP TWR GND FIR UIR CTR TMA AWY FL NM FT '+
+  'AMSL AGL UTC MET SIGMET RVR LVP CAT OCA OCH MDA ADS-B CPDLC ICAO ATS UAE USA UK EU RNAV1 RNP1 PBN LPV VNAV LNAV CDFA OIS IAC AGC AMDB AMM DL SMR ASDE').split(' ');
+function ntReadable(t){
+  var out=String(t||'').split(/\s+/).map(function(w){
+    var m=/^([("']*)(.*?)([).,:;'"]*)$/.exec(w),pre=m[1],c=m[2],post=m[3],u=c.toUpperCase();
+    if(!c) return w;
+    if(Object.prototype.hasOwnProperty.call(NT_AB,u)) return NT_AB[u]?pre+NT_AB[u]+post:'';
+    if(NT_LOW.indexOf(u)>=0) return pre+c.toLowerCase()+post;
+    if(NT_UP.indexOf(u)>=0||/\d/.test(c)||c.length<=3||(c.length===4&&apLookup(u))) return w;
+    return pre+c.toLowerCase()+post;
+  }).filter(Boolean).join(' ');
+  return out.charAt(0).toUpperCase()+out.slice(1);
+}
+var NT_EYE=sv('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),NT_EYEOFF=sv('<path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6 0 10 7 10 7a17 17 0 0 1-3.2 3.9M6.6 6.6A17 17 0 0 0 2 12s4 7 10 7a9.6 9.6 0 0 0 4.4-1.1M9.9 9.9a3 3 0 0 0 4.2 4.2"/>');
+function ntFind(key){
+  var x=brReview().filter(function(y){return y.key===key;})[0];
+  if(!x&&brief&&brief.alerts) x=brief.alerts.map(brAlertEntry).filter(function(y){return y.key===key;})[0];
+  return x||null;
+}
+function ntSheet(key){
+  var x=ntFind(key);if(!x) return;
+  var n=x.n,k=ntKey(x.g,n),kept=brIsKept(k),hid=brHid(k),c=ntCat(n),off=x.level==='later'||x.level==='none';
+  var why=x.why.filter(function(w){return w!=='Company';});if(off) why.unshift('Not at your time');
+  var tags=(c?'<span class="nt-cat '+c[1]+'">'+c[0]+'</span>':'')+why.slice(0,4).map(function(w){return '<span class="nt-why'+(w==='Not at your time'?' off':'')+'">'+esc(w)+'</span>';}).join('');
+  var rw=x.g.code===(brief.flight.dep||'')?brief.flight.depRwy:x.g.code===(brief.flight.dest||'')?brief.flight.arrRwy:'';
+  var when=[n.from?'From '+dayHm(n.from):'',n.to?'until '+dayHm(n.to)+(n.est?' (est.)':''):n.to===null?(n.toTxt==='PERM'?'permanent':'until further notice'):''].filter(Boolean).join(' ');
+  var body=String(n.body||''),txt=(x.g.code&&x.g.code!=='CO'?x.g.code+' ':'')+n.id+'\n'+(n.sched?n.sched+'\n':'')+body;
+  openSheet('<div class="nts">'+(tags?'<div class="nt-top">'+tags+'</div>':'')+'<h3 class="nts-t">'+esc(ntReadable(ntHead(n)))+'</h3>'+
+    '<div class="nts-w">'+esc([when,n.sched?(/^DAILY /.test(n.sched)?'daily '+n.sched.slice(6):n.sched):'',n.id,x.g.code&&x.g.code!=='CO'?x.g.code:''].filter(Boolean).join(' · '))+'</div>'+
+    '<div class="nts-b">'+ntHL(body,rw).replace(/\n/g,'<br>')+'</div>'+
+    '<div class="nts-acts"><button type="button" class="'+(kept?'on':'')+'" data-sact="keep" aria-pressed="'+kept+'">'+I.bm+(kept?'Kept':'Keep')+'</button>'+
+      '<button type="button" data-sact="copy">'+I.copy+'Copy</button><button type="button" data-sact="share">'+I.share+'Share</button>'+
+      '<button type="button" data-sact="hide">'+(hid?NT_EYE:NT_EYEOFF)+(hid?'Show':'Hide')+'</button></div>'+
+    '<p class="hint">Readable title above, the NOTAM as issued under it. In the list, swipe a NOTAM right to keep it, left to hide it.</p></div>'+
+    '<div class="sh-actions"><button type="button" class="btn" data-sact="cancel">Done</button></div>',function(act){
+    if(act==='keep'){brKeepToggle(k);ntSheet(key);natHaptic('tick');}
+    else if(act==='copy') copyText(txt);
+    else if(act==='share') shareText(txt,n.id);
+    else if(act==='hide'){closeSheet();brHidToggle(k);}
+    else closeSheet();
+  });
+}
+// swipe a NOTAM row: right to keep, left to hide
+var ntSw=null,ntSwT=0;
+toolPanel.addEventListener('touchstart',function(e){
+  ntSw=null;
+  if(e.touches.length!==1||ntFull) return;
+  var c=e.target.closest('.nt-grp > .nt-card');if(!c||c.classList.contains('gone')||e.target.closest('.nt-keep')) return;
+  var t=e.touches[0];if(t.clientX<28) return; // the edge is for going back
+  ntSw={c:c,x:t.clientX,y:t.clientY,dx:0,on:false,no:false};
+},{passive:true});
+toolPanel.addEventListener('touchmove',function(e){
+  if(!ntSw||ntSw.no) return;
+  var t=e.touches[0],dx=t.clientX-ntSw.x,dy=t.clientY-ntSw.y;
+  if(!ntSw.on){if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){ntSw.no=true;return;}if(Math.abs(dx)<12) return;ntSw.on=true;ntSw.c.classList.add('sw');}
+  e.preventDefault();
+  ntSw.dx=Math.max(-140,Math.min(140,dx));
+  ntSw.c.style.setProperty('--sx',ntSw.dx+'px');
+  ntSw.c.classList.toggle('sw-r',ntSw.dx>0);ntSw.c.classList.toggle('sw-l',ntSw.dx<0);ntSw.c.classList.toggle('sw-go',Math.abs(ntSw.dx)>72);
+},{passive:false});
+toolPanel.addEventListener('touchend',function(){
+  var s=ntSw;ntSw=null;if(!s||!s.on) return;
+  ntSwT=Date.now();
+  var b=s.c.querySelector('.nt-keep'),k=b&&b.getAttribute('data-v');
+  s.c.style.setProperty('--sx','0px');s.c.classList.remove('sw-go');
+  setTimeout(function(){s.c.classList.remove('sw','sw-r','sw-l');},200);
+  if(!k||Math.abs(s.dx)<=72) return;
+  natHaptic('tick');
+  if(s.dx>0){var was=brIsKept(k);brKeepToggle(k);toast(was?'No longer kept':'Kept',2500);}
+  else brHidToggle(k);
+});
+
 // only one category: company NOTAMs; everything else is just a NOTAM
 function ntCat(n){return /^CO\d/.test(n.id)?['Company','co']:null;}
 function ntIsCo(x){return /^CO\d/.test(x.n.id);}
@@ -6125,7 +6581,7 @@ function ntCardHTML(x,rw){
     ntKeepHTML(k,kept)+'</div>';
 }
 function brListHTML(L,rw,pre,ctx){
-  var h='<div class="nt-sec"><b>NOTAMs</b><span>'+L.length+' · '+esc(ctx)+'</span></div>';
+  var h='<div class="nt-sec"><b>NOTAMs</b><span>'+L.length+' · '+esc(ctx)+'</span></div>'+(!ntFull&&!brQOpen&&!brQ?'<button type="button" class="nt-qf" data-act="brQOpen">'+IC_SEARCH+'Search every NOTAM</button>':'');
   if(!L.length) return h+'<p class="nt-none">None in the package.</p>';
   return h+kwListHTML(L,rw,pre,true);
 }
@@ -6202,7 +6658,69 @@ function kwMark(html,code){
   }).join('');
 }
 // a list of NOTAMs: your keywords first, then the rest; the ones with a Hide word folded at the end (never the ones you keep)
+// NOTAMs in groups of rows (v136, on the iPhone): new, your keywords, your runway, company, runways and approaches,
+// taxiways and aprons, the rest; not at your time, hidden by you and hidden by your keywords folded at the end
+var NT_RWY=/\b(RWY|RUNWAY|ILS|LOC|GP|PAPI|VASIS|ALS|APCH|APPROACH|RNP|RNAV|VOR|DME|NDB|THR|TDZ|RCL|LDG|TKOF)\b/,NT_TWY=/\b(TWY|TXL|TAXIWAY|TAXILANE|APRON|APN|STAND|STANDS|PRKG|PARKING)\b/;
+function ntKind(x){
+  if(x.why.some(function(w){return /^Your runway/.test(w);})) return 'yr';
+  if(ntIsCo(x)) return 'co';
+  var hd=ntHead(x.n).toUpperCase(),t=hd+' '+String(x.n.body||'').toUpperCase();
+  if(NT_TWY.test(hd)) return 'twy';
+  if(NT_RWY.test(t)) return 'rwy';
+  if(NT_TWY.test(t)) return 'twy';
+  return 'oth';
+}
+function brHid(k){return !!(brief&&brief.hid&&brief.hid[k]);}
+function brHidToggle(k,quiet){
+  if(!brief) return;
+  if(!brief.hid) brief.hid={};
+  var on=!brief.hid[k];if(on) brief.hid[k]=1;else delete brief.hid[k];
+  brSave();refreshTool();
+  if(!quiet) toast(on?'Hidden. It’s under “Hidden by you” at the end.':'Shown again',4000,on?'Undo':null,on?function(){brHidToggle(k,true);}:null);
+}
+function ntGroupHTML(key,title,L,rw,cap){
+  if(!L.length) return '';
+  var more=cap&&L.length>cap+1&&!brFold.has(key),M=more?L.slice(0,cap):L;
+  return '<div class="nt-gh">'+title+' · '+L.length+'</div><div class="nt-grp">'+ntCards(M,rw)+
+    (more?'<button type="button" class="nt-more" data-act="ntFold" data-v="'+esc(key)+'">Show all '+L.length+I.right+'</button>':'')+'</div>';
+}
+function ntFoldGrpHTML(key,title,L,rw){
+  if(!L.length) return '';
+  var open=brFold.has(key);
+  return '<button type="button" class="nt-fold g'+(open?' open':'')+'" data-act="ntFold" data-v="'+esc(key)+'" aria-expanded="'+open+'"><span>'+esc(title)+'</span><em>'+L.length+'</em>'+I.right+'</button>'+
+    (open?'<div class="nt-grp">'+ntCards(L,rw)+'</div>':'');
+}
+function kwListRows(L,rw,fk,labels){
+  var N=[],M=[],R=[],H=[],Y=[],O=[],hw={};
+  brOrder(L).forEach(function(x){
+    var m=kwMatch(x),k=ntKey(x.g,x.n),kept=brIsKept(k);x.kwHid=false;
+    if(ntFilt()){if(ntPass(x)) M.push(x);return;}
+    if(brHid(k)&&!kept){Y.push(x);return;}
+    if(brIsNew(x)){N.push(x);return;}
+    if(m.hl.length) M.push(x);
+    else if(m.hide.length&&!kept){x.kwHid=true;H.push(x);m.hide.forEach(function(q){hw[q.w]=1;});}
+    else if(labels&&(x.level==='later'||x.level==='none')&&!kept) O.push(x);
+    else R.push(x);
+  });
+  if(ntFilt()) return M.length?'<div class="nt-grp">'+ntCards(M,rw)+'</div>':'<p class="nt-none sm">'+(brKeptOnly?'None kept here':'None with '+esc(brKwOnly))+'</p>';
+  var h='';
+  if(labels){
+    h+=ntGroupHTML('more:'+fk+':nw','New since the last copy',N,rw,0)+ntGroupHTML('more:'+fk+':kw',IC_TAG+'Your keywords',M,rw,0);
+    var G={yr:[],co:[],rwy:[],twy:[],oth:[]};R.forEach(function(x){G[ntKind(x)].push(x);});
+    h+=ntGroupHTML('more:'+fk+':yr','Your runway'+(rw?' '+esc(rw):''),G.yr,rw,0)+ntGroupHTML('more:'+fk+':co','Company',G.co,rw,5)+
+      ntGroupHTML('more:'+fk+':rwy','Runways and approaches',G.rwy,rw,5)+ntGroupHTML('more:'+fk+':twy','Taxiways and aprons',G.twy,rw,5)+
+      ntGroupHTML('more:'+fk+':oth',G.yr.length+G.co.length+G.rwy.length+G.twy.length?'Other':'NOTAMs',G.oth,rw,6)+
+      ntFoldGrpHTML('off:'+fk,'Not at your time',O,rw);
+  }else{
+    var A=N.concat(M,R);
+    if(A.length) h+='<div class="nt-grp">'+ntCards(A,rw)+'</div>';
+  }
+  if(H.length) h+=ntFoldGrpHTML('kwh:'+fk,'Hidden by your keywords: '+Object.keys(hw).join(', '),H,rw);
+  if(Y.length) h+=ntFoldGrpHTML('hy:'+fk,'Hidden by you',Y,rw);
+  return h;
+}
 function kwListHTML(L,rw,fk,labels){
+  if(!ntFull) return kwListRows(L,rw,fk,labels);
   var M=[],R=[],H=[],hw={};
   brOrder(L).forEach(function(x){
     var m=kwMatch(x);x.kwHid=false;
@@ -8146,6 +8664,7 @@ function openSettings(){
     '<button type="button" data-sact="sound" role="switch" aria-checked="'+snd+'">'+I.bell+'<span class="mt">Alert sound<small>'+(snd?'On: alerts beep while the app is open':'Off: alerts are silent')+'</small></span><span class="tog'+(snd?' on':'')+'"></span></button>'+
     (natHas('live')?'<button type="button" data-sact="live" role="switch" aria-checked="'+(state.settings.live!==false)+'">'+I.timer+'<span class="mt">Lock Screen countdown<small>'+(state.settings.live!==false?'On: the next countdown and your crew rest count down on the Lock Screen and in the Dynamic Island':'Off')+'</small></span><span class="tog'+(state.settings.live!==false?' on':'')+'"></span></button>':'')+
     (natOn()?'<button type="button" data-sact="alarms" role="switch" aria-checked="'+(state.settings.alarms===true)+'">'+IX.alarm+'<span class="mt">Ring like an alarm<small>'+(state.settings.alarms===true?'On: countdown ends, wake-up, pick-up and maximum holdover time ring like the Clock app, even in Silent mode':'Off: all alerts pop up as notifications')+'</small></span><span class="tog'+(state.settings.alarms===true?' on':'')+'"></span></button>':'')+
+    '<button type="button" data-sact="wxdec" role="switch" aria-checked="'+wxDecOn()+'">'+WXI_CLOUD+'<span class="mt">Decode the weather<small>'+(wxDecOn()?'On: METARs as tiles and TAFs as a coloured time line, with the reports under them':'Off: METARs and TAFs as issued')+'</small></span><span class="tog'+(wxDecOn()?' on':'')+'"></span></button>'+
     '<button type="button" data-sact="tabs">'+I.list+'<span class="mt">Tab bar<small>'+esc(tabsOn().map(function(k){return TAB_K[k][0];}).join(', '))+', More</small></span></button>'+
     (natOn()?'':'<button type="button" data-sact="icon"><img class="mi-ic" src="'+APP_ICONS[appIcon()][1]+'" alt=""><span class="mt">App icon<small>'+esc(APP_ICONS[appIcon()][0])+'</small></span></button>')+ // the iPhone and iPad app has its own icon
     '</div><div class="set-h">'+(natCloudOn()?'Sync and backup':'Backup')+'</div><div class="menu">'+
@@ -8172,6 +8691,8 @@ function openSettings(){
         state.settings.sound=!snd;save();if(state.settings.sound){audioUnlock();beep(1);}openSettings();break;
       case 'live':
         state.settings.live=state.settings.live===false;save();natLive(true);openSettings();break;
+      case 'wxdec':
+        state.settings.wxDec=!wxDecOn();save();wxRefreshViews();openSettings();break;
       case 'alarms':
         state.settings.alarms=state.settings.alarms!==true;save();natSync(true);openSettings();break;
       case 'finger':
@@ -11984,9 +12505,10 @@ function openTool(kind){
       '<button type="button" class="ib round" data-act="apnAdd" aria-label="Add note">'+I.plus+'</button>'):'')+
     (kind==='flog'?'<button type="button" class="ib round" data-act="flNew" aria-label="Add a flight">'+I.plus+'</button>':'')+
     (kind==='rest'?restPillHTML(T):'')+
-    (kind==='wx'&&wxRelay()?'<button type="button" class="ib round" data-act="wxRefresh" aria-label="Update weather">'+I.reset+'</button>':'')+
+    (kind==='wx'&&wxRelay()&&!(brief&&!wideNow())?'<button type="button" class="ib round" data-act="wxRefresh" aria-label="Update weather">'+I.reset+'</button>':'')+
     (kind==='wx'&&brief&&!wideNow()?'<button type="button" class="ib round'+(brQOpen||brQ?' on':'')+'" data-act="brQOpen" aria-label="Search every NOTAM" aria-pressed="'+!!(brQOpen||brQ)+'">'+IC_SEARCH+'</button>':'')+
-    (kind==='wx'&&brief?'<button type="button" class="ib round" data-act="brLoad" aria-label="Load or update the LIDO package">'+I.paste+'</button>':'')+
+    (kind==='wx'&&brief&&wideNow()?'<button type="button" class="ib round" data-act="brLoad" aria-label="Load or update the LIDO package">'+I.paste+'</button>':'')+
+    (kind==='wx'&&brief&&!wideNow()?'<button type="button" class="ib round" data-act="brMore" aria-label="More">'+BR_DOTS+'</button>':'')+
     (kind==='crew'&&crewOK()&&crewCanPrint()?'<button type="button" class="pill crew-b" data-act="crewPrint" aria-label="Print or save as PDF">'+IC_PRINT+'<span>Print or PDF</span></button>':'')+
     (kind==='crew'&&crewOK()?'<button type="button" class="pill crew-b" data-act="crewShare" aria-label="Send as text">'+I.share+'<span>Send</span></button>':'')+
     (tabPage&&!editMode?'':'<button type="button" class="ib round" data-act="toolClose" aria-label="Close">'+I.x+'</button>')+'</div>';
@@ -13793,6 +14315,9 @@ function onAct(e){
     case 'brSide': brSide(el.getAttribute('data-v'),el.getAttribute('data-ap'));break;
     case 'wxFold': wxFold();break;
     case 'wxWind': case 'wxTrend': wxTg(act0);break;
+    case 'wxDecSw': wxDecSw();break;
+    case 'wxRow': var wro=el.getAttribute('data-v');if(wxRowOpen.has(wro)) wxRowOpen.delete(wro);else{wxRowOpen.add(wro);wxOne(wro);}refreshTool();break;
+    case 'wxTafTxt': var tfk=el.getAttribute('data-v');if(wxTafOpen.has(tfk)) wxTafOpen.delete(tfk);else wxTafOpen.add(tfk);wxUpdateViews(true);break;
     case 'brChg': brChgSheet();break;
     case 'crewOpen': openTool('crew');break;
     case 'crewBack': openTool('wx');break;
@@ -13804,7 +14329,9 @@ function onAct(e){
     case 'brQGo': brQGo(el.getAttribute('data-v'),el.getAttribute('data-ad')==='1');break;
     case 'rwPick': openRwPick(el.getAttribute('data-v'));break;
     case 'kwOnly': kwOnly(el.getAttribute('data-v')||'');break;
-    case 'ntOpen': var ntk=el.getAttribute('data-v');if(brOpenSet.has(ntk)) brOpenSet.delete(ntk);else brOpenSet.add(ntk);refreshTool();break;
+    case 'ntOpen': var ntk=el.getAttribute('data-v');if(Date.now()-ntSwT<450) break;
+      if(root===toolPanel&&!wideNow()){ntSheet(ntk);break;} // on the iPhone, a sheet with the whole NOTAM
+      if(brOpenSet.has(ntk)) brOpenSet.delete(ntk);else brOpenSet.add(ntk);refreshTool();break;
     case 'ntKeep': brKeepToggle(el.getAttribute('data-v'));break;
     case 'ntbOpen': var nbk=el.getAttribute('data-v');if(brOpenSet.has(nbk)) brOpenSet.delete(nbk);else brOpenSet.add(nbk);refreshModule(id);break;
     case 'brTabOpen': brTab=el.getAttribute('data-v');openTool('wx');break;
@@ -13812,6 +14339,7 @@ function onAct(e){
     case 'ntFold': var ntf=el.getAttribute('data-v');if(brFold.has(ntf)) brFold.delete(ntf);else brFold.add(ntf);refreshTool();break;
     case 'brEnr': var nte=el.getAttribute('data-v');if(brEnrOpen.has(nte)) brEnrOpen.delete(nte);else{brEnrOpen.add(nte);wxOne(nte);}refreshTool();break;
     case 'brLoad': openPkgSheet();break;
+    case 'brMore': brMoreSheet();break;
     case 'pkgHelp': pkgHelp(null,null);break;
     case 'pkgPaste': if(!el.closest('#sheet')) pkgPaste(el.getAttribute('data-v')||'brief');break;
     case 'brSetup': brSetup=true;refreshTool();break;

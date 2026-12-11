@@ -202,6 +202,28 @@ it uses Open-Meteo's model forecast and says so. Online, it loads a fresh one wh
 the last one stays on the device (12 airports) and keeps working offline, e.g. in flight: the columns start from the
 time now, up to about 3½ days after it was loaded, and the footer says when. Update on the package card loads it again. It needs no weather relay. Not in it yet: the cloud ceiling (Bright Sky doesn't give it),
 so there's no ceiling row or VFR/IFR bar.
+BRIEFING, THE IOS WAY (v136):
+- The weather decoded: each METAR as six tiles (wind with headwind and crosswind on your runway, visibility and
+  weather, cloud and ceiling, temperature and dew point, QNH, trend; the worrying ones in orange) with the report
+  under them, and each TAF as a coloured time line (VFR green, MVFR blue, IFR red, LIFR purple; TEMPO/PROB hatched
+  where they make it worse) with your ETD or ETA ±1 h window, and what the TAF says for your time in words (plus any
+  TEMPO in your window). "Show text" opens the TAF as issued. "As issued" on the card, or Settings > Decode the
+  weather, turns it all off (the reports as before, with "Decode" to turn it back on).
+- The flight in one card: the route big (OMDB → YMML), ETD and the flight time, tags for the NOTAMs, the weather
+  (green when fresh, orange when old or from the package) and how many you kept; Crew brief, Update and More as
+  buttons. More (also at the top, next to search): Load a newer copy, Update the weather, Fill the flight, Crew brief,
+  Remove the package. The Remove link is gone from the card.
+- Company alerts, Kept NOTAMs (tap: only the kept ones) and Keywords as one list.
+- The airport tabs as an iOS segmented control, with a dot in the departure's and destination's weather colour.
+- NOTAMs in groups of rows instead of a box each: new, your keywords, your runway, company, runways and approaches,
+  taxiways and aprons, other (long groups show 5 and "Show all"); not at your time, hidden by you and hidden by your
+  keywords fold at the end. A search field above them.
+- Tap a NOTAM: a sheet with a readable title (abbreviations written out), its times, the NOTAM as issued, and Keep,
+  Copy, Share and Hide. Swipe a NOTAM right to keep it, left to hide it (Undo in the message; "Hidden by you" shows
+  them again). On the iPad's wide screen the NOTAMs stay as full cards.
+- Before a package (in the app): one card with Paste the PDF and Open from Files; touch and hold anywhere on it to
+  paste text. The weather is a row per airport (wind, visibility, colour); tap one for its card.
+
 NO ZOOMING IN THE APP (v135): in the iPhone and iPad app the page no longer zooms in when you touch and hold the
 paste box in Briefing (or tap a small field) and then stays zoomed; like a native app, it doesn't zoom at all. Photos
 still zoom in the photo viewer. In Safari nothing changes (you can still pinch).
