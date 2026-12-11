@@ -2842,6 +2842,62 @@ mark.kwq{--k:var(--accent)}
 .prep-pg .prep-addrow{gap:8px;margin-top:4px}
 .prep-pg .prep-addrow .btn{flex:1;height:48px;border:0;border-radius:14px;background:var(--surface);color:var(--accent);font-weight:650;box-shadow:none;justify-content:center}
 .prep-pg .prep-more .lv-more{width:100%;background:var(--surface);border-radius:16px;padding:12px 16px;text-align:left;display:flex;align-items:center;gap:8px}
+
+/* Sheets and the pages from More (v141): the same look as the rest. Grey filled buttons and fields with no outline,
+   iOS segmented controls, Settings as white groups on grey like iPhone Settings */
+#sheet .btn{border-color:transparent;box-shadow:none}
+#sheet .btn.ghost{border-style:solid;background:var(--surface2);color:var(--accent)}
+#sheet .sh-actions .btn{min-height:50px;border-radius:14px;font-weight:650;font-size:calc(17px*var(--ts))}
+#sheet input[type=text],#sheet input[type=password],#sheet textarea,#sheet input[type=date]{border-color:transparent;border-radius:12px}
+#sheet input[type=text]:focus,#sheet input[type=password]:focus,#sheet textarea:focus,#sheet input[type=date]:focus{border-color:var(--accent)}
+#sheet .apbox,#sheet .tbox,#sheet .fno-in{border-color:transparent}
+#sheet .fl-in{border-color:transparent;background:var(--surface2);border-radius:12px}
+#sheet .fl-in:focus{border-color:var(--accent)}
+#sheet input[type=date]{background:var(--surface2)}
+#sheet .howto{border:0;background:var(--surface2);border-radius:14px}
+#sheet .apbox:focus-within,#sheet .tbox:focus-within,#sheet .fno-in:focus-within{border-color:var(--accent)}
+#sheet .apbox input[type=text],#sheet .tbox input[type=text],#sheet .fno-in input[type=text],#sheet .tmin input[type=text]{border:0}
+#sheet .seg{background:rgba(118,118,128,.12);border:0;border-radius:10px;padding:2px}
+#sheet .seg button{color:var(--text);border-radius:8px}
+#sheet .seg button.on{background:var(--surface);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.16);font-weight:700}
+:root[data-theme="dark"] #sheet .seg{background:rgba(118,118,128,.24)}
+:root[data-theme="dark"] #sheet .seg button.on{background:#3a434e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #sheet .seg{background:rgba(118,118,128,.24)}:root:not([data-theme="light"]) #sheet .seg button.on{background:#3a434e}}
+#sheet .pkg-drop{border:0;background:var(--surface2)}
+#sheet .pkg-drop:focus{box-shadow:0 0 0 2px var(--accent)}
+/* Settings */
+#sheet:has(.set-top){background:var(--bg)}
+#sheet:has(.set-top) .menu{background:var(--surface);border-radius:16px;margin:0 0 6px;padding:0;gap:0;overflow:hidden}
+#sheet:has(.set-top) .menu > button,#sheet:has(.set-top) .menu > .menu-row{border-radius:0;padding:11px 14px;background:linear-gradient(var(--line-soft),var(--line-soft)) 50px 0/calc(100% - 50px) 1px no-repeat}
+#sheet:has(.set-top) .menu > :first-child{background:none}
+#sheet:has(.set-top) .menu > button:active{background-color:var(--press)}
+#sheet:has(.set-top) .set-h{margin:16px 14px 6px}
+#sheet:has(.set-top) .sh-actions .btn{background:var(--surface)}
+#sheet:has(.set-top) .menu-row .seg.ts{max-width:none}
+/* New flight: grey cards with no outline, the paste area white inside */
+#sheet .nf-opt{border:0;border-radius:18px}
+#sheet .nf-opt.pri{background:var(--surface2)}
+#sheet .nf-opt.pri .pkg-drop,#sheet .nf-opt.pri .btn:not(.primary){background:var(--surface)}
+/* Checklists */
+#sheet .lpk{border:0;border-radius:14px}
+#sheet .lpk.on{background:var(--accent-weak)}
+/* More: tiles with no outline */
+#sheet .mtiles button{border:0;border-radius:16px}
+/* Event log */
+#toolPanel .ev-pg .ev-k .lvc{border:0;background:var(--surface);border-radius:14px;padding:9px 14px;min-height:40px}
+#toolPanel .ev-pg .lv-card{background:var(--surface);border:0;border-radius:20px;padding:10px 16px}
+#toolPanel .ev-pg .lv-acts .btn{flex:1;min-height:48px;border:0;border-radius:14px;box-shadow:none}
+#toolPanel .ev-pg .lv-acts .btn:not(.primary){background:var(--surface);color:var(--accent)}
+/* Flight log */
+#toolPanel .fl-pg .fl-search .fl-in{border:0;border-radius:12px;padding:10px 12px}
+#toolPanel .fl-pg .fl-search .fl-in:focus{box-shadow:0 0 0 2px var(--accent)}
+#toolPanel .fl-pg .log{border:0;border-radius:20px;background:var(--surface)}
+#toolPanel .fl-pg .lg-ent{background:none}
+/* the Briefing's "Add ICAO or IATA" */
+#toolPanel .wxadd .fl-in{border:0;border-radius:12px;background:var(--surface);padding:10px 12px}
+#toolPanel .wxadd .fl-in:focus{box-shadow:0 0 0 2px var(--accent)}
+#toolPanel .wxadd .btn{border:0;border-radius:12px;background:var(--surface);color:var(--accent);box-shadow:none}
+#toolPanel .fl-pg .tcd-add{width:100%;min-height:48px;margin-top:12px;border:0;border-radius:14px;background:var(--surface);color:var(--accent);font-weight:650;font-size:calc(15px*var(--ts));justify-content:center;box-shadow:none}
 </style>
 <script>/* night themes apply before the first paint, so there's no bright flash */try{var t0=localStorage.getItem('flightChecklist.theme');if(t0&&t0!=='auto')document.documentElement.setAttribute('data-theme',t0);}catch(e){}if(/iPhone/.test(navigator.userAgent)&&!window.NATIVE_APP)document.documentElement.classList.add('iphone');/* in the app the page never zooms, as in a native app: not when you touch and hold or tap a field (iOS zooms into small fields and stays there) */if(window.NATIVE_APP){var vpm=document.querySelector('meta[name="viewport"]');if(vpm&&!/maximum-scale/.test(vpm.content))vpm.setAttribute('content',vpm.content+', maximum-scale=1');}</script>
 </head>
@@ -3535,7 +3591,7 @@ function normDest(d){
   if(!d||typeof d!=='object'||typeof d.tz!=='string'||!d.tz) return null;
   return {icao:str(d.icao).toUpperCase().slice(0,4),tz:d.tz,name:str(d.name).slice(0,80)};
 }
-var APP_VERSION='140';
+var APP_VERSION='141';
 var TEXT_SIZES=[[0.7,'Extra small',10],[0.8,'Small',12],[0.9,'Medium',14],[1,'Default',16],[1.2,'Large',20]];
 var THEMES=[['auto','Auto','Follows the iPad, light or dark'],['light','Light','Always light'],['dark','Dark','Always dark'],['night','Night','Dimmed colours for the flight deck at night'],['red','Red','Red only, to keep your night vision']],themeMeta=null;
 function applyTheme(){
@@ -4691,10 +4747,10 @@ function flListHTML(){
 function flogPanelHTML(){
   var aps={};state.apLog.forEach(function(e){aps[e.ic]=1;});
   var n=state.apLog.length,na=Object.keys(aps).length;
-  return '<div class="fl-search"><input type="text" class="fl-in" data-flfilter value="'+esc(toolFlFilter)+'" placeholder="Find: airport, flight, runway or a word" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"></div>'+
+  return '<div class="fl-pg"><div class="fl-search"><input type="text" class="fl-in" data-flfilter value="'+esc(toolFlFilter)+'" placeholder="Find: airport, flight, runway or a word" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"></div>'+
     (n?'<p class="sumline">'+n+' logged · '+na+' airport'+(na===1?'':'s')+'</p>':'')+
     '<div id="flList">'+flListHTML()+'</div>'+
-    '<button type="button" class="btn small ghost tcd-add" data-act="flNew">'+I.plus+'Log a past arrival or departure</button>';
+    '<button type="button" class="btn small ghost tcd-add" data-act="flNew">'+I.plus+'Log a past arrival or departure</button></div>';
 }
 /* Last time here: a block with your last arrival and departure at the current flight's airport */
 function renderApst(m){
@@ -8847,7 +8903,7 @@ function openTabsEdit(from){
 function openSettings(){
   var fd=state.settings.fingerDraw,snd=state.settings.sound;
   setTimeout(storRefresh,0);
-  openSheet('<div class="menu-head"><button type="button" class="back" data-sact="menu">'+I.left+'More</button><h3 style="text-align:center;margin-right:58px">Settings</h3></div><div class="menu">'+
+  openSheet('<div class="menu-head set-top"><button type="button" class="back" data-sact="menu">'+I.left+'More</button><h3 style="text-align:center;margin-right:58px">Settings</h3></div><div class="menu">'+
     '<div class="menu-row">'+I.textsize+'<span class="mt">Text size</span><div class="seg ts" role="radiogroup" aria-label="Text size">'+
       TEXT_SIZES.map(function(t){var on=state.settings.textScale===t[0];return '<button type="button" role="radio" aria-checked="'+on+'" class="'+(on?'on':'')+'" data-sact="ts" data-v="'+t[0]+'" aria-label="'+t[1]+'"><span style="font-size:'+t[2]+'px">A</span></button>';}).join('')+'</div></div>'+
     '<div class="menu-row">'+I.contrast+'<span class="mt">Appearance<small id="fThemeHint">'+esc(themeHint(state.settings.theme))+'</small></span><div class="seg ts thm" role="radiogroup" aria-label="Appearance">'+
@@ -10589,11 +10645,11 @@ function evRowHTML(e,day){
 }
 function evPanelHTML(now){
   var L=evCur(now),old=evAll().filter(function(e){return e.t<evFrom(now);}).sort(function(a,b){return b.t-a.t;});
-  var h='<div class="ev-k">'+Object.keys(EVK).map(function(k){return '<button type="button" class="lvc k-'+k+'" data-act="evAdd" data-v="'+k+'">'+IX[k]+EVK[k]+'</button>';}).join('')+'</div>';
+  var h='<div class="ev-pg"><div class="ev-k">'+Object.keys(EVK).map(function(k){return '<button type="button" class="lvc k-'+k+'" data-act="evAdd" data-v="'+k+'">'+IX[k]+EVK[k]+'</button>';}).join('')+'</div>';
   h+='<div class="lv-card ev-list">'+(L.length?L.map(function(e){return evRowHTML(e);}).join(''):'<p class="hint" style="margin:0">Tap a button to stamp the time and position. Type what happened straight away or later.</p>')+'</div>';
   if(L.length) h+='<div class="lv-acts"><button type="button" class="btn primary" data-act="evShare">'+I.share+'Share</button><button type="button" class="btn" data-act="evCopy">'+I.copy+'Copy</button></div>';
   if(old.length) h+='<button type="button" class="lv-more" data-act="evOld">'+(evOld?'Hide':'Show')+' earlier events ('+old.length+')</button>'+(evOld?'<div class="lv-card ev-list">'+old.map(function(e){return evRowHTML(e,true);}).join('')+'</div>':'');
-  return h;
+  return h+'</div>';
 }
 function evText(L){
   var st=state.settings,f=brief&&brief.flight||{},hd=[st.csign,(st.dep&&st.dep.icao||f.dep||'')+(st.dest||f.dest?'–'+(st.dest&&st.dest.icao||f.dest):'')].filter(Boolean).join(' ');

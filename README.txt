@@ -202,6 +202,18 @@ it uses Open-Meteo's model forecast and says so. Online, it loads a fresh one wh
 the last one stays on the device (12 airports) and keeps working offline, e.g. in flight: the columns start from the
 time now, up to about 3½ days after it was loaded, and the footer says when. Update on the package card loads it again. It needs no weather relay. Not in it yet: the cloud ceiling (Bright Sky doesn't give it),
 so there's no ceiling row or VFR/IFR bar.
+THE REST IN THE SAME LOOK (v141): nothing changes in how anything works.
+- Sheets: Cancel, Done, Close and the other buttons are grey with no outline (the main one stays in the accent colour,
+  Delete in red); fields are grey and filled; the segmented controls (Text size, Appearance, Early alert…) are the iOS
+  kind, the chosen one a raised white pill.
+- Settings looks like iPhone Settings: white groups on grey, thin lines between the rows.
+- New flight: Load the OFP and Empty flight as grey cards with no outline, the paste area white inside.
+- Checklists, Search, Set flight, Add a trip, Online backup: the same grey fields and buttons.
+- More: the Event log and Flight log tiles with no outline.
+- Event log: the Medical, Technical, ATC, Weather and Note buttons and the list as round white cards; Share and Copy as
+  buttons. Flight log: a filled Find field, the flights as a round list, Log a past arrival or departure as a button.
+- Briefing (no package, no airports): the Add ICAO or IATA field and Add button in the same style.
+
 TIMERS AND LAYOVER, THE IOS WAY (v140): the same look as Airports and Briefing, nothing taken away.
 - Timers (the page is called Timers now): Countdowns and Crew rest as small headings, each countdown a round card with
   the time big, −1 min, +1 min and Set time as grey buttons. Clear and Delete moved to ⋯ on the card (with "Name, time
