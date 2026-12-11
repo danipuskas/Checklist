@@ -202,6 +202,19 @@ it uses Open-Meteo's model forecast and says so. Online, it loads a fresh one wh
 the last one stays on the device (12 airports) and keeps working offline, e.g. in flight: the columns start from the
 time now, up to about 3½ days after it was loaded, and the footer says when. Update on the package card loads it again. It needs no weather relay. Not in it yet: the cloud ceiling (Bright Sky doesn't give it),
 so there's no ceiling row or VFR/IFR bar.
+TIMERS AND LAYOVER, THE IOS WAY (v140): the same look as Airports and Briefing, nothing taken away.
+- Timers (the page is called Timers now): Countdowns and Crew rest as small headings, each countdown a round card with
+  the time big, −1 min, +1 min and Set time as grey buttons. Clear and Delete moved to ⋯ on the card (with "Name, time
+  and alert", the sheet Set time opens). Add a countdown is a row instead of a dashed button.
+- Crew rest is a card with Edit (or Done) in its head. Once set, it shows the break now with a bar for how far through
+  it you are, then the breaks (yours marked You). Setting it is a list like iPhone Settings: Start, End, Breaks (− +),
+  Handover, Round to 5 min as a switch, the breaks it makes, and Clear the times in red. A crew rest block in a
+  checklist uses the same list.
+- Layover: every card round with no outline, its title in sentence case with a tinted icon (Hotel, Your places, Money,
+  Good to know…). Your times: Leave, Land, the layover (e.g. "Layover 24:50 · 1 night", now on the iPhone too) and Leave
+  as rows; Wake-up and Pick-up as grey buttons (coloured once set). Fields and Add buttons grey and filled; the money
+  converter without boxes inside boxes. Your trips: a round list, Add a trip and Import roster as two buttons.
+
 THE NOTAM SHEET (v139): the tip under Keep, Copy, Share and Hide is gone (it ran into the buttons), and Done is a plain
 grey button with room above it. Swiping in the list still keeps (right) and hides (left).
 

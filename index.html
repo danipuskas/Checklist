@@ -2713,6 +2713,135 @@ mark.kwq{--k:var(--accent)}
 .fd-cats::-webkit-scrollbar{display:none}
 .fd-cats span{flex:none;font-size:calc(12px*var(--ts));font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:2px}
 .fd-cats .opt{flex:none}
+
+/* Timers (v140): round cards like Airports, the countdown big, grey buttons, ⋯ for Clear and Delete;
+   crew rest with your break live, and its form as an iOS list */
+.tm-cap{margin:18px 4px 6px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+#toolPanel > .tp-head + .tm-cap{margin-top:4px}
+#toolPanel .tc2{background:var(--surface);border-radius:20px;padding:14px 16px;margin:0 0 10px;border:0}
+#toolPanel .tcd.tc2 + .tcd.tc2{border-top:0;margin-top:0;padding-top:14px}
+#toolPanel .tc2 .mod-head{display:flex;align-items:center;gap:8px;margin:0;padding:0;border:0;background:none;min-height:0}
+#toolPanel .tc2 .mod-toggle{flex:1;min-width:0;display:flex;align-items:center;gap:10px;pointer-events:none;background:none;border:0;padding:0;color:var(--text);font:inherit;text-align:left}
+#toolPanel .tc2 .mod-toggle > svg{width:30px;height:30px;padding:6px;box-sizing:border-box;border-radius:9px;background:var(--accent-weak);color:var(--accent);flex:none}
+#toolPanel .tc2 .mod-title{flex:1;min-width:0;font-size:calc(20px*var(--ts));font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#toolPanel .tc2 .mod-toggle .chev{display:none}
+#toolPanel .tc2 .mod-x{font-size:calc(17px*var(--ts));font-weight:600;color:var(--accent);padding:6px 2px}
+.tcd-more{appearance:none;border:0;background:none;color:var(--accent);width:38px;height:34px;display:grid;place-items:center;margin:-4px -8px -4px 0;padding:0;cursor:pointer;border-radius:10px}
+.tcd-more:active{background:var(--press)}
+.tcd-more svg{width:22px;height:22px}
+#toolPanel .tc2 .cd-time{border:0;background:none;padding:0;margin-top:12px;align-items:flex-start;text-align:left;border-radius:0;min-height:0}
+#toolPanel .tc2 .cd-rem{font-size:calc(52px*var(--ts));font-weight:700;letter-spacing:-.02em;line-height:1}
+#toolPanel .tc2 .cd-sub{font-size:calc(15px*var(--ts));font-weight:500;margin-top:4px}
+#toolPanel .tc2 .cd.unset .cd-rem{font-size:calc(34px*var(--ts))}
+#toolPanel .tc2 .cd-meta{text-align:left;font-size:calc(13px*var(--ts));margin-top:8px}
+#toolPanel .tc2 .cd-ctl{grid-template-columns:1fr 1fr 1.3fr;gap:8px;margin-top:14px}
+#toolPanel .tc2 .cd.unset .cd-ctl{grid-template-columns:1fr}
+#toolPanel .tc2 .cd-ctl .btn{height:40px;padding:0 4px;border:0;border-radius:12px;background:var(--surface2);color:var(--text);font-size:calc(15px*var(--ts));font-weight:600;box-shadow:none}
+#toolPanel .tc2 .cd-ctl .btn[data-act="cdSet"]{color:var(--accent)}
+#toolPanel .tc2 .cd-ctl .btn[data-act="cdClear"]{display:none}
+#toolPanel .tc2 .cd-ctl .btn svg{display:none}
+#toolPanel .tc2 .cd-alert{margin-top:10px}
+.tcd-add2{appearance:none;border:0;width:100%;display:flex;align-items:center;gap:10px;background:var(--surface);border-radius:20px;padding:11px 16px;margin:0 0 4px;color:var(--accent);font:600 calc(17px*var(--ts)) -apple-system,system-ui,sans-serif;cursor:pointer;text-align:left}
+.tcd-add2:active{background:var(--press)}
+.tcd-plus{width:30px;height:30px;border-radius:15px;background:var(--accent-weak);display:grid;place-items:center;flex:none}
+.tcd-plus svg{width:17px;height:17px;stroke-width:2.4}
+#toolPanel .trest .rest-msg{padding:12px 0 2px}
+#toolPanel .trest .rest-now{margin-top:12px;border:0;border-radius:14px;padding:10px 12px;background:var(--surface2);color:var(--muted)}
+#toolPanel .trest .rest-now.on{background:var(--accent-weak);color:var(--accent)}
+#toolPanel .trest .rest-now.on::after{content:"";display:block;height:5px;border-radius:3px;margin-top:8px;background:linear-gradient(90deg,var(--accent) calc(var(--rp,0)*100%),rgba(127,140,155,.25) 0)}
+#toolPanel .trest .rest-out.rd .rrow{padding:11px 0;border-top:1px solid var(--line-soft);background:none;box-shadow:none}
+#toolPanel .trest .rest-out.rd .rest-now + .rrow{margin-top:10px}
+#toolPanel .trest .rest-out.rd .rest-now:empty + .rrow{margin-top:8px}
+#toolPanel .trest .rrow.mine,#toolPanel .trest .rrow.now{background:none;box-shadow:none}
+#toolPanel .trest .rrow.mine .rname{font-weight:700}
+#toolPanel .trest .rrow.mine .rtime,#toolPanel .trest .rrow.now .rtime{color:var(--accent)}
+#toolPanel .trest .rest-out.rd .rname{font-size:calc(17px*var(--ts));font-weight:500}
+#toolPanel .trest .rest-sum{border:0;padding:6px 0 0;font-size:calc(13px*var(--ts))}
+/* the form, everywhere (the Timers page and a crew rest block in a checklist) */
+.rest-in.rl{display:block}
+.rest-in.rl .rl-r{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:46px;margin:0;padding:4px 0;border:0;border-top:1px solid var(--line-soft);border-radius:0;background:none;box-shadow:none;box-sizing:border-box}
+.rest-in.rl .rl-r:first-child{border-top:0}
+.rest-in.rl .rl-r > span:first-child{font-size:calc(17px*var(--ts));font-weight:400;color:var(--text);padding:0}
+.rest-in.rl .rl-f{position:relative;display:flex;align-items:center;flex:none}
+.rest-in.rl .tin input{width:104px;height:36px;box-sizing:border-box;border:0;border-radius:10px;background:var(--surface2);text-align:right;padding:0 28px 0 10px;font:600 max(16px,calc(17px*var(--ts))) -apple-system,system-ui,sans-serif;color:var(--text);font-variant-numeric:tabular-nums}
+.rest-in.rl .tin input:focus{outline:2px solid var(--accent);outline-offset:0}
+.rest-in.rl .tin input::placeholder{font-size:calc(15px*var(--ts));font-weight:500;color:var(--muted)}
+.rest-in.rl .rl-f i{position:absolute;right:10px;font-style:normal;font-weight:700;color:var(--muted);font-size:calc(13px*var(--ts));pointer-events:none}
+.rest-in.rl .stepper{border:0;background:var(--surface2);border-radius:10px;height:36px}
+.rest-in.rl .stepper button{width:44px;height:36px}
+.rest-in.rl .stepper b{min-width:28px}
+.rest-in.rl .selbox{height:auto}
+.rest-in.rl .selbox select{height:36px;border:0;border-radius:10px;background:var(--surface2);padding:0 10px;font:500 calc(16px*var(--ts)) -apple-system,system-ui,sans-serif;color:var(--text)}
+.rest-in.rl .rl-sw{appearance:none;color:var(--text);font:inherit;text-align:left;cursor:pointer;height:auto}
+.rest-in.rl .rl-sw.on{background:none;color:var(--text)}
+.rest-in.rl .sw{position:relative;width:51px;height:31px;border-radius:16px;background:var(--line);flex:none;transition:background .2s}
+.rest-in.rl .sw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:transform .2s}
+.rest-in.rl .rl-sw.on .sw{background:var(--done)}
+.rest-in.rl .rl-sw.on .sw::after{transform:translateX(20px)}
+.rest-in.rl + .rest-out{margin-top:6px;border:0;border-radius:14px;background:var(--surface2);padding:0 12px;overflow:hidden}
+#toolPanel .trest .rest-out.rd{border:0;background:none;border-radius:0;margin-top:0;overflow:visible}
+.rest-in.rl + .rest-out .rest-now{margin:0 -12px;border-radius:0}
+.rest-in.rl + .rest-out .rrow{padding-left:0;padding-right:0;background:none;box-shadow:none}
+.rest-in.rl + .rest-out .rest-sum{padding:8px 0;border-top:1px solid var(--line-soft)}
+.rest-in.rl + .rest-out .rest-msg{padding:10px 0}
+.rl-clear{appearance:none;border:0;background:none;color:var(--danger);font:500 calc(17px*var(--ts)) -apple-system,system-ui,sans-serif;padding:12px 0 2px;cursor:pointer;display:block;text-align:left}
+
+/* Layover (v140): the Airports look. Round cards with no outline, titles in sentence case with a tinted icon, grey fields
+   and buttons instead of outlined and dashed ones; Land, the layover and Leave as rows */
+.prep-pg .lv-card{background:var(--surface);border:0;border-radius:20px;padding:14px 16px;margin:0 0 10px;box-shadow:none}
+.prep-pg .lo-ban{border-radius:20px}
+.prep-pg .pc-h{margin-bottom:10px;min-height:30px}
+.prep-pg .pc-h .lv-l{flex:1 1 auto;white-space:normal;overflow:visible}
+.prep-pg .go-chip{border:0;border-radius:16px;background:var(--surface2)}
+.prep-pg .go-chip.ghost{color:var(--accent)}
+.prep-pg .pc-h .lv-l,.prep-pg .lv-card > .lv-l:not(.prep-sh),.prep-pg .tl-hd .lv-l{font-size:calc(19px*var(--ts));font-weight:650;letter-spacing:0;text-transform:none;color:var(--text);gap:10px;line-height:1.2;min-width:0}
+.prep-pg .lv-card > .lv-l:not(.prep-sh){display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.prep-pg .lv-card > .lv-l:not(.prep-sh) i{font-size:calc(13px*var(--ts));font-weight:500;color:var(--muted)}
+.prep-pg .pc-h .lv-l svg{width:30px;height:30px;padding:6px;box-sizing:border-box;border-radius:9px;background:var(--accent-weak);color:var(--accent);flex:none}
+.prep-pg .pc-h .lv-more,.prep-pg .tl-hd .lv-more{padding:4px 2px;font-size:calc(15px*var(--ts));white-space:nowrap}
+.prep-pg .tl-tape{margin-left:-16px;margin-right:-16px}
+/* your times */
+.prep-pg .pt-card{padding:14px 16px 6px}
+.prep-pg .pt-h{margin-bottom:2px}
+.prep-pg .pt-card .pt-out{background:none;border:0;border-bottom:1px solid var(--line-soft);padding:10px 0 12px 40px}
+.prep-pg .pt-out .pt-tt{margin-left:-40px}
+.prep-pg .pt-tt{font-size:calc(13px*var(--ts));font-weight:600;letter-spacing:0;text-transform:none;color:var(--muted);gap:10px}
+.prep-pg .pt-tt svg{width:30px;height:30px;padding:6px;box-sizing:border-box;border-radius:9px;background:var(--accent-weak);flex:none}
+.prep-pg .pt-row{display:flex;flex-direction:column}
+.prep-pg .pt-row>div{padding:12px 0 12px 40px}
+.prep-pg .pt-row>div:first-child{padding-top:10px}
+.prep-pg .pt-row .pt-tt{margin-left:-40px}
+.prep-pg .pt-big{font-size:calc(26px*var(--ts));font-weight:750;margin-top:0}
+.prep-pg .pt-mid{display:flex;flex-direction:row;align-items:baseline;justify-content:flex-start;gap:6px;background:none;border:0;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);min-width:0;padding:9px 0 9px 40px!important;color:var(--muted);font-size:calc(14px*var(--ts));text-align:left}
+.prep-pg .pt-mid b{font-size:calc(17px*var(--ts));font-weight:750;color:var(--text)}
+.prep-pg .pt-chips{margin-top:8px}
+.prep-pg .pt-chip{border:0;border-radius:16px;min-height:32px;padding:0 12px;background:var(--surface2);color:var(--accent);font-weight:650}
+.prep-pg .pt-chip.on{background:rgba(106,79,200,.12);color:#6a4fc8}
+.prep-pg .pt-chip.pick.on{background:var(--accent-weak);color:var(--accent)}
+.prep-pg .prep-rep{border-radius:12px}
+/* fields and buttons */
+.prep-pg .pi-add input,.prep-pg .prep-alt input{border:0;border-radius:11px;background:var(--surface2);padding:9px 11px}
+.prep-pg .pi-add input:focus,.prep-pg .prep-alt input:focus{outline:2px solid var(--accent);outline-offset:0}
+.prep-pg .pi-add .btn,.prep-pg .lv-card .btn.small{border:0;border-radius:11px;background:var(--surface2);color:var(--accent);font-weight:650;box-shadow:none}
+.prep-pg .fx-c label{border:0;background:var(--surface2);border-radius:12px}
+.prep-pg .fx-c label:focus-within{box-shadow:0 0 0 2px var(--accent)}
+.prep-pg .fx-c input,.prep-pg .fx-c input:focus{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;outline:none}
+.prep-pg .fx-q div{border-radius:10px}
+.prep-pg .pdays div{background:var(--surface2);border-radius:14px}
+.prep-pg .pdays div.on{background:var(--accent-weak)}
+.prep-pg .tl-tg{border:0;background:var(--surface2)}
+.prep-pg .lv-card > .lv-more{display:inline-flex;align-items:center;gap:6px}
+.prep-pg .lv-card > .lv-more svg{width:17px;height:17px;flex:none}
+/* your trips */
+.prep-pg .prep-lh{margin:4px 4px 6px}
+.prep-pg .prep-list{padding:0;overflow:hidden}
+.prep-pg .prep-trip{padding:12px 14px 12px 16px}
+.prep-pg .prep-trip .pt-flag{background:none;width:34px;font-size:28px}
+.prep-pg .pt-t i{text-transform:none;letter-spacing:0;font-size:calc(13px*var(--ts));font-weight:700}
+.prep-pg .pt-t b{font-size:calc(18px*var(--ts));font-weight:650}
+.prep-pg .prep-addrow{gap:8px;margin-top:4px}
+.prep-pg .prep-addrow .btn{flex:1;height:48px;border:0;border-radius:14px;background:var(--surface);color:var(--accent);font-weight:650;box-shadow:none;justify-content:center}
+.prep-pg .prep-more .lv-more{width:100%;background:var(--surface);border-radius:16px;padding:12px 16px;text-align:left;display:flex;align-items:center;gap:8px}
 </style>
 <script>/* night themes apply before the first paint, so there's no bright flash */try{var t0=localStorage.getItem('flightChecklist.theme');if(t0&&t0!=='auto')document.documentElement.setAttribute('data-theme',t0);}catch(e){}if(/iPhone/.test(navigator.userAgent)&&!window.NATIVE_APP)document.documentElement.classList.add('iphone');/* in the app the page never zooms, as in a native app: not when you touch and hold or tap a field (iOS zooms into small fields and stays there) */if(window.NATIVE_APP){var vpm=document.querySelector('meta[name="viewport"]');if(vpm&&!/maximum-scale/.test(vpm.content))vpm.setAttribute('content',vpm.content+', maximum-scale=1');}</script>
 </head>
@@ -3406,7 +3535,7 @@ function normDest(d){
   if(!d||typeof d!=='object'||typeof d.tz!=='string'||!d.tz) return null;
   return {icao:str(d.icao).toUpperCase().slice(0,4),tz:d.tz,name:str(d.name).slice(0,80)};
 }
-var APP_VERSION='139';
+var APP_VERSION='140';
 var TEXT_SIZES=[[0.7,'Extra small',10],[0.8,'Small',12],[0.9,'Medium',14],[1,'Default',16],[1.2,'Large',20]];
 var THEMES=[['auto','Auto','Follows the iPad, light or dark'],['light','Light','Always light'],['dark','Dark','Always dark'],['night','Night','Dimmed colours for the flight deck at night'],['red','Red','Red only, to keep your night vision']],themeMeta=null;
 function applyTheme(){
@@ -4179,7 +4308,7 @@ function renderCdBlock(b){
   return '<div class="module cd unlinked'+(b.collapsed?' collapsed':'')+'" data-mod="'+b.id+'">'+modHead({id:b.id,title:'Countdown'},I.timer)+
     '<div class="mod-body"><div class="apn-empty">No countdown chosen. <button type="button" class="lnkbtn" data-act="cdPick" data-id="'+b.id+'">Choose one</button></div></div></div>';
 }
-function renderCd(m,blk){
+function renderCd(m,blk,ex){
   var b=blk||m;
   if(blk&&!editMode&&!cdOpen.has(b.id)){
     // in a checklist the countdown is one row; tap it for the controls (or to set a time)
@@ -4190,7 +4319,7 @@ function renderCd(m,blk){
       '<div class="cd-alert" role="alert"><span data-amsg></span><button type="button" data-act="cdAck" data-id="'+m.id+'">OK</button></div><span data-meta hidden></span></div>';
   }
   return '<div class="module cd'+(b.collapsed?' collapsed':'')+'" data-mod="'+b.id+'"'+(blk?' data-ref="'+m.id+'"':'')+'>'+
-    modHead({id:b.id,title:m.title},I.timer,blk&&!editMode?'<button type="button" class="lnkbtn mod-x" data-act="cdShut" data-id="'+b.id+'">Done</button>':'')+
+    modHead({id:b.id,title:m.title},I.timer,blk&&!editMode?'<button type="button" class="lnkbtn mod-x" data-act="cdShut" data-id="'+b.id+'">Done</button>':(ex||''))+
     '<div class="mod-body"><button type="button" class="cd-time" data-act="cdSet" data-id="'+m.id+'" aria-label="Set countdown time">'+
     '<span class="cd-rem" data-rem></span><span class="cd-sub" data-sub></span></button>'+
     '<div class="cd-alert" role="alert"><span data-amsg></span><button type="button" data-act="cdAck" data-id="'+m.id+'">OK</button></div>'+
@@ -4208,15 +4337,15 @@ function renderRest(m,blk){
     '<div class="mod-body"><div class="rest-out rd" data-out>'+restReadHTML(m)+'</div></div></div>';
   var bufs=[0,5,10,15,20,30].map(function(v){return '<option value="'+v+'"'+(m.buffer===v?' selected':'')+'>'+(v?v+' min':'None')+'</option>';}).join('');
   return '<div class="module rest'+(b.collapsed?' collapsed':'')+'" data-mod="'+b.id+'"'+(blk?' data-ref="'+m.id+'"':'')+'>'+modHead({id:b.id,title:m.title},I.moon,x)+
-    '<div class="mod-body"><div class="rest-in">'+
-    '<label class="tin"><span>Start</span><input type="text" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="HHMM" data-rest="start" data-id="'+m.id+'" value="'+esc(m.start)+'"><i>Z</i></label>'+
-    '<label class="tin"><span>End</span><input type="text" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="HHMM" data-rest="end" data-id="'+m.id+'" value="'+esc(m.end)+'"><i>Z</i></label></div>'+
-    '<div class="rest-opts"><span class="stepper"><span>Breaks</span><button type="button" data-act="restN" data-id="'+m.id+'" data-d="-1" aria-label="Fewer breaks">−</button><b data-n>'+m.n+'</b>'+
-    '<button type="button" data-act="restN" data-id="'+m.id+'" data-d="1" aria-label="More breaks">+</button></span>'+
-    '<label class="selbox"><span>Handover</span><select data-rest="buffer" data-id="'+m.id+'">'+bufs+'</select></label>'+
-    '<button type="button" class="togbtn'+(m.round?' on':'')+'" data-act="restRound" data-id="'+m.id+'" aria-pressed="'+m.round+'">Round to 5 min</button>'+
-    '<button type="button" class="togbtn" data-act="restClear" data-id="'+m.id+'">'+I.reset+'Clear times</button></div>'+
-    '<div class="rest-out" data-out>'+restOutHTML(m)+'</div></div></div>';
+    '<div class="mod-body"><div class="rest-in rl">'+
+    '<label class="tin rl-r"><span>Start</span><span class="rl-f"><input type="text" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="HHMM" data-rest="start" data-id="'+m.id+'" value="'+esc(m.start)+'"><i>Z</i></span></label>'+
+    '<label class="tin rl-r"><span>End</span><span class="rl-f"><input type="text" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="HHMM" data-rest="end" data-id="'+m.id+'" value="'+esc(m.end)+'"><i>Z</i></span></label>'+
+    '<div class="rl-r"><span>Breaks</span><span class="stepper"><button type="button" data-act="restN" data-id="'+m.id+'" data-d="-1" aria-label="Fewer breaks">−</button><b data-n>'+m.n+'</b>'+
+    '<button type="button" data-act="restN" data-id="'+m.id+'" data-d="1" aria-label="More breaks">+</button></span></div>'+
+    '<label class="selbox rl-r"><span>Handover</span><select data-rest="buffer" data-id="'+m.id+'">'+bufs+'</select></label>'+
+    '<button type="button" class="togbtn rl-r rl-sw'+(m.round?' on':'')+'" data-act="restRound" data-id="'+m.id+'" role="switch" aria-checked="'+m.round+'" aria-pressed="'+m.round+'"><span>Round to 5 min</span><i class="sw" aria-hidden="true"></i></button></div>'+
+    '<div class="rest-out" data-out>'+restOutHTML(m)+'</div>'+
+    '<button type="button" class="rl-clear" data-act="restClear" data-id="'+m.id+'">Clear the times</button></div></div>';
 }
 function apNoteCount(icao){var a=state.apNotes[icao],n=0;if(a) for(var k in a) n+=a[k].length;return n;}
 function apArr(icao,sid){var a=state.apNotes[icao]||(state.apNotes[icao]={});return a[sid]||(a[sid]=[]);}
@@ -10112,12 +10241,12 @@ function restInfo(m,now){
   var r=restCalc(m);
   if(r.err) return null;
   var d=new Date(now),nowMin=d.getUTCHours()*60+d.getUTCMinutes()+d.getUTCSeconds()/60;
-  var rel=((nowMin-r.s)%1440+1440)%1440,abs=r.s+rel,txt='',on=false,idx=-1,me=restMineIdx(m,r);
+  var rel=((nowMin-r.s)%1440+1440)%1440,abs=r.s+rel,txt='',on=false,idx=-1,p=0,me=restMineIdx(m,r);
   if(rel<r.total){
     for(var i=0;i<r.rows.length;i++){
       var x=r.rows[i];
       if(abs>=x.s&&abs<x.e){
-        idx=i;on=true;
+        idx=i;on=true;p=(abs-x.s)/(x.e-x.s);
         txt=i===me?'Your rest: '+durHM(Math.ceil(x.e-abs))+' left':'Now: '+(m.labels[i]||'Break '+(i+1))+', '+durHM(Math.ceil(x.e-abs))+' left'+(me>i?' · yours in '+durHM(Math.ceil(r.rows[me].s-abs)):'');
         break;
       }
@@ -10127,7 +10256,7 @@ function restInfo(m,now){
     var wait=1440-rel;
     txt=wait>720?'Rest finished':me>=0?'Your rest in '+durHM(Math.ceil(wait+r.rows[me].s-r.s)):'Starts in '+durHM(Math.ceil(wait));
   }
-  return {txt:txt,on:on,idx:idx};
+  return {txt:txt,on:on,idx:idx,p:p};
 }
 // The block once the times are set: the breaks to read, tap one to mark it as yours
 function restReadHTML(m){
@@ -10148,7 +10277,7 @@ function restStatus(m,el,now){
   if(info&&el.classList.contains('collapsed')){var ms=el.querySelector('.mod-title .msub');if(ms&&ms.textContent!==(info.txt||'Set')) ms.textContent=info.txt||'Set';}
   if(!info||!st) return;
   if(st.textContent!==info.txt) st.textContent=info.txt;
-  st.classList.toggle('on',info.on);
+  st.classList.toggle('on',info.on);st.style.setProperty('--rp',info.on?Math.max(0,Math.min(1,info.p)).toFixed(3):'0');
 }
 
 /* Countdown alerts */
@@ -11130,7 +11259,7 @@ function prepTimeChip(tr,k,tz){
 function prepTimesHTML(t,nx,isHome,now){
   var ra=apRecOf(t.dep),rb=apRecOf(t.dest),tza=ra&&ra.tz,tzb=rb&&rb.tz,htz=prepHomeTz(),hc=prepHomeCity(),ca=prepCity(t.dep)||t.dep,cb=prepCity(t.dest)||t.dest;
   function hm2(tz,x,city){return '<div class="pt-big">'+hmAt(tz,x)+'<small>'+esc(city)+'</small></div>'+(tz!==htz?'<div class="pt-sub"><b>'+hmAt(htz,x)+'</b> '+esc(hc)+' <em>· '+fsHM(x)+'</em></div>':'<div class="pt-sub"><em>'+fsHM(x)+'</em></div>');}
-  var h='<div class="lv-card pt-card"><div class="pt-out"><div class="pt-tt">'+IX.dep+'Leave '+esc(ca)+' · '+esc(dayLbl(t.std,tzOffAt(tza,t.std)))+(t.rep&&now&&t.rep>now?'<span class="pt-cd">in '+inTxt(t.rep-now)+'</span>':'')+'</div>'+
+  var h='<div class="lv-card pt-card"><div class="pc-h pt-h"><span class="lv-l">Your times</span></div><div class="pt-out"><div class="pt-tt">'+IX.dep+'Leave '+esc(ca)+' · '+esc(dayLbl(t.std,tzOffAt(tza,t.std)))+(t.rep&&now&&t.rep>now?'<span class="pt-cd">in '+inTxt(t.rep-now)+'</span>':'')+'</div>'+
     '<div class="pt-line"><span>'+(t.rep?'Report <b>'+hmAt(tza,t.rep)+'</b> · ':'')+'Off <b>'+hmAt(tza,t.std)+'</b> '+esc(ca)+' <em>· '+fsHM(t.std)+'</em></span>'+prepTimeChip(t,'wake',tza)+prepTimeChip(t,'pick',tza)+'</div></div>';
   h+='<div class="pt-row"><div><div class="pt-tt">'+IX.land+'Land · '+dayMo(t.sta,tzOffAt(tzb,t.sta))+'</div>'+hm2(tzb,t.sta,cb)+prepSunTxt(t,rb,tzb)+'</div>';
   if(!isHome&&nx){
@@ -12575,7 +12704,7 @@ function openTool(kind){
   clearTimeout(toolHideT);if(kind!==toolKind) toolApnOrd=false;toolKind=kind;
   var tabPage=tabsOn().indexOf(kind==='crew'?'wx':kind)>=0;
   document.documentElement.classList.toggle('pg-crew',kind==='crew');
-  var T=state.tools,h='<div class="tp-head">'+(kind==='dec'&&decPath.length>1?'<button type="button" class="ib round" data-act="decBack" aria-label="Back">'+I.left+'</button>':'')+(kind==='crew'?'<button type="button" class="ib round" data-act="crewBack" aria-label="Back to the Briefing">'+I.left+'</button>':'')+'<h3>'+({crew:'Crew brief',tm:'Countdowns',cd:'Countdowns',rest:'Crew rest',apn:'Airports',flog:'Flight log',wx:'Briefing',dec:'Answer steps',evt:'Event log',prep:'Layover'}[kind])+'</h3>'+
+  var T=state.tools,h='<div class="tp-head">'+(kind==='dec'&&decPath.length>1?'<button type="button" class="ib round" data-act="decBack" aria-label="Back">'+I.left+'</button>':'')+(kind==='crew'?'<button type="button" class="ib round" data-act="crewBack" aria-label="Back to the Briefing">'+I.left+'</button>':'')+'<h3>'+({crew:'Crew brief',tm:'Timers',cd:'Countdowns',rest:'Crew rest',apn:'Airports',flog:'Flight log',wx:'Briefing',dec:'Answer steps',evt:'Event log',prep:'Layover'}[kind])+'</h3>'+
     (kind==='cd'||kind==='tm'?'<button type="button" class="ib round" data-act="toolCdAdd" aria-label="Add countdown">'+I.plus+'</button>':'')+
     (kind==='apn'?(toolApnOrd&&apnCanOrder()?'<button type="button" class="pill" data-act="apnReorder">Done</button>':
       (apnCanOrder()?'<button type="button" class="ib round" data-act="apnReorder" aria-label="Change the order of the notes">'+I.swap+'</button>':'')+
@@ -12590,13 +12719,13 @@ function openTool(kind){
     (kind==='crew'&&crewOK()?'<button type="button" class="pill crew-b" data-act="crewShare" aria-label="Send as text">'+I.share+'<span>Send</span></button>':'')+
     (tabPage&&!editMode?'':'<button type="button" class="ib round" data-act="toolClose" aria-label="Close">'+I.x+'</button>')+'</div>';
   if(kind==='cd'||kind==='tm'){
-    if(!T.cds.length) h+='<p class="hint">No countdowns yet. Tap + to add one.</p>';
+    // Timers (v140): round cards like Airports; Clear and Delete under ⋯; crew rest as a card with Edit in its head
+    h+='<div class="tm-cap">Countdowns</div>';
     h+=T.cds.map(function(c){
-      return '<div class="tcd"><div class="tcd-head"><span class="tcd-title">'+esc(c.title)+'</span>'+
-        '<button type="button" class="ib" data-act="toolCdDel" data-id="'+c.id+'" aria-label="Delete '+esc(c.title)+'">'+I.trash+'</button></div>'+renderCd(c)+'</div>';
+      return '<div class="tcd tc2">'+renderCd(c,null,'<button type="button" class="tcd-more" data-act="tcdMore" data-id="'+c.id+'" aria-label="More for '+esc(c.title)+'">'+BR_DOTS+'</button>')+'</div>';
     }).join('');
-    h+='<button type="button" class="btn small ghost tcd-add" data-act="toolCdAdd">'+I.plus+'Add countdown</button>';
-    if(kind==='tm') h+='<div class="tp-head tm-rest" id="tmRest"><h3>Crew rest</h3>'+restPillHTML(T)+'</div>'+renderRest(T.rest);
+    h+='<button type="button" class="tcd-add2" data-act="toolCdAdd"><span class="tcd-plus">'+I.plus+'</span>Add a countdown</button>';
+    h+='<div class="tm-cap" id="tmRest">Crew rest</div><div class="tc2 trest">'+renderRest(T.rest)+'</div>';
   }else if(kind==='apn') h+=apnPanelHTML();
   else if(kind==='flog') h+=flogPanelHTML();
   else if(kind==='wx') h+=brPanelHTML();
@@ -12874,6 +13003,20 @@ function toolCdAdd(){
   var c=newCd();c.title='Countdown '+(state.tools.cds.length+1);
   state.tools.cds.push(c);save();refreshTool();
   openCdEditor(c.id,true);
+}
+// a countdown's ⋯ on Timers (v140): name, time and alert; clear the time; delete
+function tcdMoreSheet(id){
+  var f=find(id);if(!f||!f.tool) return;var c=f.node;
+  openSheet('<h3>'+esc(c.title)+'</h3><div class="br-acts">'+
+    '<button type="button" class="btn" data-sact="edit">'+I.edit+'Name, time and alert</button>'+
+    (c.target!==null?'<button type="button" class="btn" data-sact="clear">'+I.reset+'Clear the time</button>':'')+
+    '<button type="button" class="btn danger" data-sact="del">'+I.trash+'Delete</button></div>'+
+    '<div class="sh-actions nts-end"><button type="button" class="btn" data-sact="cancel">Cancel</button></div>',function(act){
+    if(act==='edit') openCdEditor(id);
+    else if(act==='clear'){closeSheet();cdClear(id);}
+    else if(act==='del') toolCdDel(id);
+    else closeSheet();
+  });
 }
 function toolCdDel(id){
   var f=find(id);if(!f||!f.tool) return;
@@ -14520,7 +14663,7 @@ function onAct(e){
     case 'nextList': state.current=id;save();render();window.scrollTo(0,0);break;
     case 'restRound':
       var rr=find(id);
-      if(rr){rr.node.round=!rr.node.round;el.classList.toggle('on',rr.node.round);el.setAttribute('aria-pressed',String(rr.node.round));saveSoon();restRefresh(rr.node);}
+      if(rr){rr.node.round=!rr.node.round;el.classList.toggle('on',rr.node.round);el.setAttribute('aria-pressed',String(rr.node.round));el.setAttribute('aria-checked',String(rr.node.round));saveSoon();restRefresh(rr.node);}
       break;
     case 'viewImg':
       var vf=find(id);
@@ -14529,6 +14672,7 @@ function onAct(e){
     case 'toolClose': closeTool();break;
     case 'toolCdAdd': toolCdAdd();break;
     case 'toolCdDel': toolCdDel(id);break;
+    case 'tcdMore': tcdMoreSheet(id);break;
   }
 }
 app.addEventListener('click',onAct);
@@ -14574,12 +14718,7 @@ function restFocus(e){
   var md=t.closest('.module.rest'),id=md&&md.getAttribute('data-mod');if(!id||restEditing.has(id)) return;
   restEditing.add(id);
   if(editMode) return;
-  if(md.closest('#toolPanel')){
-    // on the Timers page the Done button sits next to the Crew rest heading (the page has no close button to put it by)
-    var th=document.getElementById('tmRest')||toolPanel.querySelector('.tp-head');
-    if(th&&!th.querySelector('[data-act="restDone"],[data-act="restEdit"]')) th.insertAdjacentHTML('beforeend','<button type="button" class="pill" data-act="restDone" data-id="'+id+'">Done</button>');
-    return;
-  }
+  // (v140: on the Timers page too, Done goes in the crew rest card's head)
   var hd=md.querySelector('.mod-head'),tg=hd&&hd.querySelector('.mod-toggle');
   if(tg&&!editMode&&!hd.querySelector('.mod-x')) tg.insertAdjacentHTML('afterend','<button type="button" class="lnkbtn mod-x" data-act="restDone" data-id="'+id+'">Done</button>');
 }
