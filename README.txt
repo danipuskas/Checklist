@@ -202,6 +202,18 @@ it uses Open-Meteo's model forecast and says so. Online, it loads a fresh one wh
 the last one stays on the device (12 airports) and keeps working offline, e.g. in flight: the columns start from the
 time now, up to about 3½ days after it was loaded, and the footer says when. Update on the package card loads it again. It needs no weather relay. Not in it yet: the cloud ceiling (Bright Sky doesn't give it),
 so there's no ceiling row or VFR/IFR bar.
+AIRPORTS, THE IOS WAY (v137):
+- The switcher (From, To, All) as an iOS segmented control, with a dot in each airport's weather colour; the Find
+  field filled grey with a magnifier.
+- The airport as a card at the top: the code big, the name, the local time and UTC offset, your arrival or
+  departure time, and the weather colour (VFR, IFR…).
+- Each section (General, Arrival, Departure…) as a round card with no border, its title in sentence case, + as a
+  round tinted button, and an arrow at the end that folds it. Your notes look as before (label left, value right).
+- Previous flights: Log arrival and Log departure as two grey buttons.
+- All: "This flight" first (From, To and the alternates, with the weather dot and how many notes), then
+  "Other airports"; tap one to open its notes.
+- The iPad layout is the same as before, with the new cards.
+
 BRIEFING, THE IOS WAY (v136):
 - The weather decoded: each METAR as six tiles (wind with headwind and crosswind on your runway, visibility and
   weather, cloud and ceiling, temperature and dew point, QNH, trend; the worrying ones in orange) with the report

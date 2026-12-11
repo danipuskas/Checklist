@@ -2487,6 +2487,55 @@ mark.kwq{--k:var(--accent)}
 #app .rd .cd-row{padding:calc(11px*var(--sp)) 14px calc(11px*var(--sp)) 16px;gap:12px}
 #app .rd .cd-row > svg{width:22px;height:22px}
 #app .rd .cd-rem{font-size:calc(30px*var(--ts))}
+/* Airports (v136): the same look as the checklist and Briefing */
+.apfind{position:relative}
+.apf-ic{position:absolute;left:11px;top:0;height:40px;display:flex;align-items:center;color:var(--muted);pointer-events:none;z-index:1}
+.apf-ic svg{width:17px;height:17px}
+#toolPanel .apfind input,.apfind input{background:var(--surface2);border:0;border-radius:12px;padding:9px 12px 9px 36px!important;font-weight:500}
+.apfind input:focus{box-shadow:0 0 0 2px var(--accent)}
+.segw{background:var(--surface2);border:0;border-radius:11px;padding:2px;gap:2px}
+.segw button{border:0!important;border-radius:9px!important;background:none!important;color:var(--text)!important;box-shadow:none;padding:6px 4px!important}
+.segw button.on{background:var(--surface)!important;box-shadow:0 1px 3px rgba(0,0,0,.16);font-weight:750}
+:root[data-theme="dark"] .segw button.on{background:#3a434e!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .segw button.on{background:#3a434e!important}}
+.segw .sgl{display:inline-flex;align-items:center;gap:5px}
+.segw small{color:var(--muted);opacity:1}
+.aphc{display:flex;align-items:center;gap:12px;background:var(--surface);border-radius:22px;padding:13px 16px;margin:0 0 12px}
+.aphc-t{flex:1;min-width:0}
+.aphc-n{display:flex;align-items:baseline;gap:8px;min-width:0}
+.aphc-n b{font-size:calc(28px*var(--ts));font-weight:800;letter-spacing:.01em;line-height:1.1}
+.aphc-n span{font-size:calc(15px*var(--ts));color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aphc-s{display:flex;align-items:center;gap:5px;margin-top:3px;font-size:calc(13px*var(--ts));color:var(--muted)}
+.aphc-s svg{width:14px;height:14px;flex:none}
+.aphc .wxcat{font-size:11px;padding:3px 7px}
+#toolPanel .pn>.hd.aph{background:var(--surface);border:0;border-radius:22px 22px 0 0;margin-top:12px}
+#toolPanel .pn>.hd.aph:first-child{margin-top:0}
+#toolPanel .pn>.hd.aph:not(:has(+ .apl)){border-radius:22px}
+#toolPanel .pn>.apl{background:var(--surface);border:0;border-top:1px solid var(--line-soft);border-radius:0 0 22px 22px}
+#toolPanel .pn>.apl .item{background:none}
+#toolPanel .aph .hd-row{padding:calc(12px*var(--sp)) 10px calc(10px*var(--sp)) 16px;color:var(--text);gap:6px}
+#toolPanel .aph .hd-fold-all > .chev{display:none}
+#toolPanel .aph .hd-title{font-size:calc(20px*var(--ts));font-weight:650;letter-spacing:0;text-transform:none;color:var(--text)}
+#toolPanel .aph.complete .hd-title{color:var(--done)}
+#toolPanel .aph .hd-count{font-size:calc(15px*var(--ts));font-weight:500}
+#toolPanel .aph .hd-add{width:30px;height:30px;border-radius:15px;background:var(--accent-weak);margin:0}
+#toolPanel .aph .hd-add svg{width:17px;height:17px}
+.hd-chev{display:none}
+#toolPanel .aph .hd-chev{display:grid;place-items:center;appearance:none;border:0;background:none;width:30px;height:30px;padding:0;margin:0 -4px 0 0;color:var(--muted);cursor:pointer}
+#toolPanel .aph .hd-chev svg{width:18px;height:18px}
+#toolPanel .pn .lg-bar{gap:8px;padding:6px 14px 12px}
+#toolPanel .pn .lg-go{flex-direction:column;gap:2px;min-height:54px;border:0;border-radius:14px;background:var(--surface2);font-size:calc(12.5px*var(--ts));font-weight:650}
+#toolPanel .pn .lg-go.dep{background:var(--surface2)}
+#toolPanel .apn-addsec{background:var(--surface);border:0;border-radius:22px;margin-top:12px;padding:12px 14px}
+#toolPanel .apn-foot .btn{background:var(--surface);border:0;border-radius:14px}
+.apl-h{margin:16px 4px 6px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.aplist{border:0;border-radius:22px;background:var(--surface)}
+.aplist button{background:none;align-items:center;gap:12px;padding:12px 14px 12px 16px}
+.aplist button b{width:52px;flex:none;font-size:calc(17px*var(--ts))}
+.aplist .apl-n{flex:1;min-width:0;color:var(--text);font-size:calc(15px*var(--ts));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aplist .apl-n small{display:block;font-size:calc(12.5px*var(--ts));color:var(--muted);font-weight:500}
+.aplist em{font-style:normal;color:var(--muted);font-size:calc(15px*var(--ts));min-width:16px;text-align:right}
+.aplist button > svg{width:15px;height:15px;color:var(--muted);flex:none}
 /* Briefing before a package (v136, app): one card to load it, the weather as rows */
 .pkg-box.bl2{background:var(--surface);border-radius:22px;padding:24px 18px 14px;margin:0 0 6px;text-align:center}
 .bl2 > .pkg-drop{border:0;border-radius:22px;background:transparent}
@@ -3345,7 +3394,7 @@ function normDest(d){
   if(!d||typeof d!=='object'||typeof d.tz!=='string'||!d.tz) return null;
   return {icao:str(d.icao).toUpperCase().slice(0,4),tz:d.tz,name:str(d.name).slice(0,80)};
 }
-var APP_VERSION='136';
+var APP_VERSION='137';
 var TEXT_SIZES=[[0.7,'Extra small',10],[0.8,'Small',12],[0.9,'Medium',14],[1,'Default',16],[1.2,'Large',20]];
 var THEMES=[['auto','Auto','Follows the iPad, light or dark'],['light','Light','Always light'],['dark','Dark','Always dark'],['night','Night','Dimmed colours for the flight deck at night'],['red','Red','Red only, to keep your night vision']],themeMeta=null;
 function applyTheme(){
@@ -4174,7 +4223,8 @@ function apnHeadHTML(sec,arr,folded,act,id,addBtn){
   var cnt=t?countHTML(d,t):String(arr.length);
   return '<div class="hd aph'+(folded?' collapsed':'')+(t&&d===t?' complete':'')+'"><div class="hd-row"><button type="button" class="hd-fold-all" data-act="'+act+'" data-id="'+id+'" data-apsec="'+sec.id+'" aria-expanded="'+!folded+'">'+
     '<span class="chev">'+I.chev+'</span><span class="hd-title">'+esc(sec.name)+'</span><span class="hd-count">'+cnt+'</span></button>'+
-    (addBtn?'<button type="button" class="hd-add" data-act="apnAdd" data-v="'+sec.id+'" aria-label="Add note to '+esc(sec.name)+'">'+I.plus+'</button>':'')+'</div></div>';
+    (addBtn?'<button type="button" class="hd-add" data-act="apnAdd" data-v="'+sec.id+'" aria-label="Add note to '+esc(sec.name)+'">'+I.plus+'</button>':'')+
+    '<button type="button" class="hd-chev" data-act="'+act+'" data-id="'+id+'" data-apsec="'+sec.id+'" tabindex="-1" aria-hidden="true"><span class="chev">'+I.chev+'</span></button></div></div>';
 }
 // Airport note styles: rows (text on the right), text (briefing: bold title, text straight after), notes (text under the title)
 function isLay(v){return v==='rows'||v==='text'||v==='notes';}
@@ -4331,7 +4381,8 @@ function logBarHTML(ic){
 function logSecHTML(ic){
   var L=logAt(ic),fo=!!toolApnFold[LOGF],show=logMore[ic]?L:L.slice(0,5);
   var h='<div class="hd aph lg-hd'+(fo?' collapsed':'')+'" id="lgSec"><div class="hd-row"><button type="button" class="hd-fold-all" data-act="logFold" aria-expanded="'+!fo+'">'+
-    '<span class="chev">'+I.chev+'</span><span class="hd-title">Previous flights</span><span class="hd-count">'+(L.length||'')+'</span></button></div></div>';
+    '<span class="chev">'+I.chev+'</span><span class="hd-title">Previous flights</span><span class="hd-count">'+(L.length||'')+'</span></button>'+
+    '<button type="button" class="hd-chev" data-act="logFold" tabindex="-1" aria-hidden="true"><span class="chev">'+I.chev+'</span></button></div></div>';
   if(fo) return h;
   return h+'<div class="apl lg-box">'+logBarHTML(ic)+show.map(function(e){return logEntHTML(e,false);}).join('')+
     (L.length>show.length?'<button type="button" class="lg-more" data-act="logMore" data-v="'+ic+'">Show '+(L.length-show.length)+' older</button>':'')+'</div>';
@@ -12565,20 +12616,31 @@ function apnPanelHTML(){
   var allm={};Object.keys(state.apNotes).forEach(function(k){if(apNoteCount(k)>0) allm[k]=1;});
   state.apLog.forEach(function(e){allm[e.ic]=1;});
   var all=Object.keys(allm).sort();
-  function sb(v,label,sub,dis){return '<button type="button" class="'+(toolApnSel===v?'on':'')+'" data-act="apnSel" data-v="'+v+'"'+(dis?' disabled':'')+'>'+esc(label)+'<small>'+sub+'</small></button>';}
+  function dot(ic){var d=ic&&wxData(ic),c=d&&d.m&&/^(VFR|MVFR|IFR|LIFR)$/.test(d.m.cat)?d.m.cat:'';return c?'<i class="seg-dot '+c+'" aria-label=", '+c+'"></i>':'';}
+  function sb(v,label,sub,dis,ic){return '<button type="button" class="'+(toolApnSel===v?'on':'')+'" data-act="apnSel" data-v="'+v+'"'+(dis?' disabled':'')+'><span class="sgl">'+esc(label)+dot(ic)+'</span><small>'+sub+'</small></button>';}
   var wide=wideNow();
-  var fh='<div class="apfind"><input type="text" id="apFind" placeholder="Find: ICAO, IATA or name" autocapitalize="characters" autocorrect="off" autocomplete="off" spellcheck="false" aria-label="Find an airport"><div id="apFindRes"></div></div>',
-    h=wide?'':fh+'<div class="seg big segw">'+sb('dep',st.dep?st.dep.icao:'—','From',!st.dep)+sb('dest',st.dest?st.dest.icao:'—','To',!st.dest)+sb('all','All',all.length+' airport'+(all.length===1?'':'s'),false)+'</div>';
+  var fh='<div class="apfind"><span class="apf-ic">'+IC_SEARCH+'</span><input type="text" id="apFind" placeholder="Find: ICAO, IATA or name" autocapitalize="characters" autocorrect="off" autocomplete="off" spellcheck="false" aria-label="Find an airport"><div id="apFindRes"></div></div>',
+    h=wide?'':fh+'<div class="seg big segw">'+sb('dep',st.dep?st.dep.icao:'—','From',!st.dep,st.dep&&st.dep.icao)+sb('dest',st.dest?st.dest.icao:'—','To',!st.dest,st.dest&&st.dest.icao)+sb('all','All',all.length+' airport'+(all.length===1?'':'s'),false)+'</div>';
   var icao=apnPanelIcao();
   if(!icao&&wide) return apnWideHTML(all,'<p class="hint">Pick an airport on the left, or find one.</p>',null,fh);
   if(!icao){
-    h+=all.length?'<div class="aplist">'+all.map(function(k){return '<button type="button" data-act="apnPick" data-v="'+k+'"><b>'+k+'</b><span>'+esc(apName(k))+'</span><small>'+(apNoteCount(k)||'')+'</small></button>';}).join('')+'</div>':'<p class="hint">No airport notes yet.</p>';
+    // this flight's airports first, then the others with notes (v136)
+    var fl=[],seen={};
+    if(st.dep) fl.push([st.dep.icao,'From','dep']);
+    if(st.dest&&(!st.dep||st.dest.icao!==st.dep.icao)) fl.push([st.dest.icao,'To','dest']);
+    (st.alts||[]).forEach(function(a){if(a&&!fl.some(function(x){return x[0]===a;})) fl.push([a,'Alternate','']);});
+    fl.forEach(function(x){seen[x[0]]=1;});
+    var oth=all.filter(function(k){return !seen[k];});
+    function arow(k,sub,sel){var n=apNoteCount(k);return '<button type="button" data-act="'+(sel?'apnSel':'apnPick')+'" data-v="'+(sel||k)+'"><b>'+k+'</b><span class="apl-n">'+esc(apShort(k)||apName(k))+(sub?'<small>'+sub+'</small>':'')+'</span>'+dot(k)+'<em>'+(n||'')+'</em>'+I.right+'</button>';}
+    if(fl.length) h+='<div class="apl-h">This flight</div><div class="aplist">'+fl.map(function(x){return arow(x[0],x[1],x[2]);}).join('')+'</div>';
+    if(oth.length) h+='<div class="apl-h">'+(fl.length?'Other airports':'Your airports')+' · '+oth.length+'</div><div class="aplist">'+oth.map(function(k){return arow(k,'','');}).join('')+'</div>';
+    if(!fl.length&&!oth.length) h+='<p class="hint">No airport notes yet.</p>';
     return h;
   }
   if(toolApnSel==='all'&&!wide) h+='<button type="button" class="back-all" data-act="apnSel" data-v="all">'+I.left+'All airports</button>';
   var apn=apName(icao).replace(/\s*\([A-Z-]{2}\)$/,'');
   toolApnView='notes';
-  if(!wide) h+='<div class="aphead"><div class="apname">'+(toolApnSel==='all'||!apn?esc(icao)+' ':'')+esc(apn)+'</div></div>';
+  if(!wide) h+=apnHeadCardHTML(icao,apn);
   var notes=state.apNotes[icao]||{},ord=toolApnOrd;
   var empty=[];
   if(ord) h+='<div class="apn-ord-tip">'+I.grip+'<span>Drag ≡ to change the order. Drop a note in another section to move it there.</span></div>';
@@ -12592,6 +12654,16 @@ function apnPanelHTML(){
   else h+='<div class="apn-foot'+(apnCanOrder()?'':' one')+'">'+(apnCanOrder()?'<button type="button" class="btn small ghost tcd-add" data-act="apnReorder">'+I.swap+'Reorder</button>':'')+
     '<button type="button" class="btn small ghost tcd-add" data-act="apnSecs">'+I.list+'Edit sections</button></div>';
   return wide?apnWideHTML(all,h,icao,fh):h;
+}
+// the airport at the top of its notes (v136): the code big, its name, the local time and your time there, the weather
+var APH_CLOCK=sv('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>');
+function apnHeadCardHTML(icao,apn){
+  var st=state.settings,r=apLookup(icao),tz=(st.dest&&st.dest.icao===icao&&st.dest.tz)||(st.dep&&st.dep.icao===icao&&st.dep.tz)||(r&&r.tz),now=Date.now(),li=tz&&tzInfo(tz,now),bits=[];
+  if(li) bits.push(li.hm+' local · '+fmtOff(li.off));
+  if(st.dest&&st.dest.icao===icao&&st.etaT) bits.push('arrival '+hmOf(st.etaT));
+  else if(st.dep&&st.dep.icao===icao&&st.etdT) bits.push('departure '+hmOf(st.etdT));
+  return '<div class="aphead aphc"><div class="aphc-t"><div class="aphc-n"><b>'+esc(icao)+'</b><span>'+esc(apn||'')+'</span></div>'+
+    (bits.length?'<div class="aphc-s">'+APH_CLOCK+esc(bits.join(' · '))+'</div>':'')+'</div>'+wxCatHTML(icao)+'</div>';
 }
 // ---- iPad full screen: your airports down the side, the notes, and what you need about the place ----
 function apnWideHTML(all,body,icao,fh){
