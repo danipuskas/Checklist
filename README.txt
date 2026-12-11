@@ -202,6 +202,15 @@ it uses Open-Meteo's model forecast and says so. Online, it loads a fresh one wh
 the last one stays on the device (12 airports) and keeps working offline, e.g. in flight: the columns start from the
 time now, up to about 3½ days after it was loaded, and the footer says when. Update on the package card loads it again. It needs no weather relay. Not in it yet: the cloud ceiling (Bright Sky doesn't give it),
 so there's no ceiling row or VFR/IFR bar.
+A PLAN OF YOUR FLIGHT FROM ANOTHER DAY (v138): load today's (or last week's) LIDO package of a flight you fly in a
+few days, to prepare, and tap Fill the flight too: when your roster in Layover has the same flight number and route
+within 14 days (it was 4), the flight is set for your day and times, and the sheet says so ("This OFP is from Fri 11 Dec.
+Your EK185 is on …"). Layover no longer adds the plan as a trip of its own on the plan's day, which made the layover
+look days longer: a flight that's set with the number and route of a rostered flight within 14 days is that flight.
+"Briefing only" never touches the flight or Layover.
+AIRPORTS: the notes sit 16 pt in from the card's edge (like the section title), with a little room under the last
+one, and the corners are a touch smaller (20 pt), so they no longer come close to the notes.
+
 AIRPORTS, THE IOS WAY (v137):
 - The switcher (From, To, All) as an iOS segmented control, with a dot in each airport's weather colour; the Find
   field filled grey with a magnifier.

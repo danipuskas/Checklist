@@ -2500,7 +2500,7 @@ mark.kwq{--k:var(--accent)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .segw button.on{background:#3a434e!important}}
 .segw .sgl{display:inline-flex;align-items:center;gap:5px}
 .segw small{color:var(--muted);opacity:1}
-.aphc{display:flex;align-items:center;gap:12px;background:var(--surface);border-radius:22px;padding:13px 16px;margin:0 0 12px}
+.aphc{display:flex;align-items:center;gap:12px;background:var(--surface);border-radius:20px;padding:13px 16px;margin:0 0 12px}
 .aphc-t{flex:1;min-width:0}
 .aphc-n{display:flex;align-items:baseline;gap:8px;min-width:0}
 .aphc-n b{font-size:calc(28px*var(--ts));font-weight:800;letter-spacing:.01em;line-height:1.1}
@@ -2508,10 +2508,19 @@ mark.kwq{--k:var(--accent)}
 .aphc-s{display:flex;align-items:center;gap:5px;margin-top:3px;font-size:calc(13px*var(--ts));color:var(--muted)}
 .aphc-s svg{width:14px;height:14px;flex:none}
 .aphc .wxcat{font-size:11px;padding:3px 7px}
-#toolPanel .pn>.hd.aph{background:var(--surface);border:0;border-radius:22px 22px 0 0;margin-top:12px}
+#toolPanel .pn>.hd.aph{background:var(--surface);border:0;border-radius:20px 20px 0 0;margin-top:12px}
 #toolPanel .pn>.hd.aph:first-child{margin-top:0}
-#toolPanel .pn>.hd.aph:not(:has(+ .apl)){border-radius:22px}
-#toolPanel .pn>.apl{background:var(--surface);border:0;border-top:1px solid var(--line-soft);border-radius:0 0 22px 22px}
+#toolPanel .pn>.hd.aph:not(:has(+ .apl)){border-radius:20px}
+#toolPanel .pn>.apl{background:var(--surface);border:0;border-top:1px solid var(--line-soft);border-radius:0 0 20px 20px}
+/* v137: only the section's last box is rounded (notes as rows and as text are boxes of their own), a little room under
+   the last note, and the notes 16 pt in from the card's edge like the title, so the corners never come close to them */
+#toolPanel .pn>.apl:has(+ .apl){border-radius:0}
+#toolPanel .pn>.apl:not(:has(+ .apl)){padding-bottom:4px}
+#toolPanel .pn .apl .d0>.row{padding-left:16px;padding-right:16px}
+#toolPanel .pn .apl .d1>.row{padding-left:calc(16px + 20px*var(--sp));padding-right:16px}
+#toolPanel .pn .apl .d2>.row{padding-left:calc(16px + 36px*var(--sp));padding-right:16px}
+#toolPanel .pn .apl .d3>.row{padding-left:calc(16px + 52px*var(--sp));padding-right:16px}
+#toolPanel .pn .apl .kids::before{left:calc(22px*var(--sp) + 4px)}
 #toolPanel .pn>.apl .item{background:none}
 #toolPanel .aph .hd-row{padding:calc(12px*var(--sp)) 10px calc(10px*var(--sp)) 16px;color:var(--text);gap:6px}
 #toolPanel .aph .hd-fold-all > .chev{display:none}
@@ -2523,13 +2532,13 @@ mark.kwq{--k:var(--accent)}
 .hd-chev{display:none}
 #toolPanel .aph .hd-chev{display:grid;place-items:center;appearance:none;border:0;background:none;width:30px;height:30px;padding:0;margin:0 -4px 0 0;color:var(--muted);cursor:pointer}
 #toolPanel .aph .hd-chev svg{width:18px;height:18px}
-#toolPanel .pn .lg-bar{gap:8px;padding:6px 14px 12px}
+#toolPanel .pn .lg-bar{gap:8px;padding:6px 16px 12px}
 #toolPanel .pn .lg-go{flex-direction:column;gap:2px;min-height:54px;border:0;border-radius:14px;background:var(--surface2);font-size:calc(12.5px*var(--ts));font-weight:650}
 #toolPanel .pn .lg-go.dep{background:var(--surface2)}
-#toolPanel .apn-addsec{background:var(--surface);border:0;border-radius:22px;margin-top:12px;padding:12px 14px}
+#toolPanel .apn-addsec{background:var(--surface);border:0;border-radius:20px;margin-top:12px;padding:12px 14px}
 #toolPanel .apn-foot .btn{background:var(--surface);border:0;border-radius:14px}
 .apl-h{margin:16px 4px 6px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.aplist{border:0;border-radius:22px;background:var(--surface)}
+.aplist{border:0;border-radius:20px;background:var(--surface)}
 .aplist button{background:none;align-items:center;gap:12px;padding:12px 14px 12px 16px}
 .aplist button b{width:52px;flex:none;font-size:calc(17px*var(--ts))}
 .aplist .apl-n{flex:1;min-width:0;color:var(--text);font-size:calc(15px*var(--ts));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -3394,7 +3403,7 @@ function normDest(d){
   if(!d||typeof d!=='object'||typeof d.tz!=='string'||!d.tz) return null;
   return {icao:str(d.icao).toUpperCase().slice(0,4),tz:d.tz,name:str(d.name).slice(0,80)};
 }
-var APP_VERSION='137';
+var APP_VERSION='138';
 var TEXT_SIZES=[[0.7,'Extra small',10],[0.8,'Small',12],[0.9,'Medium',14],[1,'Default',16],[1.2,'Large',20]];
 var THEMES=[['auto','Auto','Follows the iPad, light or dark'],['light','Light','Always light'],['dark','Dark','Always dark'],['night','Night','Dimmed colours for the flight deck at night'],['red','Red','Red only, to keep your night vision']],themeMeta=null;
 function applyTheme(){
@@ -6148,12 +6157,13 @@ document.addEventListener('change',function(e){
 });
 // From, To, alternates with their diversion times, ETD, ETA, call sign and the TOD countdown
 // your own flight for an OFP from another day: the same flight number and route in your trips, within 4 days
-// (a plan of the same flight read a day or two early). None when the OFP is that day's own (6 hours either way).
+// (a plan of the same flight read a day or two early), or within 14 days when the flight number matches too (v137:
+// today's or last week's plan of your flight, loaded days ahead to prepare). None when the OFP is that day's own (6 hours either way).
 function brTripFor(f){
   if(!f||!f.dep||!f.dest||!f.etd) return null;
   var k=fnoKey(f.fno),L=(state.trips||[]).filter(function(t){return t.dep===f.dep&&t.dest===f.dest&&(!k||!t.fno||fnoKey(t.fno)===k);});
   if(L.some(function(t){return Math.abs(t.std-f.etd)<6*3600000;})) return null;
-  return L.filter(function(t){var d=Math.abs(t.std-f.etd);return d<=4*86400000&&t.sta>Date.now()-2*3600000;})
+  return L.filter(function(t){var d=Math.abs(t.std-f.etd);return t.sta>Date.now()-2*3600000&&(d<=4*86400000||(fnoOk(k)&&t.fno&&fnoKey(t.fno)===k&&d<=14*86400000));})
     .sort(function(a,b){return Math.abs(a.std-f.etd)-Math.abs(b.std-f.etd);})[0]||null;
 }
 function brDay(t){var d=new Date(t);return WDS[d.getUTCDay()]+' '+d.getUTCDate()+' '+MON[d.getUTCMonth()];}
@@ -9830,7 +9840,7 @@ function natWidgets(force){
   if(!natHas('widgets')) return;
   if(!window.AIRPORT_DATA){loadAirports().then(function(){natWidgets(true);natLive(true);},function(){});return;} // codes, cities and time zones need it
   var now=Date.now(),st=state.settings,L=(state.trips||[]).filter(function(t){return t.dep&&t.dest&&t.std&&(t.sta||t.std)>now;}).slice();
-  if(st.dep&&st.dest&&st.etdT&&(st.etaT||st.etdT)>now&&!L.some(function(t){return t.dep===st.dep.icao&&t.dest===st.dest.icao&&Math.abs(t.std-st.etdT)<3600000;}))
+  if(st.dep&&st.dest&&st.etdT&&(st.etaT||st.etdT)>now&&!curInTrips(state.trips||[]))
     L.push({id:'cur',fno:st.csign||'',dep:st.dep.icao,dest:st.dest.icao,std:st.etdT,sta:st.etaT||0,rep:0});
   L.sort(function(a,b){return a.std-b.std;});
   var out=L.slice(0,4).map(function(t){
@@ -10965,10 +10975,24 @@ function sunTimes(lat,lon,ymd){
   if(cw>1) return {polar:'night'};if(cw<-1) return {polar:'day'};
   var w=Math.acos(cw)*180/Math.PI;return {rise:(Jt-w/360-2440587.5)*86400000,set:(Jt+w/360-2440587.5)*86400000};
 }
+// the flight that's set: its flight number (the package's, or the call sign when that's the number, UAE185 = EK185)
+function curFno(){
+  var st=state.settings,bf=typeof brief!=='undefined'&&brief&&brief.flight,k='';
+  if(bf&&bf.fno&&st.dep&&st.dest&&bf.dep===st.dep.icao&&bf.dest===st.dest.icao) k=fnoKey(bf.fno);
+  if(!fnoOk(k)) k=fnoKey(st.csign||'');
+  return fnoOk(k)?k:'';
+}
+// the flight that's set is already in your trips: at that time (6 hours either way), or (v137) the same flight number and
+// route within 14 days, i.e. a plan of your flight from another day; then it isn't a trip of its own (no made-up layover)
+function curInTrips(L){
+  var st=state.settings,k=curFno();
+  return L.some(function(t){if(t.dep!==st.dep.icao||t.dest!==st.dest.icao) return false;var d=Math.abs(t.std-st.etdT);
+    return d<6*3600000||(!!k&&!!t.fno&&fnoKey(t.fno)===k&&d<14*86400000);});
+}
 // the trips: added by hand, from the roster, and the flight that's set
 function prepTrips(now){
   var L=(state.trips||[]).slice(),st=state.settings;
-  if(st.dep&&st.dest&&st.etdT&&!L.some(function(t){return t.dep===st.dep.icao&&t.dest===st.dest.icao&&Math.abs(t.std-st.etdT)<6*3600000;}))
+  if(st.dep&&st.dest&&st.etdT&&!curInTrips(L))
     L.push({id:'cur-'+st.dep.icao+'-'+st.dest.icao+'-'+new Date(st.etdT).toISOString().slice(0,10),fno:st.csign||'',dep:st.dep.icao,dest:st.dest.icao,std:st.etdT,sta:st.etaT||st.etdT+8*3600000,src:'flight',alts:(st.alts||[]).slice()});
   var hid=state.prepHidden||[],home=prepHome();
   // a trip stays 12 hours after landing, or until the flight out of there when that's later (the whole layover)
