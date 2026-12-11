@@ -1810,12 +1810,26 @@ body.editing .toast,html.kb .toast{bottom:calc(env(safe-area-inset-bottom,0px) +
   .wl{grid-template-columns:240px minmax(0,1fr);gap:16px}
   .wl .wl-ap .wxcat,.wl .wl-ap .n small{display:none}
   .wl-top{grid-template-columns:minmax(0,1fr)}
-  .wl.ap3{grid-template-columns:290px minmax(0,1fr);grid-template-areas:"side main" "glance main";align-items:start;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 110px)}
-  .wl.ap3 > .wl-side,.wl.ap3 > .wl-main,.wl.ap3 > .wl-glance{overflow:visible;padding-bottom:0}
+  .wl.ap3{grid-template-columns:290px minmax(0,1fr);grid-template-areas:"side main" "glance main";grid-template-rows:auto 1fr;align-items:start;align-content:start;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 110px)}
+  .wl.ap3 > .wl-side,.wl.ap3 > .wl-main,.wl.ap3 > .wl-glance{overflow:visible;padding-bottom:0;min-height:auto}
   .wl.ap3 > .wl-side{grid-area:side}
   .wl.ap3 > .ap-main{grid-area:main}
   .wl.ap3 > .wl-glance{grid-area:glance}
   .wl.ap3 .wl-ap .n small{display:block}
+}
+
+/* with the iPad sidebar the page is 290 pt narrower: the same layouts until the page itself is that wide */
+@media (max-width:1389px){
+  html.sb .wl{grid-template-columns:240px minmax(0,1fr);gap:16px}
+  html.sb .wl .wl-ap .wxcat,html.sb .wl .wl-ap .n small{display:none}
+  html.sb .wl-top{grid-template-columns:minmax(0,1fr)}
+  html.sb .wl.ap3{grid-template-columns:290px minmax(0,1fr);grid-template-areas:"side main" "glance main";grid-template-rows:auto 1fr;align-items:start;align-content:start;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 110px)}
+  html.sb .wl.ap3 > .wl-side,html.sb .wl.ap3 > .wl-main,html.sb .wl.ap3 > .wl-glance{overflow:visible;padding-bottom:0;min-height:auto}
+  html.sb .wl.ap3 > .wl-side{grid-area:side}
+  html.sb .wl.ap3 > .ap-main{grid-area:main}
+  html.sb .wl.ap3 > .wl-glance{grid-area:glance}
+  html.sb .wl.ap3 .wl-ap .n small{display:block}
+  html.sb .br-main .wxcols{display:block}
 }
 /* Prepare, one page: times, the layover timeline and the cards */
 :root{--tl-day:#fbefcf;--tl-dayt:#6b5a2e;--tl-night:#24406a;--tl-nightt:#dbe6f5;--tl-cur:#d64545;--tl-dusk:#efb184}
@@ -2995,6 +3009,45 @@ mark.kwq{--k:var(--accent)}
 .sw-acts button svg{width:20px;height:20px}
 .sw-acts .sw-edit{background:#8e8e93}
 .sw-acts .sw-del{background:#ff3b30}
+
+/* Motion (v143): the tick pops like iOS and draws itself; off with Reduce Motion */
+.box.pop{animation:tkPop .42s cubic-bezier(.3,1.6,.5,1)}
+@keyframes tkPop{0%{transform:scale(1)}25%{transform:scale(.78)}60%{transform:scale(1.14)}100%{transform:scale(1)}}
+.done > .row .box.pop svg{transform:none;opacity:1}
+.done > .row .box.pop svg path,.done > .row .box.pop svg polyline{stroke-dasharray:26;stroke-dashoffset:26;animation:tkDraw .28s ease-out .1s forwards}
+@keyframes tkDraw{to{stroke-dashoffset:0}}
+.done > .row .box.pop ~ .txt .label{animation:tkDim .35s ease-out}
+@keyframes tkDim{from{opacity:1}}
+@media (prefers-reduced-motion:reduce){.box.pop,.done > .row .box.pop svg path,.done > .row .box.pop svg polyline,.done > .row .box.pop ~ .txt .label{animation:none!important;stroke-dashoffset:0!important}}
+
+/* iPad: the sidebar (v144) */
+html.sb body{padding-left:290px}
+html.sb .tabbar{display:none!important}
+html.sb #toolWrap{left:290px}
+html.sb .toast{margin-left:145px;bottom:calc(env(safe-area-inset-bottom,0px) + 22px)}
+html.sb #toolWrap:not(.wide){padding-bottom:calc(env(safe-area-inset-bottom,0px) + 40px)}
+.sidebar{display:none}
+html.sb .sidebar{display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;width:290px;z-index:49;box-sizing:border-box;padding:calc(env(safe-area-inset-top,0px) + 10px) 10px calc(env(safe-area-inset-bottom,0px) + 14px);background:var(--bg);border-right:var(--hair) solid var(--line);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.sb-top{display:flex;justify-content:space-between;align-items:center;padding:0 4px}
+.sb-ib{appearance:none;border:0;background:none;color:var(--accent);width:40px;height:40px;border-radius:12px;display:grid;place-items:center;cursor:pointer;padding:0}
+.sb-ib svg{width:23px;height:23px}
+.sb-ib:active{background:var(--press)}
+html:not(.sb-hid) .sb-show,body.editing .sb-show{display:none!important}
+.sb-show svg{color:var(--accent)}
+.sb-h1{font-size:30px;font-weight:750;letter-spacing:-.01em;margin:6px 10px 8px}
+.sb-h{font-size:13px;font-weight:700;color:var(--muted);margin:18px 10px 4px;min-height:1px}
+.sb-r,.sb-l{appearance:none;border:0;background:none;width:100%;display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:11px;color:var(--text);font:500 16px -apple-system,system-ui,sans-serif;text-align:left;cursor:pointer;flex:none}
+.sb-r svg{width:21px;height:21px;color:var(--accent);flex:none;stroke-width:1.9}
+.sb-r .sb-t,.sb-l .sb-t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb-r small,.sb-l small{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;max-width:45%;overflow:hidden;text-overflow:ellipsis}
+.sb-r:active,.sb-l:active{background:var(--press)}
+.sb-r.on,.sb-l.on{background:var(--accent);color:var(--on-accent)}
+.sb-r.on svg,.sb-r.on small,.sb-l.on small{color:var(--on-accent)}
+.sb-l{padding:7px 10px;font-size:15px}
+.sb-c{width:20px;height:20px;border-radius:50%;border:2px solid var(--box);box-sizing:border-box;flex:none;display:grid;place-items:center;font-style:normal}
+.sb-l.done .sb-c{background:var(--done);border-color:var(--done)}
+.sb-c svg{width:12px;height:12px;stroke:#fff;stroke-width:3.4}
+.sb-l.on .sb-c{border-color:var(--on-accent)}
 </style>
 <script>/* night themes apply before the first paint, so there's no bright flash */try{var t0=localStorage.getItem('flightChecklist.theme');if(t0&&t0!=='auto')document.documentElement.setAttribute('data-theme',t0);}catch(e){}if(/iPhone/.test(navigator.userAgent)&&!window.NATIVE_APP)document.documentElement.classList.add('iphone');/* in the app the page never zooms, as in a native app: not when you touch and hold or tap a field (iOS zooms into small fields and stays there) */if(window.NATIVE_APP){var vpm=document.querySelector('meta[name="viewport"]');if(vpm&&!/maximum-scale/.test(vpm.content))vpm.setAttribute('content',vpm.content+', maximum-scale=1');}</script>
 </head>
@@ -3688,7 +3741,7 @@ function normDest(d){
   if(!d||typeof d!=='object'||typeof d.tz!=='string'||!d.tz) return null;
   return {icao:str(d.icao).toUpperCase().slice(0,4),tz:d.tz,name:str(d.name).slice(0,80)};
 }
-var APP_VERSION='143';
+var APP_VERSION='144';
 var TEXT_SIZES=[[0.7,'Extra small',10],[0.8,'Small',12],[0.9,'Medium',14],[1,'Default',16],[1.2,'Large',20]];
 var THEMES=[['auto','Auto','Follows the iPad, light or dark'],['light','Light','Always light'],['dark','Dark','Always dark'],['night','Night','Dimmed colours for the flight deck at night'],['red','Red','Red only, to keep your night vision']],themeMeta=null;
 function applyTheme(){
@@ -6311,7 +6364,7 @@ function wxFold(){
 }
 // ---- iPad full screen: the flight's airports down the side, the one you pick beside them ----
 var WIDE_MIN=800,pgWide=false,brAltSel='';
-function wideNow(){return window.innerWidth>=WIDE_MIN;}
+function wideNow(){return (typeof contentW==='function'?contentW():window.innerWidth)>=WIDE_MIN;}
 function apShort(c,g){return (c&&apName(c).replace(/\s*\([A-Z-]{2}\)$/,''))||(g?brCap(g.name):'')||c||'';}
 // your time at an airport of the package, for its weather card
 // only for the flight you're on: a package you read just to brief shows its weather plainly
@@ -7817,16 +7870,18 @@ function render(){
   undoPaint();
   pgCurPaint();
   if(toolOpen&&(toolKind==='apn'||toolKind==='flog'||toolKind==='dec')) refreshTool();
+  if(SB_MIN&&sbEdit!==editMode) sbApply();else if(sbEl) sbPaint();
 }
 function mountIfDraw(el){
   var f=find(el.getAttribute('data-mod'));
   if(f&&f.node.mode==='draw'&&el.querySelector('canvas')) ctl.set(f.node.id,mountPad(el,f.node));
 }
 function nextListOf(L){var i=state.lists.indexOf(L);return i>=0&&i<state.lists.length-1?state.lists[i+1]:null;}
+function rollIt(el){if(!el||pgReduced()||!el.animate) return;try{el.animate([{transform:'translateY(45%)',opacity:0},{transform:'none',opacity:1}],{duration:260,easing:'cubic-bezier(.22,.9,.28,1)'});}catch(_){}}
 function updateProgress(){
   var L=cur(),c=listCount(L),complete=c.t>0&&c.d===c.t,chip=$('#chip'),nx=complete&&!editMode?nextListOf(L):null;
   if(chip){
-    chip.textContent=c.t?(nx?nx.title+' ›':complete?'All done':c.d+' of '+c.t):'';
+    var ct=c.t?(nx?nx.title+' ›':complete?'All done':c.d+' of '+c.t):'';if(chip.textContent!==ct){chip.textContent=ct;rollIt(chip);}
     chip.classList.toggle('complete',complete&&!nx);chip.classList.toggle('next',!!nx);
     if(nx){chip.setAttribute('data-act','nextList');chip.setAttribute('data-id',nx.id);chip.setAttribute('role','button');chip.setAttribute('aria-label','Next checklist: '+nx.title);}
     else{chip.removeAttribute('data-act');chip.removeAttribute('role');chip.removeAttribute('aria-label');}
@@ -7839,7 +7894,7 @@ function updateSec(s){
   var el=app.querySelector('[data-sec="'+s.id+'"]');if(!el) return;
   var c=secCount(s);
   el.classList.toggle('complete',c.t>0&&c.d===c.t);
-  var n=el.querySelector('.sec-count');if(n) n.innerHTML=countHTML(c.d,c.t);
+  var n=el.querySelector('.sec-count');if(n){var nh=countHTML(c.d,c.t);if(n.innerHTML!==nh){n.innerHTML=nh;rollIt(n);}}
   var g=headGroups(s);
   el.querySelectorAll('.hd').forEach(function(h){
     var hc=g[h.getAttribute('data-mod')];if(!hc) return;
@@ -7901,17 +7956,30 @@ function tick(id){
   }
   updateSec(f.section);updateProgress();
 }
+// fold a part open or shut with a short height animation (v143); apply() switches the class that hides it
+function foldAnim(body,shut,apply){
+  // (opening, the part itself is still hidden: what counts is that its parent is on screen)
+  if(!body||pgReduced()||!body.animate||!body.parentElement||!body.parentElement.getClientRects().length){apply();return;}
+  try{
+    if(shut){var h=body.offsetHeight;if(!h){apply();return;}body.style.overflow='hidden';var a=body.animate([{height:h+'px',opacity:1},{height:'0px',opacity:.2}],{duration:220,easing:'ease-in-out'});
+      a.onfinish=function(){body.style.overflow='';apply();};}
+    else{apply();var h2=body.offsetHeight;if(!h2) return;body.style.overflow='hidden';var a2=body.animate([{height:'0px',opacity:.2},{height:h2+'px',opacity:1}],{duration:240,easing:'cubic-bezier(.22,.9,.28,1)'});
+      a2.onfinish=function(){body.style.overflow='';};}
+  }catch(_){apply();}
+}
 function toggleKids(id){
   var f=find(id);if(!f) return;
   f.node.open=f.node.open===false;
-  var el=document.querySelector('[data-item="'+id+'"]');if(el) el.classList.toggle('kclosed',!f.node.open);
+  var el=document.querySelector('[data-item="'+id+'"]'),op=f.node.open;
+  if(el) foldAnim(el.querySelector(':scope > .kids'),!op,function(){el.classList.toggle('kclosed',!op);});
   save();
 }
 function toggleSec(id){
   var r=findSec(id);if(!r) return;
   r.section.collapsed=!r.section.collapsed;
-  var el=app.querySelector('[data-sec="'+id+'"]');
-  if(el){el.classList.toggle('collapsed',r.section.collapsed);var b=el.querySelector('.sec-toggle');if(b) b.setAttribute('aria-expanded',String(!r.section.collapsed));apnFit(el);}
+  var el=app.querySelector('[data-sec="'+id+'"]'),co=r.section.collapsed;
+  if(el){var b=el.querySelector('.sec-toggle');if(b) b.setAttribute('aria-expanded',String(!co));
+    foldAnim(el.querySelector('.sec-body'),co,function(){el.classList.toggle('collapsed',co);apnFit(el);});}
   save();
 }
 var WXRANK={LIFR:4,IFR:3,MVFR:2,VFR:1};
@@ -7974,7 +8042,7 @@ function paintSubs(root){
 function modToggle(id){
   var f=find(id);if(!f) return;
   f.node.collapsed=!f.node.collapsed;
-  var el=app.querySelector('[data-mod="'+id+'"]');if(el){el.classList.toggle('collapsed',f.node.collapsed);apnFit(el);if(f.node.collapsed) paintSubs(el.parentNode);}
+  var el=app.querySelector('[data-mod="'+id+'"]'),co=f.node.collapsed;if(el){foldAnim(el.querySelector(':scope > .mod-body'),co,function(){el.classList.toggle('collapsed',co);apnFit(el);if(co) paintSubs(el.parentNode);});}
   save();
 }
 function addItem(sid){
@@ -8224,7 +8292,11 @@ sheetWrap.addEventListener('click',function(e){
   if(e.target===sheetWrap){if(sheetHandler) sheetHandler('cancel',null);else closeSheet();return;}
   var b=e.target.closest('[data-sact]');
   if(!b||!sheetHandler||b.disabled) return;
+  var back=b.classList.contains('back')||b.getAttribute('data-sact')==='back',had=sheetEl.innerHTML.length,hadBack=!!sheetEl.querySelector('.menu-head .back');
   sheetHandler(b.getAttribute('data-sact'),b);
+  if(!sheetWrap.classList.contains('show')||sheetWrap.hidden) return;
+  if(back) pgSlideSoon(sheetEl,'back');
+  else if(!hadBack&&sheetEl.querySelector('.menu-head .back')&&sheetEl.innerHTML.length!==had) pgSlideSoon(sheetEl,'fwd');
 });
 function confirmSheet(msg,okLabel,onOk,onCancel){
   openSheet('<p class="confirm">'+msg+'</p><div class="sh-actions"><button type="button" class="btn" data-sact="cancel">Cancel</button><button type="button" class="btn danger-fill" data-sact="ok">'+esc(okLabel)+'</button></div>',
@@ -11395,7 +11467,7 @@ function prepHome(){var c={};state.apLog.forEach(function(e){if(e.k==='dep') c[e
   var st=state.settings;if(st.dep&&st.dep.icao) c[st.dep.icao]=(c[st.dep.icao]||0)+1;
   return Object.keys(c).sort(function(a,b){return c[b]-c[a];})[0]||'';}
 function prepPanelHTML(now){
-  var L=prepTrips(now),wide=window.innerWidth>=900;prepWide=wide;
+  var L=prepTrips(now),wide=contentW()>=880;prepWide=wide;
   return '<div class="prep-pg">'+prepPanelBody(L,now,wide)+'</div>';
 }
 function prepPanelBody(L,now,wide){
@@ -12816,7 +12888,7 @@ toolPanel.addEventListener('keydown',function(e){
   e.preventDefault();var b=e.target.parentNode.querySelector('[data-act="'+m+'"]');if(b) b.click();
 });
 window.addEventListener('resize',function(){
-  if(toolOpen&&toolKind==='prep'&&prepWide!==(window.innerWidth>=900)) refreshTool();
+  if(toolOpen&&toolKind==='prep'&&prepWide!==(contentW()>=880)) refreshTool();
   else if(toolOpen&&(toolKind==='wx'||toolKind==='apn')&&toolWrap.classList.contains('wide')!==(wideNow()&&(toolKind==='apn'||!!brief))) refreshTool();
 });
 /* ---------- The roster from the Calendar (iPhone and iPad app) ----------
@@ -14820,6 +14892,15 @@ function undoStep(){
 function undoPaint(){if(!undoBtn) return;undoBtn.hidden=!editMode;undoBtn.disabled=!undoStk.length;}
 
 /* ---------- Events ---------- */
+// Motion (v143): pages slide in from the right and back to the left, like iOS; off with Reduce Motion
+var PG_FWD={prepOpen:'fwd',apnPick:'fwd',decAns:'fwd',decBranch:'fwd'},PG_BACK={prepBack:1,decBack:1,crewBack:1},pgNoSlide=0;
+function pgReduced(){try{return window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(_){return false;}}
+function pgSlide(el,dir){
+  if(!el||pgReduced()||!el.animate||Date.now()-pgNoSlide<500) return;
+  var k=dir==='back'?[{transform:'translateX(-28%)',opacity:.55},{transform:'none',opacity:1}]:[{transform:'translateX(34%)',opacity:.2},{transform:'none',opacity:1}];
+  try{el.animate(k,{duration:dir==='back'?260:300,easing:'cubic-bezier(.22,.9,.28,1)'});}catch(_){}
+}
+function pgSlideSoon(el,dir){requestAnimationFrame(function(){pgSlide(el,dir);});}
 function onAct(e){
   if(e.target.closest('a')) return;
   if(e.target.closest('.grip')){dragSuppress=false;return;}
@@ -14828,6 +14909,8 @@ function onAct(e){
   var id=el.getAttribute('data-id'),c,act0=el.getAttribute('data-act');
   if((root===app||root===toolPanel)&&lpSwallow&&Date.now()-lpSwallow<900){lpSwallow=0;return;} // the finger lifting after a long press
   if(selMode&&root===app&&['editItem','olOpen','selMode','toggleSec','toggleKids','headFold','lists'].indexOf(act0)<0) return; // while selecting, a tap only picks items
+  // (not where the list and the page are side by side: iPad Briefing, Airports and Layover)
+  if(root===toolPanel&&!toolWrap.classList.contains('wide')&&!(toolKind==='prep'&&prepWide)){var pgd=PG_FWD[act0]||(act0==='apnSel'&&!el.classList.contains('back-all')&&el.getAttribute('data-v')!=='all'&&toolApnSel==='all'?'fwd':0)||(PG_BACK[act0]||el.classList.contains('back-all')?'back':0);if(pgd) pgSlideSoon(toolPanel,pgd);}
   switch(act0){
     case 'tick': tick(id);natHaptic('tick');break;
     case 'editItem': if(selMode) selToggle(id);else openItemEditor(id,false);break;
@@ -15126,6 +15209,7 @@ function paintTabs(now){
   // the online backup needs attention: a dot on More, as on Settings inside it
   var mi=tabBar.querySelector('[data-tab="more"] .ti'),need=cloud.on&&!!cloud.err,d=mi.querySelector('.dot');
   if(need&&!d) mi.insertAdjacentHTML('beforeend','<i class="dot"></i>');else if(!need&&d) d.parentNode.removeChild(d);
+  if(sbEl) sbPaint();
 }
 // hold the bar to choose its tabs
 var tabHoldT=0,tabHeld=false,tabHoldXY=null;
@@ -15136,7 +15220,10 @@ tabBar.addEventListener('contextmenu',function(e){e.preventDefault();});
 tabBar.addEventListener('click',function(e){
   if(tabHeld){tabHeld=false;e.preventDefault();return;}
   var b=e.target.closest&&e.target.closest('[data-tab]');if(!b) return;
-  var k=b.getAttribute('data-tab'),more=document.documentElement.classList.contains('more-open');
+  tabGo(b.getAttribute('data-tab'));
+});
+function tabGo(k){
+  var more=document.documentElement.classList.contains('more-open');
   if(k==='more'){if(more) closeSheet();else openMenu();return;}
   if(more) closeSheet();
   if(k==='list'){if(toolOpen) closeTool();return;}
@@ -15155,7 +15242,55 @@ tabBar.addEventListener('click',function(e){
   if(same){toolWrap.scrollTop=0;var sc=pgScr();if(sc!==toolWrap) sc.scrollTop=0;return;}
   openTool(k);
   if(k==='wx') wxMaybe();
-});
+}
+/* ---------- iPad: a sidebar like Notes or Mail on a wide screen (v144) ----------
+   The pages, the logs and your checklists with their progress, instead of the floating tab bar. Hide it with its
+   button (each device remembers); the tab bar comes back. Narrower screens and Slide Over keep the tab bar. */
+var SB_MIN=1100,SB_W=290,SB_KEY='flightChecklist.sidebar',sbEl=null,sbSig='',sbEdit=false;
+function sbWanted(){try{return localStorage.getItem(SB_KEY)!=='off';}catch(_){return true;}}
+function sbOn(){return window.innerWidth>=SB_MIN&&sbWanted()&&!editMode;}
+function contentW(){return window.innerWidth-(document.documentElement.classList.contains('sb')?SB_W:0);}
+function sbApply(){
+  var on=sbOn(),h=document.documentElement,was=h.classList.contains('sb');sbEdit=editMode;
+  h.classList.toggle('sb',on);h.classList.toggle('sb-hid',window.innerWidth>=SB_MIN&&!sbWanted()&&!editMode);
+  if(on&&!sbEl){sbEl=document.createElement('nav');sbEl.className='sidebar';sbEl.id='sideBar';sbEl.setAttribute('aria-label','Sections');document.body.appendChild(sbEl);
+    sbEl.addEventListener('click',sbClick);}
+  if(on) sbPaint(true);
+  // hidden: its button sits at the left of the top bar, as in iPad apps
+  var sh=document.getElementById('sbShow'),tl=document.querySelector('.topbar .tb-l');
+  if(h.classList.contains('sb-hid')&&!sh&&tl){sh=document.createElement('button');sh.type='button';sh.id='sbShow';sh.className='ib round sb-show';sh.setAttribute('aria-label','Show the sidebar');sh.innerHTML=SB_ICO.side;
+    sh.addEventListener('click',function(){try{localStorage.removeItem(SB_KEY);}catch(_){}sbApply();});tl.appendChild(sh);tl.removeAttribute('aria-hidden');}
+  if(was!==on&&toolOpen) refreshTool();
+}
+var SB_ICO={side:sv('<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9.5 4v16"/>'),gear:I.gear};
+function sbNow(){
+  if(document.documentElement.classList.contains('more-open')) return 'more';
+  if(!toolOpen) return 'list';
+  return {crew:'wx',cd:'tm',rest:'tm'}[toolKind]||toolKind;
+}
+function sbPaint(force){
+  if(!sbEl||!document.documentElement.classList.contains('sb')) return;
+  // Timers shows what its tab shows (the time to the next countdown or your rest); Layover the trip's flag
+  var on=sbNow(),now=Date.now(),L=cur(),tm=tabBar.querySelector('[data-tab="tm"] .tl'),tt=tm&&tm.textContent!=='Timers'?tm.textContent:'';
+  var fl='';try{fl=prepTabFlag(now)||'';}catch(_){}
+  function row(k,t,ic,sub){var a=on===k;return '<button type="button" class="sb-r'+(a?' on':'')+'" data-sb="'+k+'"'+(a?' aria-current="page"':'')+'>'+ic+'<span class="sb-t">'+t+'</span>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</button>';}
+  var h='<div class="sb-top"><button type="button" class="sb-ib" data-sb="hide" aria-label="Hide the sidebar">'+SB_ICO.side+'</button><button type="button" class="sb-ib" data-sb="settings" aria-label="Settings">'+SB_ICO.gear+'</button></div>'+
+    '<div class="sb-h1">Flight</div>'+
+    row('list','Checklist',I.list,on==='list'?'':L.title)+row('tm','Timers',I.timer,tt)+row('wx','Briefing',I.brief,'')+row('apn','Airports',I.pin,'')+row('prep','Layover',I.suit,fl)+
+    '<div class="sb-h">Logs</div>'+row('evt','Event log',I.clk,'')+row('flog','Flight log',I.log,'')+
+    '<div class="sb-h">Checklists</div>'+state.lists.map(function(x){var c=listCount(x),done=c.t>0&&c.d===c.t,a=on==='list'&&x.id===L.id;
+      return '<button type="button" class="sb-l'+(a?' on':'')+(done?' done':'')+'" data-sb="l:'+esc(x.id)+'"><i class="sb-c">'+(done?I.check:'')+'</i><span class="sb-t">'+esc(x.title)+'</span><small>'+(c.t?c.d+'/'+c.t:'')+'</small></button>';}).join('')+
+    '<div class="sb-h"></div>'+row('more','More',I.more,'');
+  if(h!==sbSig||force){sbSig=h;sbEl.innerHTML=h;}
+}
+function sbClick(e){
+  var b=e.target.closest('[data-sb]');if(!b) return;var k=b.getAttribute('data-sb');
+  if(k==='hide'){try{localStorage.setItem(SB_KEY,'off');}catch(_){}sbApply();return;}
+  if(k==='settings'){openSettings();return;}
+  if(k.indexOf('l:')===0){var id=k.slice(2);if(document.documentElement.classList.contains('more-open')) closeSheet();state.current=id;save();if(toolOpen) closeTool();render();window.scrollTo(0,0);sbPaint();return;}
+  tabGo(k);setTimeout(sbPaint,0);
+}
+window.addEventListener('resize',function(){clearTimeout(sbApply.t);sbApply.t=setTimeout(sbApply,80);});
 /* ---------- Gestures as in other iPhone apps ----------
    A sheet follows your finger down and closes (as tapping beside it does); from the left edge, a page or sheet with a
    way back follows your finger right and goes back; Briefing pulled down at its top updates the weather. */
@@ -15175,7 +15310,9 @@ var gs=null;
 document.addEventListener('touchstart',function(e){
   gs=null;if(e.touches.length!==1||gsNoGo(e.target)) return;
   var p=e.touches[0],bs=sheetWrap.classList.contains('bs')&&!sheetWrap.classList.contains('at-bottom')&&sheetWrap.classList.contains('show')&&!sheetWrap.hidden;
-  if(p.clientX<=24){var g=gsBack();if(g){gs={k:'back',x:p.clientX,y:p.clientY,d:0,on:false,t:Date.now(),g:g};return;}}
+  // with the iPad sidebar, a page's left edge is beside the sidebar (a sheet's is still the screen's)
+  var sbx=document.documentElement.classList.contains('sb')?SB_W:0;
+  if(p.clientX<=24||(sbx&&p.clientX>=sbx&&p.clientX<=sbx+24)){var g=gsBack();if(g&&(g.sheet?p.clientX<=24:p.clientX>=sbx)){gs={k:'back',x:p.clientX,y:p.clientY,d:0,on:false,t:Date.now(),g:g};return;}}
   if(bs&&sheetEl.contains(e.target)&&sheetEl.scrollTop<=0){gs={k:'down',x:p.clientX,y:p.clientY,d:0,on:false,t:Date.now()};return;}
   if(toolOpen&&toolKind==='wx'&&sheetWrap.hidden&&toolPanel.contains(e.target)&&pgScr().scrollTop<=0&&toolPanel.querySelector('[data-act="wxRefresh"]')) gs={k:'pull',x:p.clientX,y:p.clientY,d:0,on:false,t:Date.now()};
 },{passive:true});
@@ -15200,7 +15337,7 @@ function gsEnd(){
     if(g.d>90||(fast&&g.d>40)){
       natHaptic('light');el.classList.add('swb-go');el.style.transform='translateX(100%)';
       setTimeout(function(){
-        el.classList.remove('swb-go');g.g.btn.click();el.style.transform='translateX(-28%)';void el.offsetWidth;
+        el.classList.remove('swb-go');pgNoSlide=Date.now();g.g.btn.click();el.style.transform='translateX(-28%)';void el.offsetWidth;
         el.classList.add('swb-in');el.style.transform='';setTimeout(function(){el.classList.remove('swb-in');},220);
       },170);
     }else{el.classList.add('swb-in');el.style.transform='';setTimeout(function(){el.classList.remove('swb-in');},220);}
@@ -15270,7 +15407,7 @@ if(window.matchMedia){
   if(mq.addEventListener) mq.addEventListener('change',onTheme);else if(mq.addListener) mq.addListener(onTheme);
 }
 
-render();
+render();sbApply();
 try{var restY=+sessionStorage.getItem('flightChecklist.y');sessionStorage.removeItem('flightChecklist.y');
   if(!(restY>0)){var ui=JSON.parse(localStorage.getItem('flightChecklist.ui')||'null');if(ui&&ui.l===state.current&&Date.now()-ui.t<3*3600000) restY=+ui.y;}
   if(restY>0) window.scrollTo(0,restY);}catch(e){}

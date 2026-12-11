@@ -202,6 +202,19 @@ it uses Open-Meteo's model forecast and says so. Online, it loads a fresh one wh
 the last one stays on the device (12 airports) and keeps working offline, e.g. in flight: the columns start from the
 time now, up to about 3½ days after it was loaded, and the footer says when. Update on the package card loads it again. It needs no weather relay. Not in it yet: the cloud ceiling (Bright Sky doesn't give it),
 so there's no ceiling row or VFR/IFR bar.
+MOTION AND THE IPAD SIDEBAR (v144):
+- Ticking an item: the box springs and the check draws itself; the counts (section, top) roll to the new number.
+- Sections, sub-items and parts of an item fold open and shut smoothly instead of jumping.
+- Pages slide: into a trip in Layover, an airport, a decision step, and back out (also with the swipe from the edge).
+- Reduce Motion (iOS Settings, Accessibility, Motion) turns all of this off.
+- iPad, full screen in landscape: a sidebar like Notes or Mail instead of the floating tab bar: Checklist, Timers (with
+  the time to the next countdown), Briefing, Airports, Layover (with the flag), the two logs, then your checklists with
+  their progress (a tick when done; tap one to open it), and More. The gear at its top opens Settings; the sidebar
+  button hides it (each device remembers) and the tab bar comes back, with the same button at the left of the top bar
+  to bring it back. Edit hides it while you edit. Portrait, Split View and Slide Over keep the tab bar.
+- Beside the sidebar, Airports and Briefing use the two-column layouts, and the swipe back starts at the page's edge.
+- Fixed: on a narrower iPad (portrait), Airports' At a glance could sit over the end of the list of airports.
+
 IOS COLOURS, MENUS BY THE BUTTON, SWIPE A ROW (v143):
 - Dark: Apple's own dark mode, a black background with Apple's dark grey cards and fills (was navy-grey). Light: Apple's
   grey background (#f2f2f7) and fills. Night and Red stay as they were.
