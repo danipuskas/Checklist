@@ -202,6 +202,17 @@ it uses Open-Meteo's model forecast and says so. Online, it loads a fresh one wh
 the last one stays on the device (12 airports) and keeps working offline, e.g. in flight: the columns start from the
 time now, up to about 3½ days after it was loaded, and the footer says when. Update on the package card loads it again. It needs no weather relay. Not in it yet: the cloud ceiling (Bright Sky doesn't give it),
 so there's no ceiling row or VFR/IFR bar.
+THE HOTEL, FOUND FIRST (v145):
+- Add the hotel (Layover) starts by finding it: type its name, pick it from Apple Maps (OpenStreetMap on the web), and
+  its name, address, pin and reception phone are filled in. Then add the Wi-Fi, breakfast and the rest, or just Save.
+  No internet: Just the name, and Find it later from the hotel's sheet.
+- The pin lives in the hotel's sheet (Edit): "On the map" with its address and Find again, or Find it. The new spot is
+  kept when you Save, with what you typed. The hotel card shows Pin on the map only while it isn't pinned.
+- Several hotels in one city, one per flight number: Change, Add another hotel (also found first); Flights that stay
+  here starts with this trip's flight. When the city has hotels but none for this flight, Another hotel is in the list.
+- The hotel's reception phone (from Apple Maps) is on its card, tap to call, and in the full-screen map.
+- Fixed: the map picture showed Apple Maps twice in its corner (the picture already carries Apple's logo).
+
 MOTION AND THE IPAD SIDEBAR (v144):
 - Ticking an item: the box springs and the check draws itself; the counts (section, top) roll to the new number.
 - Sections, sub-items and parts of an item fold open and shut smoothly instead of jumping.

@@ -2722,7 +2722,6 @@ mark.kwq{--k:var(--accent)}
 .nm-pin b{position:absolute;left:0;right:0;top:6px;text-align:center;color:#fff;font:800 12.5px/1 -apple-system,system-ui,sans-serif}
 .nm-full{position:absolute;right:8px;top:8px;width:34px;height:34px;border-radius:17px;background:rgba(255,255,255,.88);color:#111820;display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.2);pointer-events:none}
 .nm-full svg{width:16px;height:16px}
-.nm-cr{position:absolute;left:8px;bottom:5px;font-size:10px;font-weight:600;color:rgba(17,24,32,.6);text-shadow:0 0 3px rgba(255,255,255,.9);pointer-events:none}
 .mm-off{position:absolute;left:50%;top:8px;transform:translateX(-50%);z-index:6;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;background:rgba(17,24,32,.78);color:#fff;border-radius:999px;padding:5px 10px 5px 8px;font-size:12.5px;font-weight:600;pointer-events:none}
 .mm-off svg{width:14px;height:14px}
 .fd-cats{display:flex;gap:6px;overflow-x:auto;margin:2px -2px 8px;padding:2px;scrollbar-width:none;align-items:center}
@@ -3048,6 +3047,18 @@ html:not(.sb-hid) .sb-show,body.editing .sb-show{display:none!important}
 .sb-l.done .sb-c{background:var(--done);border-color:var(--done)}
 .sb-c svg{width:12px;height:12px;stroke:#fff;stroke-width:3.4}
 .sb-l.on .sb-c{border-color:var(--on-accent)}
+
+/* the hotel's sheet: where it is on the map (v145) */
+.ho-at{display:flex;align-items:center;gap:10px;padding:10px 12px;margin:0 0 12px;border-radius:12px;background:var(--surface2)}
+.ho-at>svg{width:22px;height:22px;color:var(--muted);flex:none}
+.ho-at.on>svg{color:var(--accent)}
+.ho-at span{flex:1;min-width:0;display:flex;flex-direction:column}
+.ho-at b{font-size:15px}
+.ho-at small{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ho-at .btn{flex:none;color:var(--accent);background:var(--surface)}
+.fd-lead{margin:-2px 0 10px}
+.ho-tel{color:var(--accent);text-decoration:none;font-weight:600}
+.lvc.ghost{background:none;border:var(--hair) dashed var(--line-strong);color:var(--accent)}
 </style>
 <script>/* night themes apply before the first paint, so there's no bright flash */try{var t0=localStorage.getItem('flightChecklist.theme');if(t0&&t0!=='auto')document.documentElement.setAttribute('data-theme',t0);}catch(e){}if(/iPhone/.test(navigator.userAgent)&&!window.NATIVE_APP)document.documentElement.classList.add('iphone');/* in the app the page never zooms, as in a native app: not when you touch and hold or tap a field (iOS zooms into small fields and stays there) */if(window.NATIVE_APP){var vpm=document.querySelector('meta[name="viewport"]');if(vpm&&!/maximum-scale/.test(vpm.content))vpm.setAttribute('content',vpm.content+', maximum-scale=1');}</script>
 </head>
@@ -3741,7 +3752,7 @@ function normDest(d){
   if(!d||typeof d!=='object'||typeof d.tz!=='string'||!d.tz) return null;
   return {icao:str(d.icao).toUpperCase().slice(0,4),tz:d.tz,name:str(d.name).slice(0,80)};
 }
-var APP_VERSION='144';
+var APP_VERSION='145';
 var TEXT_SIZES=[[0.7,'Extra small',10],[0.8,'Small',12],[0.9,'Medium',14],[1,'Default',16],[1.2,'Large',20]];
 var THEMES=[['auto','Auto','Follows the iPad, light or dark'],['light','Light','Always light'],['dark','Dark','Always dark'],['night','Night','Dimmed colours for the flight deck at night'],['red','Red','Red only, to keep your night vision']],themeMeta=null;
 function applyTheme(){
@@ -11704,6 +11715,7 @@ function normHotels(a){
     function s(k,n){return str(h[k]).slice(0,n);}
     var f=Array.isArray(h.f)?h.f.map(fnoKey).filter(function(x,i,A){return fnoOk(x)&&A.indexOf(x)===i;}).slice(0,12):[];
     var o={id:str(h.id)||uid(),n:s('n',80),a:s('a',200),w:s('w',60),wp:s('wp',80),bf:s('bf',60),gym:s('gym',60),pool:s('pool',60),co:s('co',60),x:s('x',1000),f:f},g=geoPt(h);
+    if(h.ph) o.ph=s('ph',40);if(h.web) o.web=s('web',300);
     if(g){o.lat=g.lat;o.lon=g.lon;}return o;
   }).slice(0,12);
 }
@@ -11730,22 +11742,24 @@ function prepHotelHTML(t){
   var pl=prepPlace(t.dest),r=tripHotel(t),h=r.h,d=prepData(t.id),f=fnoKey(t.fno),city=prepCity(t.dest)||t.dest;
   var hd='<div class="pc-h"><span class="lv-l">'+IX.hotel+'Hotel</span>'+(pl.hotels.length?'<button type="button" class="lv-more" data-act="prepHoPick" data-id="'+esc(t.id)+'">Change</button>':'')+'</div>';
   if(!pl.hotels.length) return '<div class="lv-card ho-card">'+hd+'<p class="hint" style="margin:0 0 4px">Add the hotel once: address, Wi-Fi, breakfast, gym… It’s kept for your next '+esc(city)+' trips'+(f?' and linked to '+esc(f):'')+'.</p>'+
-    '<button type="button" class="lv-more" data-act="prepHoEdit" data-id="'+esc(t.id)+'">'+I.plus+'Add the hotel</button></div>';
+    '<button type="button" class="lv-more" data-act="prepHoNew" data-id="'+esc(t.id)+'">'+I.plus+'Add the hotel</button></div>';
   if(!h) return '<div class="lv-card ho-card">'+hd+'<p class="hint" style="margin:0 0 8px">'+esc(city)+' has '+pl.hotels.length+' hotels. Which one this time?</p><div class="ho-ch">'+
-    pl.hotels.map(function(x){return '<button type="button" class="lvc" data-act="prepHoSet" data-id="'+esc(t.id)+'" data-v="'+esc(x.id)+'">'+IX.hotel+esc(x.n)+(x.f.length?'<small>'+esc(x.f.join(', '))+'</small>':'')+'</button>';}).join('')+'</div></div>';
+    pl.hotels.map(function(x){return '<button type="button" class="lvc" data-act="prepHoSet" data-id="'+esc(t.id)+'" data-v="'+esc(x.id)+'">'+IX.hotel+esc(x.n)+(x.f.length?'<small>'+esc(x.f.join(', '))+'</small>':'')+'</button>';}).join('')+
+    '<button type="button" class="lvc ghost" data-act="prepHoNew" data-id="'+esc(t.id)+'">'+I.plus+'Another hotel</button></div></div>';
   var how=r.how==='flight'?'For '+f:r.how==='trip'?'This trip only'+(f&&pl.hotels.some(function(x){return x!==h&&x.f.indexOf(f)>=0;})?' · '+f+' usually stays elsewhere':''):
     r.how==='only'&&f&&h.f.length&&h.f.indexOf(f)<0?'Linked to '+h.f.join(', ')+'. Change it if '+f+' stays elsewhere.':'';
   var kv=[];
   if(h.w||h.wp) kv.push('<div>'+IX.wifi+'<span><b>Wi-Fi</b>'+esc(h.w||'')+(h.wp?(h.w?' · ':'')+'<i class="ho-pw">'+new Array(Math.min(9,h.wp.length)+1).join('•')+'</i><button type="button" class="ho-cp" data-act="prepHoCopy" data-v="'+t.dest+'" data-id="'+esc(h.id)+'">'+I.copy+'Copy</button>':'')+'</span></div>');
   kv.push('<div>'+IX.door+'<span><b>Room</b><input type="text" class="ho-rm" data-room="'+esc(t.id)+'" maxlength="20" value="'+esc(d.room||'')+'" placeholder="This trip" autocomplete="off"></span></div>');
   [[IX.fork,'Breakfast','bf'],[IX.gym,'Gym','gym'],[IX.pool,'Pool','pool'],[IX.evt,'Check-out','co']].forEach(function(x){if(h[x[2]]) kv.push('<div>'+x[0]+'<span><b>'+x[1]+'</b>'+esc(h[x[2]])+'</span></div>');});
+  if(h.ph) kv.push('<div>'+IX.phone+'<span><b>Reception</b><a class="ho-tel" href="tel:'+esc(h.ph.replace(/[^\d+]/g,''))+'">'+esc(h.ph)+'</a></span></div>');
   var q=hotelQ(h,t.dest);
   return '<div class="lv-card ho-card">'+hd+'<div class="ho-hn"><div><b>'+esc(h.n)+'</b><span>'+esc(h.a||city)+'</span>'+(how?'<em>'+esc(how)+'</em>':'')+'</div><a class="ho-btn" href="'+esc(mapsSpot(h,q))+'" target="_blank" rel="noopener">'+IX.open+mapsName()+'</a></div>'+
     '<div class="ho-kv">'+kv.join('')+'</div>'+(h.x?'<p class="ho-x">'+esc(h.x)+'</p>':'')+
     '<div class="lv-l prep-sh">Near the hotel</div><div class="go-chips">'+[[IX.cart,'Supermarket'],[IX.plusbox,'Pharmacy'],[IX.coffee,'Coffee'],[IX.gym,'Gym'],[IX.cash,'ATM'],[IX.laundry,'Laundry']].map(function(x){
       return '<a class="go-chip" href="'+esc(mapsNear(h,t.dest,x[1]))+'" target="_blank" rel="noopener">'+x[0]+x[1]+'</a>';}).join('')+'</div>'+
     '<div class="ho-acts"><button type="button" class="lv-more" data-act="prepHoEdit" data-id="'+esc(t.id)+'" data-v="'+esc(h.id)+'">'+I.edit+'<span>Edit '+esc(h.n)+'</span></button>'+
-    '<button type="button" class="lv-more" data-act="prepHoFind" data-id="'+esc(t.id)+'" data-v="'+esc(h.id)+'">'+I.pin+(geoPt(h)?'Pin again':'Pin on the map')+'</button></div></div>';
+    (geoPt(h)?'':'<button type="button" class="lv-more" data-act="prepHoFind" data-id="'+esc(t.id)+'" data-v="'+esc(h.id)+'">'+I.pin+'Pin on the map</button>')+'</div></div>';
 }
 // pick the hotel for this trip, and keep it for the flight number if you like
 function prepHoPick(tid){
@@ -11759,7 +11773,7 @@ function prepHoPick(tid){
     '<div class="sh-actions"><button type="button" class="btn" data-sact="cancel">Cancel</button><button type="button" class="btn primary" data-sact="save">Save</button></div>',
   function(act,btn){
     if(act==='h'){sel=btn.getAttribute('data-v');$('#hoOpts').innerHTML=rows();return;}
-    if(act==='new'){closeSheet();prepHotelSheet(t.dest,null,t.id);return;}
+    if(act==='new'){closeSheet();prepHotelNew(t.dest,t.id);return;}
     if(act!=='save'){closeSheet();return;}
     if(!sel){toast('Pick a hotel');return;}
     var alw=f&&$('#hoAlw')&&$('#hoAlw').checked;
@@ -11768,23 +11782,56 @@ function prepHoPick(tid){
     save();closeSheet();refreshTool();
   });
 }
-// add or change a hotel: the details stay with the city, flight numbers say which trips use it
-function prepHotelSheet(ic,hid,tid){
+// add a hotel (v145): find it first, so its name, address, pin and phone come from the map; then the rest
+function prepHotelNew(ic,tid,q){
+  var t=tid?prepTripOf(tid):null,f=t?fnoKey(t.fno):'',r0=apRecOf(ic),city=prepCity(ic)||ic;
+  prepFindSheet({title:'Which hotel in '+city+'?',q:q||'',hotel:true,plain:true,city:prepCity(ic),
+    lead:f?'It’s kept for your next '+esc(city)+' trips on '+esc(f)+'. Another flight can stay somewhere else.':'',
+    from:r0&&geoOk(+r0.lat,+r0.lon)?{lat:+r0.lat,lon:+r0.lon,ap:true}:null,
+    pick:function(r,typed){
+      if(!r){prepHotelSheet(ic,null,tid,{n:typed||''});return;}
+      var g=geoPt(r),d={n:r.n||typed||'',a:r.a||''};
+      if(g){d.lat=g.lat;d.lon=g.lon;}if(r.ph) d.ph=r.ph;if(r.web) d.web=r.web;
+      prepHotelSheet(ic,null,tid,d);
+    }});
+}
+// add or change a hotel: the details stay with the city, flight numbers say which trips use it.
+// dr: what's typed so far (and the pin), when coming back from finding it on the map
+function prepHotelSheet(ic,hid,tid,dr){
   var pl=prepPlace(ic),h=hid?pl.hotels.filter(function(x){return x.id===hid;})[0]:null,t=tid?prepTripOf(tid):null,f=t?fnoKey(t.fno):'';
   if(hid&&!h) return;
-  function v(k){return esc(h?h[k]||'':'');}
+  var src=dr||h||{},geo=geoPt(src),ph=src.ph||'',web=src.web||'';
+  function v(k){return esc(src[k]!=null?src[k]:'');}
+  // what's typed now, to come back to it after the map
+  function grab(){var o={};[['n','hoN'],['a','hoA'],['w','hoW'],['wp','hoP'],['bf','hoB'],['gym','hoG'],['pool','hoS'],['co','hoC'],['x','hoX'],['fs','hoF']].forEach(function(p){var e=$('#'+p[1]);o[p[0]]=e?e.value:'';});
+    if(geo){o.lat=geo.lat;o.lon=geo.lon;}if(ph) o.ph=ph;if(web) o.web=web;return o;}
   function fl(id,lab,k,ph,n,ty){return '<label class="fld"><span class="fl">'+lab+'</span><input type="'+(ty||'text')+'" id="'+id+'" maxlength="'+n+'" value="'+v(k)+'" placeholder="'+esc(ph)+'" autocomplete="off"></label>';}
-  openSheet('<h3>'+(h?'Change the hotel':'Add a hotel in '+esc(prepCity(ic)||ic))+'</h3>'+
+  var where=geo?'<div class="ho-at on">'+I.pin+'<span><b>On the map</b><small>'+esc(src.a||(geo.lat.toFixed(4)+', '+geo.lon.toFixed(4)))+'</small></span><button type="button" class="btn small" data-sact="find">Find again</button></div>':
+    '<div class="ho-at">'+I.pin+'<span><b>Not on the map yet</b><small>Find it for the map and directions</small></span><button type="button" class="btn small" data-sact="find">Find it</button></div>';
+  openSheet('<h3>'+(h?'Change the hotel':'Add a hotel in '+esc(prepCity(ic)||ic))+'</h3>'+where+
     fl('hoN','Name','n','Hotel name',80)+fl('hoA','Address','a','Street, area',200)+
     '<div class="fl-2">'+fl('hoW','Wi-Fi network','w','Network name',60)+fl('hoP','Wi-Fi password','wp','Password',80)+'</div>'+
     '<div class="fl-2">'+fl('hoB','Breakfast','bf','06:00–10:30, level 2',60)+fl('hoG','Gym','gym','24 h, level 5',60)+'</div>'+
     '<div class="fl-2">'+fl('hoS','Pool','pool','06:00–21:00',60)+fl('hoC','Check-out','co','Late for crew',60)+'</div>'+
     '<label class="fld"><span class="fl">Notes</span><textarea id="hoX" rows="3" maxlength="1000" placeholder="Crew room, which lift, the good café opposite…">'+v('x')+'</textarea></label>'+
-    '<label class="fld"><span class="fl">Flights that stay here</span><input type="text" id="hoF" maxlength="80" value="'+esc(h?h.f.join(', '):f)+'" placeholder="EK414, EK412" autocapitalize="characters" autocomplete="off"></label>'+
+    '<label class="fld"><span class="fl">Flights that stay here</span><input type="text" id="hoF" maxlength="80" value="'+esc(dr&&dr.fs!=null?dr.fs:h?h.f.join(', '):f)+'" placeholder="EK414, EK412" autocapitalize="characters" autocomplete="off"></label>'+
     '<p class="hint">A flight number belongs to one hotel here. Trips on other flights can still pick this hotel.</p>'+
     (h?'<div class="tools"><button type="button" class="btn small danger" data-sact="del">'+I.trash+'Delete this hotel</button></div>':'')+
     '<div class="sh-actions"><button type="button" class="btn" data-sact="cancel">Cancel</button><button type="button" class="btn primary" data-sact="save">'+(h?'Save':'Add')+'</button></div>',
   function(act){
+    if(act==='find'){
+      var d=grab(),q=String(d.n||'').trim();closeSheet();
+      var r0=apRecOf(ic);
+      prepFindSheet({title:q?'Find '+q:'Which hotel?',q:q,hotel:true,city:prepCity(ic),alt:d.a,at:geo,
+        from:r0&&geoOk(+r0.lat,+r0.lon)?{lat:+r0.lat,lon:+r0.lon,ap:true}:null,
+        pick:function(r){
+          var g=r&&geoPt(r);
+          if(g){d.lat=g.lat;d.lon=g.lon;if(r.a) d.a=r.a;if(r.ph) d.ph=r.ph;if(r.web) d.web=r.web;if(!String(d.n||'').trim()&&r.n) d.n=r.n;}
+          else if(r) toast('That link has no spot to pin');
+          prepHotelSheet(ic,hid,tid,d);
+        },cancel:function(){prepHotelSheet(ic,hid,tid,d);}});
+      return;
+    }
     if(act==='del'){
       pl.hotels=pl.hotels.filter(function(x){return x!==h;});
       Object.keys(state.prep||{}).forEach(function(k){if(state.prep[k].hotel===h.id) state.prep[k].hotel='';});
@@ -11797,12 +11844,13 @@ function prepHotelSheet(ic,hid,tid){
     o.n=n.slice(0,80);o.a=String($('#hoA').value||'').trim().slice(0,200);o.w=String($('#hoW').value||'').trim().slice(0,60);o.wp=String($('#hoP').value||'').slice(0,80);
     o.bf=String($('#hoB').value||'').trim().slice(0,60);o.gym=String($('#hoG').value||'').trim().slice(0,60);o.pool=String($('#hoS').value||'').trim().slice(0,60);o.co=String($('#hoC').value||'').trim().slice(0,60);
     o.x=String($('#hoX').value||'').trim().slice(0,1000);o.f=fs;
+    if(geo){o.lat=geo.lat;o.lon=geo.lon;}if(ph) o.ph=ph.slice(0,40);if(web) o.web=web.slice(0,300);
     pl.hotels.forEach(function(x){if(x!==o) x.f=x.f.filter(function(y){return fs.indexOf(y)<0;});});
     if(!h) pl.hotels.push(o);
     if(t&&!h){var dd=prepData(t.id);dd.hotel='';if(tripHotel(t).h!==o) dd.hotel=o.id;}
     save();closeSheet();refreshTool();
   });
-  setTimeout(function(){var e=$('#hoN');if(e&&!h) e.focus();},60);
+  setTimeout(function(){var e=$('#hoN');if(e&&!h&&!String(e.value||'').trim()) e.focus();},60);
 }
 // getting around: the city’s notes, directions from the hotel to your places, your own tips
 function prepGoHTML(t,h){
@@ -11847,7 +11895,7 @@ function prepPlacesHTML(t,h){
   if(prepPlF&&ks.indexOf(prepPlF)<0) prepPlF='';
   // the map: the hotel, and the places you pinned, numbered as in the list
   var pts=[],num={},n=0;
-  if(hg) pts.push({lat:hg.lat,lon:hg.lon,lbl:'H',cls:'h',name:h.n,sub:h.a||'',go:mapsSpot(hg,h.n)});
+  if(hg) pts.push({lat:hg.lat,lon:hg.lon,lbl:'H',cls:'h',name:h.n,sub:h.a||'',go:mapsSpot(hg,h.n),ph:h.ph||'',web:h.web||''});
   pl.items.forEach(function(x){var g=geoPt(x);if(!g) return;num[x.id]=++n;var K=PLACE_K[x.k]||PLACE_K.other;
     var P={lat:g.lat,lon:g.lon,lbl:String(n),bg:K[2],name:x.t,sub:(x.n||K[0])+(from&&!from.ap?' · '+kmTxt(geoKm(from,g)):''),go:mapsPlace(t.dest,x)};
     // for the full-screen Apple map in the app: its kind, your note, phone and website, and directions from the hotel
@@ -11983,6 +12031,7 @@ function prepFindSheet(o){
   var apple=natMapsOn();
   openSheet('<h3>'+esc(o.title)+'</h3><p class="hint">'+(o.from?'Searching around '+esc(where)+' first. ':'')+(apple?'From Apple Maps.':'From OpenStreetMap.')+'</p>'+
     '<div class="fd-q"><input type="search" id="fdQ" maxlength="120" value="'+esc(o.q||'')+'" placeholder="A name or an address" autocomplete="off"><button type="button" class="btn small" data-sact="go">Search</button></div>'+
+    (o.lead?'<p class="hint fd-lead">'+o.lead+'</p>':'')+
     (apple&&o.from&&!o.hotel?'<div class="fd-cats"><span>Nearby</span>'+NAT_CATS.map(function(c){return '<button type="button" class="opt" data-sact="cat" data-v="'+c[0]+'">'+c[1]+'</button>';}).join('')+'</div>':'')+
     '<p class="hint fd-note" id="fdN" hidden></p><div class="fd-r" id="fdR"></div>'+
     '<div class="fd-pick" id="fdP" hidden><div class="fd-map" id="fdM"></div><p class="hint">Move the map until the pin sits on the place.</p></div>'+
@@ -12000,12 +12049,12 @@ function prepFindSheet(o){
       linkOnly(L);return;
     }
     if(act==='lnkonly'){if(!pend) return;var nm=String($('#fdQ').value||'').trim();closeSheet();o.pick(Object.assign({},pend,{n:pend.n||nm||''}));return;}
-    if(act==='plain'){closeSheet();o.pick(null);return;}
+    if(act==='plain'){var pq=String(($('#fdQ')||{}).value||'').trim();closeSheet();o.pick(null,pq);return;}
     if(act==='cat'){var cv=btn.getAttribute('data-v');document.querySelectorAll('.sheet .fd-cats .opt').forEach(function(x){x.classList.toggle('on',x===btn);});mapMode(false);run(cv);return;}
     if(act==='map'){if(natMapsOn()&&(o.at||o.from)){natPick();return;}mapMode(true);return;}
     if(act==='list'){mapMode(false);return;}
     if(act==='spot'){var v=mmView.fdpick,g=v&&geoPt(v);if(!g) return;closeSheet();o.pick(Object.assign({lat:g.lat,lon:g.lon,k:''},pend?{url:pend.url}:{}));return;}
-    closeSheet();
+    closeSheet();if(o.cancel) o.cancel();
   });
   var q=$('#fdQ');q.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();mapMode(false);run();}});
   // the map to pick on: from the pin it has, else around the airport or the hotel, which is marked on it
@@ -12216,7 +12265,7 @@ function natSnapDraw(box,pts,c,city){
   var acc=natAccent();
   box.innerHTML='<img class="nm-img" alt="Map of the hotel and your places" src="'+c.img+'">'+pts.map(function(p,i){var q=c.pos[i];if(!q) return '';
       return '<button type="button" class="nm-pin" data-i="'+i+'" style="left:'+q[0]+'px;top:'+q[1]+'px;--c:'+(p.cls==='h'?acc:p.bg||acc)+'" aria-label="'+esc(p.name)+'"><svg viewBox="0 0 30 37" aria-hidden="true"><path d="M15 36C15 36 3 23.5 3 14.5a12 12 0 0 1 24 0C27 23.5 15 36 15 36z"/></svg><b>'+esc(p.lbl)+'</b></button>';}).join('')+
-    '<span class="nm-full" aria-hidden="true">'+IX.fit+'</span><span class="nm-cr">Apple Maps</span>';
+    '<span class="nm-full" aria-hidden="true">'+IX.fit+'</span>';
   box.onclick=function(e){var b=e.target.closest('.nm-pin');natMapShow(pts,b?+b.getAttribute('data-i'):-1,city);};
 }
 // the full-screen Apple map: your pins, a card for the one you tap (walking time, call, website, your note, open in Maps)
@@ -12603,6 +12652,7 @@ function prepAct(act,el){
     case 'prepPlOpen': prepPlaceSheet(v,id);return;
     case 'prepPlF': prepPlF=v||'';refreshTool();return;
     case 'prepHoPick': prepHoPick(id);return;
+    case 'prepHoNew': var tn=prepTripOf(id);if(tn) prepHotelNew(tn.dest,id);return;
     case 'prepHoEdit': var th=prepTripOf(id);if(th) prepHotelSheet(th.dest,v||null,id);return;
     case 'prepHoSet':
       var ts=prepTripOf(id);if(!ts) return;
