@@ -24,6 +24,8 @@
 <style>:root{--ts:1;--sp:1}
 /* v143: hairlines on Retina screens, as on iPhone */
 @media (min-resolution:2dppx){:root:root{--hair:.5px}}
+/* 3x iPhones: two screen pixels; Safari could round a .5px line away at some positions (separators missing between notes) */
+@media (min-resolution:2.5dppx){:root:root{--hair:.67px}}
 
 :root{
   color-scheme:light;
@@ -2963,7 +2965,7 @@ mark.kwq{--k:var(--accent)}
 .tl-body.info > svg{color:#6a4fc8}
 .tl-body-add{appearance:none;border:0;border-radius:10px;background:var(--accent);color:var(--on-accent);font:650 calc(14px*var(--ts)) -apple-system,system-ui,sans-serif;padding:7px 14px;cursor:pointer;flex:none}
 /* Day */
-.tld{position:relative;margin:18px 0 6px;cursor:copy}
+div.tld[data-act="tldAdd"]{position:relative;margin:18px 0 6px;cursor:copy}
 .tld-l{position:absolute;left:38px;right:30px;height:0;border-top:var(--hair) solid var(--line-soft)}
 .tld-l.mid{border-top-color:var(--line)}
 .tld-a{position:absolute;left:0;width:36px;transform:translateY(-50%);font-size:calc(11px*var(--ts));font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none}
@@ -3006,6 +3008,8 @@ mark.kwq{--k:var(--accent)}
 .sw-acts{position:absolute;right:0;z-index:0;display:flex}
 .sw-acts button{appearance:none;border:0;width:74px;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#fff;font:600 calc(13px*var(--ts)) -apple-system,system-ui,sans-serif;cursor:pointer;padding:0}
 .sw-acts button svg{width:20px;height:20px}
+.sw-acts.thin button svg{display:none}
+.sw-acts.thin button{font-size:calc(15px*var(--ts))}
 .sw-acts .sw-edit{background:#8e8e93}
 .sw-acts .sw-del{background:#ff3b30}
 
@@ -3752,7 +3756,7 @@ function normDest(d){
   if(!d||typeof d!=='object'||typeof d.tz!=='string'||!d.tz) return null;
   return {icao:str(d.icao).toUpperCase().slice(0,4),tz:d.tz,name:str(d.name).slice(0,80)};
 }
-var APP_VERSION='145';
+var APP_VERSION='146';
 var TEXT_SIZES=[[0.7,'Extra small',10],[0.8,'Small',12],[0.9,'Medium',14],[1,'Default',16],[1.2,'Large',20]];
 var THEMES=[['auto','Auto','Follows the iPad, light or dark'],['light','Light','Always light'],['dark','Dark','Always dark'],['night','Night','Dimmed colours for the flight deck at night'],['red','Red','Red only, to keep your night vision']],themeMeta=null;
 function applyTheme(){
@@ -11754,7 +11758,7 @@ function prepHotelHTML(t){
   [[IX.fork,'Breakfast','bf'],[IX.gym,'Gym','gym'],[IX.pool,'Pool','pool'],[IX.evt,'Check-out','co']].forEach(function(x){if(h[x[2]]) kv.push('<div>'+x[0]+'<span><b>'+x[1]+'</b>'+esc(h[x[2]])+'</span></div>');});
   if(h.ph) kv.push('<div>'+IX.phone+'<span><b>Reception</b><a class="ho-tel" href="tel:'+esc(h.ph.replace(/[^\d+]/g,''))+'">'+esc(h.ph)+'</a></span></div>');
   var q=hotelQ(h,t.dest);
-  return '<div class="lv-card ho-card">'+hd+'<div class="ho-hn"><div><b>'+esc(h.n)+'</b><span>'+esc(h.a||city)+'</span>'+(how?'<em>'+esc(how)+'</em>':'')+'</div><a class="ho-btn" href="'+esc(mapsSpot(h,q))+'" target="_blank" rel="noopener">'+IX.open+mapsName()+'</a></div>'+
+  return '<div class="lv-card ho-card">'+hd+'<div class="ho-hn"><div><b>'+esc(h.n)+'</b><span>'+esc(h.a||city)+'</span>'+(how?'<em>'+esc(how)+'</em>':'')+'</div><a class="ho-btn" href="'+esc(mapsSpot(h,q,h.n))+'" target="_blank" rel="noopener">'+IX.open+mapsName()+'</a></div>'+
     '<div class="ho-kv">'+kv.join('')+'</div>'+(h.x?'<p class="ho-x">'+esc(h.x)+'</p>':'')+
     '<div class="lv-l prep-sh">Near the hotel</div><div class="go-chips">'+[[IX.cart,'Supermarket'],[IX.plusbox,'Pharmacy'],[IX.coffee,'Coffee'],[IX.gym,'Gym'],[IX.cash,'ATM'],[IX.laundry,'Laundry']].map(function(x){
       return '<a class="go-chip" href="'+esc(mapsNear(h,t.dest,x[1]))+'" target="_blank" rel="noopener">'+x[0]+x[1]+'</a>';}).join('')+'</div>'+
@@ -11895,7 +11899,7 @@ function prepPlacesHTML(t,h){
   if(prepPlF&&ks.indexOf(prepPlF)<0) prepPlF='';
   // the map: the hotel, and the places you pinned, numbered as in the list
   var pts=[],num={},n=0;
-  if(hg) pts.push({lat:hg.lat,lon:hg.lon,lbl:'H',cls:'h',name:h.n,sub:h.a||'',go:mapsSpot(hg,h.n),ph:h.ph||'',web:h.web||''});
+  if(hg) pts.push({lat:hg.lat,lon:hg.lon,lbl:'H',cls:'h',name:h.n,sub:h.a||'',go:mapsSpot(hg,hotelQ(h,t.dest),h.n),ph:h.ph||'',web:h.web||''});
   pl.items.forEach(function(x){var g=geoPt(x);if(!g) return;num[x.id]=++n;var K=PLACE_K[x.k]||PLACE_K.other;
     var P={lat:g.lat,lon:g.lon,lbl:String(n),bg:K[2],name:x.t,sub:(x.n||K[0])+(from&&!from.ap?' · '+kmTxt(geoKm(from,g)):''),go:mapsPlace(t.dest,x)};
     // for the full-screen Apple map in the app: its kind, your note, phone and website, and directions from the hotel
@@ -12127,10 +12131,12 @@ function prepFindHotel(tid,hid){
     h.lat=g.lat;h.lon=g.lon;if(!h.a&&r.a) h.a=r.a.slice(0,200);save();refreshTool();toast('Hotel pinned on the map');
   }});
 }
-// map links: exact spots when a place is pinned
-function mapsSpot(p,name){
-  var g=geoPt(p);if(!g) return mapsQ(name);
-  return mapsG()?'https://www.google.com/maps/search/?api=1&query='+g.lat+'%2C'+g.lon:'https://maps.apple.com/?ll='+g.lat+','+g.lon+'&q='+encodeURIComponent(name);
+// a pinned place by its name (v146): Google by name and address, Apple by name searched right there, so Maps opens the
+// place itself (its page, photos, reviews) and not a dropped pin at its coordinates
+function mapsSpot(p,q,name){
+  var g=geoPt(p);if(!g) return mapsQ(q);
+  return mapsG()?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q):
+    'https://maps.apple.com/?q='+encodeURIComponent(name||q)+'&sll='+g.lat+','+g.lon+'&z=16';
 }
 function mapsTo(h,ic,p){
   if(typeof p==='string') return mapsGo(h,ic,p);
@@ -12144,7 +12150,7 @@ function mapsPlace(ic,p){
   if(p.url) return p.url;
   var g=geoPt(p);if(!g) return mapsQ(p.t+', '+(prepCity(ic)||ic));
   if(mapsG()) return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.a?p.t+', '+p.a:g.lat+','+g.lon);
-  return 'https://maps.apple.com/?ll='+g.lat+','+g.lon+'&q='+encodeURIComponent(p.t);
+  return p.a?'https://maps.apple.com/?q='+encodeURIComponent(p.t)+'&sll='+g.lat+','+g.lon+'&z=16':'https://maps.apple.com/?ll='+g.lat+','+g.lon+'&q='+encodeURIComponent(p.t);
 }
 function mapsNear(h,ic,what){var g=geoPt(h);return g&&!mapsG()?'https://maps.apple.com/?q='+encodeURIComponent(what)+'&sll='+g.lat+','+g.lon+'&z=15':mapsQ(what+' near '+hotelQ(h,ic));}
 
@@ -14391,7 +14397,7 @@ function swClose(anim){
 }
 function swBox(sp){
   var p=sp.row.parentNode;if(getComputedStyle(p).position==='static') p.style.position='relative';
-  var b=document.createElement('div');b.className='sw-acts';b.style.top=sp.row.offsetTop+'px';b.style.height=sp.row.offsetHeight+'px';
+  var b=document.createElement('div');b.className='sw-acts'+(sp.row.offsetHeight<56?' thin':'');b.style.top=sp.row.offsetTop+'px';b.style.height=sp.row.offsetHeight+'px';
   b.innerHTML=sp.acts.map(function(a){return '<button type="button" class="sw-'+a[0]+'" data-act="swAct" data-v="'+a[0]+'" data-k="'+sp.k+'" data-id="'+esc(sp.id)+'">'+a[2]+'<span>'+a[1]+'</span></button>';}).join('');
   p.insertBefore(b,sp.row);return b;
 }

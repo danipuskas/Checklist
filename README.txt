@@ -202,6 +202,17 @@ it uses Open-Meteo's model forecast and says so. Online, it loads a fresh one wh
 the last one stays on the device (12 airports) and keeps working offline, e.g. in flight: the columns start from the
 time now, up to about 3½ days after it was loaded, and the footer says when. Update on the package card loads it again. It needs no weather relay. Not in it yet: the cloud ceiling (Bright Sky doesn't give it),
 so there's no ceiling row or VFR/IFR bar.
+HOTEL PAGES IN MAPS, SEPARATORS, SWIPE BUTTONS (v146):
+- Opening the hotel (Layover, and on the full-screen map) opens the hotel itself in Maps, with its information and
+  photos: Google Maps by its name and address, Apple Maps by its name searched right at the pin. It used to open the
+  bare coordinates. Places you found on the map open the same way; a spot you pinned yourself still opens as a pin.
+- iPhone: the separator lines between notes are two screen pixels. On 3x screens a half-point line could be rounded
+  away by Safari at some positions, so some notes looked joined (e.g. Barcelona's arrival notes). iPad unchanged.
+- Swipe a short row: Edit and Delete as words that fit the row (the icon above the word was cut off). Taller rows keep
+  the icon above the word.
+- Fixed: a checklist note in the "title with text" style could get an extra 18 pt gap above it (a style of the
+  Layover day view applied to it too).
+
 THE HOTEL, FOUND FIRST (v145):
 - Add the hotel (Layover) starts by finding it: type its name, pick it from Apple Maps (OpenStreetMap on the web), and
   its name, address, pin and reception phone are filled in. Then add the Wi-Fi, breakfast and the rest, or just Save.
