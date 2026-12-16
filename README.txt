@@ -202,6 +202,15 @@ it uses Open-Meteo's model forecast and says so. Online, it loads a fresh one wh
 the last one stays on the device (12 airports) and keeps working offline, e.g. in flight: the columns start from the
 time now, up to about 3½ days after it was loaded, and the footer says when. Update on the package card loads it again. It needs no weather relay. Not in it yet: the cloud ceiling (Bright Sky doesn't give it),
 so there's no ceiling row or VFR/IFR bar.
+REPORT TIMES BY THE RULE (v147):
+- A flight without a report time from the roster (the roster report, or CrewPulse's calendar for all but a trip's first
+  flight) reports 1:25 before departure in Dubai (OMDB, OMDW) and 2:15 before departure at an outstation.
+- So the layover is right: from the end of duty (landing + 30 min) to that report, not to the departure. The same
+  layover in the list of trips, the timeline's title and Your times.
+- Report times everywhere: the list of trips, "Report in …", Your times (also for the flight out of the layover, with
+  "2:15 before" when it's the rule), the wake-up and pick-up sheet, and the widgets and Live Activity.
+- A report time the roster gives is kept as it is.
+
 HOTEL PAGES IN MAPS, SEPARATORS, SWIPE BUTTONS (v146):
 - Opening the hotel (Layover, and on the full-screen map) opens the hotel itself in Maps, with its information and
   photos: Google Maps by its name and address, Apple Maps by its name searched right at the pin. It used to open the

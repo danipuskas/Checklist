@@ -3063,6 +3063,11 @@ html:not(.sb-hid) .sb-show,body.editing .sb-show{display:none!important}
 .fd-lead{margin:-2px 0 10px}
 .ho-tel{color:var(--accent);text-decoration:none;font-weight:600}
 .lvc.ghost{background:none;border:var(--hair) dashed var(--line-strong);color:var(--accent)}
+
+/* the report time of the flight out of the layover (v147) */
+.pt-rep{font-size:13px;color:var(--muted);margin:4px 0 0}
+.pt-rep b{color:var(--text);font-weight:650;font-variant-numeric:tabular-nums}
+.pt-rep em{font-style:normal}
 </style>
 <script>/* night themes apply before the first paint, so there's no bright flash */try{var t0=localStorage.getItem('flightChecklist.theme');if(t0&&t0!=='auto')document.documentElement.setAttribute('data-theme',t0);}catch(e){}if(/iPhone/.test(navigator.userAgent)&&!window.NATIVE_APP)document.documentElement.classList.add('iphone');/* in the app the page never zooms, as in a native app: not when you touch and hold or tap a field (iOS zooms into small fields and stays there) */if(window.NATIVE_APP){var vpm=document.querySelector('meta[name="viewport"]');if(vpm&&!/maximum-scale/.test(vpm.content))vpm.setAttribute('content',vpm.content+', maximum-scale=1');}</script>
 </head>
@@ -3756,7 +3761,7 @@ function normDest(d){
   if(!d||typeof d!=='object'||typeof d.tz!=='string'||!d.tz) return null;
   return {icao:str(d.icao).toUpperCase().slice(0,4),tz:d.tz,name:str(d.name).slice(0,80)};
 }
-var APP_VERSION='146';
+var APP_VERSION='147';
 var TEXT_SIZES=[[0.7,'Extra small',10],[0.8,'Small',12],[0.9,'Medium',14],[1,'Default',16],[1.2,'Large',20]];
 var THEMES=[['auto','Auto','Follows the iPad, light or dark'],['light','Light','Always light'],['dark','Dark','Always dark'],['night','Night','Dimmed colours for the flight deck at night'],['red','Red','Red only, to keep your night vision']],themeMeta=null;
 function applyTheme(){
@@ -10218,7 +10223,7 @@ function natWidgets(force){
   var out=L.slice(0,4).map(function(t){
     var d=apRecOf(t.dep),p=(state.prep&&state.prep[t.id])||{};
     return {fno:t.fno||'',dep:ap3(t.dep),dest:ap3(t.dest),depCity:prepCity(t.dep)||ap3(t.dep),city:prepCity(t.dest)||ap3(t.dest),
-      std:Math.round(t.std),sta:Math.round(t.sta||0),rep:Math.round(t.rep||0),pick:Math.round(p.pick||0),depTz:(d&&d.tz)||''};
+      std:Math.round(t.std),sta:Math.round(t.sta||0),rep:Math.round(repOf(t)),pick:Math.round(p.pick||0),depTz:(d&&d.tz)||''};
   });
   var sig=JSON.stringify(out);if(sig===natWidSig&&!force) return;
   natWidSig=sig;natPost({type:'widgets',trips:out});
@@ -11426,8 +11431,13 @@ function prepCity(ic){
 }
 function dayLbl(t,off){var d=new Date(t+(off||0)*60000);return WDS[d.getUTCDay()]+' '+d.getUTCDate()+' '+MONS[d.getUTCMonth()];}
 function ymdAt(t,off){return new Date(t+(off||0)*60000).toISOString().slice(0,10);}
-// the layover (rest): from the end of duty, 30 minutes after landing, to the next report; without a report time, to the departure
-function layRest(t,nx){return (nx.rep||nx.std)-(t.sta+30*60000);}
+// the report time (v147): the roster's when it has one; otherwise the rule, 1:25 before departure in Dubai and 2:15 at an
+// outstation (the roster report and CrewPulse's calendar don't give one for every flight, e.g. the flight back home)
+var REP_HOME=85,REP_OUT=135;
+function repHome(ic){return ic==='OMDB'||ic==='OMDW';}
+function repOf(t){if(!t||!t.std) return 0;return t.rep||t.std-(repHome(t.dep)?REP_HOME:REP_OUT)*60000;}
+// the layover (rest): from the end of duty, 30 minutes after landing, to the next report
+function layRest(t,nx){return repOf(nx)-(t.sta+30*60000);}
 function layTxt(ms){return ms>0?durHM(ms/60000):'–';}
 function durH(ms){var h=Math.round(ms/3600000);return h<=72?h+' h':Math.round(h/24*10)/10+' days';}
 function myTZ(){try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(_){return '';}}
@@ -11503,9 +11513,9 @@ function prepListHTML(L,now){
     var sub=t.src==='flight'?'The flight that’s set':t.dest===home?'Back home':nx?'Layover '+layTxt(layRest(t,nx)):t.src==='roster'?'From your roster':'';
     var nb=t.dest!==home?prepBuyCount(t.dest):0;if(nb) sub=(sub?sub+' · ':'')+nb+' to buy';
     if(ed) return '<div class="prep-trip"><button type="button" class="pt-rm" data-act="prepRm" data-id="'+esc(t.id)+'" aria-label="Remove '+esc(t.fno||'this flight')+'"><i></i></button>'+
-      '<span class="pt-t"><i>'+dayLbl(t.std)+' · '+(t.rep?'report '+fsHM(t.rep):fsHM(t.std))+'</i><b>'+esc((t.fno?t.fno+' ':'')+ap3(t.dep)+' → '+ap3(t.dest))+'</b>'+(sub?'<span>'+esc(sub)+'</span>':'')+'</span></div>';
+      '<span class="pt-t"><i>'+dayLbl(t.std)+' · '+(t.std?'report '+fsHM(repOf(t)):fsHM(t.std))+'</i><b>'+esc((t.fno?t.fno+' ':'')+ap3(t.dep)+' → '+ap3(t.dest))+'</b>'+(sub?'<span>'+esc(sub)+'</span>':'')+'</span></div>';
     return '<button type="button" class="prep-trip'+(t.id===prepSel?' on':'')+'" data-act="prepOpen" data-id="'+esc(t.id)+'"><span class="pt-flag" aria-hidden="true">'+flagOf(t.dest)+'</span>'+
-      '<span class="pt-t"><i>'+dayLbl(t.std)+' · '+(t.rep?'report '+fsHM(t.rep):fsHM(t.std))+'</i><b>'+esc((t.fno?t.fno+' ':'')+ap3(t.dep)+' → '+ap3(t.dest))+'</b>'+(sub?'<span>'+esc(sub)+'</span>':'')+'</span></button>';
+      '<span class="pt-t"><i>'+dayLbl(t.std)+' · '+(t.std?'report '+fsHM(repOf(t)):fsHM(t.std))+'</i><b>'+esc((t.fno?t.fno+' ':'')+ap3(t.dep)+' → '+ap3(t.dest))+'</b>'+(sub?'<span>'+esc(sub)+'</span>':'')+'</span></button>';
   }).join('')+'</div>':'<div class="lv-card"><p class="hint" style="margin:0">No trips yet. Add one, or set your flight: it shows here by itself.</p></div>';
   if(ed) return h+'<p class="hint">Removing a duty from the roster keeps it away when you import the roster again.</p>';
   return h+'<div class="prep-addrow"><button type="button" class="btn small ghost tcd-add" data-act="prepAdd">'+I.plus+'Add a trip</button><button type="button" class="btn small ghost tcd-add" data-act="prepImport">'+IX.file+'Import roster</button></div>';
@@ -11572,7 +11582,7 @@ function prepTripHTML(t,L,now,wide){
     '<div class="lo-bot"><div class="lo-t"><b><span class="lo-fl" aria-hidden="true">'+flagOf(t.dest)+'</span>'+esc(city)+'</b><i>'+esc((t.fno?t.fno+' · ':'')+ap3(t.dep)+' → '+ap3(t.dest)+' · '+dayLbl(t.std,tzOffAt(apRecOf(t.dep)&&apRecOf(t.dep).tz,t.std)))+'</i></div>'+
     (li&&!isHome?'<div class="lo-now"><b>'+li.hm+'</b><span>'+esc(li.wd)+' · '+(dm===0?'same as '+esc(prepHomeCity()):hDiff(dm)+(dm<0?' behind':' ahead'))+'</span></div>':'')+'</div>'+
     '<a class="lo-cr" hidden target="_blank" rel="noopener">Photo: Wikipedia</a></div>';
-  if(t.rep&&t.rep>now) h+='<div class="prep-rep">'+IX.evt+'Report in '+inTxt(t.rep-now)+' · '+esc(wdHm(apRecOf(t.dep)&&apRecOf(t.dep).tz,t.rep))+' '+esc(prepCity(t.dep)||t.dep)+'</div>';
+  var rp=repOf(t);if(rp&&rp>now) h+='<div class="prep-rep">'+IX.evt+'Report in '+inTxt(rp-now)+' · '+esc(wdHm(apRecOf(t.dep)&&apRecOf(t.dep).tz,rp))+' '+esc(prepCity(t.dep)||t.dep)+'</div>';
   h+=prepTimesHTML(t,nx,isHome,now);
   if(!isHome&&nx&&nx.std-t.sta>=6*3600000) h+=prepTlHTML(t,nx,wide);
   else if(!isHome&&!nx) h+='<div class="lv-card"><p class="hint" style="margin:0">Add your flight out of '+esc(prepCity(t.dest)||t.dest)+' (Import roster or Add a trip) to plan the layover on a timeline.</p></div>';
@@ -11594,14 +11604,15 @@ function prepTimeChip(tr,k,tz){
 function prepTimesHTML(t,nx,isHome,now){
   var ra=apRecOf(t.dep),rb=apRecOf(t.dest),tza=ra&&ra.tz,tzb=rb&&rb.tz,htz=prepHomeTz(),hc=prepHomeCity(),ca=prepCity(t.dep)||t.dep,cb=prepCity(t.dest)||t.dest;
   function hm2(tz,x,city){return '<div class="pt-big">'+hmAt(tz,x)+'<small>'+esc(city)+'</small></div>'+(tz!==htz?'<div class="pt-sub"><b>'+hmAt(htz,x)+'</b> '+esc(hc)+' <em>· '+fsHM(x)+'</em></div>':'<div class="pt-sub"><em>'+fsHM(x)+'</em></div>');}
-  var h='<div class="lv-card pt-card"><div class="pc-h pt-h"><span class="lv-l">Your times</span></div><div class="pt-out"><div class="pt-tt">'+IX.dep+'Leave '+esc(ca)+' · '+esc(dayLbl(t.std,tzOffAt(tza,t.std)))+(t.rep&&now&&t.rep>now?'<span class="pt-cd">in '+inTxt(t.rep-now)+'</span>':'')+'</div>'+
-    '<div class="pt-line"><span>'+(t.rep?'Report <b>'+hmAt(tza,t.rep)+'</b> · ':'')+'Off <b>'+hmAt(tza,t.std)+'</b> '+esc(ca)+' <em>· '+fsHM(t.std)+'</em></span>'+prepTimeChip(t,'wake',tza)+prepTimeChip(t,'pick',tza)+'</div></div>';
+  var h='<div class="lv-card pt-card"><div class="pc-h pt-h"><span class="lv-l">Your times</span></div><div class="pt-out"><div class="pt-tt">'+IX.dep+'Leave '+esc(ca)+' · '+esc(dayLbl(t.std,tzOffAt(tza,t.std)))+(now&&repOf(t)>now?'<span class="pt-cd">in '+inTxt(repOf(t)-now)+'</span>':'')+'</div>'+
+    '<div class="pt-line"><span>'+'Report <b>'+hmAt(tza,repOf(t))+'</b> · '+'Off <b>'+hmAt(tza,t.std)+'</b> '+esc(ca)+' <em>· '+fsHM(t.std)+'</em></span>'+prepTimeChip(t,'wake',tza)+prepTimeChip(t,'pick',tza)+'</div></div>';
   h+='<div class="pt-row"><div><div class="pt-tt">'+IX.land+'Land · '+dayMo(t.sta,tzOffAt(tzb,t.sta))+'</div>'+hm2(tzb,t.sta,cb)+prepSunTxt(t,rb,tzb)+'</div>';
   if(!isHome&&nx){
     var rn=apRecOf(nx.dep),tzn=rn&&rn.tz;
     var lr=layRest(t,nx),nn=Math.round(lr/86400000);
-    h+='<div class="pt-mid" title="From the end of duty (landing + 30 min) to '+(nx.rep?'the report':'the departure')+'"><span>Layover</span><b>'+layTxt(lr)+'</b><span>'+(nx.rep?(nn||'<1')+' night'+(nn===1?'':'s'):'to departure')+'</span></div>'+
+    h+='<div class="pt-mid" title="From the end of duty (landing + 30 min) to the report ('+(nx.rep?'from the roster':repHome(nx.dep)?'1:25 before departure in Dubai':'2:15 before departure')+')"><span>Layover</span><b>'+layTxt(lr)+'</b><span>'+(nn||'<1')+' night'+(nn===1?'':'s')+'</span></div>'+
       '<div><div class="pt-tt">'+IX.dep+'Leave · '+dayMo(nx.std,tzOffAt(tzn,nx.std))+(nx.fno?'<span class="pt-mo"> · '+esc(nx.fno)+'</span>':'')+'</div>'+hm2(tzn,nx.std,prepCity(nx.dep)||nx.dep)+
+      '<div class="pt-rep">Report <b>'+hmAt(tzn,repOf(nx))+'</b>'+(nx.rep?'':' <em>· '+(repHome(nx.dep)?'1:25':'2:15')+' before</em>')+'</div>'+
       '<div class="pt-chips">'+prepTimeChip(nx,'wake',tzn)+prepTimeChip(nx,'pick',tzn)+'</div></div>';
   }
   return h+'</div></div>';
@@ -12410,7 +12421,7 @@ function prepTimeSheet(id,k){
   var tr=prepTripOf(id);if(!tr) return;
   var rec=apRecOf(tr.dep),tz=rec&&rec.tz,d=prepData(tr.id),pl=prepPlace(tr.dep),nm=k==='wake'?'Wake-up':'Pick-up',cur=d[k];
   var offK=k==='wake'?'wakeOff':'pickOff',sug=pl[offK]?tr.std-pl[offK]*60000:0,hm=cur?hmAt(tz,cur):'';
-  openSheet('<h3>'+nm+' · '+esc((tr.fno?tr.fno+' ':'')+ap3(tr.dep)+' → '+ap3(tr.dest))+'</h3><p class="hint">Local time in '+esc(prepCity(tr.dep)||tr.dep)+'. Departure '+esc(wdHm(tz,tr.std))+(tr.rep?', report '+hmAt(tz,tr.rep):'')+'.</p>'+
+  openSheet('<h3>'+nm+' · '+esc((tr.fno?tr.fno+' ':'')+ap3(tr.dep)+' → '+ap3(tr.dest))+'</h3><p class="hint">Local time in '+esc(prepCity(tr.dep)||tr.dep)+'. Departure '+esc(wdHm(tz,tr.std))+', report '+hmAt(tz,repOf(tr))+'.</p>'+
     '<label class="fld"><span class="fl">'+nm+' time</span><input type="time" id="ptT" value="'+hm+'"></label>'+
     (sug&&!cur?'<div class="opts"><span class="hint" style="margin:0 6px 0 0">Last time in '+esc(ap3(tr.dep))+':</span><button type="button" class="opt" data-sact="sug" data-v="'+hmAt(tz,sug)+'">'+hmAt(tz,sug)+' · '+durTxt(pl[offK]*60000)+' before departure</button></div>':'')+
     '<p class="hint" id="ptI"></p>'+
@@ -12810,7 +12821,7 @@ function rosterSheet(){
       var t=x.t,a=apRecOf(t.dep),tz=a&&a.tz,act=x.st!=='same'&&x.st!=='mine'&&on[i];
       if(act&&x.st==='new') nn++;if(act&&x.st==='changed') nc++;
       return '<button type="button" class="ri-row'+(x.st==='same'||x.st==='mine'?' off':'')+'" data-sact="tog" data-v="'+i+'"'+(x.st==='same'||x.st==='mine'?' disabled':'')+'><i class="'+(act?'on':'')+'">'+(act?I.check:'')+'</i>'+
-        '<span><b>'+esc(t.fno+' '+ap3(t.dep)+' → '+ap3(t.dest))+'</b><small>'+esc(dayLbl(t.std,tzOffAt(tz,t.std))+(t.rep?' · report '+hmAt(tz,t.rep):'')+' · off '+hmAt(tz,t.std)+' '+(prepCity(t.dep)||t.dep))+'</small></span>'+
+        '<span><b>'+esc(t.fno+' '+ap3(t.dep)+' → '+ap3(t.dest))+'</b><small>'+esc(dayLbl(t.std,tzOffAt(tz,t.std))+' · report '+hmAt(tz,repOf(t))+' · off '+hmAt(tz,t.std)+' '+(prepCity(t.dep)||t.dep))+'</small></span>'+
         '<em class="'+x.st+'">'+(x.st==='new'?'new':x.st==='changed'?'time changed':x.st==='mine'?'yours':'same')+'</em></button>';
     }).join(''):'';
     $('#riRes').innerHTML=h;
