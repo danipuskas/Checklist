@@ -3761,7 +3761,7 @@ function normDest(d){
   if(!d||typeof d!=='object'||typeof d.tz!=='string'||!d.tz) return null;
   return {icao:str(d.icao).toUpperCase().slice(0,4),tz:d.tz,name:str(d.name).slice(0,80)};
 }
-var APP_VERSION='147';
+var APP_VERSION='148';
 var TEXT_SIZES=[[0.7,'Extra small',10],[0.8,'Small',12],[0.9,'Medium',14],[1,'Default',16],[1.2,'Large',20]];
 var THEMES=[['auto','Auto','Follows the iPad, light or dark'],['light','Light','Always light'],['dark','Dark','Always dark'],['night','Night','Dimmed colours for the flight deck at night'],['red','Red','Red only, to keep your night vision']],themeMeta=null;
 function applyTheme(){
@@ -11431,9 +11431,10 @@ function prepCity(ic){
 }
 function dayLbl(t,off){var d=new Date(t+(off||0)*60000);return WDS[d.getUTCDay()]+' '+d.getUTCDate()+' '+MONS[d.getUTCMonth()];}
 function ymdAt(t,off){return new Date(t+(off||0)*60000).toISOString().slice(0,10);}
-// the report time (v147): the roster's when it has one; otherwise the rule, 1:25 before departure in Dubai and 2:15 at an
+// the report time (v147): the roster's when it has one; otherwise the rule, 1:25 before departure in Dubai and 1:15 at an
 // outstation (the roster report and CrewPulse's calendar don't give one for every flight, e.g. the flight back home)
-var REP_HOME=85,REP_OUT=135;
+var REP_HOME=85,REP_OUT=75;
+function repRule(ic){var m=repHome(ic)?REP_HOME:REP_OUT;return Math.floor(m/60)+':'+String(m%60).padStart(2,'0');}
 function repHome(ic){return ic==='OMDB'||ic==='OMDW';}
 function repOf(t){if(!t||!t.std) return 0;return t.rep||t.std-(repHome(t.dep)?REP_HOME:REP_OUT)*60000;}
 // the layover (rest): from the end of duty, 30 minutes after landing, to the next report
@@ -11610,9 +11611,9 @@ function prepTimesHTML(t,nx,isHome,now){
   if(!isHome&&nx){
     var rn=apRecOf(nx.dep),tzn=rn&&rn.tz;
     var lr=layRest(t,nx),nn=Math.round(lr/86400000);
-    h+='<div class="pt-mid" title="From the end of duty (landing + 30 min) to the report ('+(nx.rep?'from the roster':repHome(nx.dep)?'1:25 before departure in Dubai':'2:15 before departure')+')"><span>Layover</span><b>'+layTxt(lr)+'</b><span>'+(nn||'<1')+' night'+(nn===1?'':'s')+'</span></div>'+
+    h+='<div class="pt-mid" title="From the end of duty (landing + 30 min) to the report ('+(nx.rep?'from the roster':repRule(nx.dep)+' before departure'+(repHome(nx.dep)?' in Dubai':''))+')"><span>Layover</span><b>'+layTxt(lr)+'</b><span>'+(nn||'<1')+' night'+(nn===1?'':'s')+'</span></div>'+
       '<div><div class="pt-tt">'+IX.dep+'Leave · '+dayMo(nx.std,tzOffAt(tzn,nx.std))+(nx.fno?'<span class="pt-mo"> · '+esc(nx.fno)+'</span>':'')+'</div>'+hm2(tzn,nx.std,prepCity(nx.dep)||nx.dep)+
-      '<div class="pt-rep">Report <b>'+hmAt(tzn,repOf(nx))+'</b>'+(nx.rep?'':' <em>· '+(repHome(nx.dep)?'1:25':'2:15')+' before</em>')+'</div>'+
+      '<div class="pt-rep">Report <b>'+hmAt(tzn,repOf(nx))+'</b>'+(nx.rep?'':' <em>· '+repRule(nx.dep)+' before</em>')+'</div>'+
       '<div class="pt-chips">'+prepTimeChip(nx,'wake',tzn)+prepTimeChip(nx,'pick',tzn)+'</div></div>';
   }
   return h+'</div></div>';
