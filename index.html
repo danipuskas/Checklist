@@ -3067,7 +3067,164 @@ html:not(.sb-hid) .sb-show,body.editing .sb-show{display:none!important}
 /* the report time of the flight out of the layover (v147) */
 .pt-rep{font-size:13px;color:var(--muted);margin:4px 0 0}
 .pt-rep b{color:var(--text);font-weight:650;font-variant-numeric:tabular-nums}
-.pt-rep em{font-style:normal}
+.pt-rep em{font-style:normal}/* ===== route map css ===== */
+/* ---------- Route map (v149) ---------- */
+#toolWrap[data-kind="map"]{padding:0;overflow:hidden}
+#toolWrap[data-kind="map"] .tool-panel{max-width:none;height:100%;display:flex;flex-direction:column;padding:0}
+#toolWrap[data-kind="map"] .tp-head{flex:none;margin:0;padding:6px 12px 8px 16px}
+.rm{position:relative;flex:1;min-height:0;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;--rmb:12px;--rmbh:0px;background:var(--surface2)}
+.rm-cv{position:absolute;left:0;top:0;display:block;touch-action:none}
+.rm svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.rm button{font:inherit;color:inherit}
+.rm-glass{background:var(--menu-bg);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6)}
+.rm-tl{position:absolute;left:12px;top:12px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;max-width:min(380px,calc(100% - 84px));pointer-events:none;z-index:2}
+.rm-tl>*{pointer-events:auto}
+.rm.wide .rm-tl{flex-direction:row;flex-wrap:wrap;align-items:stretch;max-width:calc(100% - 96px)}
+.rm.wide .rm-chips{display:contents}
+.rm.wide.card-open .rm-tl{max-width:calc(100% - 436px)}
+.rm.wide .rm-banb{flex:1 1 100%;max-width:560px}
+.rm-chip{appearance:none;border:0;display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center;text-align:left;padding:8px 13px;border-radius:14px;background:var(--menu-bg);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 2px 10px rgba(0,0,0,.14);cursor:pointer;max-width:100%}
+.rm-chip b{grid-column:2;font-size:14.5px;font-weight:700;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rm-chip span{grid-column:2;font-size:12.5px;color:var(--muted);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rm-chip.rm-none span{white-space:normal}
+.rm-chip.sm b{font-size:13px}
+.rm-ci{grid-row:1/3;grid-column:1;display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:rgba(242,164,58,.2);color:#d9771e;font-style:normal}
+.rm-ci svg{width:18px;height:18px}
+.rm-banb{appearance:none;border:0;display:flex;align-items:center;gap:10px;text-align:left;padding:9px 14px;border-radius:14px;background:#c3302b;color:#fff;box-shadow:0 4px 16px rgba(195,48,43,.35);cursor:pointer;max-width:100%}
+.rm-banb svg{flex:none;width:22px;height:22px}
+.rm-banb b{display:block;font-size:14.5px;font-weight:700}
+.rm-banb small{display:block;font-size:12.5px;opacity:.88}
+.rm-tr{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:8px;z-index:3}
+.rm-b{appearance:none;border:0;width:44px;height:44px;border-radius:22px;display:grid;place-items:center;background:var(--menu-bg);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 2px 10px rgba(0,0,0,.16);color:var(--accent);cursor:pointer}
+.rm-b.on{background:var(--accent);color:var(--on-accent)}
+.rm-pop{position:absolute;right:66px;top:12px;width:330px;max-height:calc(100% - 24px - var(--rmb));overflow:auto;-webkit-overflow-scrolling:touch;background:var(--surface);border-radius:18px;box-shadow:var(--shadow);padding:10px 14px 12px;z-index:5}
+.rm-ph{display:flex;align-items:center;justify-content:space-between;margin:0 -4px 4px 2px}
+.rm-ph b{font-size:18px}
+.rm-ph .ib svg,.rm-ch .ib svg{width:17px;height:17px}
+.rm-lyr{appearance:none;border:0;background:none;display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 2px;border-top:var(--hair) solid var(--line-soft);cursor:pointer}
+.rm-lyr span{flex:1;min-width:0}
+.rm-lyr b{display:block;font-size:15.5px;font-weight:600}
+.rm-lyr small{display:block;font-size:12.5px;color:var(--muted);line-height:1.35;margin-top:1px}
+.rm-sub{padding:2px 2px 10px;display:flex;flex-direction:column;gap:8px}
+.rm-sub label{display:flex;align-items:center;justify-content:space-between;font-size:14.5px;color:var(--muted)}
+.rm-sub select{font:inherit;font-weight:600;color:var(--text);background:var(--surface2);border:0;border-radius:10px;padding:6px 10px}
+.rm-tb{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:13px;color:var(--muted)}
+.rm-tb span{flex:1 1 100%}
+.rm .lnkbtn,.rm-tb .lnkbtn{appearance:none;border:0;background:none;color:var(--accent);font-weight:600;font-size:14px;padding:4px 0;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.rm .lnkbtn svg{width:16px;height:16px}
+.rm .lnkbtn.danger{color:var(--danger)}
+.rm-attr{font-size:11.5px;color:var(--muted);line-height:1.4;margin:10px 0 0}
+.rm-bot{position:absolute;left:12px;right:12px;bottom:var(--rmb);display:flex;flex-direction:column;gap:9px;padding:10px 10px 10px;border-radius:20px;background:var(--surface);box-shadow:0 6px 24px rgba(0,0,0,.16);z-index:2}
+.rm.wide .rm-bot{right:auto;width:min(820px,calc(100% - 100px))}
+.rm.wide.card-open .rm-bot{width:min(820px,calc(100% - 436px))}
+.rm-seg{display:flex;gap:2px;padding:2px;border-radius:10px;background:var(--surface2);overflow-x:auto;scrollbar-width:none}
+.rm-seg::-webkit-scrollbar{display:none}
+.rm-seg button{appearance:none;border:0;background:none;flex:1 0 auto;padding:7px 10px;border-radius:8px;font-size:13.5px;font-weight:500;white-space:nowrap;cursor:pointer}
+.rm-seg button.on{background:var(--surface);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.rm-key{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:0 4px;font-size:13px;font-weight:700}
+.rm-key>b{font-size:12px;color:var(--muted);font-weight:600;margin-right:-2px}
+.rm-key span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.rm-key span.off{opacity:.32}
+.rm-key i{width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.rm-key small{font-size:12.5px;font-weight:500;color:var(--muted)}
+.rm-key em{font-style:normal;font-size:10.5px;font-weight:700;color:var(--warn);background:var(--warn-weak);padding:1px 5px;border-radius:5px}
+.rm-hint{margin:-2px 4px 0;font-size:12.5px;color:var(--muted);line-height:1.35}
+.rm-imp{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--muted);padding:0 4px}
+.rm-imp span{flex:1}
+.rm-near{display:flex;align-items:center;gap:8px}
+.rm-nl{flex:none;width:92px;padding-left:4px;line-height:1.25}
+.rm-nl b{display:block;font-size:14.5px}
+.rm-nl small{display:block;font-size:12px;color:var(--muted)}
+.rm-nr,.rm-nr2{flex:1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;min-width:0}
+.rm-nr::-webkit-scrollbar,.rm-nr2::-webkit-scrollbar{display:none}
+.rm-nr2{margin:4px 0 2px}
+.rm-nb{appearance:none;border:0;flex:1 0 112px;min-width:112px;text-align:left;padding:7px 11px;border-radius:13px;background:var(--surface2);cursor:pointer}
+.rm-nb b{display:flex;align-items:center;gap:6px;font-size:15px}
+.rm-nb span{display:block;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rm-nb.on{background:var(--accent);color:var(--on-accent)}
+.rm-nb.on span{color:inherit;opacity:.85}
+.rm-cl{font-style:normal;font-size:10.5px;font-weight:800;padding:1px 5px;border-radius:5px;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+.rm-nn{font-size:13.5px;color:var(--muted)}
+.rm-leg{position:absolute;left:12px;bottom:calc(var(--rmb) + var(--rmbh) + 10px);width:236px;padding:9px 13px 10px;border-radius:16px;background:var(--surface);box-shadow:0 6px 24px rgba(0,0,0,.14);z-index:2}
+.rm-lh{appearance:none;border:0;background:none;display:flex;align-items:baseline;justify-content:space-between;width:100%;padding:0;cursor:pointer}
+.rm-lh b{font-size:14.5px}
+.rm-lh span{font-size:12px;color:var(--muted)}
+.rm-lr{display:flex;flex-direction:column;gap:3px;margin-top:7px}
+.rm-lr div{display:flex;align-items:center;gap:8px;font-size:13.5px}
+.rm-lr div.off{opacity:.35}
+.rm-lr i{flex:none;width:13px;height:13px;border-radius:50%;box-shadow:0 0 0 1.5px var(--surface),0 0 0 2.4px rgba(0,0,0,.25)}
+.rm-lr i.hol{background:var(--surface)!important;box-shadow:inset 0 0 0 1.6px var(--muted)}
+.rm-lr b{width:22px;flex:none;font-size:13px}
+.rm-lr span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rm-lr em{font-style:normal;font-size:10.5px;font-weight:700;color:var(--warn);background:var(--warn-weak);padding:1px 6px;border-radius:6px}
+.rm-lt{font-size:12px;color:var(--muted);line-height:1.38;margin:8px 0 0;padding-top:7px;border-top:var(--hair) solid var(--line-soft)}
+.rm-card{position:absolute;right:12px;top:12px;width:330px;max-height:calc(100% - 24px - var(--rmb) + 12px);overflow:auto;-webkit-overflow-scrolling:touch;padding:12px 16px 14px;border-radius:20px;background:var(--surface);box-shadow:var(--shadow);z-index:4;display:flex;flex-direction:column;gap:10px}
+.rm.wide .rm-card{right:68px}
+.rm:not(.wide) .rm-card{left:8px;right:8px;top:auto;bottom:var(--rmb);width:auto;max-height:64%}
+.rm-ch{display:flex;align-items:flex-start;gap:10px}
+.rm-ch>div{flex:1;min-width:0}
+.rm-ch b{display:flex;align-items:center;gap:8px;font-size:24px;font-weight:750;line-height:1.15}
+.rm-ch span{display:block;font-size:14px;color:var(--muted);margin-top:2px}
+.rm-hz{display:inline-block;width:12px;height:12px;border-radius:4px;flex:none}
+.rm-cls{display:flex;align-items:center;gap:10px;background:var(--surface2);border-radius:13px;padding:9px 12px}
+.rm-cls i{font-style:normal;min-width:34px;height:28px;border-radius:8px;display:grid;place-items:center;font-size:14px;font-weight:800;padding:0 6px;flex:none}
+.rm-cls i.hol{background:var(--surface)!important;box-shadow:inset 0 0 0 1.5px var(--line-strong)}
+.rm-cls b{display:block;font-size:15px}
+.rm-cls span{display:block;font-size:12.5px;color:var(--muted);line-height:1.35}
+.rm-sh{font-size:13px;font-weight:700;color:var(--muted);margin-bottom:2px}
+.rm-use>div{display:flex;gap:9px;align-items:flex-start;padding:3px 0;font-size:14px;line-height:1.3}
+.rm-use i{font-style:normal;flex:none;width:20px;height:20px;border-radius:10px;display:grid;place-items:center;font-size:12px;font-weight:800;margin-top:-1px}
+.rm-use .y i{background:var(--done-weak);color:var(--done)}
+.rm-use .n{color:var(--muted)}
+.rm-use .n i{background:var(--surface2);color:var(--muted)}
+.rm-use .note i{background:var(--warn-weak);color:var(--warn)}
+.rm-use small{display:block;font-size:12.5px;color:var(--warn);margin-top:1px}
+.rm-rem p{margin:0;font-size:13.5px;line-height:1.4}
+.rm-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rm-tiles div{background:var(--surface2);border-radius:12px;padding:7px 10px}
+.rm-tiles small{display:block;font-size:12px;color:var(--muted)}
+.rm-tiles b{font-size:17px;font-variant-numeric:tabular-nums}
+.rm-kv{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;font-size:14px;border-top:var(--hair) solid var(--line-soft);padding-top:8px}
+.rm-kv>span{color:var(--muted)}
+.rm-kv>b{text-align:right;font-weight:600}
+.rm-kv small{color:var(--muted);font-weight:500}
+.rm-wx code,.rm-raw{display:block;font:12.5px/1.45 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word;background:var(--surface2);border-radius:10px;padding:8px 10px;-webkit-user-select:text;user-select:text}
+.rm-acts{display:flex;gap:8px;margin-top:2px}
+.rm-acts .btn{flex:1;justify-content:center}
+.rm-fir b{display:block;font-size:16px}
+.rm-fir span{font-size:13px;color:var(--muted)}
+.rm-notes{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.rm-note{appearance:none;border:0;width:100%;text-align:left;font-size:14px;line-height:1.4;background:var(--warn-weak);border-radius:11px;padding:8px 11px;white-space:pre-wrap;cursor:pointer}
+.rm-empty{margin:0;font-size:13.5px;color:var(--muted)}
+.rm-hit{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#fff;background:#c3302b;border-radius:12px;padding:8px 11px}
+.rm-hit svg{flex:none;width:20px;height:20px}
+.rm-msg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-size:15px;color:var(--muted);text-align:center;padding:24px;background:var(--surface2);z-index:6}
+.rm-spin{width:28px;height:28px;border-radius:50%;border:3px solid var(--line-soft);border-top-color:var(--accent);animation:rmspin .9s linear infinite}
+@keyframes rmspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.rm-spin{animation:none}}
+.rm:not(.wide) .rm-pop{left:8px;right:8px;width:auto}
+.rm:not(.wide) .rm-tl{right:66px;max-width:none}
+.rm:not(.wide) .rm-tl .rm-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;max-width:100%;padding-bottom:4px;margin-bottom:-4px}
+.rm:not(.wide) .rm-tl .rm-chips::-webkit-scrollbar{display:none}
+.rm:not(.wide) .rm-chip{flex:none;max-width:240px}
+.rm:not(.wide) .rm-banb{width:100%}
+.rm:not(.wide) .rm-leg{width:auto;right:76px}
+/* the sheets */
+.rm-fl div{display:flex;align-items:baseline;gap:10px;padding:6px 0;border-top:var(--hair) solid var(--line-soft);font-size:15px}
+.rm-fl div.on{color:var(--accent);font-weight:600}
+.rm-fl b{width:52px;flex:none;font-size:14px}
+.rm-fl span{flex:1}
+.rm-fl time{font-variant-numeric:tabular-nums;color:var(--muted)}
+.rm-sbar{position:relative;height:26px;border-radius:8px;margin:4px 0 4px}
+.rm-sbar i{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--text);box-shadow:0 0 0 1.5px var(--surface)}
+.rm-sbl{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:8px}
+.rm-kvs>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0;border-top:var(--hair) solid var(--line-soft);font-size:15px}
+.rm-kvs>div.past{opacity:.5}
+.rm-kvs small{display:block;font-size:12.5px;color:var(--muted);margin-top:1px}
+.rm-kvs b{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* ===== end route map css ===== */
+
 </style>
 <script>/* night themes apply before the first paint, so there's no bright flash */try{var t0=localStorage.getItem('flightChecklist.theme');if(t0&&t0!=='auto')document.documentElement.setAttribute('data-theme',t0);}catch(e){}if(/iPhone/.test(navigator.userAgent)&&!window.NATIVE_APP)document.documentElement.classList.add('iphone');/* in the app the page never zooms, as in a native app: not when you touch and hold or tap a field (iOS zooms into small fields and stays there) */if(window.NATIVE_APP){var vpm=document.querySelector('meta[name="viewport"]');if(vpm&&!/maximum-scale/.test(vpm.content))vpm.setAttribute('content',vpm.content+', maximum-scale=1');}</script>
 </head>
@@ -3521,7 +3678,8 @@ menuBtn.innerHTML=I.more;
 I.suit=sv('<rect x="3.5" y="7" width="17" height="13" rx="2.5"/><path d="M8.5 7V5a1.5 1.5 0 0 1 1.5-1.5h4A1.5 1.5 0 0 1 15.5 5v2M3.5 12.5h17"/>');
 I.clk=sv('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>');
 // the bottom bar: up to five of these, as you choose on each device (More → Edit the tab bar), and More at the end
-var TAB_K={list:['Checklist',I.list],tm:['Timers',I.timer],wx:['Briefing',I.brief],apn:['Airports',I.pin],prep:['Layover',I.suit],flog:['Flight log',I.log],evt:['Event log',I.clk]},TAB_DEF=['list','tm','wx','apn','prep'];
+I.map=sv('<path d="M9 4.5L3.5 6.5v13l5.5-2 6 2 5.5-2v-13l-5.5 2z"/><path d="M9 4.5v13M15 6.5v13"/>');
+var TAB_K={list:['Checklist',I.list],tm:['Timers',I.timer],wx:['Briefing',I.brief],apn:['Airports',I.pin],prep:['Layover',I.suit],flog:['Flight log',I.log],evt:['Event log',I.clk],map:['Map',I.map]},TAB_DEF=['list','tm','wx','apn','prep'];
 function tabsOn(){var t=typeof state!=='undefined'&&state&&state.settings&&state.settings.tabs;return t&&t.length?t:TAB_DEF;}
 function tabsHTML(){
   var b=function(k,t,c){return '<button type="button" data-tab="'+k+'"'+(c?' class="'+c+'"':'')+' aria-label="'+t[0]+'"><span class="ti">'+t[1]+'</span><span class="tl">'+t[0]+'</span></button>';};
@@ -3618,6 +3776,7 @@ function normDec(o,it){
   }else if(it.end==='go'||it.end==='stop'){o.end=it.end;o.info=false;o.done=false;o.rem=null;o.children=[];}
   return o;
 }
+function normFirNotes(a){return Array.isArray(a)?a.filter(function(x){return x&&/^[A-Z0-9]{2,6}$/.test(str(x.f))&&str(x.t).trim();}).map(function(x){return {id:str(x.id)||uid(),f:x.f,t:str(x.t).slice(0,2000),at:+x.at||0};}).slice(0,300):[];}
 function normalize(o){
   if(!o||!Array.isArray(o.lists)||!o.lists.length) return null;
   var lists=o.lists.map(function(l){return {id:str(l.id)||uid(),title:str(l.title,'Checklist'),
@@ -3626,7 +3785,7 @@ function normalize(o){
   var current=lists.some(function(l){return l.id===o.current;})?o.current:lists[0].id;
   var secs=normApSecs(o.apSections),tools=normTools(o.tools);
   linkBlocks(lists,tools);
-  return {v:1,current:current,settings:normSettings(o.settings),tools:tools,apLog:normApLog(o.apLog,o.flights),apSections:secs,apNotes:normApNotes(o.apNotes,secs),lists:lists,events:normEvents(o.events),evFrom:typeof o.evFrom==='number'&&isFinite(o.evFrom)?o.evFrom:(o.handover&&+o.handover.from)||0,trips:normTrips(o.trips),prep:normPrep(o.prep),places:normPlaces(o.places),prepHidden:Array.isArray(o.prepHidden)?o.prepHidden.map(str).filter(Boolean).slice(-300):[],prepTpl:Array.isArray(o.prepTpl)?o.prepTpl.map(function(x){return str(x).slice(0,80);}).filter(Boolean).slice(0,30):null};
+  return {v:1,current:current,settings:normSettings(o.settings),tools:tools,apLog:normApLog(o.apLog,o.flights),apSections:secs,apNotes:normApNotes(o.apNotes,secs),lists:lists,events:normEvents(o.events),evFrom:typeof o.evFrom==='number'&&isFinite(o.evFrom)?o.evFrom:(o.handover&&+o.handover.from)||0,trips:normTrips(o.trips),prep:normPrep(o.prep),places:normPlaces(o.places),prepHidden:Array.isArray(o.prepHidden)?o.prepHidden.map(str).filter(Boolean).slice(-300):[],prepTpl:Array.isArray(o.prepTpl)?o.prepTpl.map(function(x){return str(x).slice(0,80);}).filter(Boolean).slice(0,30):null,firNotes:normFirNotes(o.firNotes)};
 }
 function normEvents(a){
   return Array.isArray(a)?a.filter(function(e){return e&&typeof e.t==='number'&&isFinite(e.t);}).map(function(e){
@@ -3761,7 +3920,7 @@ function normDest(d){
   if(!d||typeof d!=='object'||typeof d.tz!=='string'||!d.tz) return null;
   return {icao:str(d.icao).toUpperCase().slice(0,4),tz:d.tz,name:str(d.name).slice(0,80)};
 }
-var APP_VERSION='148';
+var APP_VERSION='149';
 var TEXT_SIZES=[[0.7,'Extra small',10],[0.8,'Small',12],[0.9,'Medium',14],[1,'Default',16],[1.2,'Large',20]];
 var THEMES=[['auto','Auto','Follows the iPad, light or dark'],['light','Light','Always light'],['dark','Dark','Always dark'],['night','Night','Dimmed colours for the flight deck at night'],['red','Red','Red only, to keep your night vision']],themeMeta=null;
 function applyTheme(){
@@ -8980,6 +9139,7 @@ function menuTilesHTML(now){
   if(on.indexOf('apn')<0) T.push(function(c){return tile('ap','tapn',I.pin,'Airports',c);});
   if(on.indexOf('evt')<0) T.push(function(c){return tx('evt','tevt',IX.evt,'Event log',c);});
   if(on.indexOf('prep')<0) T.push(function(c){return tx('prep','tprep',IX.prep,'Layover',c);});
+  if(on.indexOf('map')<0) T.push(function(c){var v=mapTileVals();return '<button type="button" data-sact="tmap"'+(c?' class="'+c+'"':'')+'><span class="mi">'+I.map+'Route map</span><b>'+esc(v[0])+'</b><i>'+esc(v[1])+'</i></button>';});
   if(on.indexOf('flog')<0) T.push(function(c){return tile('fl','tflog',I.log,'Flight log',c);});
   return T.map(function(f,i){return f(i===T.length-1&&T.length%2?'wide':'');}).join('');
 }
@@ -9015,6 +9175,7 @@ function openMenu(){
       case 'tflog': toolFlFilter='';openTool('flog');closeSheet();break;
       case 'tevt': openTool('evt');closeSheet();break;
       case 'tprep': openTool('prep');closeSheet();break;
+      case 'tmap': openTool('map');closeSheet();break;
       case 'ttm': openTool('tm');closeSheet();break;
       case 'tlist': closeSheet();if(toolOpen) closeTool();break;
       case 'tabs': openTabsEdit('menu');break;
@@ -9622,6 +9783,7 @@ function synFlat(st){
   if(fs.etdT) fl('etdT',fs.etdT);if(fs.etaT) fl('etaT',fs.etaT);if(fs.csign) fl('csign',fs.csign);
   if(fs.wxWatch&&fs.wxWatch.length) fl('wxWatch',fs.wxWatch);if(st.evFrom) fl('evFrom',st.evFrom);
   (st.events||[]).forEach(function(x){var o=JSON.parse(JSON.stringify(x));delete o.id;put('E:'+x.id,'events',o);});
+  (st.firNotes||[]).forEach(function(x){put('Z:'+x.id,'firn',{f:x.f,t:x.t,at:x.at||0});});
   // the Briefing: which package (its NOTAMs and weather go in a file of their own), what you kept, the runways you set
   if(brief){
     var bf=brief.flight;
@@ -9761,6 +9923,7 @@ function synBuild(M,st){
   os.dep=fv('dep',null);os.dest=fv('dest',null);os.alts=fv('alts',[]);os.etdT=fv('etdT',0);os.etaT=fv('etaT',0);os.csign=fv('csign','');
   os.wxWatch=fv('wxWatch',[]);out.evFrom=fv('evFrom',st.evFrom||0);
   out.events=kidsOf('events').map(function(k){return Object.assign({id:idOf(k)},JSON.parse(JSON.stringify(M.e[k].o)));});
+  out.firNotes=kidsOf('firn').map(function(k){var o=M.e[k].o;return {id:idOf(k),f:o.f,t:o.t,at:o.at||0};});
   if(M.e.G) out.settings.wxUrl=M.e.G.o.wxUrl||'';
   // Prepare
   out.trips=kidsOf('trips').map(function(k){return Object.assign({id:idOf(k)},JSON.parse(JSON.stringify(M.e[k].o)));});
@@ -10293,6 +10456,7 @@ window.nativeQuick=function(k){
 };
 // a PDF shared to the app, e.g. the LIDO package from Lido
 window.nativeOpenFile=function(url,name){
+  if(/\.json$/i.test(name||'')){fetch(url).then(function(r){return r.text();}).then(function(t){if(sheetWrap.classList.contains('show')) closeSheet();if(aeroImportText(t)) openTool('map');}).catch(function(){toast('Couldn’t open that file',4000);});return;}
   fetch(url).then(function(r){if(!r.ok) throw new Error(String(r.status));return r.blob();}).then(function(b){
     if(sheetWrap.classList.contains('show')) closeSheet();
     brReadFile(new File([b],name||'package.pdf',{type:'application/pdf'}),'brief');
@@ -13092,7 +13256,7 @@ function openTool(kind){
   clearTimeout(toolHideT);if(kind!==toolKind) toolApnOrd=false;toolKind=kind;
   var tabPage=tabsOn().indexOf(kind==='crew'?'wx':kind)>=0;
   document.documentElement.classList.toggle('pg-crew',kind==='crew');
-  var T=state.tools,h='<div class="tp-head">'+(kind==='dec'&&decPath.length>1?'<button type="button" class="ib round" data-act="decBack" aria-label="Back">'+I.left+'</button>':'')+(kind==='crew'?'<button type="button" class="ib round" data-act="crewBack" aria-label="Back to the Briefing">'+I.left+'</button>':'')+'<h3>'+({crew:'Crew brief',tm:'Timers',cd:'Countdowns',rest:'Crew rest',apn:'Airports',flog:'Flight log',wx:'Briefing',dec:'Answer steps',evt:'Event log',prep:'Layover'}[kind])+'</h3>'+
+  var T=state.tools,h='<div class="tp-head">'+(kind==='dec'&&decPath.length>1?'<button type="button" class="ib round" data-act="decBack" aria-label="Back">'+I.left+'</button>':'')+(kind==='crew'?'<button type="button" class="ib round" data-act="crewBack" aria-label="Back to the Briefing">'+I.left+'</button>':'')+'<h3>'+({crew:'Crew brief',tm:'Timers',cd:'Countdowns',rest:'Crew rest',apn:'Airports',flog:'Flight log',wx:'Briefing',dec:'Answer steps',evt:'Event log',prep:'Layover',map:'Route map'}[kind])+'</h3>'+
     (kind==='cd'||kind==='tm'?'<button type="button" class="ib round" data-act="toolCdAdd" aria-label="Add countdown">'+I.plus+'</button>':'')+
     (kind==='apn'?(toolApnOrd&&apnCanOrder()?'<button type="button" class="pill" data-act="apnReorder">Done</button>':
       (apnCanOrder()?'<button type="button" class="ib round" data-act="apnReorder" aria-label="Change the order of the notes">'+I.swap+'</button>':'')+
@@ -13121,8 +13285,10 @@ function openTool(kind){
   else if(kind==='dec') h+=decPanelHTML();
   else if(kind==='evt') h+=evPanelHTML(Date.now());
   else if(kind==='prep') h+=prepPanelHTML(Date.now());
+  else if(kind==='map'){}
   else h+=renderRest(T.rest);
   toolPanel.innerHTML=h;toolOpen=true;document.documentElement.classList.add('pg-tool');
+  if(kind==='map') mapMount();
   toolWrap.classList.toggle('wide',pgWide&&(kind==='wx'||kind==='apn'));
   if((kind==='evt'||kind==='prep')&&!window.AIRPORT_DATA) loadAirports().then(function(){if(toolOpen&&toolKind==='prep') refreshTool();},function(){});
   if(kind==='apn') apFindWire();
@@ -15344,7 +15510,7 @@ function sbPaint(force){
   function row(k,t,ic,sub){var a=on===k;return '<button type="button" class="sb-r'+(a?' on':'')+'" data-sb="'+k+'"'+(a?' aria-current="page"':'')+'>'+ic+'<span class="sb-t">'+t+'</span>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</button>';}
   var h='<div class="sb-top"><button type="button" class="sb-ib" data-sb="hide" aria-label="Hide the sidebar">'+SB_ICO.side+'</button><button type="button" class="sb-ib" data-sb="settings" aria-label="Settings">'+SB_ICO.gear+'</button></div>'+
     '<div class="sb-h1">Flight</div>'+
-    row('list','Checklist',I.list,on==='list'?'':L.title)+row('tm','Timers',I.timer,tt)+row('wx','Briefing',I.brief,'')+row('apn','Airports',I.pin,'')+row('prep','Layover',I.suit,fl)+
+    row('list','Checklist',I.list,on==='list'?'':L.title)+row('tm','Timers',I.timer,tt)+row('wx','Briefing',I.brief,'')+row('apn','Airports',I.pin,'')+row('prep','Layover',I.suit,fl)+row('map','Route map',I.map,'')+
     '<div class="sb-h">Logs</div>'+row('evt','Event log',I.clk,'')+row('flog','Flight log',I.log,'')+
     '<div class="sb-h">Checklists</div>'+state.lists.map(function(x){var c=listCount(x),done=c.t>0&&c.d===c.t,a=on==='list'&&x.id===L.id;
       return '<button type="button" class="sb-l'+(a?' on':'')+(done?' done':'')+'" data-sb="l:'+esc(x.id)+'"><i class="sb-c">'+(done?I.check:'')+'</i><span class="sb-t">'+esc(x.title)+'</span><small>'+(c.t?c.d+'/'+c.t:'')+'</small></button>';}).join('')+
@@ -15516,6 +15682,1359 @@ document.addEventListener('visibilitychange',function(){
 });
 if(loadedOK&&blocksMigrated) save();
 if(!storageOK) toast('Storage is off here, so changes won’t be kept');
+/* ===== route map ===== */
+/* ---------- Route map (v149): countries, FIRs, your route and where you are, nearest airports ----------
+   Kept offline: countries (Natural Earth) and FIR lines (VATSIM VAT-Spy, community-made: for awareness, not navigation).
+   The route is the LIDO package's (each point with its time), or one you paste, or From–To. Where you are: GPS when the
+   device has a fix, else the plan's time along the route. Layers, each on or off on this device: aerodrome classes from
+   the OM-C table you import (it stays on the device, never on GitHub), long press with your notes per FIR, day and night,
+   SIGMETs with a warning when the route crosses one. */
+var MAPK='flightChecklist.map',MAP_FLEETS=['A380','A350','A319','777-200LR','777-300ER','777-300ER SF','777F'];
+function mapLoadS(){
+  var o=null;try{o=JSON.parse(localStorage.getItem(MAPK)||'null');}catch(_){}
+  o=o&&typeof o==='object'?o:{};
+  var L=o.lay&&typeof o.lay==='object'?o.lay:{};
+  function b(k){return L[k]!==false;}
+  return {lay:{cls:b('cls'),press:b('press'),sun:b('sun'),wx:b('wx'),fir:b('fir')},fleet:MAP_FLEETS.indexOf(o.fleet)>=0?o.fleet:'A380',
+    sc:/^(all|dire|ets|med|alt)$/.test(o.sc||'')?o.sc:'all',paste:o.paste&&Array.isArray(o.paste.pts)&&o.paste.pts.length>=2?o.paste:null,leg:o.leg===true};
+}
+var mapS=mapLoadS();
+function mapSaveS(){try{localStorage.setItem(MAPK,JSON.stringify(mapS));}catch(_){}}
+// a small store of its own for the map: the OM-C table, and in the app the map files fetched once from the web page
+var mapDBp=null;
+function mapDB(){
+  if(!mapDBp) mapDBp=new Promise(function(res,rej){
+    try{var r=indexedDB.open('flightChecklistMap',1);r.onupgradeneeded=function(){r.result.createObjectStore('kv');};r.onsuccess=function(){res(r.result);};r.onerror=function(){rej(r.error);};}catch(e){rej(e);}
+  });
+  return mapDBp;
+}
+function mapKvGet(k){return mapDB().then(function(db){return new Promise(function(res){try{var q=db.transaction('kv').objectStore('kv').get(k);q.onsuccess=function(){res(q.result==null?null:q.result);};q.onerror=function(){res(null);};}catch(e){res(null);}});},function(){return null;});}
+function mapKvSet(k,v){return mapDB().then(function(db){return new Promise(function(res){try{var t=db.transaction('kv','readwrite');if(v==null) t.objectStore('kv').delete(k);else t.objectStore('kv').put(v,k);t.oncomplete=function(){res(true);};t.onerror=function(){res(false);};}catch(e){res(false);}});},function(){return false;});}
+
+/* ---------- the map files ---------- */
+var GEO={land:null,fir:null},geoP=null;
+function geoRun(t){try{var sc=document.createElement('script');sc.textContent=t;document.head.appendChild(sc);}catch(e){}}
+function geoFile(name,glob){
+  return new Promise(function(res,rej){
+    if(window[glob]){res();return;}
+    var sc=document.createElement('script');sc.src=name;
+    sc.onload=function(){window[glob]?res():rej();};
+    sc.onerror=function(){
+      sc.remove();
+      // the app built in Xcode doesn't carry these files: a copy fetched once from the web page, kept on the device
+      mapKvGet('file:'+name).then(function(t){
+        if(t){geoRun(t);if(window[glob]){res();return;}}
+        if(navigator.onLine===false||!window.fetch){rej();return;}
+        fetch('https://danipuskas.github.io/Checklist/'+name,{cache:'no-store'}).then(function(r){return r.ok?r.text():Promise.reject();}).then(function(t2){
+          geoRun(t2);if(!window[glob]) throw new Error('bad');mapKvSet('file:'+name,t2);res();
+        }).catch(rej);
+      });
+    };
+    document.head.appendChild(sc);
+  });
+}
+function polyDec(s){
+  var a=[],i=0,la=0,lo=0,n=s.length,b,sh,r;
+  while(i<n){
+    sh=0;r=0;do{b=s.charCodeAt(i++)-63;r|=(b&31)<<sh;sh+=5;}while(b>=32);la+=(r&1)?~(r>>1):(r>>1);
+    sh=0;r=0;do{b=s.charCodeAt(i++)-63;r|=(b&31)<<sh;sh+=5;}while(b>=32);lo+=(r&1)?~(r>>1):(r>>1);
+    a.push(la/100,lo/100);
+  }
+  return new Float64Array(a);
+}
+function ringBB(rings){
+  var b=[90,1e9,-90,-1e9];
+  rings.forEach(function(r){for(var i=0;i<r.length;i+=2){if(r[i]<b[0]) b[0]=r[i];if(r[i]>b[2]) b[2]=r[i];if(r[i+1]<b[1]) b[1]=r[i+1];if(r[i+1]>b[3]) b[3]=r[i+1];}});
+  return b;
+}
+var FIR_NAMES={OMAE:'Emirates',OEJD:'Jeddah',OERD:'Riyadh',OBBB:'Bahrain',OTDF:'Doha',OKAC:'Kuwait',OOMM:'Muscat',OIIX:'Tehran',ORBB:'Baghdad',OJAC:'Amman',OSTT:'Damascus',LLLL:'Tel Aviv',HECC:'Cairo',HLLL:'Tripoli',LMMM:'Malta',DTTC:'Tunis',DAAA:'Algiers',LIRR:'Roma',LIMM:'Milano',LIBB:'Brindisi',LFMM:'Marseille',LECB:'Barcelona',LECM:'Madrid',LGGG:'Athinai',LTAA:'Ankara',LTBB:'Istanbul',LCCC:'Nicosia',HSSS:'Khartoum',HAAA:'Addis Ababa',OYSC:'Sanaa',VABF:'Mumbai',OPKR:'Karachi'};
+function geoLoad(){
+  if(GEO.land&&GEO.fir) return Promise.resolve();
+  if(geoP) return geoP;
+  geoP=Promise.all([geoFile('geo-land.js','GEO_LAND'),geoFile('geo-fir.js','GEO_FIR')]).then(function(){
+    GEO.land=window.GEO_LAND.map(function(c){var rings=c[2].map(polyDec);return {name:c[0],iso:c[1],rings:rings,bb:ringBB(rings)};});
+    GEO.fir=window.GEO_FIR.map(function(f){var rings=f[5].map(polyDec);return {id:f[0],name:FIR_NAMES[f[0]]||f[1]||f[0],la:f[2],lo:f[3],oce:!!f[4],rings:rings,bb:ringBB(rings)};});
+    window.GEO_LAND=null;window.GEO_FIR=null;
+  },function(e){geoP=null;throw e;});
+  return geoP;
+}
+// point in a ring of flat [la,lo,…] (the FIR rings may run past ±180: try the point there too)
+function ringHas(r,la,lo){
+  var c=false,n=r.length;
+  for(var i=0,j=n-2;i<n;j=i,i+=2){
+    var yi=r[i],xi=r[i+1],yj=r[j],xj=r[j+1];
+    if((yi>la)!==(yj>la)&&lo<(xj-xi)*(la-yi)/(yj-yi)+xi) c=!c;
+  }
+  return c;
+}
+function geoHas(g,la,lo){
+  var b=g.bb;if(la<b[0]||la>b[2]) return false;
+  for(var k=-1;k<=1;k++){
+    var x=lo+k*360;if(x<b[1]||x>b[3]) continue;
+    for(var i=0;i<g.rings.length;i++) if(ringHas(g.rings[i],la,x)) return true;
+  }
+  return false;
+}
+// the FIR at a point: the smallest one that holds it (an oceanic area can sit around a smaller one)
+function firAt(la,lo){
+  if(!GEO.fir) return null;
+  var best=null,ba=1e9;
+  GEO.fir.forEach(function(f){if(!geoHas(f,la,lo)) return;var a=(f.bb[2]-f.bb[0])*(f.bb[3]-f.bb[1]);if(a<ba){ba=a;best=f;}});
+  return best;
+}
+function firById(id){if(!GEO.fir) return null;for(var i=0;i<GEO.fir.length;i++) if(GEO.fir[i].id===id) return GEO.fir[i];return null;}
+function landAt(la,lo){if(!GEO.land) return null;for(var i=0;i<GEO.land.length;i++) if(geoHas(GEO.land[i],la,lo)) return GEO.land[i];return null;}
+
+/* ---------- airports for the map: those with a long enough runway, and those in the OM-C table ---------- */
+var mapAps=null;
+function rwyLen(ic){
+  var s=window.RUNWAYS&&window.RUNWAYS[ic],m=0;if(!s) return 0;
+  s.split(',').forEach(function(r){var p=r.split(' '),l=+p[2];if(isFinite(l)&&l>m) m=l;});
+  return m;
+}
+function rwyList(ic){
+  var s=window.RUNWAYS&&window.RUNWAYS[ic];if(!s) return [];
+  return s.split(',').map(function(r){var p=r.split(' ');return {n:p[0],l:+p[2]||0};}).filter(function(x){return x.n;}).sort(function(a,b){return b.l-a.l;});
+}
+function mapApsBuild(){
+  if(!window.AIRPORT_DATA) return null;
+  var out=[],T=aeroT&&aeroT.by;
+  apIndex().lines.forEach(function(l){
+    if(l.length<8) return;
+    var ic=l.slice(0,4);if(!/^[A-Z]{4}$/.test(ic)) return;
+    var rl=rwyLen(ic),inT=!!(T&&T[ic]);
+    if(rl<1800&&!inT) return;
+    var r=apRec(l);if(r.lat==null) return;
+    out.push({ic:ic,la:r.lat,lo:r.lon,rl:rl,x:0,y:0,ok:false});
+  });
+  return out;
+}
+
+/* ---------- the OM-C aerodrome table (imported, kept on this device) ---------- */
+var aeroT=null,aeroTried=false;
+var AC_LBL={D:'Destination',A1:'Fully capable alternate',A2:'Fuel & go / planning alternate',CA:'Critical aerodrome',EA:'Emergency aerodrome',N:'Not classified',X:'EK operations suspended'};
+var AC_COL={D:'#2e7d32',A1:'#62cf3a',A2:'#f2df2e',CA:'#f2a43a',EA:'#e3392b',N:'#ffffff',X:'#8e8e93'};
+var AC_FG={D:'#fff',A1:'#0f2a08',A2:'#2b2600',CA:'#2e1c00',EA:'#fff',N:'#5b6470',X:'#fff'};
+// the OM-C 12.2 table of what each class may be used for (note: CA for a medical diversion, Note 2)
+var AC_SCEN=[['all','All'],['dire','Dire emergency'],['ets','ETOPS · drift-down'],['med','Medical'],['alt','Alternates']];
+var AC_ALLOW={all:{D:'y',A1:'y',A2:'y',CA:'y',EA:'y',N:'y',X:'y'},dire:{D:'y',A1:'y',A2:'y',CA:'y',EA:'y',N:'n',X:'n'},ets:{D:'y',A1:'y',A2:'y',CA:'y',EA:'n',N:'n',X:'n'},
+  med:{D:'y',A1:'y',A2:'y',CA:'note',EA:'n',N:'n',X:'n'},alt:{D:'y',A1:'y',A2:'y',CA:'n',EA:'n',N:'n',X:'n'}};
+var AC_HINT={all:'D, A1, A2 and CA are adequate aerodromes (Note 1). EA: only in a dire emergency.',
+  dire:'Aircraft dire emergency: any classified aerodrome, EA included.',
+  ets:'ETOPS, drift-down and depressurisation: adequate aerodromes only, D, A1, A2 and CA.',
+  med:'Medical diversion: D, A1 and A2. CA only in exceptional cases, at the Commander’s discretion with VPNC (Note 2).',
+  alt:'Take-off, en-route and destination alternates: D, A1 and A2.'};
+function aeroNorm(o){
+  if(!o||o.format!=='flight-checklists-aerodromes'||!Array.isArray(o.rows)||!Array.isArray(o.fleets)) return null;
+  var by={};
+  o.rows.forEach(function(r){
+    if(!Array.isArray(r)||!/^[A-Z]{4}$/.test(r[0]||'')) return;
+    var c=String(r[3]||'').split(','),cls={};
+    o.fleets.forEach(function(f,i){var v=String(c[i]||'').trim();cls[f]=/^(D|A1|A2|CA|EA|X)$/.test(v)?v:'N';});
+    by[r[0]]={ic:r[0],iata:str(r[1]),name:str(r[2]),cls:cls,reg:str(r[4]),cat:str(r[5]),rem:str(r[6])};
+  });
+  return {rev:str(o.revision),date:str(o.date),src:str(o.source),fleets:o.fleets.slice(),n:Object.keys(by).length,by:by};
+}
+function aeroLoad(){
+  if(aeroT||aeroTried) return Promise.resolve(aeroT);
+  aeroTried=true;
+  return mapKvGet('aero').then(function(o){aeroT=aeroNorm(o);return aeroT;});
+}
+function aeroCls(ic){var r=aeroT&&aeroT.by[ic];return r?(r.cls[mapS.fleet]||'N'):'N';}
+function aeroImportText(t){
+  var o=null;try{o=JSON.parse(t);}catch(_){}
+  var n=aeroNorm(o);
+  if(!n){toast('That isn’t the aerodrome table file',4000);return false;}
+  mapKvSet('aero',o).then(function(ok){
+    if(!ok){toast('Couldn’t keep the table on this device',4000);return;}
+    aeroT=n;aeroTried=true;mapAps=mapApsBuild();mapGeoDirty=true;
+    toast(n.n+' aerodromes from OM-C'+(n.rev?' rev '+n.rev:'')+(n.date?', '+n.date:''),4000);
+    mapRefresh(true);
+  });
+  return true;
+}
+function aeroPick(){
+  var inp=document.createElement('input');inp.type='file';inp.accept='.json,application/json,text/plain';inp.style.display='none';
+  inp.addEventListener('change',function(){
+    var f=inp.files&&inp.files[0];inp.remove();if(!f) return;
+    var rd=new FileReader();rd.onload=function(){aeroImportText(String(rd.result||''));};rd.onerror=function(){toast('Couldn’t read that file',3000);};rd.readAsText(f);
+  });
+  document.body.appendChild(inp);inp.click();
+}
+/* ---------- the route, its times, and where you are ---------- */
+var D2R=Math.PI/180;
+function gcMid(a,b,k){ // the point k (0–1) of the way along the great circle from a to b
+  var p1=a.la*D2R,l1=a.lo*D2R,p2=b.la*D2R,l2=b.lo*D2R;
+  var d=2*Math.asin(Math.min(1,Math.sqrt(Math.pow(Math.sin((p2-p1)/2),2)+Math.cos(p1)*Math.cos(p2)*Math.pow(Math.sin((l2-l1)/2),2))));
+  if(d<1e-9) return {la:a.la,lo:a.lo};
+  var A=Math.sin((1-k)*d)/Math.sin(d),B=Math.sin(k*d)/Math.sin(d);
+  var x=A*Math.cos(p1)*Math.cos(l1)+B*Math.cos(p2)*Math.cos(l2),y=A*Math.cos(p1)*Math.sin(l1)+B*Math.cos(p2)*Math.sin(l2),z=A*Math.sin(p1)+B*Math.sin(p2);
+  return {la:Math.atan2(z,Math.sqrt(x*x+y*y))/D2R,lo:Math.atan2(y,x)/D2R};
+}
+// pasted text: airports, coordinates (2533N05300E, N2533E05300, N2533.0 E05300.0, 25N053E, 5530N…) and names it can't place
+function mapParseRoute(txt){
+  var T=String(txt||'').toUpperCase().replace(/[^A-Z0-9.\/\s-]/g,' ').split(/[\s]+/).filter(Boolean),pts=[],skip=[];
+  function dm(h,d,m){var v=+d+(m?+m/60:0);return h==='S'||h==='W'?-v:v;}
+  for(var i=0;i<T.length;i++){
+    var t=T[i].replace(/\/.*$/,''),m,ll=null;
+    if(/^(DCT|SID|STAR|IFR|VFR)$/.test(t)||/^[NKM]\d{4}F\d{3}$/.test(t)||/^(F|A|S|M)\d{3,4}$/.test(t)) continue;
+    // N2533.0 E05300.0 as two tokens
+    if((m=/^([NS])(\d{2})(\d{2}(?:\.\d+)?)?$/.exec(t))&&T[i+1]&&/^[EW]\d{3}(\d{2}(\.\d+)?)?$/.test(T[i+1])){
+      var m2=/^([EW])(\d{3})(\d{2}(?:\.\d+)?)?$/.exec(T[i+1]);ll={la:dm(m[1],m[2],m[3]),lo:dm(m2[1],m2[2],m2[3])};i++;
+    }
+    else if((m=/^([NS])(\d{2})(\d{2}(?:\.\d+)?)?([EW])(\d{3})(\d{2}(?:\.\d+)?)?$/.exec(t))) ll={la:dm(m[1],m[2],m[3]),lo:dm(m[4],m[5],m[6])};
+    else if((m=/^(\d{2})(\d{2})?([NS])(\d{3})(\d{2})?([EW])$/.exec(t))) ll={la:dm(m[3],m[1],m[2]),lo:dm(m[6],m[4],m[5])};
+    else if((m=/^(\d{2})(\d{2})([NEWS])$/.exec(t))||(m=/^(\d{2})([NEWS])(\d{2})$/.exec(t))){
+      // ARINC 424 short forms: 5530N = 55N 030W, 55N30 = 55N 130W, 5530E = 55N 030E…
+      var q=/[NEWS]/.test(m[2])?m[2]:m[3],a=+m[1],o=+(q===m[2]?m[3]:m[2])+(q===m[2]?100:0);
+      ll={la:q==='S'||q==='W'?-a:a,lo:q==='E'||q==='S'?o:-o};
+    }
+    else if(/^[A-Z]{4}$/.test(t)&&window.AIRPORT_DATA){var r=apRecOf(t);if(r&&r.lat!=null) ll={la:r.lat,lo:r.lon,ap:true};}
+    if(ll&&Math.abs(ll.la)<=90&&Math.abs(ll.lo)<=180){pts.push({n:ll.ap?t:fmtLL(ll.la,ll.lo).replace(/′/g,''),la:Math.round(ll.la*1000)/1000,lo:Math.round(ll.lo*1000)/1000,ap:!!ll.ap});continue;}
+    if(/^[A-Z]{2,5}\d?[A-Z]?$/.test(t)&&!/^[A-Z]{1,2}\d{1,4}$/.test(t)&&skip.indexOf(t)<0) skip.push(t);
+  }
+  return {pts:pts,skip:skip};
+}
+function mapTimes(){
+  var st=state.settings,T=brief&&brief.flight?brTimes():null;
+  var etd=T?T.etd:st.etdT||0,eta=T?T.eta:st.etaT||0;
+  if(!etd||!eta||eta<=etd) return null;
+  var f=brief&&brief.flight,taxi=f&&f.taxi?f.taxi:15;
+  return {off:etd+taxi*60000,on:eta-5*60000};
+}
+// {pts:[{n,la,lo,t}], src, fno, dep, dest}: the package's route (with times), or yours pasted, or From–To
+function mapRoute(){
+  var st=state.settings,f=brief&&brief.flight,lido=posRoute(),P=mapS.paste;
+  var usePaste=P&&(!lido||(P.at||0)>(brief&&brief.at||0));
+  var out=null;
+  if(!usePaste&&lido) out={pts:lido.map(function(p){return {n:p.n,la:p.la,lo:p.lo,t:p.t,ap:!!p.ap};}),src:'lido',fno:f.fno||'',dep:f.dep||'',dest:f.dest||''};
+  else{
+    var pts=null,src='';
+    if(usePaste){pts=P.pts.map(function(p){return {n:p.n,la:p.la,lo:p.lo,ap:!!p.ap};});src='paste';}
+    else{var a=st.dep&&apLL(st.dep.icao),b=st.dest&&apLL(st.dest.icao);if(a&&b){pts=[{n:st.dep.icao,la:a.la,lo:a.lo,ap:true},{n:st.dest.icao,la:b.la,lo:b.lo,ap:true}];src='set';}}
+    if(!pts) return null;
+    var tt=mapTimes(),tot=0,cum=[0];
+    for(var i=1;i<pts.length;i++){tot+=nmBetween(pts[i-1],pts[i]);cum.push(tot);}
+    pts.forEach(function(p,i){p.t=tt&&tot>0?tt.off+(tt.on-tt.off)*cum[i]/tot:null;});
+    out={pts:pts,src:src,fno:st.csign||(f&&f.fno)||'',dep:pts[0].ap?pts[0].n:(st.dep&&st.dep.icao)||'',dest:pts[pts.length-1].ap?pts[pts.length-1].n:(st.dest&&st.dest.icao)||''};
+  }
+  // cumulative distance, for distance to go
+  var c=0;out.pts.forEach(function(p,i){if(i) c+=nmBetween(out.pts[i-1],p);p.d=c;});out.total=c;
+  return out;
+}
+function mapPosAt(R,t){ // by the plan: where the route has you at time t
+  var P=R.pts;if(!P.length||P[0].t==null) return null;
+  if(t<=P[0].t) return {la:P[0].la,lo:P[0].lo,d:0,i:1,phase:'pre'};
+  if(t>=P[P.length-1].t) return {la:P[P.length-1].la,lo:P[P.length-1].lo,d:R.total,i:P.length-1,phase:'post'};
+  for(var i=1;i<P.length;i++) if(t<=P[i].t){
+    var a=P[i-1],b=P[i],k=(t-a.t)/Math.max(1,b.t-a.t),m=gcMid(a,b,k);
+    return {la:m.la,lo:m.lo,d:a.d+(b.d-a.d)*k,i:i,phase:'air'};
+  }
+  return null;
+}
+// where the route passes closest to a point: its distance along the route
+function mapAlong(R,p){
+  var best=1e9,bd=0;
+  for(var i=1;i<R.pts.length;i++){
+    var a=R.pts[i-1],b=R.pts[i],seg=b.d-a.d,n=Math.max(1,Math.ceil(seg/20));
+    for(var k=0;k<=n;k++){var m=gcMid(a,b,k/n),d=nmBetween(m,p);if(d<best){best=d;bd=a.d+seg*k/n;}}
+  }
+  return {off:best,d:bd};
+}
+function mapPos(R,now){
+  var g=gpsFresh(now);
+  if(g){
+    var o={la:g.la,lo:g.lo,gps:true,trk:g.trk,gs:g.spd,alt:g.alt,phase:'air'};
+    if(R){var a=mapAlong(R,o);o.d=a.d;o.off=a.off;}
+    return o;
+  }
+  if(!R) return null;
+  var p=mapPosAt(R,now);if(!p) return null;
+  var nx=mapPosAt(R,now+120000);
+  p.trk=nx&&nmBetween(p,nx)>0.2?brgTo(p,nx):(R.pts.length>1?brgTo(R.pts[Math.max(0,p.i-1)],R.pts[Math.min(R.pts.length-1,p.i)]):null);
+  var tt=R.pts[R.pts.length-1].t-R.pts[0].t;p.gs=tt>0?R.total/(tt/3600000):null;
+  return p;
+}
+// the planned cruise level (feet), for SIGMET levels and how far you see the sun
+function mapFL(){var f=brief&&brief.flight,fl=f&&f.fls&&f.fls.length?Math.max.apply(null,f.fls):0;return fl?fl*100:37000;}
+
+/* ---------- the projection: stereographic around the middle of what you look at (any route, any part of the world) ---------- */
+var MV={root:null,cv:null,ctx:null,w:0,h:0,dpr:1,la0:25,lo0:55,sl0:0,cl0:1,s:900,ox:0,oy:0,built:false,paths:null,dirty:true,fitted:false,follow:false,
+  route:null,pos:null,sel:null,card:null,lp:null,raf:0,tick:0,watch:null,dn:null,sunAt:0};
+var mapGeoDirty=true;
+function prjSet(la,lo){MV.la0=la;MV.lo0=lo;MV.sl0=Math.sin(la*D2R);MV.cl0=Math.cos(la*D2R);mapGeoDirty=true;}
+var PRJ_CUT=-0.6,PRJ_EDGE=4.0;
+// lat/lon -> projected units (sphere radius 1, y up). Far behind the centre a point is put on a far circle, so rings stay closed.
+function prj(la,lo,o){
+  var p=la*D2R,l=(lo-MV.lo0)*D2R,cp=Math.cos(p),sp=Math.sin(p),cl=Math.cos(l),sl=Math.sin(l);
+  var cc=MV.sl0*sp+MV.cl0*cp*cl,x=cp*sl,y=MV.cl0*sp-MV.sl0*cp*cl;
+  if(cc<PRJ_CUT){var r=Math.sqrt(x*x+y*y)||1;o[0]=x/r*PRJ_EDGE;o[1]=y/r*PRJ_EDGE;return false;}
+  var k=2/(1+cc);o[0]=k*x;o[1]=k*y;return true;
+}
+function unprj(x,y){ // projected units -> lat/lon
+  var r=Math.sqrt(x*x+y*y);if(r<1e-12) return {la:MV.la0,lo:MV.lo0};
+  var c=2*Math.atan(r/2),sc=Math.sin(c),cc=Math.cos(c);
+  var la=Math.asin(Math.max(-1,Math.min(1,cc*MV.sl0+y*sc*MV.cl0/r)));
+  var lo=MV.lo0*D2R+Math.atan2(x*sc,r*MV.cl0*cc-y*MV.sl0*sc);
+  return {la:la/D2R,lo:((lo/D2R+540)%360)-180};
+}
+var PT=[0,0];
+function scr(la,lo){var ok=prj(la,lo,PT);return {x:MV.ox+PT[0]*MV.s,y:MV.oy-PT[1]*MV.s,ok:ok};}
+function scrLL(x,y){return unprj((x-MV.ox)/MV.s,(MV.oy-y)/MV.s);}
+function pxPerNm(){return MV.s/3437.75;}
+// the outlines as paths in projected units, built again when the centre moves
+function mapBuildPaths(){
+  var land=new Path2D(),bord=new Path2D(),fir=new Path2D(),o=[0,0];
+  GEO.land.forEach(function(c){c.rings.forEach(function(r){
+    var pen=false,lastSeam=false;
+    for(var i=0;i<r.length;i+=2){
+      prj(r[i],r[i+1],o);
+      if(i===0) land.moveTo(o[0],o[1]);else land.lineTo(o[0],o[1]);
+      // the countries are cut at ±180°: no line along that cut
+      var seam=Math.abs(r[i+1])>=179.95;
+      if(!pen||(seam&&lastSeam)){bord.moveTo(o[0],o[1]);pen=true;}else bord.lineTo(o[0],o[1]);
+      lastSeam=seam;
+    }
+    land.closePath();
+    prj(r[0],r[1],o);if(!(Math.abs(r[1])>=179.95&&lastSeam)) bord.lineTo(o[0],o[1]);
+  });});
+  GEO.fir.forEach(function(f){f.rings.forEach(function(r){
+    for(var i=0;i<r.length;i+=2){prj(r[i],r[i+1],o);if(i===0) fir.moveTo(o[0],o[1]);else fir.lineTo(o[0],o[1]);}
+    fir.closePath();
+  });f._p=null;});
+  MV.paths={land:land,bord:bord,fir:fir};
+  if(mapAps) mapAps.forEach(function(a){a.ok=prj(a.la,a.lo,o);a.x=o[0];a.y=o[1];});
+  GEO.fir.forEach(function(f){f.ok=prj(f.la,f.lo,o);f.x=o[0];f.y=o[1];});
+  mapGeoDirty=false;
+}
+function firPath(f){
+  if(f._p) return f._p;
+  var p=new Path2D(),o=[0,0];
+  f.rings.forEach(function(r){for(var i=0;i<r.length;i+=2){prj(r[i],r[i+1],o);if(i===0) p.moveTo(o[0],o[1]);else p.lineTo(o[0],o[1]);}p.closePath();});
+  return (f._p=p);
+}
+// the route as points along the great circles (each leg in steps of at most 40 NM)
+function mapRouteLine(R){
+  var out=[];
+  for(var i=0;i<R.pts.length;i++){
+    if(i){var a=R.pts[i-1],b=R.pts[i],n=Math.max(1,Math.ceil((b.d-a.d)/40));for(var k=1;k<n;k++){var m=gcMid(a,b,k/n);m.d=a.d+(b.d-a.d)*k/n;out.push(m);}}
+    out.push({la:R.pts[i].la,lo:R.pts[i].lo,d:R.pts[i].d});
+  }
+  return out;
+}
+function mapFit(){
+  var R=MV.route,P=MV.pos,pts=[];
+  if(R) pts=mapRouteLine(R);else if(P) pts=[P];
+  if(!pts.length){prjSet(25.25,55.36);MV.s=Math.min(MV.w,MV.h)*2.2;MV.ox=MV.w/2;MV.oy=MV.h/2;return;}
+  // centre on the middle of the route, then scale it to fit beside the panels
+  var mid=pts.length>1?gcMid(pts[0],pts[pts.length-1],0.5):pts[0];
+  if(pts.length>2){var x=0,y=0,z=0;pts.forEach(function(p){var a=p.la*D2R,b=p.lo*D2R;x+=Math.cos(a)*Math.cos(b);y+=Math.cos(a)*Math.sin(b);z+=Math.sin(a);});mid={la:Math.atan2(z,Math.sqrt(x*x+y*y))/D2R,lo:Math.atan2(y,x)/D2R};}
+  prjSet(mid.la,mid.lo);
+  var o=[0,0],x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+  pts.forEach(function(p){prj(p.la,p.lo,o);x0=Math.min(x0,o[0]);x1=Math.max(x1,o[0]);y0=Math.min(y0,o[1]);y1=Math.max(y1,o[1]);});
+  var ins=mapInsets(),aw=Math.max(120,MV.w-ins.l-ins.r),ah=Math.max(120,MV.h-ins.t-ins.b);
+  var sw=x1-x0,sh=y1-y0,s=Math.min(aw/Math.max(sw,1e-4),ah/Math.max(sh,1e-4));
+  MV.s=Math.max(300,Math.min(s,60000));
+  if(pts.length<2) MV.s=Math.min(MV.w,MV.h)*6;
+  MV.ox=ins.l+aw/2-(x0+x1)/2*MV.s;MV.oy=ins.t+ah/2+(y0+y1)/2*MV.s;
+  MV.fitted=true;
+}
+// the space the panels take on each side
+function mapInsets(){
+  var r=MV.root,wide=MV.w>=700,o={l:wide?24:14,r:wide?78:66,t:16,b:20};
+  if(!r) return o;
+  var tl=r.querySelector('.rm-tl'),bot=r.querySelector('.rm-bot'),card=r.querySelector('.rm-card');
+  if(tl&&tl.offsetHeight) o.t=tl.offsetTop+tl.offsetHeight+12;
+  if(bot&&!bot.hidden) o.b=MV.h-bot.offsetTop+12;
+  if(card&&!card.hidden){if(wide) o.r=Math.max(o.r,MV.w-card.offsetLeft+12);else o.b=Math.max(o.b,MV.h-card.offsetTop+12);}
+  return o;
+}
+// after a pan, move the projection's centre to the middle of the view, so the map stays true where you look
+function mapRecentre(){
+  var c=scrLL(MV.w/2,MV.h/2);
+  if(nmBetween({la:c.la,lo:c.lo},{la:MV.la0,lo:MV.lo0})<600) return;
+  prjSet(c.la,c.lo);MV.ox=MV.w/2;MV.oy=MV.h/2;
+}
+/* ---------- drawing ---------- */
+function mapDark(){
+  var c=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim(),m=/^#?([0-9a-f]{6})$/i.exec(c);
+  if(m){var v=parseInt(m[1],16);return ((v>>16)&255)*0.3+((v>>8)&255)*0.59+(v&255)*0.11<90;}
+  return !!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);
+}
+function mapPal(){
+  return mapDark()?{sea:'#0d1821',land:'#20252b',bord:'#434a53',fir:'rgba(170,155,255,.55)',firTxt:'#b6a8ff',firFill:'rgba(157,140,240,.13)',route:'#4cc6e6',flown:'rgba(76,198,230,.32)',
+      txt:'#e6e8eb',halo:'rgba(13,24,33,.92)',muted:'#8e959e',ap:'#cfd6de',apNo:'rgba(150,158,168,.55)',night:[0,2,14],nightK:1.15,dark:true}
+    :{sea:'#cfe0ec',land:'#f8f6f1',bord:'#b9b1a4',fir:'rgba(124,77,190,.55)',firTxt:'#6a3fb0',firFill:'rgba(124,77,190,.10)',route:'#0a7699',flown:'rgba(10,118,153,.32)',
+      txt:'#111820',halo:'rgba(255,255,255,.92)',muted:'#6c6c70',ap:'#5b6470',apNo:'rgba(120,128,138,.5)',night:[10,16,52],nightK:1,dark:false};
+}
+function mapReq(){if(MV.raf) return;MV.raf=requestAnimationFrame(function(){MV.raf=0;mapDraw();});}
+function txtHalo(ctx,t,x,y,pal){ctx.lineWidth=3;ctx.strokeStyle=pal.halo;ctx.lineJoin='round';ctx.strokeText(t,x,y);ctx.fillText(t,x,y);}
+function boxHit(B,b){for(var i=0;i<B.length;i++){var q=B[i];if(b[0]<q[2]&&b[2]>q[0]&&b[1]<q[3]&&b[3]>q[1]) return true;}return false;}
+function mapDraw(){
+  var ctx=MV.ctx;if(!ctx||!MV.w||!GEO.land) return;
+  if(mapGeoDirty||!MV.paths) mapBuildPaths();
+  var pal=mapPal(),dpr=MV.dpr,s=MV.s,now=Date.now(),R=MV.route,P=MV.pos,lay=mapS.lay;
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle=pal.sea;ctx.fillRect(0,0,MV.w,MV.h);
+  // countries
+  ctx.setTransform(dpr*s,0,0,-dpr*s,dpr*MV.ox,dpr*MV.oy);
+  ctx.fillStyle=pal.land;ctx.fill(MV.paths.land,'evenodd');
+  ctx.lineWidth=0.9/s;ctx.strokeStyle=pal.bord;ctx.stroke(MV.paths.bord);
+  // your FIR, and those you keep notes for (hatched)
+  var cur=P?firAt(P.la,P.lo):null;MV.curFir=cur;
+  if(lay.fir&&cur){ctx.fillStyle=pal.firFill;ctx.fill(firPath(cur));}
+  if(lay.press) firNoted().forEach(function(f){ctx.save();ctx.clip(firPath(f));mapHatch(ctx,pal);ctx.restore();});
+  // night
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  if(lay.sun) mapNight(ctx,pal,now);
+  ctx.setTransform(dpr*s,0,0,-dpr*s,dpr*MV.ox,dpr*MV.oy);
+  if(lay.fir){ctx.setLineDash([5/s,4/s]);ctx.lineWidth=1/s;ctx.strokeStyle=pal.fir;ctx.stroke(MV.paths.fir);ctx.setLineDash([]);
+    if(cur){ctx.lineWidth=1.6/s;ctx.strokeStyle=pal.firTxt;ctx.stroke(firPath(cur));}}
+  // SIGMETs
+  if(lay.wx) wxDrawSig(ctx,pal,now);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  var boxes=[];
+  // the route: flown faded, the rest solid
+  if(R){
+    var L=MV.rline||(MV.rline=mapRouteLine(R)),dNow=P&&P.d!=null?P.d:-1;
+    ctx.lineCap='round';ctx.lineJoin='round';
+    [0,1].forEach(function(pass){
+      ctx.beginPath();var pen=false;
+      L.forEach(function(p){
+        var on=pass===0?p.d<=dNow+0.5:p.d>=dNow-0.5;
+        if(!on){pen=false;return;}
+        var q=scr(p.la,p.lo);if(!q.ok){pen=false;return;}
+        if(!pen){ctx.moveTo(q.x,q.y);pen=true;}else ctx.lineTo(q.x,q.y);
+      });
+      if(pass===1&&P&&dNow>=0){var q0=scr(P.la,P.lo);}
+      ctx.lineWidth=pass?3.2:2.6;ctx.strokeStyle=pass?pal.route:pal.flown;ctx.stroke();
+    });
+    // the package's waypoints, when zoomed in enough to read them
+    if(R.src!=='set'&&pxPerNm()>0.9){
+      ctx.font='600 10px -apple-system,system-ui,sans-serif';ctx.textAlign='left';ctx.textBaseline='middle';
+      R.pts.forEach(function(p){
+        if(p.ap) return;var q=scr(p.la,p.lo);if(!q.ok||q.x<-20||q.y<-20||q.x>MV.w+20||q.y>MV.h+20) return;
+        ctx.fillStyle=pal.dark?'#0d1821':'#fff';ctx.strokeStyle=pal.route;ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(q.x,q.y,2.8,0,7);ctx.fill();ctx.stroke();
+        var w=ctx.measureText(p.n).width,b=[q.x+5,q.y-6,q.x+7+w,q.y+6];
+        if(pxPerNm()>1.6&&!boxHit(boxes,b)){boxes.push(b);ctx.fillStyle=pal.muted;txtHalo(ctx,p.n,q.x+6,q.y,pal);}
+      });
+    }
+  }
+  // Direct to an airport
+  if(MV.direct&&P){
+    var dA=apLL(MV.direct);
+    if(dA){
+      ctx.setLineDash([7,5]);ctx.lineWidth=2.2;ctx.strokeStyle='#d9771e';ctx.beginPath();
+      var n=Math.max(2,Math.ceil(nmBetween(P,dA)/30));for(var k=0;k<=n;k++){var m=gcMid(P,dA,k/n),q=scr(m.la,m.lo);if(k) ctx.lineTo(q.x,q.y);else ctx.moveTo(q.x,q.y);}
+      ctx.stroke();ctx.setLineDash([]);
+    }
+  }
+  if(lay.sun) sunDrawRoute(ctx,pal);
+  // where you are
+  var me=null;
+  if(P){
+    me=scr(P.la,P.lo);
+    if(me.ok){
+      var tr=P.trk;
+      if(tr!=null){var a=(tr-90)*D2R;ctx.save();ctx.translate(me.x,me.y);ctx.rotate(a+mapRot(P));ctx.fillStyle=pal.route;ctx.beginPath();ctx.moveTo(22,0);ctx.lineTo(12,-6.5);ctx.lineTo(14.5,0);ctx.lineTo(12,6.5);ctx.closePath();ctx.fill();ctx.restore();}
+      ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(me.x,me.y,10,0,7);ctx.fill();
+      ctx.fillStyle=pal.route;ctx.beginPath();ctx.arc(me.x,me.y,6.5,0,7);ctx.fill();
+      if(!P.gps){ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(me.x,me.y,2.6,0,7);ctx.fill();}
+      boxes.push([me.x-14,me.y-14,me.x+14,me.y+14]);
+    }
+  }
+  if(MV.lp){var lq=scr(MV.lp.la,MV.lp.lo);if(lq.ok){ctx.fillStyle='#d9771e';ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(lq.x,lq.y,7,0,7);ctx.fill();ctx.stroke();boxes.push([lq.x-10,lq.y-10,lq.x+10,lq.y+10]);}}
+  mapDrawAps(ctx,pal,boxes);
+  // FIR names last, where there's room
+  if(lay.fir){
+    ctx.font='700 10.5px -apple-system,system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+    GEO.fir.forEach(function(f){
+      if(!f.ok) return;var x=MV.ox+f.x*s,y=MV.oy-f.y*s;if(x<30||y<40||x>MV.w-30||y>MV.h-20) return;
+      var span=(f.bb[2]-f.bb[0])*60*pxPerNm();if(span<70&&f!==cur) return;
+      var t=f.name.toUpperCase(),w=ctx.measureText(t).width,b=[x-w/2-3,y-7,x+w/2+3,y+7];
+      if(boxHit(boxes,b)) return;boxes.push(b);
+      ctx.fillStyle=pal.firTxt;txtHalo(ctx,t,x,y,pal);
+      if(lay.press&&firNotesOf(f.id).length){ctx.fillStyle='#d9771e';ctx.beginPath();ctx.arc(x+w/2+10,y,7,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.font='800 10px -apple-system,system-ui,sans-serif';ctx.fillText('!',x+w/2+10,y+0.5);ctx.font='700 10.5px -apple-system,system-ui,sans-serif';}
+    });
+  }
+}
+// north up on the map isn't straight up away from the centre: turn the chevron by the map's local rotation
+function mapRot(P){
+  var a=scr(P.la,P.lo),b=scr(P.la+0.05,P.lo);return Math.atan2(b.x-a.x,a.y-b.y);
+}
+function mapHatch(ctx,pal){
+  var s=MV.s,st=10/s;ctx.lineWidth=1.3/s;ctx.strokeStyle=pal.dark?'rgba(255,170,80,.30)':'rgba(217,119,30,.30)';ctx.beginPath();
+  var x0=(-MV.ox)/s,x1=(MV.w-MV.ox)/s,y0=(MV.oy-MV.h)/s,y1=MV.oy/s;
+  for(var x=x0-(y1-y0);x<x1;x+=st){ctx.moveTo(x,y0);ctx.lineTo(x+(y1-y0),y1);}
+  ctx.stroke();
+}
+// which airports to show at this zoom, and how
+function apLook(a){
+  var lay=mapS.lay,c=lay.cls&&aeroT?aeroCls(a.ic):null,st=c?AC_ALLOW[mapS.sc][c]:'y';
+  return {c:c,st:st};
+}
+function mapDrawAps(ctx,pal,boxes){
+  if(!mapAps) return;
+  var s=MV.s,ppn=pxPerNm(),R=MV.route,keyAp={},list=[],useCls=mapS.lay.cls&&aeroT;
+  if(R){keyAp[R.dep]=1;keyAp[R.dest]=1;}
+  (brief&&brief.flight&&brief.flight.altns||[]).forEach(function(x){keyAp[x.icao]=2;});
+  // zoomed out, only what matters; more as you zoom in
+  var minRl=ppn<0.15?3400:ppn<0.35?3000:ppn<0.8?2600:1800,showN=!useCls||ppn>=0.9;
+  mapAps.forEach(function(a){
+    if(!a.ok) return;var x=MV.ox+a.x*s,y=MV.oy-a.y*s;if(x<-10||y<-10||x>MV.w+10||y>MV.h+10) return;
+    var lk=apLook(a),cls=lk.c&&lk.c!=='N',key=keyAp[a.ic]||MV.sel===a.ic;
+    if(!key){
+      if(cls){if(lk.st==='n'&&ppn<0.35) return;if(/^(CA|EA|X)$/.test(lk.c)&&ppn<0.15) return;}
+      else{if(!showN||a.rl<minRl) return;}
+    }
+    var lab=key||(cls?(/^(D|A1|A2)$/.test(lk.c)?ppn>=0.12:ppn>=0.45):ppn>=1.0);
+    list.push({a:a,x:x,y:y,lk:lk,lab:lab,small:cls&&!key&&/^(CA|EA|X)$/.test(lk.c)&&ppn<0.45,pr:(MV.sel===a.ic?0:keyAp[a.ic]?1:cls&&lk.st!=='n'?2+['D','A1','A2','CA','EA','X'].indexOf(lk.c)*0.1:5)});
+  });
+  list.sort(function(p,q){return p.pr-q.pr;});
+  ctx.font='600 10.5px -apple-system,system-ui,sans-serif';ctx.textBaseline='middle';
+  var labels=[];
+  // dots first (the less important under the more important), then labels where they fit
+  for(var i=list.length-1;i>=0;i--){
+    var e=list[i],a=e.a,lk=e.lk,x=e.x,y=e.y,r;
+    if(lk.c&&lk.st==='n'){ctx.fillStyle=pal.apNo;ctx.beginPath();ctx.arc(x,y,2.4,0,7);ctx.fill();e.nol=true;continue;}
+    if(lk.c&&lk.c!=='N'){
+      r=e.small?3.8:/^(D|A1|A2)$/.test(lk.c)?5.8:5.2;
+      ctx.beginPath();ctx.arc(x,y,r+1.6,0,7);ctx.fillStyle=pal.dark?'rgba(0,0,0,.55)':'rgba(255,255,255,.95)';ctx.fill();
+      ctx.beginPath();ctx.arc(x,y,r,0,7);
+      if(lk.st==='note'){ctx.fillStyle=pal.dark?'#20252b':'#fff';ctx.fill();ctx.lineWidth=2.6;ctx.strokeStyle=AC_COL.CA;ctx.stroke();}
+      else{ctx.fillStyle=AC_COL[lk.c];ctx.fill();ctx.lineWidth=0.8;ctx.strokeStyle='rgba(0,0,0,.35)';ctx.stroke();}
+    }else{
+      r=keyAp[a.ic]?5:3.4;
+      ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle=pal.dark?'#20252b':'#fff';ctx.fill();ctx.lineWidth=keyAp[a.ic]?2.4:1.6;ctx.strokeStyle=keyAp[a.ic]?pal.route:pal.ap;ctx.stroke();
+    }
+    if(MV.sel===a.ic){ctx.beginPath();ctx.arc(x,y,r+5.5,0,7);ctx.lineWidth=2.6;ctx.strokeStyle=pal.txt;ctx.stroke();}
+    e.r=r;
+  }
+  list.forEach(function(e){
+    if(e.nol||!e.lab) return;var t=e.a.ic,w=ctx.measureText(t).width,x=e.x,y=e.y,r=e.r||4;
+    var tries=[[x+r+4,y,'left'],[x-r-4-w,y,'left'],[x-w/2,y-r-9,'left'],[x-w/2,y+r+9,'left']];
+    for(var k=0;k<tries.length;k++){
+      var bx=tries[k][0],by=tries[k][1],b=[bx-1,by-7,bx+w+1,by+7];
+      if(bx<2||bx+w>MV.w-2||boxHit(boxes,b)) continue;
+      boxes.push(b);ctx.textAlign='left';
+      ctx.fillStyle=e.a.ic===MV.sel?pal.route:e.lk.st==='note'?(pal.dark?'#ffb54a':'#8a4b00'):pal.txt;
+      ctx.font=(e.pr<=1?'800':'600')+' 10.5px -apple-system,system-ui,sans-serif';
+      txtHalo(ctx,t,bx,by,pal);break;
+    }
+  });
+  MV.apShown=list;
+}
+// the nearest airports to a point, by what the layer shows (the scenario's classes, or a long runway)
+function mapNearest(p,n,skip){
+  if(!mapAps) return [];
+  var useCls=mapS.lay.cls&&aeroT,out=[];
+  mapAps.forEach(function(a){
+    if(skip&&skip[a.ic]) return;
+    if(useCls){var c=aeroCls(a.ic);if(c==='N'||c==='X'||AC_ALLOW[mapS.sc][c]==='n') return;if(mapS.sc==='med'&&c==='CA') return;}
+    else if(a.rl<2700) return;
+    var d=nmBetween(p,a);if(d>=2) out.push({ic:a.ic,a:a,d:d});
+  });
+  out.sort(function(x,y){return x.d-y.d;});
+  return out.slice(0,n);
+}
+/* ---------- day and night: the sun and moon, worked out from the date (no internet needed) ---------- */
+function jdOf(t){return t/86400000+2440587.5;}
+function sunRD(t){ // right ascension, declination (radians), ecliptic longitude (degrees)
+  var n=jdOf(t)-2451545.0,L=(280.460+0.9856474*n)%360,g=((357.528+0.9856003*n)%360)*D2R;
+  var lam=(L+1.915*Math.sin(g)+0.020*Math.sin(2*g))*D2R,eps=(23.439-4e-7*n)*D2R;
+  return {ra:Math.atan2(Math.cos(eps)*Math.sin(lam),Math.cos(lam)),dec:Math.asin(Math.sin(eps)*Math.sin(lam)),lam:lam/D2R};
+}
+function gmstR(t){return ((280.46061837+360.98564736629*(jdOf(t)-2451545.0))%360)*D2R;}
+function altAz(ra,dec,t,la,lo){
+  var H=gmstR(t)+lo*D2R-ra,p=la*D2R;
+  var alt=Math.asin(Math.sin(p)*Math.sin(dec)+Math.cos(p)*Math.cos(dec)*Math.cos(H));
+  var az=Math.atan2(-Math.sin(H)*Math.cos(dec),Math.cos(p)*Math.sin(dec)-Math.sin(p)*Math.cos(dec)*Math.cos(H));
+  return {alt:alt/D2R,az:(az/D2R+360)%360};
+}
+function sunAlt(t,la,lo){var s=sunRD(t);return altAz(s.ra,s.dec,t,la,lo);}
+function moonRD(t){
+  var d=jdOf(t)-2451545.0,L=218.316+13.176396*d,M=(134.963+13.064993*d)*D2R,F=(93.272+13.229350*d)*D2R,Dm=(297.850+12.190749*d)*D2R,Ms=(357.529+0.98560028*d)*D2R;
+  var lam=L+6.289*Math.sin(M)+1.274*Math.sin(2*Dm-M)+0.658*Math.sin(2*Dm)+0.214*Math.sin(2*M)-0.186*Math.sin(Ms)-0.114*Math.sin(2*F);
+  var bet=5.128*Math.sin(F)+0.281*Math.sin(M+F)+0.278*Math.sin(M-F)+0.173*Math.sin(2*Dm-F),eps=23.439*D2R;
+  lam*=D2R;bet*=D2R;
+  var ra=Math.atan2(Math.sin(lam)*Math.cos(eps)-Math.tan(bet)*Math.sin(eps),Math.cos(lam));
+  var dec=Math.asin(Math.sin(bet)*Math.cos(eps)+Math.cos(bet)*Math.sin(eps)*Math.sin(lam));
+  var sl=sunRD(t).lam*D2R,el=Math.acos(Math.cos(bet)*Math.cos(lam-sl));
+  return {ra:ra,dec:dec,ill:(1-Math.cos(el))/2,wax:Math.sin(lam-sl)>0};
+}
+function moonAlt(t,la,lo){var m=moonRD(t),a=altAz(m.ra,m.dec,t,la,lo);a.alt-=0.95*Math.cos(a.alt*D2R);a.ill=m.ill;a.wax=m.wax;return a;}
+// how far below the horizon the sun still shows from your level (the horizon dips, the air bends the light)
+function sunHor(ft){if(!ft||ft<1000) return -0.833;var h=ft*0.0003048;return -(Math.acos(6371/(6371+h))/D2R+0.85);}
+function mapNight(ctx,pal,now){
+  var k=MV.w>900?9:7,W=Math.ceil(MV.w/k),H=Math.ceil(MV.h/k);
+  if(!MV.dn||MV.dn.width!==W||MV.dn.height!==H){MV.dn=document.createElement('canvas');MV.dn.width=W;MV.dn.height=H;}
+  var c2=MV.dn.getContext('2d'),img=c2.createImageData(W,H),d=img.data,s=sunRD(now),g=gmstR(now),sd=Math.sin(s.dec),cd=Math.cos(s.dec),col=pal.night;
+  for(var y=0;y<H;y++) for(var x=0;x<W;x++){
+    var ll=scrLL(x*k+k/2,y*k+k/2),p=ll.la*D2R,Hh=g+ll.lo*D2R-s.ra;
+    var alt=Math.asin(Math.sin(p)*sd+Math.cos(p)*cd*Math.cos(Hh))/D2R,a=0;
+    if(alt<0.3) a=Math.min(0.4,(0.05+0.3*Math.min(1,Math.max(0,-alt)/16))*pal.nightK);
+    var i=(y*W+x)*4;d[i]=col[0];d[i+1]=col[1];d[i+2]=col[2];d[i+3]=Math.round(a*255);
+  }
+  c2.putImageData(img,0,0);
+  ctx.save();ctx.imageSmoothingEnabled=true;ctx.drawImage(MV.dn,0,0,W*k,H*k);ctx.restore();
+  // where the sun is setting (and rising) on the ground now
+  ctx.save();ctx.setLineDash([7,5]);ctx.lineWidth=1.8;ctx.strokeStyle='rgba(242,164,58,.85)';
+  [1,-1].forEach(function(sg){
+    ctx.beginPath();var pen=false;
+    for(var la=-84;la<=84;la+=1){
+      var p=la*D2R,cH=(Math.sin(-0.833*D2R)-Math.sin(p)*sd)/(Math.cos(p)*cd);
+      if(cH<-1||cH>1){pen=false;continue;}
+      var lo=(s.ra-g)/D2R+sg*Math.acos(cH)/D2R;lo=((lo+540)%360)-180;
+      var q=scr(la,lo);if(!q.ok){pen=false;continue;}
+      if(!pen){ctx.moveTo(q.x,q.y);pen=true;}else ctx.lineTo(q.x,q.y);
+    }
+    ctx.stroke();
+  });
+  ctx.restore();
+}
+// along your flight: when the sun sets or rises for you, moonrise, night for the logbook (ICAO: civil twilight)
+function sunTrip(){
+  var R=MV.route;if(!R||R.pts[0].t==null) return null;
+  var t0=R.pts[0].t,t1=R.pts[R.pts.length-1].t,now=Date.now(),hor=sunHor(mapFL()),step=60000,ev=[],night=0,prevS=null,prevC=null,prevM=null;
+  for(var t=t0;t<=t1;t+=step){
+    var p=mapPosAt(R,t);if(!p) continue;
+    var sa=sunAlt(t,p.la,p.lo).alt,ma=moonAlt(t,p.la,p.lo).alt;
+    if(sa<-6) night+=step;
+    if(prevS!==null){
+      if(prevS>=hor&&sa<hor) ev.push({k:'set',t:t,p:p});
+      if(prevS<hor&&sa>=hor) ev.push({k:'rise',t:t,p:p});
+      if(prevC>=-6&&sa<-6) ev.push({k:'dusk',t:t,p:p});
+      if(prevC<-6&&sa>=-6) ev.push({k:'dawn',t:t,p:p});
+      if(prevM<-3.9&&ma>=-3.9) ev.push({k:'moon',t:t,p:p});
+    }
+    prevS=sa;prevC=sa;prevM=ma;
+  }
+  var P=MV.pos,cur=P?sunAlt(now,P.la,P.lo):null,first=mapPosAt(R,t0);
+  return {t0:t0,t1:t1,ev:ev,night:Math.round(night/60000),hor:hor,now:cur,dayAtOff:first?sunAlt(t0,first.la,first.lo).alt>=hor:true};
+}
+var sunCache={k:'',v:null};
+function sunInfo(){
+  var R=MV.route,k=R?R.pts.length+':'+R.pts[0].t+':'+R.pts[R.pts.length-1].t+':'+mapFL()+':'+Math.floor(Date.now()/60000):'';
+  if(sunCache.k!==k){sunCache.k=k;sunCache.v=R?sunTrip():null;}
+  return sunCache.v;
+}
+function sunGlyph(ctx,x,y,set){
+  ctx.save();ctx.strokeStyle='#e0862a';ctx.lineWidth=2;ctx.lineCap='round';
+  for(var i=0;i<8;i++){var a=i*Math.PI/4;ctx.beginPath();ctx.moveTo(x+10*Math.cos(a),y+10*Math.sin(a));ctx.lineTo(x+13.5*Math.cos(a),y+13.5*Math.sin(a));ctx.stroke();}
+  ctx.fillStyle='#f5b544';ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,6.5,0,7);ctx.fill();ctx.stroke();ctx.restore();
+}
+function moonGlyph(ctx,x,y){
+  ctx.save();ctx.fillStyle='#f3efe0';ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(x,y,6.5,0,7);ctx.fill();ctx.stroke();
+  ctx.fillStyle='#b9b3a0';ctx.beginPath();ctx.arc(x,y,6.5,-Math.PI/2,Math.PI/2);ctx.ellipse(x,y,3.4,6.5,0,Math.PI/2,-Math.PI/2,true);ctx.fill();ctx.restore();
+}
+function sunDrawRoute(ctx,pal){
+  var I2=sunInfo();if(!I2) return;var now=Date.now();
+  I2.ev.forEach(function(e){
+    if(e.t<now-60000||(e.k!=='set'&&e.k!=='rise'&&e.k!=='moon')) return;
+    var q=scr(e.p.la,e.p.lo);if(!q.ok) return;
+    if(e.k==='moon') moonGlyph(ctx,q.x,q.y);else sunGlyph(ctx,q.x,q.y);
+  });
+}
+
+/* ---------- SIGMETs: from the LIDO package (offline), and fresh ones online ---------- */
+var sigOnline={at:0,list:[],busy:false,err:''},SIGK='flightChecklist.sigmets';
+(function(){try{var o=JSON.parse(localStorage.getItem(SIGK)||'null');if(o&&Array.isArray(o.list)){sigOnline.at=+o.at||0;sigOnline.list=o.list;}}catch(_){}})();
+var HZ={TS:['Thunderstorms','#d63a3a'],TSGR:['Thunderstorms with hail','#d63a3a'],TURB:['Severe turbulence','#e07b16'],ICE:['Severe icing','#2f7fd6'],MTW:['Mountain wave','#b06ad6'],
+  VA:['Volcanic ash','#8a5cc7'],TC:['Tropical cyclone','#c2185b'],DS:['Dust storm','#a1793f'],SS:['Sandstorm','#a1793f'],RDOACT:['Radioactive cloud','#6d6d6d']};
+function sigHazard(t){
+  t=' '+t+' ';
+  if(/\bVA\b|VOLCANIC|\bVA CLD\b/.test(t)) return 'VA';
+  if(/\bTC\b|TROPICAL CYCLONE/.test(t)) return 'TC';
+  if(/\bTSGR\b/.test(t)) return 'TSGR';
+  if(/\bTS\b|\bTSGS\b/.test(t)) return 'TS';
+  if(/\bTURB\b/.test(t)) return 'TURB';
+  if(/\bICE\b|\bICING\b/.test(t)) return 'ICE';
+  if(/\bMTW\b/.test(t)) return 'MTW';
+  if(/\bHVY DS\b|\bDS\b/.test(t)) return 'DS';
+  if(/\bHVY SS\b|\bSS\b/.test(t)) return 'SS';
+  if(/RDOACT/.test(t)) return 'RDOACT';
+  return 'TS';
+}
+function sigLevels(t){
+  var m,b=0,tp=99900;
+  if((m=/\b(SFC|\d{3,5}FT|FL\d{3})\/(?:FL)?(\d{3})\b/.exec(t))){b=m[1]==='SFC'?0:/FT$/.test(m[1])?parseInt(m[1],10):+m[1].slice(2)*100;tp=+m[2]*100;}
+  else if((m=/\bTOP\s+(ABV\s+|BLW\s+)?FL(\d{3})\b/.exec(t))){tp=m[1]&&/ABV/.test(m[1])?99900:+m[2]*100;}
+  else if((m=/\bABV\s+FL(\d{3})\b/.exec(t))){b=+m[1]*100;}
+  else if((m=/\bBLW\s+FL(\d{3})\b/.exec(t))){tp=+m[1]*100;}
+  return {b:b,t:tp};
+}
+function sigLL(s){ // N4130 E00845, N41 E008, N4130E00845
+  var m=/([NS])(\d{2})(\d{2})?\s*([EW])(\d{3})(\d{2})?/.exec(s);if(!m) return null;
+  var la=+m[2]+(m[3]?+m[3]/60:0),lo=+m[5]+(m[6]?+m[6]/60:0);
+  return [m[1]==='S'?-la:la,m[4]==='W'?-lo:lo];
+}
+// cut a ring of [la,lo] by a half-plane a*la+b*lo+c>=0 (Sutherland–Hodgman)
+function clipHalf(ring,f){
+  var out=[];
+  for(var i=0;i<ring.length;i++){
+    var p=ring[i],q=ring[(i+1)%ring.length],fp=f(p),fq=f(q);
+    if(fp>=0) out.push(p);
+    if((fp>=0)!==(fq>=0)){var k=fp/(fp-fq);out.push([p[0]+(q[0]-p[0])*k,p[1]+(q[1]-p[1])*k]);}
+  }
+  return out;
+}
+function firRingsLL(id){var f=firById(id);if(!f) return [];return f.rings.map(function(r){var o=[];for(var i=0;i<r.length;i+=2) o.push([r[i],r[i+1]]);return o;});}
+// the area a SIGMET covers, from its text
+function sigArea(txt,fir){
+  var t=txt.replace(/\s+/g,' '),m;
+  // WI N4130 E00845 - N4045 E01030 - …
+  if((m=/\bWI\s+((?:[NS]\d{2,4}\s*[EW]\d{3,5}\s*-?\s*){3,})/.exec(t))){
+    var pts=m[1].split(/\s*-\s*/).map(sigLL).filter(Boolean);
+    if(pts.length>=3) return [pts];
+  }
+  // WI 60NM OF (TC) CENTRE / PSN N1234 E05678
+  if((m=/\bWI\s+(\d{2,3})\s*NM\s+OF\s+(?:TC\s+)?(?:CENTRE|CENTER|PSN)?\s*([NS]\d{2,4}\s*[EW]\d{3,5})?/.exec(t))){
+    var c=m[2]?sigLL(m[2]):(/PSN\s+([NS]\d{2,4}\s*[EW]\d{3,5})/.exec(t)?sigLL(/PSN\s+([NS]\d{2,4}\s*[EW]\d{3,5})/.exec(t)[1]):null);
+    if(c){var rr=+m[1],ring=[];for(var a=0;a<360;a+=15){var dl=rr/60,ring2=[c[0]+dl*Math.cos(a*D2R),c[1]+dl*Math.sin(a*D2R)/Math.max(0.2,Math.cos(c[0]*D2R))];ring.push(ring2);}return [ring];}
+  }
+  var rings=firRingsLL(fir);if(!rings.length) return null;
+  if(/\bENTIRE FIR\b/.test(t)||!/\b(WI|OF|LINE|PSN|APRX)\b/.test(t)) return rings;
+  // N OF N40, S OF N4530, E OF E01000 … and N OF LINE N45 E005 - N46 E010
+  var cuts=[],re=/\b([NSEW]|NE|NW|SE|SW)\s+OF\s+(?:LINE\s+((?:[NS]\d{2,4}\s*[EW]\d{3,5}\s*-?\s*){2,})|([NS])(\d{2})(\d{2})?|([EW])(\d{3})(\d{2})?)/g;
+  while((m=re.exec(t))){
+    var dir=m[1];
+    if(m[2]){
+      var L=m[2].split(/\s*-\s*/).map(sigLL).filter(Boolean);if(L.length<2) continue;
+      (function(L,dir){
+        cuts.push(function(p){ // which side of the polyline's nearest segment
+          var best=1e9,nv=0,ev=0;
+          for(var i=1;i<L.length;i++){
+            var a=L[i-1],b=L[i],dx=b[1]-a[1],dy=b[0]-a[0],len=dx*dx+dy*dy||1,k=Math.max(0,Math.min(1,((p[1]-a[1])*dx+(p[0]-a[0])*dy)/len));
+            var qx=a[1]+dx*k,qy=a[0]+dy*k,dd=(p[1]-qx)*(p[1]-qx)+(p[0]-qy)*(p[0]-qy);
+            if(dd<best){best=dd;var cr=dx*(p[0]-a[0])-dy*(p[1]-a[1]);nv=dx>=0?cr:-cr;ev=dy>=0?-cr:cr;}
+          }
+          var north=nv,east=ev;
+          return /N/.test(dir)?north:/S/.test(dir)?-north:/E/.test(dir)?east:-east;
+        });
+      })(L,dir);
+    }else if(m[3]){var la=(+m[4]+(m[5]?+m[5]/60:0))*(m[3]==='S'?-1:1);(function(la,dir){cuts.push(function(p){return /N/.test(dir)?p[0]-la:la-p[0];});})(la,dir);}
+    else if(m[6]){var lo=(+m[7]+(m[8]?+m[8]/60:0))*(m[6]==='W'?-1:1);(function(lo,dir){cuts.push(function(p){return /E/.test(dir)?p[1]-lo:lo-p[1];});})(lo,dir);}
+  }
+  if(cuts.length){
+    var out=rings.map(function(r){cuts.forEach(function(f){if(r.length) r=clipHalf(r,f);});return r;}).filter(function(r){return r.length>=3;});
+    return out.length?out:null;
+  }
+  return null;
+}
+function sigFrom(raw,fir,firName,from,to,src,coords){
+  var t=String(raw||''),h=sigHazard(t),lv=sigLevels(t),area=null;
+  if(Array.isArray(coords)&&coords.length>=3) area=[coords.map(function(c){return [+c.lat,+c.lon];}).filter(function(p){return isFinite(p[0])&&isFinite(p[1]);})];
+  if(!area||area[0].length<3) area=sigArea(t,fir);
+  var mv=/\bMOV\s+([NSEW]{1,3})\s+(\d+)\s*(KT|KMH)\b/.exec(t),st=/\bSTNR\b/.test(t);
+  return {id:(fir||'')+'|'+(from||'')+'|'+t.slice(0,60),fir:fir||'',firName:firName||'',hz:h,lv:lv,from:from||null,to:to||null,area:area,src:src,raw:t,
+    mov:mv?'Moving '+mv[1]+' '+mv[2]+(mv[3]==='KMH'?' km/h':' kt'):st?'Stationary':'',cnl:/\bCNL\b/.test(t)};
+}
+function sigAll(now){
+  var out=[],seen={};
+  (brief&&brief.sigmets||[]).forEach(function(s){
+    if(s.kind!=='SIGMET') return;
+    var o=sigFrom(s.text,s.fir,s.name,s.from,s.to,'pkg');out.push(o);
+  });
+  if(now-sigOnline.at<6*3600000) sigOnline.list.forEach(function(s){
+    var o=sigFrom(s.raw,s.fir,s.name,s.from,s.to,'web',s.coords);
+    // the same SIGMET from both: keep the online one
+    out=out.filter(function(x){return !(x.src==='pkg'&&x.fir===o.fir&&x.raw.replace(/\s+/g,'').slice(-40)===o.raw.replace(/\s+/g,'').slice(-40));});
+    out.push(o);
+  });
+  return out.filter(function(s){return !s.cnl&&(!s.to||s.to>now)&&!seen[s.id]&&(seen[s.id]=1);});
+}
+function sigFetch(force){
+  var now=Date.now();
+  if(sigOnline.busy||navigator.onLine===false) return;
+  if(!force&&now-sigOnline.at<15*60000) return;
+  var url='https://aviationweather.gov/api/data/isigmet?format=json',p=null;
+  if(natOn()) p=natNet(url);
+  else if(state.settings.wxUrl) p=fetch(state.settings.wxUrl+'/?isigmet=1',{cache:'no-store'});
+  if(!p) return;
+  sigOnline.busy=true;
+  p.then(function(r){if(!r.ok) throw new Error(String(r.status));return r.json();}).then(function(j){
+    var L=Array.isArray(j)?j:Array.isArray(j&&j.isigmet)?j.isigmet:null;if(!L) throw new Error('bad');
+    sigOnline.list=L.map(function(x){
+      function tm(v){return typeof v==='number'?(v<1e12?v*1000:v):Date.parse(v)||null;}
+      return {raw:str(x.rawSigmet),fir:str(x.firId),name:str(x.firName).replace(/^[A-Z]{4}\s+/,''),from:tm(x.validTimeFrom),to:tm(x.validTimeTo),coords:Array.isArray(x.coords)?x.coords:null};
+    }).filter(function(x){return x.raw;});
+    sigOnline.at=Date.now();sigOnline.err='';
+    try{localStorage.setItem(SIGK,JSON.stringify({at:sigOnline.at,list:sigOnline.list}));}catch(_){}
+  }).catch(function(e){sigOnline.err=String(e&&e.message||e);}).then(function(){sigOnline.busy=false;MV.sigs=null;if(MV.root) mapRefresh(false);});
+}
+function sigList(){var now=Date.now();if(!MV.sigs||now-MV.sigsAt>60000){MV.sigs=sigAll(now);MV.sigsAt=now;MV.conf=null;}return MV.sigs;}
+function sigPath(sg){
+  if(sg._p&&sg._pk===MV.la0+','+MV.lo0) return sg._p;
+  var p=new Path2D(),o=[0,0];
+  (sg.area||[]).forEach(function(r){r.forEach(function(q,i){prj(q[0],q[1],o);if(i) p.lineTo(o[0],o[1]);else p.moveTo(o[0],o[1]);});p.closePath();});
+  sg._pk=MV.la0+','+MV.lo0;return (sg._p=p);
+}
+function wxDrawSig(ctx,pal,now){
+  var s=MV.s,conf=sigConflicts();
+  sigList().forEach(function(sg){
+    if(!sg.area||(sg.from&&sg.from>now+6*3600000)) return;
+    var col=(HZ[sg.hz]||HZ.TS)[1],hot=conf.some(function(c){return c.sg===sg;});
+    ctx.fillStyle=col+(hot?'40':'2a');ctx.fill(sigPath(sg),'evenodd');
+    ctx.setLineDash(hot?[]:[6/s,4/s]);ctx.lineWidth=(hot?2.2:1.6)/s;ctx.strokeStyle=col;ctx.stroke(sigPath(sg));ctx.setLineDash([]);
+  });
+  // labels, in screen space
+  ctx.save();ctx.setTransform(MV.dpr,0,0,MV.dpr,0,0);ctx.font='800 10.5px -apple-system,system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+  sigList().forEach(function(sg){
+    if(!sg.area||(sg.from&&sg.from>now+6*3600000)) return;
+    var r=sg.area[0],la=0,lo=0;r.forEach(function(q){la+=q[0];lo+=q[1];});var q=scr(la/r.length,lo/r.length);if(!q.ok||q.x<0||q.y<0||q.x>MV.w||q.y>MV.h) return;
+    var t=sg.hz+(sg.lv.t<99900?' FL'+Math.round(sg.lv.t/100):''),w=ctx.measureText(t).width+12,col=(HZ[sg.hz]||HZ.TS)[1];
+    ctx.fillStyle=col;mapRound(ctx,q.x-w/2,q.y-9,w,18,9);ctx.fill();ctx.fillStyle='#fff';ctx.fillText(t,q.x,q.y+0.5);
+    sg._lx=q.x;sg._ly=q.y;sg._lw=w;
+  });
+  ctx.restore();
+}
+function mapRound(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+function sigHas(sg,la,lo){
+  if(!sg.area) return false;var c=false;
+  sg.area.forEach(function(r){var flat=[];r.forEach(function(q){flat.push(q[0],q[1]);});if(ringHas(flat,la,lo)) c=!c;});
+  return c;
+}
+// where the route still ahead runs through a SIGMET while it's valid, at your level
+function sigConflicts(){
+  if(MV.conf) return MV.conf;
+  var R=MV.route,P=MV.pos,now=Date.now(),out=[];
+  if(!R||R.pts[0].t==null){MV.conf=out;return out;}
+  var fl=mapFL(),L=mapRouteLine(R),d0=P&&P.d!=null?P.d:0;
+  sigList().forEach(function(sg){
+    if(!sg.area||sg.lv.t<fl-2000||sg.lv.b>fl+2000) return;
+    var inS=null,last=null;
+    for(var i=0;i<L.length;i++){
+      var p=L[i];if(p.d<d0) continue;
+      var t=R.pts[0].t+(R.pts[R.pts.length-1].t-R.pts[0].t)*(R.total?p.d/R.total:0);
+      var hit=sigHas(sg,p.la,p.lo)&&(!sg.from||t>=sg.from-1800000)&&(!sg.to||t<=sg.to);
+      if(hit&&inS==null) inS=t;
+      if(hit) last=t;
+      if(!hit&&inS!=null) break;
+    }
+    if(inS!=null) out.push({sg:sg,t0:inS,t1:last});
+  });
+  out.sort(function(a,b){return a.t0-b.t0;});
+  MV.conf=out;return out;
+}
+
+/* ---------- your notes for each FIR (special procedures): they sync like airport notes ---------- */
+function firNotesAll(){if(!Array.isArray(state.firNotes)) state.firNotes=[];return state.firNotes;}
+function firNotesOf(id){return firNotesAll().filter(function(n){return n.f===id;});}
+function firNoted(){if(!GEO.fir) return [];var ids={};firNotesAll().forEach(function(n){ids[n.f]=1;});return GEO.fir.filter(function(f){return ids[f.id];});}
+/* ---------- the page: the map with its panels ---------- */
+var MI={
+  layers:sv('<path d="M12 3.5l8.5 4.5-8.5 4.5-8.5-4.5z"/><path d="M3.5 12l8.5 4.5 8.5-4.5"/><path d="M3.5 16l8.5 4.5 8.5-4.5"/>'),
+  route:sv('<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M7.6 16.6c3-3.2 1.5-6.4 4.4-8.1 1.6-.9 3.2-.6 4.4-1.1"/>'),
+  me:sv('<path d="M12 3l7 18-7-4-7 4z"/>'),
+  fit:sv('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'),
+  sun:sv('<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/>'),
+  set:sv('<path d="M3 18h18"/><path d="M7 18a5 5 0 0 1 10 0"/><path d="M12 5v4M5 10.5l2 2M19 10.5l-2 2"/>'),
+  moon:sv('<path d="M19.5 14.2A8 8 0 1 1 9.8 4.5a6.4 6.4 0 0 0 9.7 9.7z"/>'),
+  warn:sv('<path d="M12 4l9 16H3z"/><path d="M12 10v4.5"/><path d="M12 17.5v.1" stroke-width="2.6"/>'),
+  x:sv('<path d="M6 6l12 12M18 6L6 18"/>'),
+  note:sv('<path d="M5 19.5l1-4L16.5 5a2.1 2.1 0 0 1 3 3L9 18.5z"/>'),
+  gps:sv('<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22"/>')
+};
+function mapOpen(){if(toolOpen&&toolKind==='map'){mapRefresh(true);return;}openTool('map');}
+function mapRootEl(){
+  if(MV.root) return MV.root;
+  var r=document.createElement('div');r.className='rm';
+  r.innerHTML='<canvas class="rm-cv" role="img" aria-label="Route map"></canvas>'+
+    '<div class="rm-tl"></div>'+
+    '<div class="rm-tr"><button type="button" class="rm-b" data-m="layers" aria-label="Layers">'+MI.layers+'</button>'+
+    '<button type="button" class="rm-b" data-m="route" aria-label="Route">'+MI.route+'</button>'+
+    '<button type="button" class="rm-b" data-m="me" aria-label="Show where I am">'+MI.me+'</button>'+
+    '<button type="button" class="rm-b" data-m="fit" aria-label="Show the whole route">'+MI.fit+'</button></div>'+
+    '<div class="rm-pop" hidden></div><div class="rm-leg" hidden></div><div class="rm-bot" hidden></div><div class="rm-card" hidden></div>'+
+    '<div class="rm-msg" hidden></div>';
+  MV.root=r;MV.cv=r.querySelector('.rm-cv');MV.ctx=MV.cv.getContext('2d');
+  r.addEventListener('click',mapClick);
+  mapGestures(MV.cv);
+  if(window.ResizeObserver) new ResizeObserver(function(){mapSize();}).observe(r);
+  return r;
+}
+function mapMount(){
+  var r=mapRootEl();toolPanel.appendChild(r);
+  var msg=r.querySelector('.rm-msg');
+  var need=!window.AIRPORT_DATA||!window.RUNWAYS||!(GEO.land&&GEO.fir);
+  if(need){msg.hidden=false;msg.innerHTML='<div class="rm-spin"></div>Loading the map…';}
+  Promise.all([geoLoad(),loadAirports().catch(function(){}),loadRunways().catch(function(){}),aeroLoad()]).then(function(){
+    msg.hidden=true;if(!mapAps) mapAps=mapApsBuild();mapGeoDirty=true;
+    requestAnimationFrame(function(){mapSize();mapRefresh(true);});
+  },function(){msg.hidden=false;msg.innerHTML='The map files aren’t on this device yet. Open the map once while online.';});
+  mapStart();
+  requestAnimationFrame(mapSize);
+}
+function mapSize(){
+  if(!MV.root||!MV.root.isConnected) return;
+  var b=MV.root.getBoundingClientRect(),w=Math.round(b.width),h=Math.round(b.height);if(!w||!h) return;
+  var dpr=Math.min(3,window.devicePixelRatio||1);
+  if(w===MV.w&&h===MV.h&&dpr===MV.dpr) return;
+  var ow=MV.w,oh=MV.h;
+  MV.w=w;MV.h=h;MV.dpr=dpr;MV.cv.width=Math.round(w*dpr);MV.cv.height=Math.round(h*dpr);MV.cv.style.width=w+'px';MV.cv.style.height=h+'px';
+  if(ow&&oh){MV.ox+=(w-ow)/2;MV.oy+=(h-oh)/2;}
+  mapInsetBottom();
+  if(!MV.fitted&&GEO.land&&MV.route) mapFit();
+  mapReq();
+}
+// the floating tab bar covers the bottom of the map: the panels sit above it
+function mapInsetBottom(){
+  if(!MV.root) return;
+  var rb=MV.root.getBoundingClientRect(),tb=tabBar.getBoundingClientRect(),v=12;
+  if(tb.height&&getComputedStyle(tabBar).display!=='none'&&tb.top<rb.bottom) v=Math.max(v,rb.bottom-tb.top+10);
+  MV.root.style.setProperty('--rmb',v+'px');
+}
+function mapStart(){
+  if(MV.tick) return;
+  MV.tick=setInterval(function(){
+    if(!(toolOpen&&toolKind==='map')||!MV.root||!MV.root.isConnected){mapStop();return;}
+    mapRefresh(false);
+  },5000);
+  if(navigator.geolocation&&MV.watch==null){
+    try{MV.watch=navigator.geolocation.watchPosition(function(p){gpsTake(p);},function(e){if(e&&e.code===1) gps.err='denied';},{enableHighAccuracy:true,maximumAge:30000,timeout:60000});}catch(_){MV.watch=null;}
+  }
+  if(mapS.lay.wx) sigFetch(false);
+}
+function mapStop(){
+  clearInterval(MV.tick);MV.tick=0;
+  if(MV.watch!=null&&navigator.geolocation){try{navigator.geolocation.clearWatch(MV.watch);}catch(_){}}MV.watch=null;
+}
+// work out the route and position again, and paint
+function mapRefresh(full){
+  if(!MV.root||!GEO.land) return;
+  var now=Date.now(),R=mapRoute(),k=R?R.src+':'+R.pts.length+':'+R.pts[0].la+':'+R.pts[R.pts.length-1].lo+':'+(R.pts[0].t||0):'';
+  if(k!==MV.rk){MV.rk=k;MV.route=R;MV.rline=null;MV.conf=null;sunCache.k='';if(full) MV.fitted=false;}
+  else MV.route=R;
+  MV.pos=mapPos(R,now);MV.conf=null;
+  mapPanels();
+  if(full&&!MV.fitted&&MV.w) mapFit();
+  if(MV.follow&&MV.pos) mapCentreOn(MV.pos,false);
+  mapReq();
+  if(mapS.lay.wx) sigFetch(false);
+}
+function mapCentreOn(p,zoom){
+  var q=scr(p.la,p.lo);if(!q.ok){prjSet(p.la,p.lo);MV.ox=MV.w/2;MV.oy=MV.h/2;q=scr(p.la,p.lo);}
+  var ins=mapInsets(),cx=ins.l+(MV.w-ins.l-ins.r)/2,cy=ins.t+(MV.h-ins.t-ins.b)/2;
+  if(zoom&&pxPerNm()<0.5){var f=0.5/pxPerNm();MV.s*=f;q=scr(p.la,p.lo);}
+  MV.ox+=cx-q.x;MV.oy+=cy-q.y;
+}
+function hmZ(t){var d=new Date(t);return pad2(d.getUTCHours())+':'+pad2(d.getUTCMinutes())+'Z';}
+function inMin(ms){var m=Math.round(ms/60000);return m<60?m+' min':Math.floor(m/60)+':'+pad2(m%60);}
+function nmFmt(d){return Math.round(d).toLocaleString('en-US')+' NM';}
+function apLocal(ic,t){var r=apRecOf(ic),i=r&&r.tz?tzInfo(r.tz,t):null;return i?i.hm:'';}
+/* the panels */
+function mapPanels(){
+  if(!MV.root) return;
+  var r=MV.root,wide=MV.w>=700;r.classList.toggle('wide',wide);
+  r.querySelector('.rm-tl').innerHTML=(mapS.lay.wx?mapBannerHTML():'')+'<div class="rm-chips">'+mapChipsHTML()+'</div>';
+  var bot=r.querySelector('.rm-bot'),b=mapBottomHTML();bot.hidden=!b||(!wide&&!!MV.card);if(b) bot.innerHTML=b;
+  r.classList.toggle('card-open',!!MV.card);
+  r.style.setProperty('--rmbh',(bot.hidden?0:bot.offsetHeight)+'px');
+  var leg=r.querySelector('.rm-leg'),lg=mapLegendHTML();leg.hidden=!lg||(!wide&&!!MV.card);if(lg) leg.innerHTML=lg;
+  var card=r.querySelector('.rm-card'),ch=mapCardHTML();card.hidden=!ch;if(ch&&card._h!==ch){card._h=ch;card.innerHTML=ch;}
+  r.querySelector('[data-m="me"]').classList.toggle('on',!!MV.follow);
+  if(!r.querySelector('.rm-pop').hidden) r.querySelector('.rm-pop').innerHTML=mapLayersHTML();
+}
+function mapChipsHTML(){
+  var R=MV.route,P=MV.pos,now=Date.now(),h='';
+  if(!R&&!P) return '<div class="rm-chip rm-none"><b>No route yet</b><span>Load the LIDO package in the Briefing, set From and To, or <button type="button" class="lnkbtn" data-m="paste">paste a route</button>.</span></div>';
+  var line1='',line2='';
+  if(P&&P.phase==='pre'){line1='Before departure';line2=R&&R.pts[0].t?'Off '+hmZ(R.pts[0].t)+' · in '+inMin(R.pts[0].t-now):'';}
+  else if(P&&P.phase==='post'){line1='Landed'+(R?' · '+R.dest:'');line2='';}
+  else if(P){
+    var togo=R&&P.d!=null?R.total-P.d:null,eta=R?R.pts[R.pts.length-1].t:null;
+    line1=(togo!=null?nmFmt(togo)+' to go':'')+(eta&&eta>now?' · '+inMin(eta-now):'');
+    line2=(MV.curFir?MV.curFir.name+' FIR · ':'')+(P.gps?'GPS'+(P.gs?' · '+Math.round(P.gs)+' kt':''):'By the plan’s times');
+  }else{line1=R.dep+' → '+R.dest;line2='No times: GPS shows where you are';}
+  h+='<button type="button" class="rm-chip" data-m="routeInfo"><b>'+esc(line1)+'</b>'+(line2?'<span>'+esc(line2)+'</span>':'')+'</button>';
+  if(mapS.lay.sun){var sc=sunChip();if(sc) h+=sc;}
+  if(mapS.lay.wx){var n=sigList().filter(function(s){return s.area;}).length;
+    h+='<button type="button" class="rm-chip sm" data-m="sigs"><b>'+(n?n+' SIGMET'+(n===1?'':'s'):'No SIGMETs')+'</b><span>'+esc(sigSrcTxt())+'</span></button>';}
+  return h;
+}
+function sigSrcTxt(){
+  var pk=brief&&brief.wxMade,now=Date.now(),on=sigOnline.at&&now-sigOnline.at<6*3600000;
+  if(on) return 'online, '+inMin(now-sigOnline.at)+' ago';
+  if(pk) return 'from the package, '+hmZ(pk);
+  return natOn()||state.settings.wxUrl?'none loaded yet':'load the LIDO package';
+}
+function sunChip(){
+  var S=sunInfo(),now=Date.now(),P=MV.pos;if(!S) return '';
+  var nx=S.ev.filter(function(e){return e.t>now&&(e.k==='set'||e.k==='rise');})[0],t1=S.t1,txt,sub,ic=MI.sun;
+  if(nx){txt=(nx.k==='set'?'Sunset':'Sunrise')+' for you '+hmZ(nx.t);sub='in '+inMin(nx.t-now);ic=nx.k==='set'?MI.set:MI.sun;}
+  else{var cur=P?sunAlt(now,P.la,P.lo).alt:null,day=cur!=null?cur>=S.hor:S.dayAtOff;txt=day?'Daylight to landing':'Night to landing';sub=S.night?'night '+durHM(S.night)+' for your logbook':'no night on this flight';ic=day?MI.sun:MI.moon;}
+  return '<button type="button" class="rm-chip" data-m="sun"><i class="rm-ci">'+ic+'</i><b>'+esc(txt)+'</b><span>'+esc(sub)+'</span></button>';
+}
+function mapBannerHTML(){
+  var c=sigConflicts()[0];if(!c) return '';
+  var now=Date.now(),hz=(HZ[c.sg.hz]||HZ.TS)[0].toLowerCase();
+  return '<button type="button" class="rm-banb" data-m="sig" data-i="'+esc(c.sg.id)+'">'+MI.warn+'<span><b>Your route crosses '+esc(hz)+(c.t0>now?' in '+inMin(c.t0-now):' now')+'</b><small>'+hmZ(c.t0)+'–'+hmZ(c.t1)+' · '+esc(c.sg.firName||c.sg.fir)+(c.sg.lv.t<99900?' · tops FL'+Math.round(c.sg.lv.t/100):'')+'</small></span></button>';
+}
+function mapBottomHTML(){
+  var P=MV.pos,h='',cls=mapS.lay.cls;
+  if(cls&&aeroT){
+    h+='<div class="rm-seg" role="tablist" aria-label="Diversion scenario">'+AC_SCEN.map(function(c){return '<button type="button" role="tab" class="'+(mapS.sc===c[0]?'on':'')+'" aria-selected="'+(mapS.sc===c[0])+'" data-m="sc" data-v="'+c[0]+'">'+c[1]+'</button>';}).join('')+'</div>';
+    // the key: the classes, faded when the scenario can't use them
+    var al=AC_ALLOW[mapS.sc],wide=MV.w>=700,K=[['D','Destination'],['A1','Fully capable'],['A2','Fuel & go'],['CA','Critical'],['EA','Emergency only']];
+    h+='<div class="rm-key"><b>'+esc(mapS.fleet)+'</b>'+K.map(function(x){var st=al[x[0]];return '<span class="'+(st==='n'?'off':'')+'"><i style="background:'+(st==='note'?'transparent':AC_COL[x[0]])+(st==='note'?';box-shadow:inset 0 0 0 2.4px '+AC_COL.CA:'')+'"></i>'+x[0]+(wide?' <small>'+x[1]+'</small>':'')+(st==='note'?' <em>Note 2</em>':'')+'</span>';}).join('')+'</div>';
+    if(mapS.sc!=='all') h+='<p class="rm-hint">'+esc(AC_HINT[mapS.sc])+'</p>';
+  }else if(cls&&!aeroT){
+    h+='<div class="rm-imp"><span>Colour airports by their OM-C class: import the aerodrome table file.</span><button type="button" class="pill" data-m="import">Import</button></div>';
+  }
+  if(P){
+    var N=mapNearest(P,4,null),sub=cls&&aeroT?{all:'any class',dire:'D · A1 · A2 · CA · EA',ets:'D · A1 · A2 · CA',med:'D · A1 · A2',alt:'D · A1 · A2'}[mapS.sc]:'runway ≥ 2,700 m';
+    h+='<div class="rm-near"><div class="rm-nl"><b>Nearest</b><small>'+esc(sub)+'</small></div><div class="rm-nr">'+(N.length?N.map(function(n){
+      var c=cls&&aeroT?aeroCls(n.ic):'';
+      return '<button type="button" class="rm-nb'+(MV.sel===n.ic?' on':'')+'" data-m="ap" data-v="'+n.ic+'"><b>'+n.ic+(c&&c!=='N'?'<i class="rm-cl" style="background:'+AC_COL[c]+';color:'+AC_FG[c]+'">'+c+'</i>':'')+'</b><span>'+Math.round(n.d)+' NM · '+pad3(brgTo(P,n.a))+'°</span></button>';
+    }).join(''):'<span class="rm-nn">None near</span>')+'</div></div>';
+  }
+  return h;
+}
+function mapLegendHTML(){
+  return ''; // the key lives in the bottom panel now
+  if(!(mapS.lay.cls&&aeroT)) return '';
+  var al=AC_ALLOW[mapS.sc];
+  var rows=[['D','Destination'],['A1','Fully capable alternate'],['A2','Fuel & go alternate'],['CA','Critical'],['EA','Emergency only'],['N','Not evaluated']];
+  return '<button type="button" class="rm-lh" data-m="leg" aria-expanded="'+mapS.leg+'"><b>Aerodrome classes</b><span>'+esc(mapS.fleet)+'</span></button>'+
+    (mapS.leg?'<div class="rm-lr">'+rows.map(function(x){var st=al[x[0]];return '<div class="'+(st==='n'?'off':'')+'"><i style="background:'+AC_COL[x[0]]+'"'+(x[0]==='N'?' class="hol"':'')+'></i><b>'+(x[0]==='N'?'':x[0])+'</b><span>'+x[1]+'</span>'+(st==='note'?'<em>Note 2</em>':'')+'</div>';}).join('')+
+    '</div><p class="rm-lt">'+esc(AC_HINT[mapS.sc])+'</p>':'');
+}
+/* the card: an airport you tapped, a point you held, or a SIGMET */
+function mapCardHTML(){
+  var c=MV.card;if(!c) return '';
+  if(c.k==='ap') return mapApCard(c.ic);
+  if(c.k==='lp') return mapLpCard(c);
+  if(c.k==='sig') return mapSigCard(c.id);
+  return '';
+}
+function cardHead(title,sub){return '<div class="rm-ch"><div><b>'+title+'</b>'+(sub?'<span>'+sub+'</span>':'')+'</div><button type="button" class="ib round" data-m="close" aria-label="Close">'+MI.x+'</button></div>';}
+function mapApCard(ic){
+  var P=MV.pos,ll=apLL(ic),now=Date.now(),r=apRecOf(ic),h='';
+  h+=cardHead(esc(ic),esc(r?apName(ic):''));
+  if(mapS.lay.cls&&aeroT){
+    var row=aeroT.by[ic],c=aeroCls(ic);
+    h+='<div class="rm-cls"><i style="background:'+AC_COL[c]+';color:'+AC_FG[c]+'"'+(c==='N'?' class="hol"':'')+'>'+(c==='N'?'—':c)+'</i><div><b>'+esc(row?AC_LBL[c]:'Not in the table')+'</b><span>'+esc(mapS.fleet)+' · '+(c==='N'?(row?'not evaluated for this type':'stored in the nav database only'):c==='EA'?'not adequate: dire emergency only':c==='X'?'EK operations temporarily suspended':'adequate aerodrome (Note 1)')+(row&&row.cat?' · airfield cat. '+esc(row.cat):'')+'</span></div></div>';
+    if(c!=='N'){
+      var U=[['dire','Aircraft dire emergency'],['ets','ETOPS, drift-down, depressurisation'],['med','Medical diversion'],['alt','Take-off, en-route, destination alternate']];
+      h+='<div class="rm-use"><div class="rm-sh">Can be used for</div>'+U.map(function(u){var st=AC_ALLOW[u[0]][c];return '<div class="'+st+'"><i>'+(st==='y'?'✓':st==='note'?'!':'✕')+'</i><span>'+u[1]+(st==='note'?'<small>Exceptional cases only: Commander’s discretion with VPNC (Note 2)</small>':'')+'</span></div>';}).join('')+'</div>';
+    }
+    if(row&&row.rem) h+='<div class="rm-rem"><div class="rm-sh">OM-C remarks</div><p>'+esc(row.rem)+'</p></div>';
+  }
+  if(P&&ll){
+    var d=nmBetween(P,ll),gs=P.gs&&P.gs>150?P.gs:460;
+    h+='<div class="rm-tiles"><div><small>Distance</small><b>'+Math.round(d)+' NM</b></div><div><small>Bearing</small><b>'+pad3(brgTo(P,ll))+'°</b></div><div><small>Time</small><b>'+inMin(d/gs*3600000)+'</b></div></div>';
+  }
+  var rw=rwyList(ic);
+  if(rw.length) h+='<div class="rm-kv"><span>Runways</span><b>'+rw.slice(0,4).map(function(x){return esc(x.n)+(x.l?' <small>'+x.l.toLocaleString('en-US')+' m</small>':'');}).join('<br>')+'</b></div>';
+  var lt=apLocal(ic,now);if(lt) h+='<div class="rm-kv"><span>Local time</span><b>'+lt+'</b></div>';
+  var w=wxData(ic);
+  if(w&&w.m&&w.m.raw) h+='<div class="rm-wx"><div class="rm-sh">METAR'+(w.m.cat?' <i class="seg-dot '+esc(w.m.cat)+'"></i>':'')+'</div><code>'+esc(w.m.raw)+'</code></div>';
+  var nn=apNoteCount(ic);
+  h+='<div class="rm-acts"><button type="button" class="btn primary" data-m="apPage" data-v="'+ic+'">Airport page'+(nn?' · '+nn+' note'+(nn===1?'':'s'):'')+'</button>'+
+    (P?'<button type="button" class="btn" data-m="direct" data-v="'+ic+'">'+(MV.direct===ic?'Clear Direct to':'Direct to')+'</button>':'')+'</div>';
+  return h;
+}
+function mapLpCard(c){
+  var P=MV.pos,f=c.fir,h=cardHead(esc(fmtLL(c.la,c.lo)),P?Math.round(nmBetween(P,c))+' NM '+pad3(brgTo(P,c))+'° from you':'');
+  if(f){
+    var notes=firNotesOf(f.id);
+    h+='<div class="rm-fir"><b>'+esc(f.name)+' FIR</b><span>'+esc(f.id)+(f.oce?' · oceanic':'')+'</span></div>';
+    h+='<div class="rm-notes"><div class="rm-sh">Your notes for this FIR</div>'+(notes.length?notes.map(function(n){return '<button type="button" class="rm-note" data-m="noteEdit" data-v="'+esc(n.id)+'">'+esc(n.t)+'</button>';}).join(''):'<p class="rm-empty">None yet: special procedures, frequencies, what to report…</p>')+
+      '<button type="button" class="lnkbtn" data-m="noteAdd" data-v="'+esc(f.id)+'">'+MI.note+' Add a note</button></div>';
+  }else h+='<p class="rm-empty">No FIR found here.</p>';
+  if(mapS.lay.wx){var S=sigList().filter(function(s){return sigHas(s,c.la,c.lo);});
+    h+='<div class="rm-kv"><span>Weather here</span><b>'+(S.length?S.map(function(s){return '<button type="button" class="lnkbtn" data-m="sig" data-i="'+esc(s.id)+'">'+esc((HZ[s.hz]||HZ.TS)[0])+'</button>';}).join('<br>'):'No SIGMET')+'</b></div>';}
+  var N=mapNearest(c,3,null);
+  if(N.length) h+='<div class="rm-sh">Nearest from here</div><div class="rm-nr2">'+N.map(function(n){var cl=mapS.lay.cls&&aeroT?aeroCls(n.ic):'';return '<button type="button" class="rm-nb" data-m="ap" data-v="'+n.ic+'"><b>'+n.ic+(cl&&cl!=='N'?'<i class="rm-cl" style="background:'+AC_COL[cl]+';color:'+AC_FG[cl]+'">'+cl+'</i>':'')+'</b><span>'+Math.round(n.d)+' NM · '+pad3(brgTo(c,n.a))+'°</span></button>';}).join('')+'</div>';
+  return h;
+}
+function mapSigCard(id){
+  var sg=sigList().filter(function(s){return s.id===id;})[0];if(!sg) return '';
+  var hz=HZ[sg.hz]||HZ.TS,c=sigConflicts().filter(function(x){return x.sg===sg;})[0],now=Date.now();
+  var lv=sg.lv.b>0&&sg.lv.t<99900?'FL'+Math.round(sg.lv.b/100)+'–FL'+Math.round(sg.lv.t/100):sg.lv.t<99900?'Tops FL'+Math.round(sg.lv.t/100):sg.lv.b>0?'Above FL'+Math.round(sg.lv.b/100):'Levels not given';
+  var h=cardHead('<i class="rm-hz" style="background:'+hz[1]+'"></i>'+esc(hz[0]),esc((sg.firName||'')+' '+(sg.fir||'')));
+  if(c) h+='<div class="rm-hit">'+MI.warn+'<span>Crosses your route '+hmZ(c.t0)+'–'+hmZ(c.t1)+(c.t0>now?' (in '+inMin(c.t0-now)+')':'')+' at FL'+Math.round(mapFL()/100)+'</span></div>';
+  h+='<div class="rm-kv"><span>Levels</span><b>'+lv+'</b></div>';
+  if(sg.to) h+='<div class="rm-kv"><span>Valid</span><b>'+(sg.from?hmZ(sg.from)+'–':'until ')+hmZ(sg.to)+'</b></div>';
+  if(sg.mov) h+='<div class="rm-kv"><span>Movement</span><b>'+esc(sg.mov)+'</b></div>';
+  if(!sg.area) h+='<p class="rm-empty">Its area couldn’t be drawn from the text.</p>';
+  h+='<div class="rm-sh">As issued · '+(sg.src==='web'?'online':'from the LIDO package')+'</div><code class="rm-raw">'+esc(sg.raw)+'</code>';
+  return h;
+}
+/* the Layers menu */
+function mapLayersHTML(){
+  function row(k,t,sub){return '<button type="button" class="rm-lyr" data-m="lay" data-v="'+k+'" role="switch" aria-checked="'+mapS.lay[k]+'"><span><b>'+t+'</b><small>'+sub+'</small></span><i class="tog'+(mapS.lay[k]?' on':'')+'"></i></button>';}
+  var tb=aeroT?'OM-C'+(aeroT.rev?' rev '+esc(aeroT.rev):'')+(aeroT.date?' · '+esc(aeroT.date):'')+' · '+aeroT.n+' aerodromes':'Not imported yet';
+  return '<div class="rm-ph"><b>Layers</b><button type="button" class="ib round" data-m="layersX" aria-label="Close">'+MI.x+'</button></div>'+
+    row('cls','Aerodrome classes','D · A1 · A2 · CA · EA, from OM-C 12.2')+
+    (mapS.lay.cls?'<div class="rm-sub"><label>Fleet <select data-m="fleet">'+MAP_FLEETS.map(function(f){return '<option'+(f===mapS.fleet?' selected':'')+'>'+f+'</option>';}).join('')+'</select></label>'+
+      '<div class="rm-tb"><span>'+tb+'</span><button type="button" class="lnkbtn" data-m="import">'+(aeroT?'Import a newer one':'Import')+'</button>'+(aeroT?'<button type="button" class="lnkbtn danger" data-m="aeroDel">Remove</button>':'')+'</div></div>':'')+
+    row('press','Long press and FIR notes','Hold the map: what’s there. FIRs with your notes are hatched')+
+    row('sun','Day and night','Night shading, sunset and sunrise for you, moonrise')+
+    row('wx','Weather: SIGMETs','From the package; fresh ones online. Warns when your route crosses one')+
+    row('fir','FIR boundaries','Your FIR shaded, names where there’s room')+
+    '<p class="rm-attr">FIR boundaries: VATSIM VAT-Spy data (CC BY-SA 4.0), community-made. Countries: Natural Earth. For awareness, not for navigation.</p>';
+}
+/* ---------- taps on the panels ---------- */
+function mapClick(e){
+  var b=e.target.closest('[data-m]');if(!b||!MV.root.contains(b)) return;
+  var k=b.getAttribute('data-m'),v=b.getAttribute('data-v'),pop=MV.root.querySelector('.rm-pop');
+  if(b.tagName==='SELECT') return;
+  switch(k){
+    case 'layers': pop.hidden=!pop.hidden;if(!pop.hidden) pop.innerHTML=mapLayersHTML();break;
+    case 'layersX': pop.hidden=true;break;
+    case 'lay':
+      mapS.lay[v]=!mapS.lay[v];mapSaveS();
+      if(v==='wx'&&mapS.lay.wx) sigFetch(false);
+      if(v==='cls'||v==='press') mapAps=mapAps||mapApsBuild();
+      if(MV.card&&MV.card.k==='lp'&&!mapS.lay.press) MV.card=null;
+      MV.conf=null;mapPanels();mapReq();break;
+    case 'import': aeroPick();break;
+    case 'aeroDel': confirmSheet('Remove the aerodrome table from this device? You can import it again.','Remove',function(){mapKvSet('aero',null).then(function(){aeroT=null;mapAps=null;mapAps=mapApsBuild();mapGeoDirty=true;mapPanels();mapReq();toast('Table removed');});});break;
+    case 'sc': mapS.sc=v;mapSaveS();mapPanels();mapReq();break;
+    case 'leg': mapS.leg=!mapS.leg;mapSaveS();mapPanels();break;
+    case 'ap': mapSelAp(v,true);break;
+    case 'close': MV.card=null;MV.sel=null;MV.lp=null;mapPanels();mapReq();break;
+    case 'apPage':
+      var st=state.settings;toolApnView='notes';toolApnOrd=false;toolApnIcao=null;
+      if(st.dest&&st.dest.icao===v) toolApnSel='dest';else if(st.dep&&st.dep.icao===v) toolApnSel='dep';else{toolApnSel='all';toolApnIcao=v;}
+      openTool('apn');break;
+    case 'direct': MV.direct=MV.direct===v?null:v;mapPanels();mapReq();break;
+    case 'me':
+      if(!MV.pos){toast(gps.err==='denied'?'Location is off for this app':'Where you are isn’t known yet',3000);break;}
+      MV.follow=!MV.follow;if(MV.follow) mapCentreOn(MV.pos,true);mapPanels();mapReq();break;
+    case 'fit': MV.follow=false;MV.fitted=false;mapFit();mapPanels();mapReq();break;
+    case 'route': case 'routeInfo': mapRouteSheet();break;
+    case 'paste': mapPasteSheet();break;
+    case 'sun': mapSunSheet();break;
+    case 'sigs': mapSigsSheet();break;
+    case 'sig': MV.card={k:'sig',id:b.getAttribute('data-i')};mapPanels();mapReq();break;
+    case 'noteAdd': mapNoteSheet(v,null);break;
+    case 'noteEdit': mapNoteSheet(null,v);break;
+  }
+}
+document.addEventListener('change',function(e){
+  var t=e.target;if(!t||!MV.root||!MV.root.contains(t)||t.getAttribute('data-m')!=='fleet') return;
+  mapS.fleet=t.value;mapSaveS();mapPanels();mapReq();
+});
+function mapSelAp(ic,centre){
+  MV.sel=ic;MV.card={k:'ap',ic:ic};MV.lp=null;
+  if(centre){var ll=apLL(ic);if(ll){var q=scr(ll.la,ll.lo),ins=mapInsets();if(!q.ok||q.x<ins.l||q.x>MV.w-ins.r||q.y<ins.t||q.y>MV.h-ins.b) mapCentreOn(ll,false);}}
+  if(!wxData(ic)&&wxRelay()) wxOne(ic);
+  mapPanels();mapReq();
+}
+/* ---------- touch: pan, pinch, double tap, tap, long press ---------- */
+function mapGestures(cv){
+  var pts=new Map(),g=null,lastTap=0,lpT=0;
+  function xy(e){var b=cv.getBoundingClientRect();return {x:e.clientX-b.left,y:e.clientY-b.top};}
+  function zoomAt(f,x,y){var s2=Math.max(250,Math.min(90000,MV.s*f));f=s2/MV.s;MV.ox=x-(x-MV.ox)*f;MV.oy=y-(y-MV.oy)*f;MV.s=s2;}
+  cv.addEventListener('pointerdown',function(e){
+    try{cv.setPointerCapture(e.pointerId);}catch(_){}
+    var p=xy(e);pts.set(e.pointerId,p);
+    var pop=MV.root.querySelector('.rm-pop');if(!pop.hidden) pop.hidden=true;
+    if(pts.size===1){
+      g={k:'pan',x:p.x,y:p.y,t:Date.now(),moved:false,lp:false};
+      clearTimeout(lpT);
+      if(mapS.lay.press) lpT=setTimeout(function(){if(g&&!g.moved&&pts.size===1){g.lp=true;natHaptic('medium');mapLongPress(g.x,g.y);}},520);
+    }else if(pts.size===2){
+      clearTimeout(lpT);var a=Array.from(pts.values());
+      g={k:'pinch',d:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y),cx:(a[0].x+a[1].x)/2,cy:(a[0].y+a[1].y)/2,moved:true};
+    }
+  });
+  cv.addEventListener('pointermove',function(e){
+    if(!pts.has(e.pointerId)||!g) return;
+    var p=xy(e),o=pts.get(e.pointerId);pts.set(e.pointerId,p);
+    if(g.k==='pan'&&pts.size===1){
+      if(!g.moved&&Math.hypot(p.x-g.x,p.y-g.y)>7){g.moved=true;clearTimeout(lpT);if(MV.follow){MV.follow=false;mapPanels();}}
+      if(g.moved){MV.ox+=p.x-o.x;MV.oy+=p.y-o.y;mapReq();}
+    }else if(pts.size===2){
+      var a=Array.from(pts.values()),d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y),cx=(a[0].x+a[1].x)/2,cy=(a[0].y+a[1].y)/2;
+      if(g.k!=='pinch'){g={k:'pinch',d:d,cx:cx,cy:cy,moved:true};return;}
+      MV.ox+=cx-g.cx;MV.oy+=cy-g.cy;if(g.d>0) zoomAt(d/g.d,cx,cy);
+      g.d=d;g.cx=cx;g.cy=cy;if(MV.follow){MV.follow=false;mapPanels();}mapReq();
+    }
+  });
+  function up(e){
+    if(!pts.has(e.pointerId)) return;
+    pts.delete(e.pointerId);clearTimeout(lpT);
+    if(g&&g.k==='pan'&&!g.moved&&!g.lp&&e.type==='pointerup'&&Date.now()-g.t<450){
+      var now=Date.now();
+      if(now-lastTap<300){lastTap=0;zoomAt(2,g.x,g.y);mapReq();}
+      else{lastTap=now;var gx=g.x,gy=g.y;setTimeout(function(){if(lastTap===now) mapTap(gx,gy);},260);}
+    }
+    if(!pts.size){if(g&&g.moved){mapRecentre();mapReq();}g=null;}
+    else if(pts.size===1){var q=Array.from(pts.values())[0];g={k:'pan',x:q.x,y:q.y,t:Date.now(),moved:true};}
+  }
+  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  cv.addEventListener('wheel',function(e){
+    e.preventDefault();var p=xy(e);
+    if(e.ctrlKey) zoomAt(Math.exp(-e.deltaY*0.012),p.x,p.y); // a pinch on a trackpad
+    else if(e.deltaMode!==0||(Math.abs(e.deltaY)>=50&&!e.deltaX)) zoomAt(e.deltaY<0?1.25:0.8,p.x,p.y); // a mouse wheel
+    else{MV.ox-=e.deltaX;MV.oy-=e.deltaY;} // two fingers on a trackpad
+    clearTimeout(cv._wt);cv._wt=setTimeout(function(){mapRecentre();mapReq();},250);mapReq();
+  },{passive:false});
+  cv.addEventListener('contextmenu',function(e){e.preventDefault();});
+}
+function mapTap(x,y){
+  // an airport near the finger, else a SIGMET label or area, else close the card
+  var best=null,bd=24;
+  (MV.apShown||[]).forEach(function(e){var d=Math.hypot(e.x-x,e.y-y);if(d<bd){bd=d;best=e.a.ic;}});
+  if(best){mapSelAp(best,false);return;}
+  if(mapS.lay.wx){
+    var ll=scrLL(x,y),S=sigList(),hit=null;
+    S.forEach(function(s){if(s._lx!=null&&Math.abs(s._lx-x)<s._lw/2+4&&Math.abs(s._ly-y)<12) hit=s;});
+    if(!hit) S.forEach(function(s){if(!hit&&sigHas(s,ll.la,ll.lo)) hit=s;});
+    if(hit){MV.card={k:'sig',id:hit.id};MV.sel=null;MV.lp=null;mapPanels();mapReq();return;}
+  }
+  if(MV.card){MV.card=null;MV.sel=null;MV.lp=null;mapPanels();mapReq();}
+}
+function mapLongPress(x,y){
+  var ll=scrLL(x,y),f=firAt(ll.la,ll.lo);
+  MV.lp={la:ll.la,lo:ll.lo};MV.card={k:'lp',la:ll.la,lo:ll.lo,fir:f};MV.sel=null;
+  mapPanels();mapReq();
+}
+/* ---------- sheets: the route, pasting one, day and night, the SIGMET list, a FIR note ---------- */
+function mapRouteSheet(){
+  var R=MV.route,f=brief&&brief.flight,h='<h3>Route</h3>';
+  if(R){
+    var src={lido:'From the LIDO package',paste:'Pasted',set:'From–To of the flight that’s set'}[R.src];
+    h+='<p class="hint">'+esc(src)+(R.fno?' · '+esc(R.fno):'')+' · '+esc(R.dep)+'–'+esc(R.dest)+' · '+nmFmt(R.total)+' · '+R.pts.length+' points'+(R.pts[0].t?' · off '+hmZ(R.pts[0].t)+', on '+hmZ(R.pts[R.pts.length-1].t):' · no times')+'</p>';
+    if(R.src==='set') h+='<p class="hint">A straight line (great circle): load the LIDO package or paste the route for the real one.</p>';
+    if(mapS.paste&&mapS.paste.skip&&mapS.paste.skip.length&&R.src==='paste') h+='<p class="hint">Not placed (no positions for named waypoints without nav data): '+esc(mapS.paste.skip.slice(0,30).join(' '))+'</p>';
+    // the FIRs along the way, with the times you enter them
+    var F=mapFirSeq(R);
+    if(F.length) h+='<div class="rm-sh" style="margin-top:12px">FIRs on the way</div><div class="rm-fl">'+F.map(function(x){return '<div class="'+(MV.curFir&&MV.curFir.id===x.id?'on':'')+'"><b>'+esc(x.id)+'</b><span>'+esc(x.name)+'</span><time>'+(x.t?hmZ(x.t):'')+'</time></div>';}).join('')+'</div>';
+  }else h+='<p class="hint">No route yet. Load the LIDO package in the Briefing (its route comes with the times), set From and To, or paste one.</p>';
+  h+='<div class="menu"><button type="button" data-sact="paste">'+MI.route+'<span class="mt">Paste a route<small>Airports and coordinates; named waypoints need nav data and are skipped</small></span></button>'+
+    (mapS.paste?'<button type="button" data-sact="unpaste">'+I.trash+'<span class="mt">Remove the pasted route<small>'+(posRoute()?'Back to the LIDO package’s':'Back to From–To')+'</small></span></button>':'')+'</div>'+
+    '<p class="rm-attr">FIR boundaries: VATSIM VAT-Spy data (CC BY-SA 4.0), community-made. Countries: Natural Earth. For awareness, not for navigation.</p>'+
+    '<div class="sh-actions"><button type="button" class="btn primary" data-sact="cancel">Done</button></div>';
+  openSheet(h,function(a){
+    if(a==='paste'){mapPasteSheet();return;}
+    if(a==='unpaste'){mapS.paste=null;mapSaveS();closeSheet();mapRefresh(true);return;}
+    closeSheet();
+  });
+}
+// the FIRs the route goes through, entered in order (from the package's EET/ when it has them)
+function mapFirSeq(R){
+  var f=brief&&brief.flight,out=[];
+  if(R.src==='lido'&&f&&f.firs&&f.firs.length){
+    var sh=brief?brTimes().shift:0;
+    return f.firs.map(function(x){var g=firById(x.code);return {id:x.code,name:(g&&g.name)||brCap(x.name||''),t:x.t+sh};});
+  }
+  if(!GEO.fir) return out;
+  var L=mapRouteLine(R),last=null;
+  L.forEach(function(p){
+    var g=firAt(p.la,p.lo);if(!g||(last&&last.id===g.id)) return;
+    var t=R.pts[0].t!=null&&R.total?R.pts[0].t+(R.pts[R.pts.length-1].t-R.pts[0].t)*p.d/R.total:null;
+    out.push({id:g.id,name:g.name,t:t});last=g;
+  });
+  return out;
+}
+function mapPasteSheet(){
+  openSheet('<h3>Paste a route</h3><p class="hint">The ATC route or a list of points. Airports (OMDB) and coordinates (2533N05300E, N2533.0 E05300.0, 5530N) are placed; airways and named waypoints are skipped, as the app has no nav data.</p>'+
+    '<textarea id="rmPaste" rows="6" style="width:100%;font:14px ui-monospace,Menlo,monospace" placeholder="OMDB DCT 2533N05300E DCT … LEBL">'+esc(mapS.paste?mapS.paste.txt||'':'')+'</textarea>'+
+    '<div class="sh-actions"><button type="button" class="btn" data-sact="cancel">Cancel</button><button type="button" class="btn primary" data-sact="ok">Show it</button></div>',
+  function(a){
+    if(a!=='ok'){closeSheet();return;}
+    var t=document.getElementById('rmPaste').value,r=mapParseRoute(t);
+    if(r.pts.length<2){toast('Fewer than two points it can place: add the airports or coordinates',4000);return;}
+    mapS.paste={txt:t.slice(0,4000),pts:r.pts,skip:r.skip,at:Date.now()};mapSaveS();closeSheet();
+    toast(r.pts.length+' points'+(r.skip.length?', '+r.skip.length+' name'+(r.skip.length===1?'':'s')+' skipped':''),3500);
+    mapRefresh(true);
+  },true);
+}
+function mapSunSheet(){
+  var S=sunInfo(),R=MV.route,P=MV.pos,now=Date.now();
+  if(!S){openSheet('<h3>Day and night</h3><p class="hint">Needs a route with times: the LIDO package, or From–To with ETD and ETA.</p><div class="sh-actions"><button type="button" class="btn primary" data-sact="cancel">OK</button></div>',function(){closeSheet();});return;}
+  var lbl={set:'Sunset for you',rise:'Sunrise for you',dusk:'Night begins (civil twilight ends)',dawn:'Night ends (civil twilight begins)',moon:'Moonrise for you'};
+  var h='<h3>Day and night</h3>';
+  // the flight as a bar, coloured by how high the sun is for you
+  var stops=[],n=60;
+  for(var i=0;i<=n;i++){var t=S.t0+(S.t1-S.t0)*i/n,p=mapPosAt(R,t);if(!p) continue;var a=sunAlt(t,p.la,p.lo).alt;stops.push(sunCol(a,S.hor)+' '+(100*i/n).toFixed(1)+'%');}
+  var xn=Math.max(0,Math.min(100,100*(now-S.t0)/(S.t1-S.t0)));
+  h+='<div class="rm-sbar" style="background:linear-gradient(90deg,'+stops.join(',')+')">'+(now>S.t0&&now<S.t1?'<i style="left:'+xn.toFixed(1)+'%"></i>':'')+'</div>'+
+    '<div class="rm-sbl"><span>Off '+hmZ(S.t0)+'</span><span>On '+hmZ(S.t1)+'</span></div>';
+  h+='<div class="rm-kvs">';
+  S.ev.forEach(function(e){
+    var extra='';
+    if(e.k==='moon'){var m=moonAlt(e.t,e.p.la,e.p.lo),hd=mapPosAt(R,e.t+120000),side=hd?sideOf(m.az,brgTo(e.p,hd)):'';extra=Math.round(m.ill*100)+'%, '+(m.wax?'waxing':'waning')+(side?' · '+side:'');}
+    if(e.k==='set'||e.k==='rise'){var g=sunGroundAt(e.k,e.t,R);if(g) extra='on the ground below: '+hmZ(g);}
+    h+='<div class="'+(e.t<now?'past':'')+'"><span>'+lbl[e.k]+(extra?'<small>'+esc(extra)+'</small>':'')+'</span><b>'+hmZ(e.t)+'</b></div>';
+  });
+  if(!S.ev.length) h+='<div><span>'+(S.dayAtOff?'Daylight the whole flight':'Night the whole flight')+'</span><b></b></div>';
+  h+='<div><span>Night for your logbook<small>From the end of civil twilight (sun 6° down), as ICAO defines night</small></span><b>'+durHM(S.night)+'</b></div>';
+  if(P){var below=mapBelow(P);if(below) h+='<div><span>Below you now<small>'+esc(below.sub)+'</small></span><b>'+esc(below.hm)+' local</b></div>';}
+  if(R.dest&&apRecOf(R.dest)){
+    var r=apRecOf(R.dest),ll=apLL(R.dest),rise=null;
+    for(var t2=S.t1;t2<S.t1+30*3600000;t2+=120000) if(sunAlt(t2,ll.la,ll.lo).alt>=-0.833){if(t2>S.t1+120000) rise=t2;break;}
+    var day=sunAlt(S.t1,ll.la,ll.lo).alt>=-0.833;
+    h+='<div><span>'+esc(R.dest)+' on landing<small>'+(day?'Daylight':'Night')+(rise&&!day?' · sunrise '+apLocal(R.dest,rise)+' local ('+hmZ(rise)+')':'')+'</small></span><b>'+apLocal(R.dest,S.t1)+' local</b></div>';
+  }
+  h+='</div><p class="hint">Worked out from the route, its times, your level (FL'+Math.round(mapFL()/100)+') and the date: no internet needed. At altitude the sun sets for you later than on the ground below.</p>'+
+    '<div class="sh-actions"><button type="button" class="btn primary" data-sact="cancel">Done</button></div>';
+  openSheet(h,function(){closeSheet();});
+}
+function sunCol(a,hor){
+  var K=[[6,[248,220,122]],[0,[245,177,74]],[hor,[224,122,78]],[-6,[163,90,140]],[-9,[93,74,150]],[-12,[51,52,110]],[-18,[31,36,82]]],c=K[0][1];
+  if(a<=K[K.length-1][0]) c=K[K.length-1][1];
+  else for(var i=1;i<K.length;i++) if(a>=K[i][0]){var f=(K[i-1][0]-a)/(K[i-1][0]-K[i][0]);if(a>=K[0][0]) f=0;c=K[i-1][1].map(function(v,j){return Math.round(v+(K[i][1][j]-v)*Math.max(0,Math.min(1,f)));});break;}
+  return 'rgb('+c.join(',')+')';
+}
+function sideOf(az,hdg){var r=(az-hdg+540)%360-180,fb=Math.abs(r)<60?'ahead':Math.abs(r)>120?'behind you':'abeam';return fb==='abeam'?'on your '+(r>0?'right':'left'):fb+' on the '+(r>0?'right':'left');}
+function sunGroundAt(k,t,R){ // when it happened (or will) on the ground under you, within an hour
+  for(var dt=0;dt<3600000;dt+=60000){
+    var a=t-dt,b=t-dt-60000,p=mapPosAt(R,b),q=mapPosAt(R,a);if(!p||!q) break;
+    var sa=sunAlt(b,p.la,p.lo).alt,sb=sunAlt(a,q.la,q.lo).alt;
+    if(k==='set'&&sa>=-0.833&&sb<-0.833) return a;
+    if(k==='rise'&&sa<-0.833&&sb>=-0.833) return a;
+  }
+  return null;
+}
+// the local time below you: the country, and the nearest airport's time zone
+function mapBelow(P){
+  if(!mapAps) return null;var best=null,bd=1e9;
+  mapAps.forEach(function(a){var d=Math.abs(a.la-P.la)+Math.abs(a.lo-P.lo)*Math.cos(P.la*D2R);if(d<bd){bd=d;best=a;}});
+  if(!best) return null;var r=apRecOf(best.ic),i=r&&r.tz?tzInfo(r.tz,Date.now()):null;if(!i) return null;
+  var c=landAt(P.la,P.lo);
+  return {hm:i.hm,sub:(c?c.name:'Over the sea')+' · '+fmtOff(i.off)};
+}
+function mapSigsSheet(){
+  var S=sigList(),now=Date.now(),conf=sigConflicts();
+  var h='<h3>SIGMETs</h3><p class="hint">'+esc(sigSrcTxt())+(sigOnline.err&&(natOn()||state.settings.wxUrl)?' · online update didn’t work':'')+'</p>';
+  if(!S.length) h+='<p class="hint">None in force'+(brief?' in the package':'')+'.</p>';
+  else h+='<div class="menu">'+S.map(function(s){var hz=HZ[s.hz]||HZ.TS,c=conf.filter(function(x){return x.sg===s;})[0];
+    return '<button type="button" data-sact="s:'+esc(s.id)+'"><i class="rm-hz" style="background:'+hz[1]+'"></i><span class="mt">'+esc(hz[0])+' · '+esc(s.fir)+(c?' · <b style="color:var(--danger)">on your route</b>':'')+'<small>'+(s.lv.t<99900?'Tops FL'+Math.round(s.lv.t/100)+' · ':'')+(s.to?'until '+hmZ(s.to):'')+(s.area?'':' · area not drawn')+'</small></span></button>';}).join('')+'</div>';
+  h+='<div class="sh-actions">'+(natOn()||state.settings.wxUrl?'<button type="button" class="btn" data-sact="upd">Update online</button>':'')+'<button type="button" class="btn primary" data-sact="cancel">Done</button></div>';
+  openSheet(h,function(a){
+    if(a==='upd'){sigFetch(true);toast('Fetching SIGMETs…',2000);closeSheet();return;}
+    if(a&&a.indexOf('s:')===0){closeSheet();MV.card={k:'sig',id:a.slice(2)};mapPanels();mapReq();return;}
+    closeSheet();
+  });
+}
+function mapNoteSheet(fid,nid){
+  var L=firNotesAll(),n=nid?L.filter(function(x){return x.id===nid;})[0]:null;if(nid&&!n) return;
+  var f=firById(n?n.f:fid),name=f?f.name+' FIR ('+f.id+')':(n?n.f:fid);
+  openSheet('<h3>'+esc(name)+'</h3><textarea id="rmNote" rows="6" style="width:100%" placeholder="Special procedures: frequencies, what to report, where not to divert…">'+esc(n?n.t:'')+'</textarea>'+
+    '<div class="sh-actions">'+(n?'<button type="button" class="btn danger" data-sact="del">'+I.trash+'Delete</button>':'')+'<button type="button" class="btn" data-sact="cancel">Cancel</button><button type="button" class="btn primary" data-sact="ok">Save</button></div>',
+  function(a){
+    if(a==='del'){state.firNotes=L.filter(function(x){return x!==n;});save();closeSheet();mapPanels();mapReq();return;}
+    if(a!=='ok'){closeSheet();return;}
+    var t=document.getElementById('rmNote').value.trim();
+    if(!t){if(n){state.firNotes=L.filter(function(x){return x!==n;});}save();closeSheet();mapPanels();mapReq();return;}
+    if(n){n.t=t.slice(0,2000);n.at=Date.now();}else L.push({id:uid(),f:fid,t:t.slice(0,2000),at:Date.now()});
+    save();closeSheet();mapPanels();mapReq();
+  },true);
+  setTimeout(function(){var ta=document.getElementById('rmNote');if(ta&&!n) ta.focus();},300);
+}
+// the More tile
+function mapTileVals(){
+  var R=null;try{R=mapRoute();}catch(_){}
+  if(!R) return ['–','FIRs, your route'];
+  var P=null;try{P=mapPos(R,Date.now());}catch(_){}
+  return [R.dep+'–'+R.dest,P&&P.phase==='air'&&P.d!=null?nmFmt(R.total-P.d)+' to go':nmFmt(R.total)];
+}
+
+/* ===== end route map ===== */
 (function(){var b=$('#updBtn');if(b){b.innerHTML=I.reset+'<span>Update</span>';b.addEventListener('click',appRestart);}})();
 storPersist();
 if('serviceWorker' in navigator&&location.protocol==='https:'){var hadCtl=!!navigator.serviceWorker.controller,swReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(!hadCtl){hadCtl=true;return;}if(swReloaded) return;swReloaded=true;updReady();});navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(function(){});var swChk=0;document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='visible'||navigator.onLine===false||Date.now()-swChk<15*60000) return;swChk=Date.now();navigator.serviceWorker.getRegistration().then(function(r){if(r) r.update();}).catch(function(){});});}

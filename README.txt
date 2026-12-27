@@ -4,7 +4,7 @@ FLIGHT CHECKLISTS – OFFLINE SETUP (about 10 minutes, once)
 2. Sign in or sign up at github.com in Safari.
 3. Tap + > New repository. Give it a name (e.g. checklists), set it to Public, create it.
 4. Tap "uploading an existing file" and add every file from the unzipped folder:
-   index.html, airports.js, runways.js, sw.js, manifest.webmanifest, manifest-classic.webmanifest,
+   index.html, airports.js, runways.js, geo-land.js, geo-fir.js, sw.js, manifest.webmanifest, manifest-classic.webmanifest,
    icon-180.png, icon-192.png, icon-512.png, icon-classic-180.png, icon-classic-192.png, icon-classic-512.png,
    and the lib folder (pdf.js and pdf.worker.js, used to read the LIDO package).
    Tap Commit changes.
@@ -202,6 +202,37 @@ it uses Open-Meteo's model forecast and says so. Online, it loads a fresh one wh
 the last one stays on the device (12 airports) and keeps working offline, e.g. in flight: the columns start from the
 time now, up to about 3½ days after it was loaded, and the footer says when. Update on the package card loads it again. It needs no weather relay. Not in it yet: the cloud ceiling (Bright Sky doesn't give it),
 so there's no ceiling row or VFR/IFR bar.
+ROUTE MAP (v149): More > Route map (on the full iPad screen, in the sidebar; it can be a tab too, More > Edit the tab bar).
+- Countries and FIR boundaries are kept on the device, so the map works in flight without internet. The FIR lines are
+  VATSIM's VAT-Spy data (CC BY-SA 4.0): close to the real ones but community-made, so they're for awareness, not
+  navigation. Countries: Natural Earth. The app built in Xcode fetches the two map files once from the web page and keeps them.
+- The route: the LIDO package's waypoints with their times; or paste one (Route button > Paste a route: airports and
+  coordinates such as 2533N05300E, N2533.0 E05300.0 or 5530N; named waypoints and airways are skipped, as there's no
+  nav data); or, with neither, From–To of the flight that's set as a great circle. Route also lists the FIRs on the way
+  with the times you enter them.
+- Where you are: GPS when the device has a fix (the iPhone, or an iPad with cellular), else the plan's time along the
+  route. Your FIR is shaded; the chip says how far and how long to go. The arrow button follows you; the frame button
+  shows the whole route again. Pinch, drag and double-tap to zoom.
+- Tap an airport: its class (below), distance, bearing and time from you, runways, local time, the METAR when there is
+  one, Airport page (with your notes) and Direct to. Nearest at the bottom: the four nearest you could use.
+- Layers (each on or off on this device):
+  Aerodrome classes: D, A1, A2, CA and EA from OM-C 12.2, in the manual's colours, for the fleet you pick (A380 first).
+  The table comes as a file you import once on each device (Layers > Aerodrome classes > Import, or share the file to
+  the app). It stays on the device: it isn't in the app's files on GitHub, in the sync or in backups. Pick a scenario at
+  the bottom (dire emergency, ETOPS / drift-down / depressurisation, medical, alternates) and the airports you can't use
+  for it are greyed, as the OM-C table says; for a medical diversion CA shows as a ring with Note 2. The airport card
+  says what the class may be used for and gives the OM-C remarks.
+  Long press and FIR notes: hold the map for what's there: the FIR, your notes for it, SIGMETs, the nearest airports
+  from that point and how far it is from you. Add a note for a FIR (special procedures, frequencies, what to report);
+  FIRs with notes are hatched with a "!". The notes sync like airport notes: update both devices to v149 first.
+  Day and night: night shading worked out from the date, where the sun is setting on the ground now, and along your
+  flight sunset or sunrise for you (at your level the sun sets later than on the ground below), moonrise and which side
+  it rises, and night for your logbook (from the end of civil twilight, as ICAO defines night). Tap its chip for the details.
+  Weather: SIGMETs from the LIDO package (offline) and fresh ones online (in the iPhone and iPad app straight from
+  aviationweather.gov; in the web app through the weather relay once it's updated to version 4). A red banner warns when
+  the route ahead crosses one at your level while it's valid; tap it, or a SIGMET, for its levels, time and the text.
+  FIR boundaries: the lines and names.
+
 OUTSTATION REPORT 1:15 (v148):
 - The rule for an outstation is 1:15 before departure (not 2:15). Dubai stays 1:25.
 

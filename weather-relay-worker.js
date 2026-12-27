@@ -1,6 +1,7 @@
-// Weather relay for Flight Checklists (version 3).
+// Weather relay for Flight Checklists (version 4).
 // METAR and TAF from aviationweather.gov (NOAA), and D-ATIS for US airports from atis.info (FAA data).
 // Version 3 also sends the METARs of the last 3 hours, for the weather trend.
+// Version 4: ?isigmet=1 sends the international SIGMETs, for the route map.
 const AWC = 'https://aviationweather.gov/api/data/';
 const DATIS = 'https://atis.info/api/';
 const UA = { 'User-Agent': 'FlightChecklists-weather-relay' };
@@ -15,6 +16,10 @@ export default {
   async fetch(request) {
     if (request.method === 'OPTIONS') return new Response(null, { headers: HEAD });
     const url = new URL(request.url);
+    if (url.searchParams.get('isigmet')) {
+      try { return json({ ok: true, v: 4, at: Date.now(), isigmet: await get(AWC + 'isigmet?format=json', 300) }, 200); }
+      catch (e) { return json({ ok: false, error: String((e && e.message) || e) }, 502); }
+    }
     const ids = (url.searchParams.get('ids') || '').toUpperCase().split(/[\s,]+/)
       .filter(x => /^[A-Z0-9]{4}$/.test(x)).slice(0, 12);
     if (!ids.length) return json({ ok: false, error: 'Add airports to the address, e.g. ?ids=OMDB,YBBN' }, 400);
@@ -26,7 +31,7 @@ export default {
         get(AWC + 'taf?' + q, 600),
         Promise.all(us.map(id => getAtis(id)))
       ]);
-      const out = { ok: true, v: 3, at: Date.now(), metar: {}, taf: {}, atis: {}, hist: {} };
+      const out = { ok: true, v: 4, at: Date.now(), metar: {}, taf: {}, atis: {}, hist: {} };
       for (const r of m) {
         const id = r.icaoId || r.stationId, raw = r.rawOb || r.rawText || r.raw_text;
         if (!id || !raw) continue;
