@@ -202,6 +202,9 @@ it uses Open-Meteo's model forecast and says so. Online, it loads a fresh one wh
 the last one stays on the device (12 airports) and keeps working offline, e.g. in flight: the columns start from the
 time now, up to about 3½ days after it was loaded, and the footer says when. Update on the package card loads it again. It needs no weather relay. Not in it yet: the cloud ceiling (Bright Sky doesn't give it),
 so there's no ceiling row or VFR/IFR bar.
+TIMES (v150): fixes a fault from v149 where times across the app showed as 00:00Z (crew rest, countdowns, holdover
+times, the weather and NOTAM times) and a time typed into a field could be changed. The route map's own clock had
+the same name as the app's and replaced it.
 ROUTE MAP (v149): More > Route map (on the full iPad screen, in the sidebar; it can be a tab too, More > Edit the tab bar).
 - Countries and FIR boundaries are kept on the device, so the map works in flight without internet. The FIR lines are
   VATSIM's VAT-Spy data (CC BY-SA 4.0): close to the real ones but community-made, so they're for awareness, not

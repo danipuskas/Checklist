@@ -3920,7 +3920,7 @@ function normDest(d){
   if(!d||typeof d!=='object'||typeof d.tz!=='string'||!d.tz) return null;
   return {icao:str(d.icao).toUpperCase().slice(0,4),tz:d.tz,name:str(d.name).slice(0,80)};
 }
-var APP_VERSION='149';
+var APP_VERSION='150';
 var TEXT_SIZES=[[0.7,'Extra small',10],[0.8,'Small',12],[0.9,'Medium',14],[1,'Default',16],[1.2,'Large',20]];
 var THEMES=[['auto','Auto','Follows the iPad, light or dark'],['light','Light','Always light'],['dark','Dark','Always dark'],['night','Night','Dimmed colours for the flight deck at night'],['red','Red','Red only, to keep your night vision']],themeMeta=null;
 function applyTheme(){
@@ -16617,7 +16617,7 @@ function mapCentreOn(p,zoom){
   if(zoom&&pxPerNm()<0.5){var f=0.5/pxPerNm();MV.s*=f;q=scr(p.la,p.lo);}
   MV.ox+=cx-q.x;MV.oy+=cy-q.y;
 }
-function hmZ(t){var d=new Date(t);return pad2(d.getUTCHours())+':'+pad2(d.getUTCMinutes())+'Z';}
+function mapHmZ(t){var d=new Date(t);return pad2(d.getUTCHours())+':'+pad2(d.getUTCMinutes())+'Z';}
 function inMin(ms){var m=Math.round(ms/60000);return m<60?m+' min':Math.floor(m/60)+':'+pad2(m%60);}
 function nmFmt(d){return Math.round(d).toLocaleString('en-US')+' NM';}
 function apLocal(ic,t){var r=apRecOf(ic),i=r&&r.tz?tzInfo(r.tz,t):null;return i?i.hm:'';}
@@ -16638,7 +16638,7 @@ function mapChipsHTML(){
   var R=MV.route,P=MV.pos,now=Date.now(),h='';
   if(!R&&!P) return '<div class="rm-chip rm-none"><b>No route yet</b><span>Load the LIDO package in the Briefing, set From and To, or <button type="button" class="lnkbtn" data-m="paste">paste a route</button>.</span></div>';
   var line1='',line2='';
-  if(P&&P.phase==='pre'){line1='Before departure';line2=R&&R.pts[0].t?'Off '+hmZ(R.pts[0].t)+' · in '+inMin(R.pts[0].t-now):'';}
+  if(P&&P.phase==='pre'){line1='Before departure';line2=R&&R.pts[0].t?'Off '+mapHmZ(R.pts[0].t)+' · in '+inMin(R.pts[0].t-now):'';}
   else if(P&&P.phase==='post'){line1='Landed'+(R?' · '+R.dest:'');line2='';}
   else if(P){
     var togo=R&&P.d!=null?R.total-P.d:null,eta=R?R.pts[R.pts.length-1].t:null;
@@ -16654,20 +16654,20 @@ function mapChipsHTML(){
 function sigSrcTxt(){
   var pk=brief&&brief.wxMade,now=Date.now(),on=sigOnline.at&&now-sigOnline.at<6*3600000;
   if(on) return 'online, '+inMin(now-sigOnline.at)+' ago';
-  if(pk) return 'from the package, '+hmZ(pk);
+  if(pk) return 'from the package, '+mapHmZ(pk);
   return natOn()||state.settings.wxUrl?'none loaded yet':'load the LIDO package';
 }
 function sunChip(){
   var S=sunInfo(),now=Date.now(),P=MV.pos;if(!S) return '';
   var nx=S.ev.filter(function(e){return e.t>now&&(e.k==='set'||e.k==='rise');})[0],t1=S.t1,txt,sub,ic=MI.sun;
-  if(nx){txt=(nx.k==='set'?'Sunset':'Sunrise')+' for you '+hmZ(nx.t);sub='in '+inMin(nx.t-now);ic=nx.k==='set'?MI.set:MI.sun;}
+  if(nx){txt=(nx.k==='set'?'Sunset':'Sunrise')+' for you '+mapHmZ(nx.t);sub='in '+inMin(nx.t-now);ic=nx.k==='set'?MI.set:MI.sun;}
   else{var cur=P?sunAlt(now,P.la,P.lo).alt:null,day=cur!=null?cur>=S.hor:S.dayAtOff;txt=day?'Daylight to landing':'Night to landing';sub=S.night?'night '+durHM(S.night)+' for your logbook':'no night on this flight';ic=day?MI.sun:MI.moon;}
   return '<button type="button" class="rm-chip" data-m="sun"><i class="rm-ci">'+ic+'</i><b>'+esc(txt)+'</b><span>'+esc(sub)+'</span></button>';
 }
 function mapBannerHTML(){
   var c=sigConflicts()[0];if(!c) return '';
   var now=Date.now(),hz=(HZ[c.sg.hz]||HZ.TS)[0].toLowerCase();
-  return '<button type="button" class="rm-banb" data-m="sig" data-i="'+esc(c.sg.id)+'">'+MI.warn+'<span><b>Your route crosses '+esc(hz)+(c.t0>now?' in '+inMin(c.t0-now):' now')+'</b><small>'+hmZ(c.t0)+'–'+hmZ(c.t1)+' · '+esc(c.sg.firName||c.sg.fir)+(c.sg.lv.t<99900?' · tops FL'+Math.round(c.sg.lv.t/100):'')+'</small></span></button>';
+  return '<button type="button" class="rm-banb" data-m="sig" data-i="'+esc(c.sg.id)+'">'+MI.warn+'<span><b>Your route crosses '+esc(hz)+(c.t0>now?' in '+inMin(c.t0-now):' now')+'</b><small>'+mapHmZ(c.t0)+'–'+mapHmZ(c.t1)+' · '+esc(c.sg.firName||c.sg.fir)+(c.sg.lv.t<99900?' · tops FL'+Math.round(c.sg.lv.t/100):'')+'</small></span></button>';
 }
 function mapBottomHTML(){
   var P=MV.pos,h='',cls=mapS.lay.cls;
@@ -16752,9 +16752,9 @@ function mapSigCard(id){
   var hz=HZ[sg.hz]||HZ.TS,c=sigConflicts().filter(function(x){return x.sg===sg;})[0],now=Date.now();
   var lv=sg.lv.b>0&&sg.lv.t<99900?'FL'+Math.round(sg.lv.b/100)+'–FL'+Math.round(sg.lv.t/100):sg.lv.t<99900?'Tops FL'+Math.round(sg.lv.t/100):sg.lv.b>0?'Above FL'+Math.round(sg.lv.b/100):'Levels not given';
   var h=cardHead('<i class="rm-hz" style="background:'+hz[1]+'"></i>'+esc(hz[0]),esc((sg.firName||'')+' '+(sg.fir||'')));
-  if(c) h+='<div class="rm-hit">'+MI.warn+'<span>Crosses your route '+hmZ(c.t0)+'–'+hmZ(c.t1)+(c.t0>now?' (in '+inMin(c.t0-now)+')':'')+' at FL'+Math.round(mapFL()/100)+'</span></div>';
+  if(c) h+='<div class="rm-hit">'+MI.warn+'<span>Crosses your route '+mapHmZ(c.t0)+'–'+mapHmZ(c.t1)+(c.t0>now?' (in '+inMin(c.t0-now)+')':'')+' at FL'+Math.round(mapFL()/100)+'</span></div>';
   h+='<div class="rm-kv"><span>Levels</span><b>'+lv+'</b></div>';
-  if(sg.to) h+='<div class="rm-kv"><span>Valid</span><b>'+(sg.from?hmZ(sg.from)+'–':'until ')+hmZ(sg.to)+'</b></div>';
+  if(sg.to) h+='<div class="rm-kv"><span>Valid</span><b>'+(sg.from?mapHmZ(sg.from)+'–':'until ')+mapHmZ(sg.to)+'</b></div>';
   if(sg.mov) h+='<div class="rm-kv"><span>Movement</span><b>'+esc(sg.mov)+'</b></div>';
   if(!sg.area) h+='<p class="rm-empty">Its area couldn’t be drawn from the text.</p>';
   h+='<div class="rm-sh">As issued · '+(sg.src==='web'?'online':'from the LIDO package')+'</div><code class="rm-raw">'+esc(sg.raw)+'</code>';
@@ -16897,12 +16897,12 @@ function mapRouteSheet(){
   var R=MV.route,f=brief&&brief.flight,h='<h3>Route</h3>';
   if(R){
     var src={lido:'From the LIDO package',paste:'Pasted',set:'From–To of the flight that’s set'}[R.src];
-    h+='<p class="hint">'+esc(src)+(R.fno?' · '+esc(R.fno):'')+' · '+esc(R.dep)+'–'+esc(R.dest)+' · '+nmFmt(R.total)+' · '+R.pts.length+' points'+(R.pts[0].t?' · off '+hmZ(R.pts[0].t)+', on '+hmZ(R.pts[R.pts.length-1].t):' · no times')+'</p>';
+    h+='<p class="hint">'+esc(src)+(R.fno?' · '+esc(R.fno):'')+' · '+esc(R.dep)+'–'+esc(R.dest)+' · '+nmFmt(R.total)+' · '+R.pts.length+' points'+(R.pts[0].t?' · off '+mapHmZ(R.pts[0].t)+', on '+mapHmZ(R.pts[R.pts.length-1].t):' · no times')+'</p>';
     if(R.src==='set') h+='<p class="hint">A straight line (great circle): load the LIDO package or paste the route for the real one.</p>';
     if(mapS.paste&&mapS.paste.skip&&mapS.paste.skip.length&&R.src==='paste') h+='<p class="hint">Not placed (no positions for named waypoints without nav data): '+esc(mapS.paste.skip.slice(0,30).join(' '))+'</p>';
     // the FIRs along the way, with the times you enter them
     var F=mapFirSeq(R);
-    if(F.length) h+='<div class="rm-sh" style="margin-top:12px">FIRs on the way</div><div class="rm-fl">'+F.map(function(x){return '<div class="'+(MV.curFir&&MV.curFir.id===x.id?'on':'')+'"><b>'+esc(x.id)+'</b><span>'+esc(x.name)+'</span><time>'+(x.t?hmZ(x.t):'')+'</time></div>';}).join('')+'</div>';
+    if(F.length) h+='<div class="rm-sh" style="margin-top:12px">FIRs on the way</div><div class="rm-fl">'+F.map(function(x){return '<div class="'+(MV.curFir&&MV.curFir.id===x.id?'on':'')+'"><b>'+esc(x.id)+'</b><span>'+esc(x.name)+'</span><time>'+(x.t?mapHmZ(x.t):'')+'</time></div>';}).join('')+'</div>';
   }else h+='<p class="hint">No route yet. Load the LIDO package in the Briefing (its route comes with the times), set From and To, or paste one.</p>';
   h+='<div class="menu"><button type="button" data-sact="paste">'+MI.route+'<span class="mt">Paste a route<small>Airports and coordinates; named waypoints need nav data and are skipped</small></span></button>'+
     (mapS.paste?'<button type="button" data-sact="unpaste">'+I.trash+'<span class="mt">Remove the pasted route<small>'+(posRoute()?'Back to the LIDO package’s':'Back to From–To')+'</small></span></button>':'')+'</div>'+
@@ -16953,13 +16953,13 @@ function mapSunSheet(){
   for(var i=0;i<=n;i++){var t=S.t0+(S.t1-S.t0)*i/n,p=mapPosAt(R,t);if(!p) continue;var a=sunAlt(t,p.la,p.lo).alt;stops.push(sunCol(a,S.hor)+' '+(100*i/n).toFixed(1)+'%');}
   var xn=Math.max(0,Math.min(100,100*(now-S.t0)/(S.t1-S.t0)));
   h+='<div class="rm-sbar" style="background:linear-gradient(90deg,'+stops.join(',')+')">'+(now>S.t0&&now<S.t1?'<i style="left:'+xn.toFixed(1)+'%"></i>':'')+'</div>'+
-    '<div class="rm-sbl"><span>Off '+hmZ(S.t0)+'</span><span>On '+hmZ(S.t1)+'</span></div>';
+    '<div class="rm-sbl"><span>Off '+mapHmZ(S.t0)+'</span><span>On '+mapHmZ(S.t1)+'</span></div>';
   h+='<div class="rm-kvs">';
   S.ev.forEach(function(e){
     var extra='';
     if(e.k==='moon'){var m=moonAlt(e.t,e.p.la,e.p.lo),hd=mapPosAt(R,e.t+120000),side=hd?sideOf(m.az,brgTo(e.p,hd)):'';extra=Math.round(m.ill*100)+'%, '+(m.wax?'waxing':'waning')+(side?' · '+side:'');}
-    if(e.k==='set'||e.k==='rise'){var g=sunGroundAt(e.k,e.t,R);if(g) extra='on the ground below: '+hmZ(g);}
-    h+='<div class="'+(e.t<now?'past':'')+'"><span>'+lbl[e.k]+(extra?'<small>'+esc(extra)+'</small>':'')+'</span><b>'+hmZ(e.t)+'</b></div>';
+    if(e.k==='set'||e.k==='rise'){var g=sunGroundAt(e.k,e.t,R);if(g) extra='on the ground below: '+mapHmZ(g);}
+    h+='<div class="'+(e.t<now?'past':'')+'"><span>'+lbl[e.k]+(extra?'<small>'+esc(extra)+'</small>':'')+'</span><b>'+mapHmZ(e.t)+'</b></div>';
   });
   if(!S.ev.length) h+='<div><span>'+(S.dayAtOff?'Daylight the whole flight':'Night the whole flight')+'</span><b></b></div>';
   h+='<div><span>Night for your logbook<small>From the end of civil twilight (sun 6° down), as ICAO defines night</small></span><b>'+durHM(S.night)+'</b></div>';
@@ -16968,7 +16968,7 @@ function mapSunSheet(){
     var r=apRecOf(R.dest),ll=apLL(R.dest),rise=null;
     for(var t2=S.t1;t2<S.t1+30*3600000;t2+=120000) if(sunAlt(t2,ll.la,ll.lo).alt>=-0.833){if(t2>S.t1+120000) rise=t2;break;}
     var day=sunAlt(S.t1,ll.la,ll.lo).alt>=-0.833;
-    h+='<div><span>'+esc(R.dest)+' on landing<small>'+(day?'Daylight':'Night')+(rise&&!day?' · sunrise '+apLocal(R.dest,rise)+' local ('+hmZ(rise)+')':'')+'</small></span><b>'+apLocal(R.dest,S.t1)+' local</b></div>';
+    h+='<div><span>'+esc(R.dest)+' on landing<small>'+(day?'Daylight':'Night')+(rise&&!day?' · sunrise '+apLocal(R.dest,rise)+' local ('+mapHmZ(rise)+')':'')+'</small></span><b>'+apLocal(R.dest,S.t1)+' local</b></div>';
   }
   h+='</div><p class="hint">Worked out from the route, its times, your level (FL'+Math.round(mapFL()/100)+') and the date: no internet needed. At altitude the sun sets for you later than on the ground below.</p>'+
     '<div class="sh-actions"><button type="button" class="btn primary" data-sact="cancel">Done</button></div>';
@@ -17003,7 +17003,7 @@ function mapSigsSheet(){
   var h='<h3>SIGMETs</h3><p class="hint">'+esc(sigSrcTxt())+(sigOnline.err&&(natOn()||state.settings.wxUrl)?' · online update didn’t work':'')+'</p>';
   if(!S.length) h+='<p class="hint">None in force'+(brief?' in the package':'')+'.</p>';
   else h+='<div class="menu">'+S.map(function(s){var hz=HZ[s.hz]||HZ.TS,c=conf.filter(function(x){return x.sg===s;})[0];
-    return '<button type="button" data-sact="s:'+esc(s.id)+'"><i class="rm-hz" style="background:'+hz[1]+'"></i><span class="mt">'+esc(hz[0])+' · '+esc(s.fir)+(c?' · <b style="color:var(--danger)">on your route</b>':'')+'<small>'+(s.lv.t<99900?'Tops FL'+Math.round(s.lv.t/100)+' · ':'')+(s.to?'until '+hmZ(s.to):'')+(s.area?'':' · area not drawn')+'</small></span></button>';}).join('')+'</div>';
+    return '<button type="button" data-sact="s:'+esc(s.id)+'"><i class="rm-hz" style="background:'+hz[1]+'"></i><span class="mt">'+esc(hz[0])+' · '+esc(s.fir)+(c?' · <b style="color:var(--danger)">on your route</b>':'')+'<small>'+(s.lv.t<99900?'Tops FL'+Math.round(s.lv.t/100)+' · ':'')+(s.to?'until '+mapHmZ(s.to):'')+(s.area?'':' · area not drawn')+'</small></span></button>';}).join('')+'</div>';
   h+='<div class="sh-actions">'+(natOn()||state.settings.wxUrl?'<button type="button" class="btn" data-sact="upd">Update online</button>':'')+'<button type="button" class="btn primary" data-sact="cancel">Done</button></div>';
   openSheet(h,function(a){
     if(a==='upd'){sigFetch(true);toast('Fetching SIGMETs…',2000);closeSheet();return;}
