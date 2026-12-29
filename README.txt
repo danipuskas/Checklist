@@ -202,6 +202,8 @@ it uses Open-Meteo's model forecast and says so. Online, it loads a fresh one wh
 the last one stays on the device (12 airports) and keeps working offline, e.g. in flight: the columns start from the
 time now, up to about 3½ days after it was loaded, and the footer says when. Update on the package card loads it again. It needs no weather relay. Not in it yet: the cloud ceiling (Bright Sky doesn't give it),
 so there's no ceiling row or VFR/IFR bar.
+ROUTE MAP, SMOOTHER CLOSE IN (v158): only the coastlines, borders, FIR boundaries, SIGMET outlines, NAT tracks and day/night
+line near the screen are drawn. Before, the whole world's were worked out every frame, dash by dash, more the closer in.
 ROUTE MAP, LESS CROWDED (v157): Grid MORA shows one number per box of the grid. Close in that is each 1° square; zoomed out
 to the 2° grid it is the highest of the four squares in the box; further out there are none. The day/night card at the top
 only shows while a sunset or sunrise is still ahead; the times and the night for your logbook are in Layers, Day and night.

@@ -4110,7 +4110,7 @@ function normDest(d){
   if(!d||typeof d!=='object'||typeof d.tz!=='string'||!d.tz) return null;
   return {icao:str(d.icao).toUpperCase().slice(0,4),tz:d.tz,name:str(d.name).slice(0,80)};
 }
-var APP_VERSION='157';
+var APP_VERSION='158';
 var TEXT_SIZES=[[0.7,'Extra small',10],[0.8,'Small',12],[0.9,'Medium',14],[1,'Default',16],[1.2,'Large',20]];
 var THEMES=[['auto','Auto','Follows the iPad, light or dark'],['light','Light','Always light'],['dark','Dark','Always dark'],['night','Night','Dimmed colours for the flight deck at night'],['red','Red','Red only, to keep your night vision']],themeMeta=null;
 function applyTheme(){
@@ -16255,28 +16255,105 @@ function mapNorthUp(){
 function pxPerNm(){return MV.s/3437.75;}
 // the outlines as paths in projected units, built again when the centre moves
 function mapBuildPaths(){
-  var land=new Path2D(),bord=new Path2D(),fir=new Path2D(),o=[0,0];
+  var land=[],bord=[],fir=[],o=[0,0];
   GEO.land.forEach(function(c){c.rings.forEach(function(r){
-    var pen=false,lastSeam=false;
-    for(var i=0;i<r.length;i+=2){
-      prj(r[i],r[i+1],o);
-      if(i===0) land.moveTo(o[0],o[1]);else land.lineTo(o[0],o[1]);
+    var n=r.length,p=new Float64Array(n),L=null,lastSeam=false;
+    for(var i=0;i<n;i+=2){
+      prj(r[i],r[i+1],o);p[i]=o[0];p[i+1]=o[1];
       // the countries are cut at ±180°: no line along that cut
       var seam=Math.abs(r[i+1])>=179.95;
-      if(!pen||(seam&&lastSeam)){bord.moveTo(o[0],o[1]);pen=true;}else bord.lineTo(o[0],o[1]);
-      lastSeam=seam;
+      if(!L||(seam&&lastSeam)){L=[];bord.push(L);}
+      L.push(o[0],o[1]);lastSeam=seam;
     }
-    land.closePath();
-    prj(r[0],r[1],o);if(!(Math.abs(r[1])>=179.95&&lastSeam)) bord.lineTo(o[0],o[1]);
+    land.push(p);
+    if(L&&!(Math.abs(r[1])>=179.95&&lastSeam)) L.push(p[0],p[1]);
   });});
   GEO.fir.forEach(function(f){f.rings.forEach(function(r){
-    for(var i=0;i<r.length;i+=2){prj(r[i],r[i+1],o);if(i===0) fir.moveTo(o[0],o[1]);else fir.lineTo(o[0],o[1]);}
-    fir.closePath();
+    var n=r.length,p=new Float64Array(n+2);
+    for(var i=0;i<n;i+=2){prj(r[i],r[i+1],o);p[i]=o[0];p[i+1]=o[1];}
+    p[n]=p[0];p[n+1]=p[1];fir.push(p);
   });f._p=null;});
-  MV.paths={land:land,bord:bord,fir:fir};
+  MV.paths={land:mapShape(land),bord:mapShape(bord.filter(function(L){return L.length>2;})),fir:mapShape(fir)};MV.rg=null;
   if(mapAps) mapAps.forEach(function(a){a.ok=prj(a.la,a.lo,o);a.x=o[0];a.y=o[1];});
   GEO.fir.forEach(function(f){f.ok=prj(f.la,f.lo,o);f.x=o[0];f.y=o[1];});
   mapGeoDirty=false;
+}
+/* Only what's near the screen is handed to the canvas. Safari works out every dash of a line, also far off the screen:
+   zoomed in, the world's FIR boundaries came to millions of dashes a frame. */
+function mapShape(rings){
+  return {rg:null,p:null,R:rings.map(function(p){
+    var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(var i=0;i<p.length;i+=2){var x=p[i],y=p[i+1];if(x<x0) x0=x;if(x>x1) x1=x;if(y<y0) y0=y;if(y>y1) y1=y;}
+    return {p:p,x0:x0,y0:y0,x1:x1,y1:y1};
+  })};
+}
+// the part of the map kept ready: the screen and half of it around, so sliding and zooming reuse it for a while
+function mapRegion(){
+  var B=viewPrjBB(20),G=MV.rg,w=B.x1-B.x0,h=B.y1-B.y0;
+  if(G&&B.x0>=G.x0&&B.x1<=G.x1&&B.y0>=G.y0&&B.y1<=G.y1&&G.x1-G.x0<w*5) return G;
+  return (MV.rg={x0:B.x0-w/2,x1:B.x1+w/2,y0:B.y0-h/2,y1:B.y1+h/2});
+}
+// the part a..b (0 to 1) of a line that lies inside the box, or null
+var CL=[0,0];
+function clipSeg(ax,ay,bx,by,G){
+  var t0=0,t1=1,dx=bx-ax,dy=by-ay;
+  for(var k=0;k<4;k++){
+    var p=k===0?-dx:k===1?dx:k===2?-dy:dy,q=k===0?ax-G.x0:k===1?G.x1-ax:k===2?ay-G.y0:G.y1-ay;
+    if(p===0){if(q<0) return null;continue;}
+    var r=q/p;if(p<0){if(r>t1) return null;if(r>t0) t0=r;}else{if(r<t0) return null;if(r<t1) t1=r;}
+  }
+  CL[0]=t0;CL[1]=t1;return CL;
+}
+function shapeIn(q,G){return q.x0>=G.x0&&q.x1<=G.x1&&q.y0>=G.y0&&q.y1<=G.y1;}
+function shapeOff(q,G){return q.x1<G.x0||q.x0>G.x1||q.y1<G.y0||q.y0>G.y1;}
+function shapeLines(sh,G){
+  if(sh.rg===G) return sh.p;
+  var P=new Path2D();
+  sh.R.forEach(function(q){
+    if(shapeOff(q,G)) return;
+    var p=q.p,n=p.length,i;
+    if(shapeIn(q,G)){P.moveTo(p[0],p[1]);for(i=2;i<n;i+=2) P.lineTo(p[i],p[i+1]);return;}
+    var pen=false;
+    for(i=2;i<n;i+=2){
+      var ax=p[i-2],ay=p[i-1],bx=p[i],by=p[i+1],c=clipSeg(ax,ay,bx,by,G);
+      if(!c){pen=false;continue;}
+      if(!pen||c[0]>0) P.moveTo(ax+(bx-ax)*c[0],ay+(by-ay)*c[0]);
+      P.lineTo(ax+(bx-ax)*c[1],ay+(by-ay)*c[1]);pen=c[1]===1;
+    }
+  });
+  sh.rg=G;return (sh.p=P);
+}
+// the same for filled shapes: each ring cut to the box, one side at a time
+function shapeFill(sh,G){
+  if(sh.rg===G) return sh.p;
+  var P=new Path2D();
+  sh.R.forEach(function(q){
+    if(shapeOff(q,G)) return;
+    var a=q.p;
+    if(!shapeIn(q,G)) for(var k=0;k<4&&a.length;k++){
+      var ax=k<2?0:1,lim=k===0?G.x0:k===1?G.x1:k===2?G.y0:G.y1,sg=k%2?-1:1,out=[],n=a.length,px=a[n-2],py=a[n-1],pd=((ax?py:px)-lim)*sg;
+      for(var i=0;i<n;i+=2){
+        var x=a[i],y=a[i+1],d=((ax?y:x)-lim)*sg;
+        if((d>=0)!==(pd>=0)){var t=pd/(pd-d);out.push(px+(x-px)*t,py+(y-py)*t);}
+        if(d>=0) out.push(x,y);
+        px=x;py=y;pd=d;
+      }
+      a=out;
+    }
+    if(a.length<6) return;
+    P.moveTo(a[0],a[1]);for(var j=2;j<a.length;j+=2) P.lineTo(a[j],a[j+1]);P.closePath();
+  });
+  sh.rg=G;return (sh.p=P);
+}
+// a dashed line over points on the screen (null: a gap), without the parts off the screen; per: the length of one dash and gap
+function dashLine(ctx,Q,per){
+  var G={x0:-30,y0:-30,x1:MV.w+30,y1:MV.h+30},pen=false;ctx.beginPath();
+  for(var i=1;i<Q.length;i++){
+    var a=Q[i-1],b=Q[i],c=a&&b?clipSeg(a.x,a.y,b.x,b.y,G):null;if(!c){pen=false;continue;}
+    var t0=c[0],t1=c[1],len=Math.hypot(b.x-a.x,b.y-a.y);
+    if(t0>0&&len) t0=Math.floor(t0*len/per)*per/len; // start on a whole dash, so they stay still as the map slides
+    if(!pen||t0>0) ctx.moveTo(a.x+(b.x-a.x)*t0,a.y+(b.y-a.y)*t0);
+    ctx.lineTo(a.x+(b.x-a.x)*t1,a.y+(b.y-a.y)*t1);pen=t1===1;
+  }
 }
 function firPath(f){
   if(f._p) return f._p;
@@ -16353,9 +16430,9 @@ function mapDraw(){
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle=pal.sea;ctx.fillRect(0,0,MV.w,MV.h);
   // countries
   prjXform(ctx);
-  ctx.fillStyle=pal.land;ctx.fill(MV.paths.land,'evenodd');
+  var RG=mapRegion();ctx.fillStyle=pal.land;ctx.fill(shapeFill(MV.paths.land,RG),'evenodd');
   if(lay.terrain) mapRelief(ctx,pal);
-  ctx.lineWidth=0.9/s;ctx.strokeStyle=pal.bord;ctx.stroke(MV.paths.bord);
+  ctx.lineWidth=0.9/s;ctx.strokeStyle=pal.bord;ctx.stroke(shapeLines(MV.paths.bord,RG));
   // your FIR, and those you keep notes for (hatched)
   var cur=P?firAt(P.la,P.lo):null;MV.curFir=cur;
   if(lay.fir&&cur){ctx.fillStyle=pal.firFill;ctx.fill(firPath(cur));}
@@ -16369,7 +16446,7 @@ function mapDraw(){
   if(lay.grid) mapGrid(ctx,pal);
   if(lay.mora) mapMora(ctx,pal);
   prjXform(ctx);
-  if(lay.fir){ctx.setLineDash([5/s,4/s]);ctx.lineWidth=1/s;ctx.strokeStyle=pal.fir;ctx.stroke(MV.paths.fir);ctx.setLineDash([]);
+  if(lay.fir){ctx.setLineDash([5/s,4/s]);ctx.lineWidth=1/s;ctx.strokeStyle=pal.fir;ctx.stroke(shapeLines(MV.paths.fir,RG));ctx.setLineDash([]);
     if(cur){ctx.lineWidth=1.6/s;ctx.strokeStyle=pal.firTxt;ctx.stroke(firPath(cur));}}
   // SIGMETs
   if(wxOn('ltg')){ctx.save();ctx.setTransform(dpr,0,0,dpr,0,0);mapLightning(ctx,pal);ctx.restore();}
@@ -16422,8 +16499,9 @@ function mapDraw(){
   if(MV.direct&&P){
     var dA=apLL(MV.direct);
     if(dA){
-      ctx.setLineDash([7,5]);ctx.lineWidth=2.4;ctx.strokeStyle='#c2338f';ctx.beginPath();
-      var n=Math.max(2,Math.ceil(nmBetween(P,dA)/30));for(var k=0;k<=n;k++){var m=gcMid(P,dA,k/n),q=scr(m.la,m.lo);if(k) ctx.lineTo(q.x,q.y);else ctx.moveTo(q.x,q.y);}
+      ctx.setLineDash([7,5]);ctx.lineWidth=2.4;ctx.strokeStyle='#c2338f';
+      var n=Math.max(2,Math.ceil(nmBetween(P,dA)/30)),DQ=[];for(var k=0;k<=n;k++){var m=gcMid(P,dA,k/n),q=scr(m.la,m.lo);DQ.push(q.ok?q:null);}
+      dashLine(ctx,DQ,12);
       ctx.stroke();ctx.setLineDash([]);
     }
   }
@@ -16626,12 +16704,7 @@ function mapNight(ctx,pal,now){
   ctx.imageSmoothingEnabled=true;ctx.drawImage(C.c,0,0);ctx.restore();
   ctx.save();ctx.setLineDash([7,5]);ctx.lineWidth=1.8;ctx.strokeStyle='rgba(242,164,58,.85)';
   C.T.forEach(function(L){
-    ctx.beginPath();var pen=false;
-    L.forEach(function(v){
-      if(!v){pen=false;return;}
-      var q=scr(v[0],v[1]);if(!q.ok){pen=false;return;}
-      if(!pen){ctx.moveTo(q.x,q.y);pen=true;}else ctx.lineTo(q.x,q.y);
-    });
+    dashLine(ctx,L.map(function(v){if(!v) return null;var q=scr(v[0],v[1]);return q.ok?q:null;}),12);
     ctx.stroke();
   });
   ctx.restore();
@@ -16811,6 +16884,7 @@ function sigPath(sg){
   if(sg._p&&sg._pk===MV.la0+','+MV.lo0) return sg._p;
   var p=new Path2D(),o=[0,0];
   (sg.area||[]).forEach(function(r){r.forEach(function(q,i){prj(q[0],q[1],o);if(i) p.lineTo(o[0],o[1]);else p.moveTo(o[0],o[1]);});p.closePath();});
+  sg._sh=mapShape((sg.area||[]).map(function(r){var a=[];r.concat(r.slice(0,1)).forEach(function(q){prj(q[0],q[1],o);a.push(o[0],o[1]);});return a;}));
   sg._pk=MV.la0+','+MV.lo0;return (sg._p=p);
 }
 function wxDrawSig(ctx,pal,now){
@@ -16818,8 +16892,8 @@ function wxDrawSig(ctx,pal,now){
   sigList().forEach(function(sg){
     if(!sg.area||(sg.from&&sg.from>now+6*3600000)) return;
     var col=(HZ[sg.hz]||HZ.TS)[1],hot=conf.some(function(c){return c.sg===sg;});
-    ctx.fillStyle=col+(hot?'40':'2a');ctx.fill(sigPath(sg),'evenodd');
-    ctx.setLineDash(hot?[]:[6/s,4/s]);ctx.lineWidth=(hot?2.2:1.6)/s;ctx.strokeStyle=col;ctx.stroke(sigPath(sg));ctx.setLineDash([]);
+    ctx.fillStyle=col+(hot?'40':'2a');ctx.fill(sigPath(sg),'evenodd');var ol=shapeLines(sg._sh,mapRegion());
+    ctx.setLineDash(hot?[]:[6/s,4/s]);ctx.lineWidth=(hot?2.2:1.6)/s;ctx.strokeStyle=col;ctx.stroke(ol);ctx.setLineDash([]);
   });
   // labels, in screen space
   ctx.save();ctx.setTransform(MV.dpr,0,0,MV.dpr,0,0);ctx.font='800 10.5px -apple-system,system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
@@ -18016,13 +18090,13 @@ function mapNat(ctx,pal,boxes){
   ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
   S.forEach(function(tk){
     var C=tk.pts.filter(function(p){return p.la!=null;}),up=tk.from&&tk.from>now;
-    ctx.beginPath();var pen=false;
+    var TQ=[];
     for(var i=0;i<C.length;i++){
       var a=C[i],b=C[i+1];
       var n=b?Math.max(1,Math.ceil(nmBetween(a,b)/60)):0;
-      for(var k=0;k<=(b?n:0);k++){var m=b?gcMid(a,b,k/n):a,q=scr(m.la,m.lo);if(!q.ok){pen=false;continue;}if(!pen){ctx.moveTo(q.x,q.y);pen=true;}else ctx.lineTo(q.x,q.y);}
+      for(var k=0;k<=(b?n:0);k++){var m=b?gcMid(a,b,k/n):a,q=scr(m.la,m.lo);TQ.push(q.ok?q:null);}
     }
-    ctx.setLineDash(up?[8,6]:[]);ctx.lineWidth=2.2;ctx.strokeStyle=col;ctx.globalAlpha=up?0.65:0.9;ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;
+    dashLine(ctx,TQ,14);ctx.setLineDash(up?[8,6]:[]);ctx.lineWidth=2.2;ctx.strokeStyle=col;ctx.globalAlpha=up?0.65:0.9;ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;
     // the track letter at both ends, and the named entry and exit points
     [0,C.length-1].forEach(function(j,end){
       var q=scr(C[j].la,C[j].lo);if(!q.ok||q.x<-20||q.y<-20||q.x>MV.w+20||q.y>MV.h+20) return;
@@ -18047,8 +18121,9 @@ function mapMeasure(ctx,pal,boxes){
   var A=scr(I.A.la,I.A.lo),col=pal.dark?'#ffffff':'#13202e';
   ctx.save();
   if(I.B){
-    var n=Math.max(2,Math.ceil(I.d/25));ctx.beginPath();
-    for(var k=0;k<=n;k++){var m=gcMid(I.A,I.B,k/n),q=scr(m.la,m.lo);if(k) ctx.lineTo(q.x,q.y);else ctx.moveTo(q.x,q.y);}
+    var n=Math.max(2,Math.ceil(I.d/25)),MQ=[];
+    for(var k=0;k<=n;k++){var m=gcMid(I.A,I.B,k/n),q=scr(m.la,m.lo);MQ.push(q.ok?q:null);}
+    dashLine(ctx,MQ,16);
     ctx.lineWidth=5;ctx.strokeStyle=pal.dark?'rgba(0,0,0,.55)':'rgba(255,255,255,.9)';ctx.stroke();
     ctx.setLineDash([10,6]);ctx.lineWidth=2.4;ctx.strokeStyle=col;ctx.stroke();ctx.setLineDash([]);
     var B=scr(I.B.la,I.B.lo);
