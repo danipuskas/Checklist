@@ -4,7 +4,7 @@ FLIGHT CHECKLISTS – OFFLINE SETUP (about 10 minutes, once)
 2. Sign in or sign up at github.com in Safari.
 3. Tap + > New repository. Give it a name (e.g. checklists), set it to Public, create it.
 4. Tap "uploading an existing file" and add every file from the unzipped folder:
-   index.html, airports.js, runways.js, geo-land.js, geo-fir.js, sw.js, manifest.webmanifest, manifest-classic.webmanifest,
+   index.html, airports.js, runways.js, geo-land.js, geo-fir.js, geo-mora.js, relief-v1-0.webp to relief-v1-3.webp, sw.js, manifest.webmanifest, manifest-classic.webmanifest,
    icon-180.png, icon-192.png, icon-512.png, icon-classic-180.png, icon-classic-192.png, icon-classic-512.png,
    and the lib folder (pdf.js and pdf.worker.js, used to read the LIDO package).
    Tap Commit changes.
@@ -202,6 +202,19 @@ it uses Open-Meteo's model forecast and says so. Online, it loads a fresh one wh
 the last one stays on the device (12 airports) and keeps working offline, e.g. in flight: the columns start from the
 time now, up to about 3½ days after it was loaded, and the footer says when. Update on the package card loads it again. It needs no weather relay. Not in it yet: the cloud ceiling (Bright Sky doesn't give it),
 so there's no ceiling row or VFR/IFR bar.
+TERRAIN, GRID MORA AND NAT TRACKS ON THE ROUTE MAP (v155), each one on or off in Layers:
+- Terrain shading: mountains in brown relief, as in LIDO, from SRTM30 (NASA/USGS, public domain) at 2.5'. Drawn by
+  the graphics chip, so it moves with the map. The relief (0.8 MB, relief-v1-*.webp) downloads once and stays on the
+  device, so it works offline after that.
+- Grid MORA, approximate: once you zoom in, each 1° square shows the highest terrain + 1,000 ft (2,000 ft above
+  5,000 ft), red from 10,000 ft, with the hundreds small, as LIDO writes them (17⁸ = 17,800 ft). Worked out from
+  SRTM30, each 1 km cell's average plus three standard deviations, so usually a little above the published value; it
+  is not the published LIDO or Jeppesen MORA: no obstacles, and a peak can still be higher. In geo-mora.js.
+- NAT tracks: the day's tracks from the official track message, the FAA's NAT page, fetched by the app when online
+  (in Safari through the weather relay, version 5), or pasted from the package (Layers, NAT tracks, Paste the
+  message). Drawn with their letters and entry and exit points; the next set dashed when none is in force. Kept on the
+  device for the crossing.
+- The weather relay is version 5: it adds ?nat=1. Only needed for NAT tracks in Safari; deploy it again in Cloudflare.
 ROUTE MAP, LIDO STYLE (v154): the route is drawn as in LIDO, amber with the package's waypoints as triangles and
 their names in yellow tags (the flown part faded); FIR names read "Baghdad FIR ORBB", bigger for bigger FIRs; a
 latitude/longitude grid every 1° to 30° as you zoom, labelled N50° and E10° where the lines cross near the middle; and a
