@@ -3940,7 +3940,7 @@ function normDest(d){
   if(!d||typeof d!=='object'||typeof d.tz!=='string'||!d.tz) return null;
   return {icao:str(d.icao).toUpperCase().slice(0,4),tz:d.tz,name:str(d.name).slice(0,80)};
 }
-var APP_VERSION='151';
+var APP_VERSION='152';
 var TEXT_SIZES=[[0.7,'Extra small',10],[0.8,'Small',12],[0.9,'Medium',14],[1,'Default',16],[1.2,'Large',20]];
 var THEMES=[['auto','Auto','Follows the iPad, light or dark'],['light','Light','Always light'],['dark','Dark','Always dark'],['night','Night','Dimmed colours for the flight deck at night'],['red','Red','Red only, to keep your night vision']],themeMeta=null;
 function applyTheme(){
@@ -16104,14 +16104,14 @@ function mapRouteLine(R){
   }
   return out;
 }
-function mapFit(){
+function mapFit(keep){
   var R=MV.route,P=MV.pos,pts=[];
   if(R) pts=mapRouteLine(R);else if(P) pts=[P];
   if(!pts.length){prjSet(25.25,55.36);MV.s=Math.min(MV.w,MV.h)*2.2;MV.ox=MV.w/2;MV.oy=MV.h/2;return;}
   // centre on the middle of the route, then scale it to fit beside the panels
   var mid=pts.length>1?gcMid(pts[0],pts[pts.length-1],0.5):pts[0];
   if(pts.length>2){var x=0,y=0,z=0;pts.forEach(function(p){var a=p.la*D2R,b=p.lo*D2R;x+=Math.cos(a)*Math.cos(b);y+=Math.cos(a)*Math.sin(b);z+=Math.sin(a);});mid={la:Math.atan2(z,Math.sqrt(x*x+y*y))/D2R,lo:Math.atan2(y,x)/D2R};}
-  prjSet(mid.la,mid.lo);
+  if(!(keep&&nmBetween(mid,{la:MV.la0,lo:MV.lo0})<1500)) prjSet(mid.la,mid.lo);
   var o=[0,0],x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
   pts.forEach(function(p){prj(p.la,p.lo,o);x0=Math.min(x0,o[0]);x1=Math.max(x1,o[0]);y0=Math.min(y0,o[1]);y1=Math.max(y1,o[1]);});
   var ins=mapInsets(),aw=Math.max(120,MV.w-ins.l-ins.r),ah=Math.max(120,MV.h-ins.t-ins.b);
@@ -16133,9 +16133,11 @@ function mapInsets(){
 }
 // after a pan, move the projection's centre to the middle of the view, so the map stays true where you look
 function mapRecentre(){
-  var c=scrLL(MV.w/2,MV.h/2);
-  if(nmBetween({la:c.la,lo:c.lo},{la:MV.la0,lo:MV.lo0})<600) return;
-  prjSet(c.la,c.lo);MV.ox=MV.w/2;MV.oy=MV.h/2;
+  // far from the centre the shapes stretch: centre the projection again (the outlines are drawn again, so not often),
+  // keeping the size the same on the screen
+  var c=scrLL(MV.w/2,MV.h/2),d=nmBetween({la:c.la,lo:c.lo},{la:MV.la0,lo:MV.lo0});
+  if(d<1500) return;
+  prjSet(c.la,c.lo);MV.s*=2/(1+Math.cos(d/3437.75));MV.ox=MV.w/2;MV.oy=MV.h/2;
 }
 /* ---------- drawing ---------- */
 function mapDark(){
@@ -16347,28 +16349,45 @@ function moonAlt(t,la,lo){var m=moonRD(t),a=altAz(m.ra,m.dec,t,la,lo);a.alt-=0.9
 // how far below the horizon the sun still shows from your level (the horizon dips, the air bends the light)
 function sunHor(ft){if(!ft||ft<1000) return -0.833;var h=ft*0.0003048;return -(Math.acos(6371/(6371+h))/D2R+0.85);}
 function mapNight(ctx,pal,now){
-  var k=MV.w>900?9:7,W=Math.ceil(MV.w/k),H=Math.ceil(MV.h/k);
-  if(!MV.dn||MV.dn.width!==W||MV.dn.height!==H){MV.dn=document.createElement('canvas');MV.dn.width=W;MV.dn.height=H;}
-  var c2=MV.dn.getContext('2d'),img=c2.createImageData(W,H),d=img.data,s=sunRD(now),g=gmstR(now),sd=Math.sin(s.dec),cd=Math.cos(s.dec),col=pal.night;
-  for(var y=0;y<H;y++) for(var x=0;x<W;x++){
-    var ll=scrLL(x*k+k/2,y*k+k/2),p=ll.la*D2R,Hh=g+ll.lo*D2R-s.ra;
-    var alt=Math.asin(Math.sin(p)*sd+Math.cos(p)*cd*Math.cos(Hh))/D2R,a=0;
-    if(alt<0.3) a=Math.min(0.4,(0.05+0.3*Math.min(1,Math.max(0,-alt)/16))*pal.nightK);
-    var i=(y*W+x)*4;d[i]=col[0];d[i+1]=col[1];d[i+2]=col[2];d[i+3]=Math.round(a*255);
-  }
-  c2.putImageData(img,0,0);
-  ctx.save();ctx.imageSmoothingEnabled=true;ctx.drawImage(MV.dn,0,0,W*k,H*k);ctx.restore();
-  // where the sun is setting (and rising) on the ground now
-  ctx.save();ctx.setLineDash([7,5]);ctx.lineWidth=1.8;ctx.strokeStyle='rgba(242,164,58,.85)';
-  [1,-1].forEach(function(sg){
-    ctx.beginPath();var pen=false;
-    for(var la=-84;la<=84;la+=1){
-      var p=la*D2R,cH=(Math.sin(-0.833*D2R)-Math.sin(p)*sd)/(Math.cos(p)*cd);
-      if(cH<-1||cH>1){pen=false;continue;}
-      var lo=(s.ra-g)/D2R+sg*Math.acos(cH)/D2R;lo=((lo+540)%360)-180;
-      var q=scr(la,lo);if(!q.ok){pen=false;continue;}
-      if(!pen){ctx.moveTo(q.x,q.y);pen=true;}else ctx.lineTo(q.x,q.y);
+  var k=MV.w>900?9:7,sc=MV.s,mn=Math.floor(now/60000),C=MV.nc;
+  // the screen in projected units (y up)
+  var vx0=-MV.ox/sc,vx1=(MV.w-MV.ox)/sc,vy1=MV.oy/sc,vy0=(MV.oy-MV.h)/sc;
+  var ok=C&&C.mn===mn&&C.la0===MV.la0&&C.lo0===MV.lo0&&C.col===String(pal.night)&&C.nk===pal.nightK&&
+    vx0>=C.x0&&vx1<=C.x0+C.W*C.px&&vy1<=C.y1&&vy0>=C.y1-C.H*C.px&&C.px*sc>k/2.2&&C.px*sc<k*2.2;
+  if(!ok){
+    // shaded a third of the screen beyond each edge, so the map can slide without doing it again
+    var px=k/sc,mx=(vx1-vx0)/3,my=(vy1-vy0)/3,x0=vx0-mx,y1=vy1+my,W=Math.ceil((vx1-vx0+2*mx)/px),H=Math.ceil((vy1-vy0+2*my)/px);
+    var cv=C&&C.c&&C.c.width===W&&C.c.height===H?C.c:document.createElement('canvas');cv.width=W;cv.height=H;
+    var c2=cv.getContext('2d'),img=c2.createImageData(W,H),d=img.data,s=sunRD(now),g=gmstR(now),sd=Math.sin(s.dec),cd=Math.cos(s.dec),col=pal.night;
+    for(var y=0;y<H;y++) for(var x=0;x<W;x++){
+      var ll=unprj(x0+(x+0.5)*px,y1-(y+0.5)*px),p=ll.la*D2R,Hh=g+ll.lo*D2R-s.ra;
+      var alt=Math.asin(Math.sin(p)*sd+Math.cos(p)*cd*Math.cos(Hh))/D2R,a=0;
+      if(alt<0.3) a=Math.min(0.4,(0.05+0.3*Math.min(1,Math.max(0,-alt)/16))*pal.nightK);
+      var i=(y*W+x)*4;d[i]=col[0];d[i+1]=col[1];d[i+2]=col[2];d[i+3]=Math.round(a*255);
     }
+    c2.putImageData(img,0,0);
+    // where the sun is setting (and rising) on the ground now, as points to draw each time
+    var T=[];
+    [1,-1].forEach(function(sg){
+      var L=[];
+      for(var la=-84;la<=84;la+=1){
+        var pp=la*D2R,cH=(Math.sin(-0.833*D2R)-Math.sin(pp)*sd)/(Math.cos(pp)*cd);
+        if(cH<-1||cH>1){L.push(null);continue;}
+        var lo=(s.ra-g)/D2R+sg*Math.acos(cH)/D2R;L.push([la,((lo+540)%360)-180]);
+      }
+      T.push(L);
+    });
+    MV.nc=C={c:cv,mn:mn,la0:MV.la0,lo0:MV.lo0,col:String(pal.night),nk:pal.nightK,x0:x0,y1:y1,W:W,H:H,px:px,T:T};
+  }
+  ctx.save();ctx.imageSmoothingEnabled=true;ctx.drawImage(C.c,MV.ox+sc*C.x0,MV.oy-sc*C.y1,C.W*C.px*sc,C.H*C.px*sc);ctx.restore();
+  ctx.save();ctx.setLineDash([7,5]);ctx.lineWidth=1.8;ctx.strokeStyle='rgba(242,164,58,.85)';
+  C.T.forEach(function(L){
+    ctx.beginPath();var pen=false;
+    L.forEach(function(v){
+      if(!v){pen=false;return;}
+      var q=scr(v[0],v[1]);if(!q.ok){pen=false;return;}
+      if(!pen){ctx.moveTo(q.x,q.y);pen=true;}else ctx.lineTo(q.x,q.y);
+    });
     ctx.stroke();
   });
   ctx.restore();
@@ -16681,6 +16700,7 @@ function mapStart(){
   if(mapS.lay.wx) sigFetch(false);
 }
 function mapStop(){
+  if(typeof mapAnimStop==='function') mapAnimStop();
   clearInterval(MV.tick);MV.tick=0;
   if(MV.watch!=null&&navigator.geolocation){try{navigator.geolocation.clearWatch(MV.watch);}catch(_){}}MV.watch=null;
 }
@@ -16693,7 +16713,7 @@ function mapRefresh(full){
   MV.pos=mapPos(R,now);MV.conf=null;
   mapPanels();
   if(full&&!MV.fitted&&MV.w) mapFit();
-  if(MV.follow&&MV.pos) mapCentreOn(MV.pos,false);
+  if(MV.follow&&MV.pos&&!MA.touch) mapEase(function(){mapCentreOn(MV.pos,false);},900);
   mapReq();
   if(mapS.lay.wx) sigFetch(false);
 }
@@ -16889,8 +16909,8 @@ function mapClick(e){
     case 'direct': MV.direct=MV.direct===v?null:v;mapPanels();mapReq();break;
     case 'me':
       if(!MV.pos){toast(gps.err==='denied'?'Location is off for this app':'Where you are isn’t known yet',3000);break;}
-      MV.follow=!MV.follow;if(MV.follow) mapCentreOn(MV.pos,true);mapPanels();mapReq();break;
-    case 'fit': MV.follow=false;MV.fitted=false;mapFit();mapPanels();mapReq();break;
+      MV.follow=!MV.follow;mapPanels();if(MV.follow) mapEase(function(){mapCentreOn(MV.pos,true);});mapReq();break;
+    case 'fit': MV.follow=false;mapPanels();mapEase(function(){mapFit(true);},420);break;
     case 'route': case 'routeInfo': mapRouteSheet();break;
     case 'paste': mapPasteSheet();break;
     case 'sun': mapSunSheet();break;
@@ -16909,25 +16929,72 @@ function mapSelAp(ic,centre){
   if(!wxData(ic)&&wxRelay()) wxOne(ic);
   mapPanels(); // the card first: on the iPhone it covers the lower part of the map
   var ll=apLL(ic);
-  if(ll){var q=scr(ll.la,ll.lo),ins=mapInsets();if(!q.ok||q.x<ins.l||q.x>MV.w-ins.r||q.y<ins.t||q.y>MV.h-ins.b) mapCentreOn(ll,false);}
+  if(ll){var q=scr(ll.la,ll.lo),ins=mapInsets();if(!q.ok||q.x<ins.l||q.x>MV.w-ins.r||q.y<ins.t||q.y>MV.h-ins.b) mapEase(function(){mapCentreOn(ll,false);});}
   mapReq();
 }
 /* ---------- touch: pan, pinch, double tap, tap, long press ---------- */
+/* ---------- gliding and easing: the map carries on after a swipe, and zooms and moves ease in and out ---------- */
+var MA={raf:0,k:'',touch:false};
+function mapAnimStop(){if(MA.raf) cancelAnimationFrame(MA.raf);MA.raf=0;MA.k='';}
+function mapIdleSoon(){clearTimeout(MA.it);MA.it=setTimeout(function(){if(!MA.raf&&!MA.touch){mapRecentre();mapReq();}},400);}
+function mapGlide(vx,vy){ // px per ms, as the finger left the glass
+  mapAnimStop();var v=Math.hypot(vx,vy);
+  if(v<0.12){mapIdleSoon();return;}
+  if(v>5){vx*=5/v;vy*=5/v;}
+  var last=performance.now();MA.k='glide';
+  MA.raf=requestAnimationFrame(function f(t){
+    var dt=Math.max(1,Math.min(34,t-last)),dec=Math.pow(0.9962,dt);last=t;
+    MV.ox+=vx*dt;MV.oy+=vy*dt;vx*=dec;vy*=dec;mapDraw();
+    if(Math.hypot(vx,vy)<0.015){MA.raf=0;MA.k='';mapIdleSoon();return;}
+    MA.raf=requestAnimationFrame(f);
+  });
+}
+function mapZoomAnim(f,x,y,ms){ // zooms about a point; another step while it runs adds to it
+  var to=Math.max(250,Math.min(90000,(MA.k==='zoom'&&MA.s1?MA.s1:MV.s)*f));
+  mapAnimStop();
+  var s0=MV.s,F=to/s0,ox0=MV.ox,oy0=MV.oy,t0=performance.now();if(Math.abs(F-1)<1e-3) return;
+  ms=ms||280;MA.k='zoom';MA.s1=to;
+  MA.raf=requestAnimationFrame(function g(t){
+    var u=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-u,3),fe=Math.pow(F,e);
+    MV.s=s0*fe;MV.ox=x-(x-ox0)*fe;MV.oy=y-(y-oy0)*fe;mapDraw();
+    if(u<1) MA.raf=requestAnimationFrame(g);else{MA.raf=0;MA.k='';MA.s1=0;mapIdleSoon();}
+  });
+}
+function mapAnimView(to,ms){ // the centre slides and the size changes evenly
+  mapAnimStop();
+  var w=MV.w/2,h=MV.h/2,s0=MV.s,X0=(w-MV.ox)/s0,Y0=(MV.oy-h)/s0,s1=to.s,X1=(w-to.ox)/s1,Y1=(to.oy-h)/s1,t0=performance.now();
+  ms=ms||340;MA.k='view';
+  MA.raf=requestAnimationFrame(function f(t){
+    var u=Math.min(1,(t-t0)/ms),e=u<0.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2,s=s0*Math.pow(s1/s0,e);
+    MV.s=s;MV.ox=w-s*(X0+(X1-X0)*e);MV.oy=h+s*(Y0+(Y1-Y0)*e);mapDraw();
+    if(u<1) MA.raf=requestAnimationFrame(f);else{MA.raf=0;MA.k='';MV.s=to.s;MV.ox=to.ox;MV.oy=to.oy;mapIdleSoon();mapReq();}
+  });
+}
+function mapEase(fn,ms){ // fn moves the view; the map then slides there instead of jumping
+  if(!MV.w){fn();return;}
+  mapAnimStop();var a={s:MV.s,ox:MV.ox,oy:MV.oy,la:MV.la0,lo:MV.lo0};
+  fn();
+  if(MV.la0!==a.la||MV.lo0!==a.lo){mapReq();return;} // a new projection: nothing to ease across
+  var to={s:MV.s,ox:MV.ox,oy:MV.oy};
+  if(Math.abs(to.s-a.s)<1e-6&&Math.hypot(to.ox-a.ox,to.oy-a.oy)<0.5){mapReq();return;}
+  MV.s=a.s;MV.ox=a.ox;MV.oy=a.oy;mapAnimView(to,ms);
+}
 function mapGestures(cv){
-  var pts=new Map(),g=null,lastTap=0,lpT=0;
+  var pts=new Map(),g=null,lastTap=0,lpT=0,trk=[];
   function xy(e){var b=cv.getBoundingClientRect();return {x:e.clientX-b.left,y:e.clientY-b.top};}
   function zoomAt(f,x,y){var s2=Math.max(250,Math.min(90000,MV.s*f));f=s2/MV.s;MV.ox=x-(x-MV.ox)*f;MV.oy=y-(y-MV.oy)*f;MV.s=s2;}
   cv.addEventListener('pointerdown',function(e){
     try{cv.setPointerCapture(e.pointerId);}catch(_){}
     var p=xy(e);pts.set(e.pointerId,p);
+    var gliding=MA.k==='glide';mapAnimStop();MA.touch=true;clearTimeout(MA.it); // a finger stops the map where it is
     var pop=MV.root.querySelector('.rm-pop');if(!pop.hidden) pop.hidden=true;
     if(pts.size===1){
-      g={k:'pan',x:p.x,y:p.y,t:Date.now(),moved:false,lp:false};
+      g={k:'pan',x:p.x,y:p.y,t:Date.now(),moved:false,lp:false,stop:gliding};trk=[{t:performance.now(),x:p.x,y:p.y}];
       clearTimeout(lpT);
       if(mapS.lay.press) lpT=setTimeout(function(){if(g&&!g.moved&&pts.size===1){g.lp=true;natHaptic('medium');mapLongPress(g.x,g.y);}},520);
     }else if(pts.size===2){
-      clearTimeout(lpT);var a=Array.from(pts.values());
-      g={k:'pinch',d:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y),cx:(a[0].x+a[1].x)/2,cy:(a[0].y+a[1].y)/2,moved:true};
+      clearTimeout(lpT);var a=Array.from(pts.values()),d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y),cx=(a[0].x+a[1].x)/2,cy=(a[0].y+a[1].y)/2;
+      g={k:'pinch',d:d,cx:cx,cy:cy,moved:true,t:Date.now(),d0:d,x0:cx,y0:cy};
     }
   });
   cv.addEventListener('pointermove',function(e){
@@ -16935,32 +17002,46 @@ function mapGestures(cv){
     var p=xy(e),o=pts.get(e.pointerId);pts.set(e.pointerId,p);
     if(g.k==='pan'&&pts.size===1){
       if(!g.moved&&Math.hypot(p.x-g.x,p.y-g.y)>7){g.moved=true;clearTimeout(lpT);if(MV.follow){MV.follow=false;mapPanels();}}
-      if(g.moved){MV.ox+=p.x-o.x;MV.oy+=p.y-o.y;mapReq();}
+      if(g.moved){
+        MV.ox+=p.x-o.x;MV.oy+=p.y-o.y;mapReq();
+        var t=performance.now();trk.push({t:t,x:p.x,y:p.y});while(trk.length>2&&t-trk[0].t>100) trk.shift();
+      }
     }else if(pts.size===2){
       var a=Array.from(pts.values()),d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y),cx=(a[0].x+a[1].x)/2,cy=(a[0].y+a[1].y)/2;
-      if(g.k!=='pinch'){g={k:'pinch',d:d,cx:cx,cy:cy,moved:true};return;}
+      if(g.k!=='pinch'){g={k:'pinch',d:d,cx:cx,cy:cy,moved:true,t:0};return;}
       MV.ox+=cx-g.cx;MV.oy+=cy-g.cy;if(g.d>0) zoomAt(d/g.d,cx,cy);
       g.d=d;g.cx=cx;g.cy=cy;if(MV.follow){MV.follow=false;mapPanels();}mapReq();
     }
   });
   function up(e){
     if(!pts.has(e.pointerId)) return;
-    pts.delete(e.pointerId);clearTimeout(lpT);
-    if(g&&g.k==='pan'&&!g.moved&&!g.lp&&e.type==='pointerup'&&Date.now()-g.t<450){
+    var p=pts.get(e.pointerId);pts.delete(e.pointerId);clearTimeout(lpT);
+    if(g&&g.k==='pan'&&!g.moved&&!g.lp&&!g.stop&&e.type==='pointerup'&&Date.now()-g.t<450){
       var now=Date.now();
-      if(now-lastTap<300){lastTap=0;zoomAt(2,g.x,g.y);mapReq();}
+      if(now-lastTap<300){lastTap=0;mapZoomAnim(2,g.x,g.y);} // double tap: closer
       else{lastTap=now;var gx=g.x,gy=g.y;setTimeout(function(){if(lastTap===now) mapTap(gx,gy);},260);}
     }
-    if(!pts.size){if(g&&g.moved){mapRecentre();mapReq();}g=null;}
-    else if(pts.size===1){var q=Array.from(pts.values())[0];g={k:'pan',x:q.x,y:q.y,t:Date.now(),moved:true};}
+    // two fingers tapped together: further out
+    if(g&&g.k==='pinch'&&g.t&&Date.now()-g.t<300&&Math.abs(g.d-g.d0)<12&&Math.hypot(g.cx-g.x0,g.cy-g.y0)<12){mapZoomAnim(0.5,g.cx,g.cy);g.t=0;g.tap2=true;}
+    if(!pts.size){
+      MA.touch=false;
+      if(g&&g.k==='pan'&&g.moved&&!g.tap2&&e.type==='pointerup'){
+        // the speed over the last moment the finger moved; none if it stopped before lifting
+        var t=performance.now(),L=trk[trk.length-1],F=trk[0],vx=0,vy=0;
+        if(trk.length>1&&t-L.t<60&&L.t-F.t>8){vx=(L.x-F.x)/(L.t-F.t);vy=(L.y-F.y)/(L.t-F.t);}
+        mapGlide(vx,vy);
+      }else if(g&&!g.tap2&&!MA.raf) mapIdleSoon();
+      g=null;
+    }
+    else if(pts.size===1){var q=Array.from(pts.values())[0];g={k:'pan',x:q.x,y:q.y,t:Date.now(),moved:true,tap2:g&&g.tap2};trk=[{t:performance.now(),x:q.x,y:q.y}];}
   }
   cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
   cv.addEventListener('wheel',function(e){
     e.preventDefault();var p=xy(e);
-    if(e.ctrlKey) zoomAt(Math.exp(-e.deltaY*0.012),p.x,p.y); // a pinch on a trackpad
-    else if(e.deltaMode!==0||(Math.abs(e.deltaY)>=50&&!e.deltaX)) zoomAt(e.deltaY<0?1.25:0.8,p.x,p.y); // a mouse wheel
-    else{MV.ox-=e.deltaX;MV.oy-=e.deltaY;} // two fingers on a trackpad
-    clearTimeout(cv._wt);cv._wt=setTimeout(function(){mapRecentre();mapReq();},250);mapReq();
+    if(e.ctrlKey){mapAnimStop();zoomAt(Math.exp(-e.deltaY*0.012),p.x,p.y);mapReq();} // a pinch on a trackpad
+    else if(e.deltaMode!==0||(Math.abs(e.deltaY)>=50&&!e.deltaX)) mapZoomAnim(e.deltaY<0?1.3:1/1.3,p.x,p.y,200); // a mouse wheel
+    else{mapAnimStop();MV.ox-=e.deltaX;MV.oy-=e.deltaY;mapReq();} // two fingers on a trackpad (it glides by itself)
+    clearTimeout(cv._wt);cv._wt=setTimeout(mapIdleSoon,150);
   },{passive:false});
   cv.addEventListener('contextmenu',function(e){e.preventDefault();});
 }

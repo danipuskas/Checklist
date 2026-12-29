@@ -202,6 +202,11 @@ it uses Open-Meteo's model forecast and says so. Online, it loads a fresh one wh
 the last one stays on the device (12 airports) and keeps working offline, e.g. in flight: the columns start from the
 time now, up to about 3½ days after it was loaded, and the footer says when. Update on the package card loads it again. It needs no weather relay. Not in it yet: the cloud ceiling (Bright Sky doesn't give it),
 so there's no ceiling row or VFR/IFR bar.
+SMOOTHER ROUTE MAP (v152): the map keeps gliding after a swipe and slows down by itself, as in LIDO; a finger on it
+stops it. A double tap zooms in and a two-finger tap zooms out, both easing; the fit button, the aircraft button,
+following the aircraft and choosing an airport slide the map there instead of jumping. The night shading is worked out
+once a minute for a wider area than the screen and then only moves with the map, so a frame takes about a fifth of the
+time. The map is centred again only after 1,500 NM instead of 600, without the jump in size.
 AIRPORT WEATHER AND NOTAMS ON THE MAP (v151): tap an airport on the route map, or a Nearest chip, for its weather and
 NOTAMs in two tabs. Weather is the same decoded METAR and TAF as the Briefing, with your ETA if you turned towards it
 now and the TAF read for that hour; with internet it loads for any airport. NOTAMs are the LIDO package's for that
