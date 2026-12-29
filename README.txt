@@ -202,6 +202,20 @@ it uses Open-Meteo's model forecast and says so. Online, it loads a fresh one wh
 the last one stays on the device (12 airports) and keeps working offline, e.g. in flight: the columns start from the
 time now, up to about 3½ days after it was loaded, and the footer says when. Update on the package card loads it again. It needs no weather relay. Not in it yet: the cloud ceiling (Bright Sky doesn't give it),
 so there's no ceiling row or VFR/IFR bar.
+AIRPORT WEATHER AND NOTAMS ON THE MAP (v151): tap an airport on the route map, or a Nearest chip, for its weather and
+NOTAMs in two tabs. Weather is the same decoded METAR and TAF as the Briefing, with your ETA if you turned towards it
+now and the TAF read for that hour; with internet it loads for any airport. NOTAMs are the LIDO package's for that
+airport, your keywords first; the package has them for the departure, destination and alternates (en-route ones too),
+so other airports say none. The class tag stays next to the name; the class box, "Can be used for" and the OM remarks
+are no longer on the card. Below: the longest runway, local time, Airport page and Direct to. On the iPhone the map
+moves so the airport stays in view above the sheet.
+SYNC THAT DOESN'T STOP ON THE BRIEFING (v151): the briefing package now goes gzipped, about a tenth of the size, so a
+big LIDO package fits in iCloud and goes quicker on aircraft Wi-Fi. If iCloud or GitHub still doesn't take the package
+or a photo, the flight, ticks and everything else sync anyway; the status line says what didn't go and why, and it
+tries again every 2 minutes. The other device takes the flight and the rest at once and shows "The briefing for …
+is on its way" until the package arrives, instead of the previous flight's package. iCloud problems show iCloud's own
+reason instead of "error 500", and sync tries again after 2 minutes. Update both devices: v150 can't read a
+gzipped package.
 TIMES (v150): fixes a fault from v149 where times across the app showed as 00:00Z (crew rest, countdowns, holdover
 times, the weather and NOTAM times) and a time typed into a field could be changed. The route map's own clock had
 the same name as the app's and replaced it.

@@ -1322,6 +1322,10 @@ a.rtag.rl svg{width:.95em;height:.95em;vertical-align:-.12em;margin-left:2px;str
 .br-era{font-style:normal;font-size:10.5px;font-weight:800;color:var(--accent);border:1px solid var(--accent);border-radius:5px;padding:0 4px}
 .br-rowin{padding:2px 0 6px}
 .br-rowin .wxc.bare{background:var(--surface2)}
+.br-wait{display:flex;gap:10px;align-items:flex-start;background:var(--accent-weak);color:var(--text);border-radius:14px;padding:12px 14px;margin:0 0 10px}
+.br-wait>svg{width:20px;height:20px;flex:none;color:var(--accent);margin-top:2px}
+.br-wait b{font-size:calc(15px*var(--ts))}
+.br-wait p{margin:2px 0 0;color:var(--muted);font-size:calc(14px*var(--ts));line-height:1.4}
 .br-load{background:var(--paper);border:var(--hair) solid var(--line);border-radius:14px;padding:14px;margin:0 0 4px}
 .br-load-t{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
 .br-load-t .ic{width:42px;height:42px;border-radius:12px;background:var(--accent-weak);color:var(--accent);display:grid;place-items:center;flex:none}
@@ -3160,11 +3164,27 @@ html:not(.sb-hid) .sb-show,body.editing .sb-show{display:none!important}
 .rm-lt{font-size:12px;color:var(--muted);line-height:1.38;margin:8px 0 0;padding-top:7px;border-top:var(--hair) solid var(--line-soft)}
 .rm-card{position:absolute;right:12px;top:12px;width:330px;max-height:calc(100% - 24px - var(--rmb) + 12px);overflow:auto;-webkit-overflow-scrolling:touch;padding:12px 16px 14px;border-radius:20px;background:var(--surface);box-shadow:var(--shadow);z-index:4;display:flex;flex-direction:column;gap:10px}
 .rm.wide .rm-card{right:68px}
+.rm.wide .rm-card.ap{width:400px}
+.rm.wide.card-open .rm-bot{width:min(820px,calc(100% - 506px))}
 .rm:not(.wide) .rm-card{left:8px;right:8px;top:auto;bottom:var(--rmb);width:auto;max-height:64%}
 .rm-ch{display:flex;align-items:flex-start;gap:10px}
 .rm-ch>div{flex:1;min-width:0}
 .rm-ch b{display:flex;align-items:center;gap:8px;font-size:24px;font-weight:750;line-height:1.15}
 .rm-ch span{display:block;font-size:14px;color:var(--muted);margin-top:2px}
+.rm-ch em{display:block;font-style:normal;font-size:14px;font-weight:600;color:var(--text);margin-top:3px;font-variant-numeric:tabular-nums}
+.rm-ch .rm-cl{font-size:11px;padding:2px 6px}
+.rm-apt{margin:0;flex:none;overflow:visible}
+.rm-apt button{flex:1 1 0}
+.rm-n{display:inline-block;min-width:18px;padding:0 5px;margin-left:4px;border-radius:9px;background:var(--muted);color:#fff;font-style:normal;font-size:12px;font-weight:700;line-height:18px;text-align:center}
+.rm-n.hot{background:var(--danger,#d63a3a)}
+.rm-wxc > *{border:0!important;padding:0!important;background:none!important;box-shadow:none!important;margin:0!important}
+.rm-card .wxt b{font-size:16.5px}
+.rm-card .wxt{padding:7px 8px 8px}
+.rm:not(.wide) .rm-card .wxt b{font-size:15px;white-space:normal}
+.rm-apf{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:12px;font-size:13px;color:var(--muted)}
+.rm-apf span{display:inline-flex;align-items:center;gap:5px}
+.rm-apf svg{width:14px;height:14px}
+.rm-nts .nt-card{margin-left:0;margin-right:0}
 .rm-hz{display:inline-block;width:12px;height:12px;border-radius:4px;flex:none}
 .rm-cls{display:flex;align-items:center;gap:10px;background:var(--surface2);border-radius:13px;padding:9px 12px}
 .rm-cls i{font-style:normal;min-width:34px;height:28px;border-radius:8px;display:grid;place-items:center;font-size:14px;font-weight:800;padding:0 6px;flex:none}
@@ -3920,7 +3940,7 @@ function normDest(d){
   if(!d||typeof d!=='object'||typeof d.tz!=='string'||!d.tz) return null;
   return {icao:str(d.icao).toUpperCase().slice(0,4),tz:d.tz,name:str(d.name).slice(0,80)};
 }
-var APP_VERSION='150';
+var APP_VERSION='151';
 var TEXT_SIZES=[[0.7,'Extra small',10],[0.8,'Small',12],[0.9,'Medium',14],[1,'Default',16],[1.2,'Large',20]];
 var THEMES=[['auto','Auto','Follows the iPad, light or dark'],['light','Light','Always light'],['dark','Dark','Always dark'],['night','Night','Dimmed colours for the flight deck at night'],['red','Red','Red only, to keep your night vision']],themeMeta=null;
 function applyTheme(){
@@ -6162,6 +6182,7 @@ var brTab='dep',brFold=new Set(),brOpenSet=new Set(),brEnrOpen=new Set(),brSetup
 function brSave(){
   try{if(brief) localStorage.setItem(BRKEY,JSON.stringify(brief));else localStorage.removeItem(BRKEY);}
   catch(e){toast('There isn’t room to keep the package on this iPad',4000);}
+  if(brief&&syn&&syn.bWant){syn.bWant=null;saveSyn();} // loaded here: this one counts, not the one still to come
   synNudge(); // the package, what you kept and the runways sync to your other devices
 }
 function brCap(s){return String(s||'').toLowerCase().replace(/(^|[\s\/(-])([a-z])/g,function(m,a,b){return a+b.toUpperCase();});}
@@ -6706,18 +6727,23 @@ function brApply(P){
   locEl.removeAttribute('data-k');
 }
 function brTodCd(){return state.tools.cds.filter(function(c){return /^TOD\b/i.test(c.title);})[0];}
+function brWaitHTML(){
+  var w=typeof syn!=='undefined'&&syn&&syn.on&&syn.bWant;if(!w) return '';
+  var o=w.o||{},dev=w.dev&&w.dev!==devName()?w.dev:'other device',t=[o.fno,(o.dep&&o.dest?o.dep+'–'+o.dest:'')].filter(Boolean).join(' ');
+  return '<div class="br-wait">'+I.swap+'<div><b>The briefing'+(t?' for '+esc(t):'')+' is on its way</b><p>Your '+esc(dev)+' loaded it. It comes over with sync; you can also load it here.</p></div></div>';
+}
 function brEmptyHTML(){
   // in the app (v136): one card with Paste the PDF and Open from Files; touch and hold anywhere on it to paste text
   if(natOn()){
     var id='pkgIn'+(++pkgSeq);
-    return '<div class="pkg-box bl2"><div class="pkg-drop" contenteditable="true" inputmode="none" autocorrect="off" autocapitalize="off" spellcheck="false" role="textbox" aria-label="Paste the LIDO package here" data-mode="brief"></div>'+
+    return brWaitHTML()+'<div class="pkg-box bl2"><div class="pkg-drop" contenteditable="true" inputmode="none" autocorrect="off" autocapitalize="off" spellcheck="false" role="textbox" aria-label="Paste the LIDO package here" data-mode="brief"></div>'+
       '<div class="pkg-lab bl2-in" aria-hidden="true"><span class="bl2-ic">'+I.paste+'</span><b>Load the LIDO package</b><small>Copy the PDF in Lido, then paste it here. NOTAMs, weather and SIGMETs for your times and runways.</small></div>'+
       '<button type="button" class="btn primary bl2-b" data-act="pkgPaste" data-v="brief">'+I.paste+'Paste the PDF</button>'+
       '<label class="btn bl2-b f" for="'+id+'">'+I.folder+'Open from Files</label><input type="file" id="'+id+'" class="vh" accept="application/pdf,.pdf" data-pkg="brief">'+
       '<p class="bl2-h">or touch and hold anywhere on this card to paste text · <button type="button" class="lnkbtn" data-act="pkgHelp">How to</button></p></div>'+
       '<div class="nt-sec"><b>Weather</b></div>';
   }
-  return '<div class="br-load"><div class="br-load-t"><span class="ic">'+I.brief+'</span><div><b>Load the LIDO package</b>'+
+  return brWaitHTML()+'<div class="br-load"><div class="br-load-t"><span class="ic">'+I.brief+'</span><div><b>Load the LIDO package</b>'+
       '<p>The flight, NOTAMs for every airport on the way, weather and SIGMETs, with what matters for your times and runways first.</p></div></div>'+
     pkgDropHTML('brief')+'</div>'+
     '<div class="nt-sec"><b>Weather</b></div>';
@@ -9389,7 +9415,7 @@ function ghFetch(repo,token,method,path,body,accept){
 }
 function gh(method,path,body,accept){return ghFetch(cloud.repo,cloud.token,method,path,body,accept);}
 function ghErr(r){
-  var e=new Error('GitHub '+r.status);e.status=r.status;
+  var e=new Error('GitHub '+r.status);e.status=r.status;if(r.why) e.why=r.why; // iCloud's own words, from the app
   if((r.status===403||r.status===429)&&(r.headers.get('retry-after')||r.headers.get('x-ratelimit-remaining')==='0')) e.status=429; // asked to slow down
   return e;
 }
@@ -9657,7 +9683,7 @@ var SYKEY='flightChecklist.sync',SYNC_FILE='sync.json',SYNC_POLL=20000,SYNC_QUIE
 function loadSyn(){
   var c=null;try{c=JSON.parse(localStorage.getItem(SYKEY)||'null');}catch(e){}
   c=c&&typeof c==='object'?c:{};
-  return {on:!!c.on,via:c.via==='icloud'?'icloud':'',sha:str(c.sha),etag:str(c.etag),at:+c.at||0,n:+c.n||0,last:+c.last||0,lastDev:str(c.lastDev),bUp:str(c.bUp),bClean:!!c.bClean,
+  return {on:!!c.on,via:c.via==='icloud'?'icloud':'',sha:str(c.sha),etag:str(c.etag),at:+c.at||0,n:+c.n||0,last:+c.last||0,lastDev:str(c.lastDev),bUp:str(c.bUp),bClean:!!c.bClean,bWant:c.bWant&&c.bWant.o&&c.bWant.e&&typeof c.bWant.e==='object'?c.bWant:null,
     up:Array.isArray(c.up)?c.up.filter(function(x){return typeof x==='string';}):[]};
 }
 var syn=loadSyn(),icUp=new Set(syn.up),synBase=null,synBaseHash='',synSeenHash='',synDirty=false,synBusy=false,synErr='',synKind='',synRetryAt=0,
@@ -9684,7 +9710,7 @@ function natCloud(method,path,body,accept,tag){
     if(a.tag) h['ETag']=a.tag;
     if(a.retry) h['Retry-After']=String(a.retry);
     if(st===304||st===204) return new Response(null,{status:st,headers:h});
-    if(st>=300) return new Response(JSON.stringify({message:a.error||''}),{status:st,headers:h});
+    if(st>=300){var er=new Response(JSON.stringify({message:a.error||''}),{status:st,headers:h});er.why=String(a.error||'').replace(/\s+/g,' ').trim().slice(0,160);return er;}
     var b='{}';
     if(op==='get') b=/raw/.test(accept||'')?b64bytes(a.data||''):JSON.stringify({sha:a.tag||'',encoding:'base64',content:a.data||''});
     else if(op==='list') b=JSON.stringify((a.list||[]).map(function(x){return {name:x.name,sha:x.tag};}));
@@ -9785,7 +9811,10 @@ function synFlat(st){
   (st.events||[]).forEach(function(x){var o=JSON.parse(JSON.stringify(x));delete o.id;put('E:'+x.id,'events',o);});
   (st.firNotes||[]).forEach(function(x){put('Z:'+x.id,'firn',{f:x.f,t:x.t,at:x.at||0});});
   // the Briefing: which package (its NOTAMs and weather go in a file of their own), what you kept, the runways you set
-  if(brief){
+  if(!brief&&syn&&syn.bWant){
+    var bw=syn.bWant;Object.keys(bw.e).forEach(function(k){e[k]=JSON.parse(JSON.stringify(bw.e[k]));});
+    Object.keys(bw.c||{}).forEach(function(p){c[p]=bw.c[p].slice();});
+  }else if(brief){
     var bf=brief.flight;
     e.BP={p:'',o:{id:String(brief.at||''),fno:bf.fno||'',dep:bf.dep||'',dest:bf.dest||'',etd:bf.etd||0}};
     Object.keys(brief.keep||{}).sort().forEach(function(k){if(brief.keep[k]) put('BK:'+k,'bkeep',{});});
@@ -9962,8 +9991,16 @@ function synBuild(M,st){
 // the briefing as it comes from the sync: the package (pkg, when a new one was fetched), what you kept, the runways
 function synBriefApply(M,pkg){
   var had=brief,sig=function(){return brief?String(brief.at)+sj(brief.keep||{})+sj([brief.flight.depRwy,brief.flight.depRwyOfp,brief.flight.arrRwy,brief.flight.arrRwyOfp,brief.flight.altRwy]):'';},s0=sig();
-  if(!M.e.BP) brief=null;
-  else if(pkg) brief=pkg;
+  if(!M.e.BP){brief=null;syn.bWant=null;}
+  else if(pkg){brief=pkg;syn.bWant=null;}
+  else if(!(brief&&String(brief.at)===M.e.BP.o.id)){
+    // the other device loaded a newer package that hasn't arrived: the old one isn't shown meanwhile, and this
+    // device keeps pointing at the new one so it doesn't send the old one back
+    var w={o:JSON.parse(JSON.stringify(M.e.BP.o)),e:{},c:{},dev:syn.lastDev||''};
+    Object.keys(M.e).forEach(function(k){if(k==='BP'||k.indexOf('BK:')===0||k.indexOf('BW:')===0) w.e[k]=JSON.parse(JSON.stringify(M.e[k]));});
+    ['bkeep','brw'].forEach(function(p){if(M.c&&M.c[p]) w.c[p]=M.c[p].slice();});
+    syn.bWant=w;brief=null;
+  }
   if(brief){
     var keep={},f=brief.flight,ar={};
     Object.keys(M.e).forEach(function(k){
@@ -9985,13 +10022,25 @@ function synBriefApply(M,pkg){
   if(brief&&brief!==had) wxhFromBrief();
 }
 // the package a synced copy points at, when this device doesn't have it yet
+// the package goes gzipped: a fraction of the size, so it fits and goes quicker on aircraft Wi-Fi
+function gzB64(text){
+  if(typeof CompressionStream!=='function') return Promise.resolve(b64utf8(text));
+  return new Response(new Blob([text]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer().then(function(b){
+    var u=new Uint8Array(b),out='';for(var i=0;i<u.length;i+=0x8000) out+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(out);
+  },function(){return b64utf8(text);});
+}
+function gunzipText(buf){
+  var u=new Uint8Array(buf);
+  if(u.length>2&&u[0]===0x1f&&u[1]===0x8b&&typeof DecompressionStream==='function') return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+  return Promise.resolve(new TextDecoder().decode(u));
+}
 function synBriefNeed(F){var p=F&&F.e&&F.e.BP;return p&&p.o.id&&!(brief&&String(brief.at)===p.o.id)?p.o.id:'';}
 function synBriefGet(F){
   var id=synBriefNeed(F);if(!id) return Promise.resolve(null);
   synProg='Getting the briefing…';synPaint();
   return sg('GET','/contents/briefs/'+id+'.json',null,'application/vnd.github.raw+json').then(function(r){
     if(r.status===404){var e=new Error('conflict');e.conflict=true;throw e;} // replaced on the other device meanwhile: look again
-    if(!r.ok) throw ghErr(r);return r.text();
+    if(!r.ok) throw ghErr(r);return r.arrayBuffer().then(gunzipText);
   }).then(function(t){
     var o=null;try{o=brNorm(JSON.parse(t));}catch(e){}
     if(!o||String(o.at)!==id) throw new Error('The briefing from your other device can’t be read.');
@@ -10010,7 +10059,7 @@ function synUpBrief(F){
   if(!p&&syn.bUp){syn.bUp='';syn.bClean=true;saveSyn();} // removed: the copies online can go
   if(!p||!brief||String(brief.at)!==p.o.id||syn.bUp===p.o.id) return Promise.resolve();
   synProg='Sending the briefing…';synPaint();
-  return sg('PUT','/contents/briefs/'+p.o.id+'.json',{message:'Briefing '+(p.o.fno||'')+' '+p.o.id,content:b64utf8(synBriefPack())}).then(function(r){
+  return gzB64(synBriefPack()).then(function(c){return sg('PUT','/contents/briefs/'+p.o.id+'.json',{message:'Briefing '+(p.o.fno||'')+' '+p.o.id,content:c});}).then(function(r){
     if(!r.ok&&r.status!==422) throw ghErr(r); // 422: it is already there
     syn.bUp=p.o.id;syn.bClean=true;saveSyn();
   });
@@ -10093,15 +10142,42 @@ function synPut(text,sha){
     return okJson(r);
   }).then(function(j){return (j.content&&j.content.sha)||'';});
 }
+// the briefing package, then the flight and everything else, then photos. A package or photo that doesn't go
+// is tried again in 2 minutes and no longer holds up the flight, the ticks and the rest
+var synSideErr={},synSideAt={},synWantAt=0;
+function synSide(F,what){
+  if(synSideErr[what]&&Date.now()-(synSideAt[what]||0)<120000) return Promise.resolve();
+  return (what==='brief'?synUpBrief(F):synUpPhotos(F)).then(function(){delete synSideErr[what];},function(e){
+    synSideAt[what]=Date.now();
+    synSideErr[what]=(what==='brief'?'The briefing package':'A photo')+' didn’t go to '+(synIC()?'iCloud':'GitHub')+
+      (e&&e.why?' ('+e.why.replace(/[.\s]+$/,'')+')':e&&e.status?' (error '+e.status+')':' (no connection)')+'.';
+  });
+}
 function synPush(F,Fs,sha,at,n){
-  return synUpPhotos(F).then(function(){return synUpBrief(F);}).then(function(){
+  return synSide(F,'brief').then(function(){
     synProg='Syncing…';synPaint();
     return synPut(JSON.stringify({format:'flight-checklists-sync-5',v:5,n:n,at:at,dev:devName(),flat:F}),sha);
   }).then(function(nsha){
     syn.sha=nsha;syn.n=n;syn.etag='';syn.last=Date.now();synPushAt=Date.now();
-    synBriefClean(F);
     return synBaseSave(Fs);
+  }).then(function(){return synSide(F,'photos');}).then(function(){if(!synSideErr.brief) synBriefClean(F);});
+}
+// nothing new either way: a package or photos that didn't go last time, and a package from the other device still to come
+function synCatchUp(F){
+  var chain=Promise.resolve();
+  if(synSideErr.brief||synSideErr.photos) chain=chain.then(function(){return synSide(F,'brief');}).then(function(){return synSide(F,'photos');})
+    .then(function(){if(!synSideErr.brief) synBriefClean(F);});
+  if(syn.bWant&&!brief&&Date.now()-synWantAt>=SYNC_POLL) chain=chain.then(function(){
+    synWantAt=Date.now();
+    return synBriefGet(F).then(function(pkg){
+      if(!pkg||!syn.bWant||brief) return;
+      var dev=syn.bWant.dev;synBriefApply(F,pkg);saveSyn();
+      synSeenHash=strHash(sj(synFlat(state)));
+      render();if(toolOpen) refreshTool();
+      toast('The briefing came from your '+(dev&&dev!==devName()?dev:'other device'),2500);
+    },function(){});
   });
+  return chain;
 }
 function synFail(e){
   var st=e&&e.status,now=Date.now();
@@ -10112,7 +10188,7 @@ function synFail(e){
     if(st===429){synKind='wait';synRetryAt=now+120000;return;}
     if(st===401){synKind='auth';synErr='iCloud isn’t available. Check you’re signed in to iCloud in Settings, and that iCloud is on for Checklists.';synRetryAt=now+300000;return;}
     if(st===507){synKind='full';synErr='Your iCloud storage is full. Free up some space to keep syncing.';synRetryAt=now+1800000;return;}
-    synKind='other';synErr=st?'iCloud had a problem ('+st+'). Sync will try again.':(e&&e.message)||'Sync didn’t work. It will try again.';synRetryAt=now+300000;return;
+    synKind='other';synErr=st?'iCloud didn’t take it'+(e.why?': '+e.why.replace(/[.\s]+$/,''):' (error '+st+')')+'. Sync will try again in 2 minutes.':(e&&e.message)||'Sync didn’t work. It will try again.';synRetryAt=now+120000;return;
   }
   if(st===429){synKind='wait';synRetryAt=now+900000;return;}
   if(st===401){synKind='auth';synErr='GitHub no longer accepts the access token. Enter a new one in Online backup.';synRetryAt=now+1800000;return;}
@@ -10132,7 +10208,7 @@ function synRun(){
         if(B&&(m.same||(m.sha&&m.sha===syn.sha))){
           // nothing new online: send this device's changes, if any
           if(m.etag) syn.etag=m.etag;
-          if(Ls===baseStr){syn.last=Date.now();return;}
+          if(Ls===baseStr){syn.last=Date.now();return synCatchUp(Lf);}
           return synPush(Lf,Ls,syn.sha,syn.at,syn.n+1);
         }
         if(m.none||m.same) return synPush(Lf,Ls,'',syn.at,syn.n+1); // the first device, or the online copy was removed
@@ -10144,9 +10220,14 @@ function synRun(){
           }
           var Rs=sj(R.flat),M=synMerge(B,Lf,R.flat,syn.at>=(+R.at||0)),Ms=sj(M);
           if(Ms===Ls) return after(null);
-          // a briefing package from the other device comes first; without it nothing changes here
-          return synBriefGet(M).then(after);
+          // a briefing package from the other device comes with it; if it can't be had yet, the rest comes in
+          // and the package follows when it can
+          return synBriefGet(M).then(after,function(e){
+            if(e&&e.conflict&&tries<2) throw e; // replaced on the other device just now: look again first
+            return after(null);
+          });
           function after(pkg){
+            syn.lastDev=R.dev||syn.lastDev;
             if(Ms!==Ls){
               if(!synIdle()){var be=new Error('busy');be.busy=true;throw be;}
               if(!synApply(M,Ms,pkg)) throw new Error('The synced copy online can’t be read.');
@@ -10177,7 +10258,7 @@ function synFetchPhotos(){
   synDl=true;
   Promise.all(ids.map(function(id){return imgGet(id).then(function(v){return v?null:id;},function(){return null;});})).then(function(miss){
     var chain=Promise.resolve();
-    miss.filter(function(id){return id&&!(synPhotoTry[id]>now-600000);}).forEach(function(id){
+    miss.filter(function(id){return id&&!(synPhotoTry[id]>now-120000);}).forEach(function(id){
       chain=chain.then(function(){
         synPhotoTry[id]=Date.now();
         return sg('GET','/contents/photos/'+id+'.jpg',null,'application/vnd.github.raw+json').then(function(r){if(!r.ok) throw ghErr(r);return r.blob();}).then(photoFromBlob).then(function(v){
@@ -10206,7 +10287,8 @@ function synStatus(){
   if(synErr) return {txt:synErr,bad:true};
   if(navigator.onLine===false||synKind==='net') return {txt:'Waiting for internet'+(synDirty?' · changes to send':''),bad:false};
   if(synKind==='wait') return {txt:(synIC()?'iCloud asked to wait. Sync will try again shortly.':'GitHub asked to slow down. Sync will try again later.'),bad:false};
-  return {txt:syn.last?'Synced '+whenZ(syn.last)+(synDirty?' · sending changes':''):'Not synced yet',bad:false};
+  var side=synSideErr.brief||synSideErr.photos,wt=!side&&syn.bWant&&!brief?' · the briefing from your '+(syn.bWant.dev&&syn.bWant.dev!==devName()?syn.bWant.dev:'other device')+' is on its way':'';
+  return {txt:(syn.last?'Synced '+whenZ(syn.last)+(synDirty?' · sending changes':''):'Not synced yet')+(side?'. '+side+' It will try again.':wt),bad:!!side};
 }
 function synPaint(){
   var el=$('#synSub');if(!el) return;
@@ -16532,6 +16614,8 @@ var MI={
   warn:sv('<path d="M12 4l9 16H3z"/><path d="M12 10v4.5"/><path d="M12 17.5v.1" stroke-width="2.6"/>'),
   x:sv('<path d="M6 6l12 12M18 6L6 18"/>'),
   note:sv('<path d="M5 19.5l1-4L16.5 5a2.1 2.1 0 0 1 3 3L9 18.5z"/>'),
+  rwy:sv('<path d="M9 3.5L7 20.5M15 3.5l2 17"/><path d="M12 5v2.5M12 11v2.5M12 17v2.5"/>'),
+  clk:sv('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),
   gps:sv('<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22"/>')
 };
 function mapOpen(){if(toolOpen&&toolKind==='map'){mapRefresh(true);return;}openTool('map');}
@@ -16548,12 +16632,14 @@ function mapRootEl(){
     '<div class="rm-msg" hidden></div>';
   MV.root=r;MV.cv=r.querySelector('.rm-cv');MV.ctx=MV.cv.getContext('2d');
   r.addEventListener('click',mapClick);
+  r.querySelector('.rm-card').addEventListener('scroll',function(e){MV.cardTop=e.target.scrollTop;},{passive:true});
   mapGestures(MV.cv);
   if(window.ResizeObserver) new ResizeObserver(function(){mapSize();}).observe(r);
   return r;
 }
 function mapMount(){
   var r=mapRootEl();toolPanel.appendChild(r);
+  var cd=r.querySelector('.rm-card');if(MV.cardTop&&!cd.hidden) cd.scrollTop=MV.cardTop;
   var msg=r.querySelector('.rm-msg');
   var need=!window.AIRPORT_DATA||!window.RUNWAYS||!(GEO.land&&GEO.fir);
   if(need){msg.hidden=false;msg.innerHTML='<div class="rm-spin"></div>Loading the map…';}
@@ -16630,7 +16716,8 @@ function mapPanels(){
   r.classList.toggle('card-open',!!MV.card);
   r.style.setProperty('--rmbh',(bot.hidden?0:bot.offsetHeight)+'px');
   var leg=r.querySelector('.rm-leg'),lg=mapLegendHTML();leg.hidden=!lg||(!wide&&!!MV.card);if(lg) leg.innerHTML=lg;
-  var card=r.querySelector('.rm-card'),ch=mapCardHTML();card.hidden=!ch;if(ch&&card._h!==ch){card._h=ch;card.innerHTML=ch;}
+  var card=r.querySelector('.rm-card'),ch=mapCardHTML();card.hidden=!ch;card.classList.toggle('ap',!!(MV.card&&MV.card.k==='ap'));
+  if(ch&&card._h!==ch){var same=card._k===mapCardKey(),top=card.scrollTop;card._h=ch;card.innerHTML=ch;card._k=mapCardKey();if(same) card.scrollTop=top;}
   r.querySelector('[data-m="me"]').classList.toggle('on',!!MV.follow);
   if(!r.querySelector('.rm-pop').hidden) r.querySelector('.rm-pop').innerHTML=mapLayersHTML();
 }
@@ -16699,6 +16786,7 @@ function mapLegendHTML(){
     '</div><p class="rm-lt">'+esc(AC_HINT[mapS.sc])+'</p>':'');
 }
 /* the card: an airport you tapped, a point you held, or a SIGMET */
+function mapCardKey(){var c=MV.card;return c?c.k+':'+(c.ic||c.id||c.la):'';}
 function mapCardHTML(){
   var c=MV.card;if(!c) return '';
   if(c.k==='ap') return mapApCard(c.ic);
@@ -16708,26 +16796,25 @@ function mapCardHTML(){
 }
 function cardHead(title,sub){return '<div class="rm-ch"><div><b>'+title+'</b>'+(sub?'<span>'+sub+'</span>':'')+'</div><button type="button" class="ib round" data-m="close" aria-label="Close">'+MI.x+'</button></div>';}
 function mapApCard(ic){
-  var P=MV.pos,ll=apLL(ic),now=Date.now(),r=apRecOf(ic),h='';
-  h+=cardHead(esc(ic),esc(r?apName(ic):''));
-  if(mapS.lay.cls&&aeroT){
-    var row=aeroT.by[ic],c=aeroCls(ic);
-    h+='<div class="rm-cls"><i style="background:'+AC_COL[c]+';color:'+AC_FG[c]+'"'+(c==='N'?' class="hol"':'')+'>'+(c==='N'?'—':c)+'</i><div><b>'+esc(row?AC_LBL[c]:'Not in the table')+'</b><span>'+esc(mapS.fleet)+' · '+(c==='N'?(row?'not evaluated for this type':'stored in the nav database only'):c==='EA'?'not adequate: dire emergency only':c==='X'?'EK operations temporarily suspended':'adequate aerodrome (Note 1)')+(row&&row.cat?' · airfield cat. '+esc(row.cat):'')+'</span></div></div>';
-    if(c!=='N'){
-      var U=[['dire','Aircraft dire emergency'],['ets','ETOPS, drift-down, depressurisation'],['med','Medical diversion'],['alt','Take-off, en-route, destination alternate']];
-      h+='<div class="rm-use"><div class="rm-sh">Can be used for</div>'+U.map(function(u){var st=AC_ALLOW[u[0]][c];return '<div class="'+st+'"><i>'+(st==='y'?'✓':st==='note'?'!':'✕')+'</i><span>'+u[1]+(st==='note'?'<small>Exceptional cases only: Commander’s discretion with VPNC (Note 2)</small>':'')+'</span></div>';}).join('')+'</div>';
-    }
-    if(row&&row.rem) h+='<div class="rm-rem"><div class="rm-sh">OM-C remarks</div><p>'+esc(row.rem)+'</p></div>';
-  }
+  var P=MV.pos,ll=apLL(ic),now=Date.now(),r=apRecOf(ic),h='',win=null,line='';
+  var c=mapS.lay.cls&&aeroT?aeroCls(ic):'',tag=c&&c!=='N'?'<i class="rm-cl" style="background:'+AC_COL[c]+';color:'+AC_FG[c]+'">'+c+'</i>':'';
   if(P&&ll){
-    var d=nmBetween(P,ll),gs=P.gs&&P.gs>150?P.gs:460;
-    h+='<div class="rm-tiles"><div><small>Distance</small><b>'+Math.round(d)+' NM</b></div><div><small>Bearing</small><b>'+pad3(brgTo(P,ll))+'°</b></div><div><small>Time</small><b>'+inMin(d/gs*3600000)+'</b></div></div>';
+    var d=nmBetween(P,ll),gs=P.gs&&P.gs>150?P.gs:460,ms=d/gs*3600000;
+    line=Math.round(d)+' NM · '+pad3(brgTo(P,ll))+'° · '+inMin(ms);
+    // your time there if you turned towards it now: the TAF is read against it
+    if(P.phase==='air') win={t:now+ms,s:now+ms-3600000,e:now+ms+3600000,k:'ETA',approx:true,sub:'if you go now',tz:r&&r.tz};
   }
-  var rw=rwyList(ic);
-  if(rw.length) h+='<div class="rm-kv"><span>Runways</span><b>'+rw.slice(0,4).map(function(x){return esc(x.n)+(x.l?' <small>'+x.l.toLocaleString('en-US')+' m</small>':'');}).join('<br>')+'</b></div>';
-  var lt=apLocal(ic,now);if(lt) h+='<div class="rm-kv"><span>Local time</span><b>'+lt+'</b></div>';
-  var w=wxData(ic);
-  if(w&&w.m&&w.m.raw) h+='<div class="rm-wx"><div class="rm-sh">METAR'+(w.m.cat?' <i class="seg-dot '+esc(w.m.cat)+'"></i>':'')+'</div><code>'+esc(w.m.raw)+'</code></div>';
+  h+=cardHead(esc(ic)+tag,esc(r?apName(ic):'')+(line?'<em>'+line+'</em>':''));
+  // the package's NOTAMs for it: your keywords first, then company ones, then the rest
+  var L=brief?brReview().filter(function(x){return x.g.ad&&x.g.code===ic;}):[],tab=MV.apTab==='nt'?'nt':'wx';
+  h+='<div class="rm-seg rm-apt" role="tablist" aria-label="Weather or NOTAMs">'+
+    '<button type="button" role="tab" data-m="apTab" data-v="wx" class="'+(tab==='wx'?'on':'')+'" aria-selected="'+(tab==='wx')+'">Weather</button>'+
+    '<button type="button" role="tab" data-m="apTab" data-v="nt" class="'+(tab==='nt'?'on':'')+'" aria-selected="'+(tab==='nt')+'">NOTAMs'+(L.length?' <i class="rm-n">'+L.length+'</i>':'')+'</button></div>';
+  if(tab==='wx') h+='<div class="rm-wxc">'+wxCardHTML({ic:ic,role:'',win:win,notg:true,noext:true,rw:''},false,true)+'</div>'+
+    (!wxData(ic)&&!wxRelay()?'<p class="rm-empty">With internet the app loads the latest METAR and TAF for any airport (in Safari, through the weather relay).</p>':'');
+  else h+='<div class="rm-nts">'+(L.length?kwListHTML(L,'','map:'+ic,false):'<p class="rm-empty">'+(brief?'None for '+esc(ic)+' in the LIDO package. It carries NOTAMs for your departure, destination and alternates, en-route ones included.':'Load the LIDO package for the NOTAMs.')+'</p>')+'</div>';
+  var rw=rwyList(ic),lt=apLocal(ic,now),top=rw.slice().sort(function(x,y){return (y.l||0)-(x.l||0);})[0];
+  if(top||lt) h+='<div class="rm-apf">'+(top?'<span>'+MI.rwy+'Longest '+esc(top.n)+(top.l?' · '+top.l.toLocaleString('en-US')+' m':'')+'</span>':'')+(lt?'<span>'+MI.clk+lt+' local</span>':'')+'</div>';
   var nn=apNoteCount(ic);
   h+='<div class="rm-acts"><button type="button" class="btn primary" data-m="apPage" data-v="'+ic+'">Airport page'+(nn?' · '+nn+' note'+(nn===1?'':'s'):'')+'</button>'+
     (P?'<button type="button" class="btn" data-m="direct" data-v="'+ic+'">'+(MV.direct===ic?'Clear Direct to':'Direct to')+'</button>':'')+'</div>';
@@ -16793,6 +16880,7 @@ function mapClick(e){
     case 'sc': mapS.sc=v;mapSaveS();mapPanels();mapReq();break;
     case 'leg': mapS.leg=!mapS.leg;mapSaveS();mapPanels();break;
     case 'ap': mapSelAp(v,true);break;
+    case 'apTab': MV.apTab=v;MV.cardTop=0;mapPanels();var cd=MV.root&&MV.root.querySelector('.rm-card');if(cd) cd.scrollTop=0;break;
     case 'close': MV.card=null;MV.sel=null;MV.lp=null;mapPanels();mapReq();break;
     case 'apPage':
       var st=state.settings;toolApnView='notes';toolApnOrd=false;toolApnIcao=null;
@@ -16818,9 +16906,11 @@ document.addEventListener('change',function(e){
 });
 function mapSelAp(ic,centre){
   MV.sel=ic;MV.card={k:'ap',ic:ic};MV.lp=null;
-  if(centre){var ll=apLL(ic);if(ll){var q=scr(ll.la,ll.lo),ins=mapInsets();if(!q.ok||q.x<ins.l||q.x>MV.w-ins.r||q.y<ins.t||q.y>MV.h-ins.b) mapCentreOn(ll,false);}}
   if(!wxData(ic)&&wxRelay()) wxOne(ic);
-  mapPanels();mapReq();
+  mapPanels(); // the card first: on the iPhone it covers the lower part of the map
+  var ll=apLL(ic);
+  if(ll){var q=scr(ll.la,ll.lo),ins=mapInsets();if(!q.ok||q.x<ins.l||q.x>MV.w-ins.r||q.y<ins.t||q.y>MV.h-ins.b) mapCentreOn(ll,false);}
+  mapReq();
 }
 /* ---------- touch: pan, pinch, double tap, tap, long press ---------- */
 function mapGestures(cv){
