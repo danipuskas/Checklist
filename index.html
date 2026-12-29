@@ -3378,6 +3378,25 @@ html:not(.sb-hid) .sb-show,body.editing .sb-show{display:none!important}
 .rm-tct div:first-child{border-top:0}
 .rm-tct span{color:var(--muted)}
 
+.rm-adj{display:flex;align-items:center;gap:6px;margin:0 0 10px}
+.rm-adj button{appearance:none;border:var(--hair) solid var(--line);background:var(--surface);color:var(--text);font:600 15px -apple-system,system-ui,sans-serif;padding:9px 12px;border-radius:12px;cursor:pointer;min-width:52px}
+.rm-adj span{flex:1;text-align:center;font-size:13px;color:var(--muted);font-weight:600}
+.rm-prep{display:flex;flex-direction:column;margin:4px 0 6px}
+.rm-prep>div{display:grid;grid-template-columns:24px 1fr;column-gap:8px;padding:7px 0;border-top:var(--hair) solid var(--line-soft);align-items:start}
+.rm-prep>div:first-child{border-top:0}
+.rm-prep i{grid-row:span 2;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-size:13px;margin-top:1px}
+.rm-prep i svg{width:14px;height:14px;stroke-width:3}
+.rm-prep .pr-ok i{background:var(--ok,#1f8a3f);color:#fff}
+.rm-prep .pr-err i,.rm-prep .pr-skip i{background:var(--warn,#e08a00);color:#fff}
+.rm-prep .pr-busy i{border:2.5px solid var(--line);border-top-color:var(--accent);animation:rmspin .8s linear infinite}
+.rm-prep b{font-size:15px}
+.rm-prep span{font-size:13px;color:var(--muted)}
+@keyframes rmspin{to{transform:rotate(360deg)}}
+.rm-prepc b{color:var(--accent)}
+.rm-prepb{appearance:none;display:block;width:calc(100% - 28px);margin:4px 14px 8px;text-align:left;border:0;border-radius:14px;padding:10px 12px;background:var(--accent);color:var(--on-accent,#fff);cursor:pointer}
+.rm-prepb b{display:block;font-size:15px;color:#fff}
+.rm-prepb span{display:block;font-size:12.5px;opacity:.9;margin-top:1px;color:#fff}
+
 /* ===== end route map css ===== */
 
 </style>
@@ -3943,30 +3962,6 @@ function normAreas(a){
       firs:firs,pts:pts.length>=3?pts:[],lo:LV.test(lo)?lo:'',hi:LV.test(hi)?hi:'',until:+x.until>0?+x.until:0,off:!!x.off,at:+x.at||0};
   }).filter(function(x){return x.firs.length||x.pts.length;}):[];
 }
-function normFirNotes(a){return Array.isArray(a)?a.filter(function(x){return x&&/^[A-Z0-9]{2,6}$/.test(str(x.f))&&str(x.t).trim();}).map(function(x){return {id:str(x.id)||uid(),f:x.f,t:str(x.t).slice(0,2000),at:+x.at||0};}).slice(0,300):[];}
-function normAreas(a){
-  var K=['red','orange','yellow','green','teal','blue','purple','grey'],LV=/^(SFC|GND|UNL|FL\d{2,3}|\d{3,5}(FT)?)$/;
-  return Array.isArray(a)?a.filter(function(x){return x&&typeof x==='object'&&str(x.t).trim();}).slice(0,80).map(function(x){
-    var pts=Array.isArray(x.pts)?x.pts.filter(function(p){return Array.isArray(p)&&isFinite(p[0])&&isFinite(p[1])&&Math.abs(p[0])<=90&&Math.abs(p[1])<=180;}).slice(0,300).map(function(p){return [+(+p[0]).toFixed(4),+(+p[1]).toFixed(4)];}):[];
-    var firs=Array.isArray(x.firs)?x.firs.map(function(f){return str(f).toUpperCase();}).filter(function(f,i,A){return /^[A-Z0-9]{2,8}$/.test(f)&&A.indexOf(f)===i;}).slice(0,40):[];
-    var lo=str(x.lo).toUpperCase().replace(/\s+/g,''),hi=str(x.hi).toUpperCase().replace(/\s+/g,'');
-    return {id:str(x.id)||uid(),t:str(x.t).trim().slice(0,60),c:K.indexOf(x.c)>=0?x.c:'red',d:str(x.d).slice(0,4000),
-      links:Array.isArray(x.links)?x.links.filter(function(l){return l&&/^https?:\/\/\S+$/i.test(str(l.u).trim());}).slice(0,12).map(function(l){return {n:str(l.n).trim().slice(0,80),u:str(l.u).trim().slice(0,600)};}):[],
-      firs:firs,pts:pts.length>=3?pts:[],lo:LV.test(lo)?lo:'',hi:LV.test(hi)?hi:'',until:+x.until>0?+x.until:0,off:!!x.off,at:+x.at||0};
-  }).filter(function(x){return x.firs.length||x.pts.length;}):[];
-}
-function normFirNotes(a){return Array.isArray(a)?a.filter(function(x){return x&&/^[A-Z0-9]{2,6}$/.test(str(x.f))&&str(x.t).trim();}).map(function(x){return {id:str(x.id)||uid(),f:x.f,t:str(x.t).slice(0,2000),at:+x.at||0};}).slice(0,300):[];}
-function normAreas(a){
-  var K=['red','orange','yellow','green','teal','blue','purple','grey'],LV=/^(SFC|GND|UNL|FL\d{2,3}|\d{3,5}(FT)?)$/;
-  return Array.isArray(a)?a.filter(function(x){return x&&typeof x==='object'&&str(x.t).trim();}).slice(0,80).map(function(x){
-    var pts=Array.isArray(x.pts)?x.pts.filter(function(p){return Array.isArray(p)&&isFinite(p[0])&&isFinite(p[1])&&Math.abs(p[0])<=90&&Math.abs(p[1])<=180;}).slice(0,300).map(function(p){return [+(+p[0]).toFixed(4),+(+p[1]).toFixed(4)];}):[];
-    var firs=Array.isArray(x.firs)?x.firs.map(function(f){return str(f).toUpperCase();}).filter(function(f,i,A){return /^[A-Z0-9]{2,8}$/.test(f)&&A.indexOf(f)===i;}).slice(0,40):[];
-    var lo=str(x.lo).toUpperCase().replace(/\s+/g,''),hi=str(x.hi).toUpperCase().replace(/\s+/g,'');
-    return {id:str(x.id)||uid(),t:str(x.t).trim().slice(0,60),c:K.indexOf(x.c)>=0?x.c:'red',d:str(x.d).slice(0,4000),
-      links:Array.isArray(x.links)?x.links.filter(function(l){return l&&/^https?:\/\/\S+$/i.test(str(l.u).trim());}).slice(0,12).map(function(l){return {n:str(l.n).trim().slice(0,80),u:str(l.u).trim().slice(0,600)};}):[],
-      firs:firs,pts:pts.length>=3?pts:[],lo:LV.test(lo)?lo:'',hi:LV.test(hi)?hi:'',until:+x.until>0?+x.until:0,off:!!x.off,at:+x.at||0};
-  }).filter(function(x){return x.firs.length||x.pts.length;}):[];
-}
 function normalize(o){
   if(!o||!Array.isArray(o.lists)||!o.lists.length) return null;
   var lists=o.lists.map(function(l){return {id:str(l.id)||uid(),title:str(l.title,'Checklist'),
@@ -4110,7 +4105,7 @@ function normDest(d){
   if(!d||typeof d!=='object'||typeof d.tz!=='string'||!d.tz) return null;
   return {icao:str(d.icao).toUpperCase().slice(0,4),tz:d.tz,name:str(d.name).slice(0,80)};
 }
-var APP_VERSION='158';
+var APP_VERSION='159';
 var TEXT_SIZES=[[0.7,'Extra small',10],[0.8,'Small',12],[0.9,'Medium',14],[1,'Default',16],[1.2,'Large',20]];
 var THEMES=[['auto','Auto','Follows the iPad, light or dark'],['light','Light','Always light'],['dark','Dark','Always dark'],['night','Night','Dimmed colours for the flight deck at night'],['red','Red','Red only, to keep your night vision']],themeMeta=null;
 function applyTheme(){
@@ -5388,9 +5383,9 @@ var WXKEY='flightChecklist.wx',WX_EVERY=300000;
 var wx=(function(){try{var o=JSON.parse(localStorage.getItem(WXKEY)||'{}');return o&&typeof o==='object'?o:{};}catch(e){return {};}})();
 var wxSt={busy:false,err:'',ok:0,retry:0};
 function wxSave(){
-  // keep the 30 most recent airports
+  // keep the 120 most recent airports (those along the route too, loaded at the gate)
   var ks=Object.keys(wx).sort(function(a,b){return (wx[b].f||0)-(wx[a].f||0);});
-  ks.slice(30).forEach(function(k){delete wx[k];});
+  ks.slice(120).forEach(function(k){delete wx[k];});
   try{localStorage.setItem(WXKEY,JSON.stringify(wx));}catch(e){}
 }
 function wxAirports(){
@@ -11232,9 +11227,10 @@ function posRoute(){
 function posNow(now){
   var R=posRoute(),f=gpsFresh(now);
   if(f) return {la:f.la,lo:f.lo,gps:true,fix:f,R:R};
-  if(R&&now>=R[0].t&&now<=R[R.length-1].t){
-    for(var i=1;i<R.length;i++) if(now<=R[i].t){
-      var a=R[i-1],b=R[i],k=(now-a.t)/Math.max(1,b.t-a.t),lo=a.lo+((((b.lo-a.lo)+540)%360)-180)*k;
+  var tn=now+(typeof posAdjNow==='function'?posAdjNow():0);
+  if(R&&tn>=R[0].t&&tn<=R[R.length-1].t){
+    for(var i=1;i<R.length;i++) if(tn<=R[i].t){
+      var a=R[i-1],b=R[i],k=(tn-a.t)/Math.max(1,b.t-a.t),lo=a.lo+((((b.lo-a.lo)+540)%360)-180)*k;
       return {la:a.la+(b.la-a.la)*k,lo:((lo+540)%360)-180,gps:false,R:R};
     }
   }
@@ -15905,7 +15901,7 @@ try{(function(){
   var u=JSON.parse(localStorage.getItem('flightChecklist.ui')||'null');if(!u||!u.k||!(Date.now()-u.t<12*3600000)) return;
   var k={cd:'tm',rest:'tm',crew:'wx'}[u.k]||u.k;if(!TAB_K[k]||k==='list') return;
   if(k==='prep'&&u.trip) prepSel=u.trip;if(k==='flog') toolFlFilter='';
-  openTool(k);if(k==='wx') setTimeout(wxMaybe,0);
+  if(k==='map') setTimeout(function(){openTool('map');},0);else openTool(k);if(k==='wx') setTimeout(wxMaybe,0);
 })();}catch(e){}
 window.addEventListener('pagehide',uiKeep);
 // while the app is hidden (e.g. in Slide Over), give back the notepads' drawing memory, so iPadOS is less likely to unload the app
@@ -15950,7 +15946,7 @@ function mapLoadS(){
   var L=o.lay&&typeof o.lay==='object'?o.lay:{};
   function b(k){return L[k]!==false;}
   return {lay:{cls:b('cls'),press:b('press'),sun:b('sun'),wx:b('wx'),fir:b('fir'),areas:b('areas'),grid:b('grid'),terrain:b('terrain'),mora:b('mora'),nat:b('nat'),sig:b('sig'),wind:b('wind'),pirep:b('pirep'),sat:b('sat'),tc:b('tc'),ltg:b('ltg')},fleet:MAP_FLEETS.indexOf(o.fleet)>=0?o.fleet:'A380',
-    sc:/^(all|dire|ets|med|alt)$/.test(o.sc||'')?o.sc:'all',windFL:[300,320,340,360,380,400,420].indexOf(o.windFL)>=0?o.windFL:340,paste:o.paste&&Array.isArray(o.paste.pts)&&o.paste.pts.length>=2?o.paste:null,leg:o.leg===true};
+    sc:/^(all|dire|ets|med|alt)$/.test(o.sc||'')?o.sc:'all',windFL:[300,320,340,360,380,400,420].indexOf(o.windFL)>=0?o.windFL:340,adj:o.adj&&typeof o.adj.k==='string'&&isFinite(o.adj.off)?{k:o.adj.k,off:Math.max(-7200000,Math.min(7200000,+o.adj.off)),src:o.adj.src==='gps'?'gps':'you',at:+o.adj.at||0}:null,prep:o.prep&&typeof o.prep.fk==='string'?{fk:o.prep.fk,at:+o.prep.at||0,res:o.prep.res&&typeof o.prep.res==='object'?o.prep.res:{}}:null,paste:o.paste&&Array.isArray(o.paste.pts)&&o.paste.pts.length>=2?o.paste:null,leg:o.leg===true};
 }
 var mapS=mapLoadS();
 function mapSaveS(){try{localStorage.setItem(MAPK,JSON.stringify(mapS));}catch(_){}}
@@ -16174,6 +16170,7 @@ function mapRoute(){
   }
   // cumulative distance, for distance to go
   var c=0;out.pts.forEach(function(p,i){if(i) c+=nmBetween(out.pts[i-1],p);p.d=c;});out.total=c;
+  posAdjApply(out);
   return out;
 }
 function mapPosAt(R,t){ // by the plan: where the route has you at time t
@@ -17043,6 +17040,7 @@ function mapRefresh(full){
   if(k!==MV.rk){MV.rk=k;MV.route=R;MV.rline=null;MV.conf=null;sunCache.k='';if(full) MV.fitted=false;}
   else MV.route=R;
   MV.pos=mapPos(R,now);MV.conf=null;
+  posAdjGps(R,MV.pos,now);
   mapPanels();
   if(full&&!MV.fitted&&MV.w) mapFit();
   if(MV.follow&&MV.pos&&!MA.touch) mapEase(function(){mapCentreOn(MV.pos,false);},900);
@@ -17072,7 +17070,7 @@ function mapPanels(){
   var card=r.querySelector('.rm-card'),ch=mapCardHTML();card.hidden=!ch;card.classList.toggle('ap',!!(MV.card&&MV.card.k==='ap'));card.classList.toggle('cmpw',!!(MV.card&&MV.card.k==='cmp'));
   // drawing an area or choosing its FIRs: a bar at the top instead of the panels
   var eb=r.querySelector('.rm-edit');if(!eb){eb=document.createElement('div');eb.className='rm-edit';r.appendChild(eb);}
-  r.classList.toggle('editing',!!(MV.edit||MV.meas));eb.hidden=!(MV.edit||MV.meas);if(MV.edit) eb.innerHTML=mapEditBarHTML();else if(MV.meas) eb.innerHTML=measBarHTML();
+  r.classList.toggle('editing',!!(MV.edit||MV.meas||MV.here));eb.hidden=!(MV.edit||MV.meas||MV.here);if(MV.edit) eb.innerHTML=mapEditBarHTML();else if(MV.here) eb.innerHTML=hereBarHTML();else if(MV.meas) eb.innerHTML=measBarHTML();
   r.querySelector('[data-m="meas"]').classList.toggle('on',!!MV.meas);
   if(ch&&card._h!==ch){var same=card._k===mapCardKey(),top=card.scrollTop;card._h=ch;card.innerHTML=ch;card._k=mapCardKey();if(same) card.scrollTop=top;}
   r.querySelector('[data-m="me"]').classList.toggle('on',!!MV.follow);
@@ -17089,9 +17087,11 @@ function mapChipsHTML(){
   else if(P){
     var togo=R&&P.d!=null?R.total-P.d:null,eta=R?R.pts[R.pts.length-1].t:null;
     line1=(togo!=null?nmFmt(togo)+' to go':'')+(eta&&eta>now?' · '+inMin(eta-now):'');
-    line2=(MV.curFir?MV.curFir.name+' FIR · ':'')+(P.gps?'GPS'+(P.gs?' · '+Math.round(P.gs)+' kt':''):'By the plan’s times');
+    var ao=R&&R.adj||0,aa=mapS.adj&&R&&mapS.adj.k===R.akey?mapS.adj:null;
+    line2=(MV.curFir?MV.curFir.name+' FIR · ':'')+(P.gps?'GPS'+(P.gs?' · '+Math.round(P.gs)+' kt':''):aa&&aa.src==='gps'?'Last GPS '+mapHmZ(aa.at):'By the plan')+(Math.abs(ao)>=30000?' · '+adjTxt(ao):P.gps?'':'’s times');
   }else{line1=R.dep+' → '+R.dest;line2='No times: GPS shows where you are';}
   h+='<button type="button" class="rm-chip" data-m="routeInfo"><b>'+esc(line1)+'</b>'+(line2?'<span>'+esc(line2)+'</span>':'')+'</button>';
+  if(R&&R.pts[0].t!=null&&(!P||P.phase==='pre')&&R.pts[0].t-now<4*3600000&&!PREP.busy){var pd=prepDone();if(!pd||now-pd.at>3*3600000) h+='<button type="button" class="rm-chip sm rm-prepc" data-m="prepShow"><b>Load the flight’s weather</b><span>for the whole route, to use without internet</span></button>';}
   if(mapS.lay.sun){var sc=sunChip();if(sc) h+=sc;}
   if(sigOn()){var n=sigList().filter(function(s){return s.area;}).length;
     h+='<button type="button" class="rm-chip sm" data-m="sigs"><b>'+(n?n+' SIGMET'+(n===1?'':'s'):'No SIGMETs')+'</b><span>'+esc(sigSrcTxt())+'</span></button>';}
@@ -17163,6 +17163,7 @@ function mapCardHTML(){
   if(c.k==='sig') return mapSigCard(c.id);
   if(c.k==='near') return mapNearCard();
   if(c.k==='pirep') return mapPirepCard(c.p);
+  if(c.k==='prep') return mapPrepCard();
   if(c.k==='tc') return mapTcCard(c.i);
   if(c.k==='cmp') return mapCmpCard();
   if(c.k==='area') return mapAreaCard(c.id);
@@ -17223,7 +17224,7 @@ function mapSigCard(id){
 }
 /* the Layers menu */
 function mapLayersHTML(){
-  function row(k,t,sub,st){return '<button type="button" class="rm-lyr" data-m="lay" data-v="'+k+'" role="switch" aria-checked="'+mapS.lay[k]+'"><span><b>'+t+'</b><small>'+sub+'</small>'+(st?'<small class="rm-lst'+(mwSt(k).err?' err':'')+'">'+esc(st)+'</small>':'')+'</span><i class="tog'+(mapS.lay[k]?' on':'')+'"></i></button>';}
+  function row(k,t,sub,st){return '<button type="button" class="rm-lyr" data-m="lay" data-v="'+k+'" role="switch" aria-checked="'+mapS.lay[k]+'"><span><b>'+t+'</b><small>'+sub+'</small>'+(st?'<small class="rm-lst'+(mwSt(k).err&&!mwSt(k).at?' err':'')+'">'+esc(st)+'</small>':'')+'</span><i class="tog'+(mapS.lay[k]?' on':'')+'"></i></button>';}
   function wrow(k,t,sub){return row(k,t,sub,mapS.lay.wx&&mapS.lay[k]?wxStatus(k):'');}
   var tb=aeroT?'OM-C'+(aeroT.rev?' rev '+esc(aeroT.rev):'')+(aeroT.date?' · '+esc(aeroT.date):'')+' · '+aeroT.n+' aerodromes':'Not imported yet';
   return '<div class="rm-ph"><b>Layers</b><button type="button" class="ib round" data-m="layersX" aria-label="Close">'+MI.x+'</button></div>'+
@@ -17233,6 +17234,7 @@ function mapLayersHTML(){
     row('press','Long press and FIR notes','Hold the map: what’s there. FIRs with your notes are hatched')+
     row('sun','Day and night','Night shading, sunset and sunrise for you, moonrise')+(mapS.lay.sun?'<div class="rm-sub"><div class="rm-tb"><button type="button" class="lnkbtn" data-m="sun">Times and logbook night</button></div></div>':'')+
     '<div class="rm-lsec"><b>Weather</b><span>All of it on or off with the WX button</span></div>'+
+    (function(){var pd=prepDone();return '<button type="button" class="rm-prepb" data-m="prepShow"><b>'+(PREP.busy?'Loading the flight’s weather…':pd?'Loaded for the flight at '+mapHmZ(pd.at):'Load everything for the flight')+'</b><span>'+(pd?'Kept on this device · load again':'At the gate: the whole route, kept for use without internet')+'</span></button>';})()+
     row('sig','SIGMETs','From the package; fresh ones online. Warns when your route crosses one')+
     wrow('wind','Winds and the jet stream','Barbs at the level you pick, the jet cores (80 kt or more) and their speed. Forecast, online')+
     (mapS.lay.wx&&mapS.lay.wind?'<div class="rm-lv">'+WIND_FL.map(function(f){return '<button type="button" data-m="windFL" data-v="'+f+'"'+(f===windFl()?' class="on" aria-pressed="true"':' aria-pressed="false"')+'>FL'+f+'</button>';}).join('')+'</div>':'')+
@@ -17285,6 +17287,9 @@ function mapClick(e){
     case 'measOff': MV.meas=null;mapPanels();mapReq();break;
     case 'windLv': mapS.windFL=WIND_FL[(WIND_FL.indexOf(windFl())+1)%WIND_FL.length];mapSaveS();mapPanels();mapReq();wxPanelsSoon();break;
     case 'windFL': mapS.windFL=+v;mapSaveS();mapPanels();mapReq();wxPanelsSoon();break;
+    case 'hereOff': MV.here=false;mapPanels();break;
+    case 'prep': flightPrep();break;
+    case 'prepShow': MV.card={k:'prep'};MV.sel=null;mapPanels();break;
     case 'cmpT': cmpToggle(v);mapPanels();break;
     case 'cmpGo': if(cmpList().length>1){MV.card={k:'cmp'};mapPanels();}break;
     case 'cmpAdd': if(cmpList().indexOf(v)<0) cmpToggle(v);MV.card=cmpList().length>1?{k:'cmp'}:{k:'near'};MV.sel=null;mapPanels();mapReq();break;
@@ -17443,6 +17448,7 @@ function mapGestures(cv){
 }
 function mapTap(x,y){
   if(MV.edit){mapEditTap(x,y);return;}
+  if(MV.here){hereTap(x,y);return;}
   if(MV.meas){measTap(x,y);return;}
   // an airport near the finger, else a SIGMET label or area, else close the card
   var best=null,bd=24;
@@ -17470,21 +17476,24 @@ function mapLongPress(x,y){
 }
 /* ---------- sheets: the route, pasting one, day and night, the SIGMET list, a FIR note ---------- */
 function mapRouteSheet(){
-  var R=MV.route,f=brief&&brief.flight,h='<h3>Route</h3>';
+  var R=MV.route,f=brief&&brief.flight,h='<h3>Route</h3>'+posSectionHTML();
   if(R){
     var src={lido:'From the LIDO package',paste:'Pasted',set:'From–To of the flight that’s set'}[R.src];
-    h+='<p class="hint">'+esc(src)+(R.fno?' · '+esc(R.fno):'')+' · '+esc(R.dep)+'–'+esc(R.dest)+' · '+nmFmt(R.total)+' · '+R.pts.length+' points'+(R.pts[0].t?' · off '+mapHmZ(R.pts[0].t)+', on '+mapHmZ(R.pts[R.pts.length-1].t):' · no times')+'</p>';
+    h+='<p class="hint">'+esc(src)+(R.fno?' · '+esc(R.fno):'')+' · '+esc(R.dep)+'–'+esc(R.dest)+' · '+nmFmt(R.total)+' · '+R.pts.length+' points'+(R.pts[0].t?' · off '+mapHmZ(adjShow(R,R.pts[0].t))+', on '+mapHmZ(R.pts[R.pts.length-1].t):' · no times')+'</p>';
     if(R.src==='set') h+='<p class="hint">A straight line (great circle): load the LIDO package or paste the route for the real one.</p>';
     if(mapS.paste&&mapS.paste.skip&&mapS.paste.skip.length&&R.src==='paste') h+='<p class="hint">Not placed (no positions for named waypoints without nav data): '+esc(mapS.paste.skip.slice(0,30).join(' '))+'</p>';
     // the FIRs along the way, with the times you enter them
     var F=mapFirSeq(R);
-    if(F.length) h+='<div class="rm-sh" style="margin-top:12px">FIRs on the way</div><div class="rm-fl">'+F.map(function(x){return '<div class="'+(MV.curFir&&MV.curFir.id===x.id?'on':'')+'"><b>'+esc(x.id)+'</b><span>'+esc(x.name)+'</span><time>'+(x.t?mapHmZ(x.t):'')+'</time></div>';}).join('')+'</div>';
+    if(F.length) h+='<div class="rm-sh" style="margin-top:12px">FIRs on the way</div><div class="rm-fl">'+F.map(function(x){return '<div class="'+(MV.curFir&&MV.curFir.id===x.id?'on':'')+'"><b>'+esc(x.id)+'</b><span>'+esc(x.name)+'</span><time>'+(x.t?mapHmZ(adjShow(R,x.t)):'')+'</time></div>';}).join('')+'</div>';
   }else h+='<p class="hint">No route yet. Load the LIDO package in the Briefing (its route comes with the times), set From and To, or paste one.</p>';
   h+='<div class="menu"><button type="button" data-sact="paste">'+MI.route+'<span class="mt">Paste a route<small>Airports and coordinates; named waypoints need nav data and are skipped</small></span></button>'+
     (mapS.paste?'<button type="button" data-sact="unpaste">'+I.trash+'<span class="mt">Remove the pasted route<small>'+(posRoute()?'Back to the LIDO package’s':'Back to From–To')+'</small></span></button>':'')+'</div>'+
     '<p class="rm-attr">FIR boundaries: VATSIM VAT-Spy data (CC BY-SA 4.0), community-made. Countries: Natural Earth. For awareness, not for navigation.</p>'+
     '<div class="sh-actions"><button type="button" class="btn primary" data-sact="cancel">Done</button></div>';
   openSheet(h,function(a){
+    if(/^adj:/.test(a||'')&&MV.route){posAdjSet(MV.route,(MV.route.adj||0)+(+a.slice(4)),'you');mapSaveS();mapRefresh(false);mapRouteSheet();return;}
+    if(a==='plan'&&MV.route){posAdjSet(MV.route,0,'you');mapS.adj=null;mapSaveS();mapRefresh(false);mapRouteSheet();return;}
+    if(a==='here'){closeSheet();MV.here=true;MV.meas=null;MV.card=null;mapPanels();return;}
     if(a==='paste'){mapPasteSheet();return;}
     if(a==='unpaste'){mapS.paste=null;mapSaveS();closeSheet();mapRefresh(true);return;}
     closeSheet();
@@ -17495,7 +17504,7 @@ function mapFirSeq(R){
   var f=brief&&brief.flight,out=[];
   if(R.src==='lido'&&f&&f.firs&&f.firs.length){
     var sh=brief?brTimes().shift:0;
-    return f.firs.map(function(x){var g=firById(x.code);return {id:x.code,name:(g&&g.name)||brCap(x.name||''),t:x.t+sh};});
+    return f.firs.map(function(x){var g=firById(x.code);return {id:x.code,name:(g&&g.name)||brCap(x.name||''),t:x.t+sh-(R.adj||0)};});
   }
   if(!GEO.fir) return out;
   var L=mapRouteLine(R),last=null;
@@ -18216,7 +18225,7 @@ function mapPireps(ctx,pal,boxes){
   WXD.pirep.forEach(function(p){
     var q=scr(p.la,p.lo);if(!q.ok||q.x<-20||q.y<-20||q.x>MV.w+20||q.y>MV.h+20) return;
     pirepIcon(ctx,q.x,q.y,p);
-    if(pxPerNm()>0.35){var t=(p.fl?'FL'+p.fl+' · ':'')+Math.round((now-p.at)/60000)+' min';ctx.font='700 10.5px -apple-system,system-ui,sans-serif';ctx.textBaseline='middle';
+    if(pxPerNm()>0.35){var am=Math.round((now-p.at)/60000),t=(p.fl?'FL'+p.fl+' · ':'')+(am<60?am+' min':Math.floor(am/60)+' h '+(am%60?am%60+' min':''));ctx.font='700 10.5px -apple-system,system-ui,sans-serif';ctx.textBaseline='middle';
       // right of the icon, else left, else under it; left out if all three are taken
       var tw=ctx.measureText(t).width,C=[[q.x+15,q.y,'left'],[q.x-15,q.y,'right'],[q.x,q.y+20,'center']],pick=null;
       for(var i=0;i<C.length&&!pick;i++){var c=C[i],x0=c[2]==='left'?c[0]:c[2]==='right'?c[0]-tw:c[0]-tw/2,b=[x0-2,c[1]-7,x0+tw+2,c[1]+7];if(!boxHit(boxes,b)&&!boxHit(SB,b)){pick=c;boxes.push(b);}}
@@ -18289,7 +18298,7 @@ function mapLightning(ctx,pal){
   L.forEach(function(s){
     var m=(now-s.t)/60000;
     var q=scr(s.la,s.lo);if(!q.ok||q.x<-5||q.y<-5||q.x>MV.w+5||q.y>MV.h+5) return;
-    var c=m<12?'#ffe500':m<22?'#ffa400':'#e2572c';
+    var c=m<12?'#ffe500':m<22?'#ffa400':m<45?'#e2572c':'#8b919a';
     ctx.lineWidth=3.4;ctx.strokeStyle=pal.dark?'rgba(0,0,0,.6)':'rgba(70,40,0,.4)';ctx.beginPath();ctx.moveTo(q.x-3,q.y);ctx.lineTo(q.x+3,q.y);ctx.moveTo(q.x,q.y-3);ctx.lineTo(q.x,q.y+3);ctx.stroke();
     ctx.lineWidth=1.6;ctx.strokeStyle=c;ctx.stroke();
   });
@@ -18434,7 +18443,7 @@ function wxEnsure(force){
 function mwFetch(k,aoi){
   var S=mwSt(k),f={wind:wxFetchWind,pirep:wxFetchPirep,sat:wxFetchSat,tc:wxFetchTc,ltg:wxFetchLtg}[k];
   S.busy=true;S.try=Date.now();wxPanelsSoon();
-  return f(aoi).then(function(){S.busy=false;S.err='';S.at=Date.now();S.aoi=aoi;wxPanelsSoon();mapReq();},
+  return f(aoi).then(function(){S.busy=false;S.err='';S.at=Date.now();S.aoi=aoi;wxKeep(k,aoi);wxPanelsSoon();mapReq();},
     function(e){S.busy=false;S.err=wxErrTxt(e);wxPanelsSoon();mapReq();});
 }
 var wxPT=0;function wxPanelsSoon(){clearTimeout(wxPT);wxPT=setTimeout(function(){if(MV.root){var pop=MV.root.querySelector('.rm-pop');if(pop&&!pop.hidden&&pop.querySelector('.rm-lsec')) pop.innerHTML=mapLayersHTML();mapPanels();}},120);}
@@ -18458,7 +18467,6 @@ function wxFetchWind(aoi){
     WIND_P.forEach(function(p){W.v[p]={s:[],d:[]};});
     J.forEach(function(o){WIND_P.forEach(function(p){W.v[p].s.push(o.hourly['wind_speed_'+p+'hPa']||[]);W.v[p].d.push(o.hourly['wind_direction_'+p+'hPa']||[]);});});
     WXD.wind=W;WXD.windC=null;
-    mapKvSet('wx:wind',JSON.stringify({w:W,aoi:aoi})).catch(function(){});
   });
 }
 // the grid at the level and hour wanted, and the jet cores in it
@@ -18689,7 +18697,7 @@ function wxStatus(k){
   if(!mapS.lay[k]) return '';
   if(S.busy&&!S.at) return 'Loading…';
   if(S.note) return S.note;
-  var e=S.err?' · '+S.err:'';
+  var e=(S.at?wxAgeTxt(S.at):'')+(S.err?(S.at?' · couldn’t update just now':' · '+S.err):'');
   if(k==='wind'){var W=windNow();return W?'FL'+W.fl+' · forecast for '+mapHmZ(W.t)+' · GFS via Open-Meteo'+e:(S.err||'Not loaded yet');}
   if(k==='pirep') return S.at?(D.pirep.length?D.pirep.length+' near your route in the last 2 hours':'None near your route in the last 2 hours')+' · aviationweather.gov'+e:(S.err||'Not loaded yet');
   if(k==='sat') return D.sat?'Meteosat infrared, '+ago(D.sat.t)+' · © EUMETSAT'+e:(S.err||'Not loaded yet');
@@ -18697,16 +18705,11 @@ function wxStatus(k){
   if(k==='ltg') return S.at?(D.ltg.length?'Last 30 minutes, to '+ago(D.ltgT+300000):'None in the last 30 minutes')+' · Meteosat Lightning Imager © EUMETSAT'+e:(S.err||'Not loaded yet');
   return '';
 }
-// winds kept from last time (a few hours), so the map has them at once
+// what was kept on the device: the flight's (loaded at the gate) or recent enough
 function wxRestore(){
-  if(WXC.restored) return;WXC.restored=true;
-  mapKvGet('wx:wind').then(function(s){
-    if(!s||WXD.wind) return;var o=JSON.parse(s);if(!o||!o.w||Date.now()-o.w.at>MW_EVERY.wind) return;
-    WXD.wind=o.w;WXD.windC=null;var S=mwSt('wind');if(!S.at){S.at=o.w.at;S.aoi=o.aoi;}mapReq();
-  }).catch(function(){});
+  if(WXC.restored||!MV.route) return;WXC.restored=true;
+  ['wind','sat','pirep','tc','ltg'].forEach(function(k){mapKvGet('wx:'+k).then(function(o){wxRestoreOne(k,o);}).catch(function(){});});
 }
-// the first look a moment after the map opens, once it has settled on your route
-function wxTick(){var n=Date.now();if(!WXC.chk){WXC.chk=n;return;}if(n-WXC.chk<1500||MA.raf||MA.touch||!mapS.lay.wx) return;WXC.chk=n;wxRestore();setTimeout(wxEnsure,0);}
 /* tapping a pilot report or a cyclone */
 var PIR_W={LGT:'Light',MOD:'Moderate',SEV:'Severe'};
 function mapPirepCard(p){
@@ -18729,6 +18732,151 @@ function wxTapHit(x,y){
   if(wxOn('tc')){var bi=-1,bt=22;WXD.tc.forEach(function(t,i){var q=scr(t.la,t.lo);if(!q.ok) return;var d=Math.hypot(q.x-x,q.y-y);if(d<bt){bt=d;bi=i;}});if(bi>=0) return {k:'tc',i:bi};}
   return null;
 }
+// the first look a moment after the map opens, once it has settled on your route
+function wxTick(){var n=Date.now();if(!WXC.chk){WXC.chk=n;return;}if(n-WXC.chk<1500||MA.raf||MA.touch||!mapS.lay.wx) return;WXC.chk=n;wxRestore();setTimeout(wxEnsure,0);}
+/* ---------- where you are without GPS: ahead of or behind the plan. The plan's times all move by the same minutes
+   (position, ETA, FIR times, the thunderstorm warning). You set it with the +/- buttons or by tapping where you are on
+   the route; with GPS it's worked out by itself, and kept when the GPS goes. One flight at a time. ---------- */
+function posAdjKey(R){var t=R&&R.pts.length&&R.pts[0].t!=null?Math.floor(R.pts[0].t/86400000):'x';return R?[R.dep||'',R.dest||'',t].join('|'):'';}
+function posAdjApply(R){
+  R.akey=posAdjKey(R);var a=mapS.adj,off=a&&a.k===R.akey?+a.off||0:0;R.adj=off;
+  if(off) R.pts.forEach(function(p){if(p.t!=null) p.t-=off;});
+}
+// for the event log (and anything else outside the map): the minutes ahead right now
+function posAdjNow(){var R=null;try{R=mapRoute();}catch(_){}return R&&R.adj||0;}
+// the plan's time (as it stands, moved) at a distance along the route
+function routeTAt(R,d){
+  var P=R.pts;if(!P.length||P[0].t==null) return null;
+  if(d<=0) return P[0].t;
+  for(var i=1;i<P.length;i++) if(d<=P[i].d){var a=P[i-1],b=P[i];return a.t+(b.t-a.t)*(d-a.d)/Math.max(1e-6,b.d-a.d);}
+  return P[P.length-1].t;
+}
+function posAdjSet(R,off,src){
+  off=Math.max(-7200000,Math.min(7200000,Math.round(off/1000)*1000));
+  var d=off-(R.adj||0);if(d) R.pts.forEach(function(p){if(p.t!=null) p.t-=d;});R.adj=off;
+  mapS.adj=off||src==='gps'?{k:R.akey,off:off,src:src,at:Date.now()}:null;
+}
+function adjTxt(off){var m=Math.round(Math.abs(off)/60000);return m?m+' min '+(off>0?'ahead':'behind'):'on the plan’s times';}
+// with GPS on the route, airborne: how far ahead it puts you (kept, so the plan carries on from there without GPS)
+function posAdjGps(R,P,now){
+  if(!R||!P||!P.gps||R.pts[0].t==null||P.d==null) return;
+  if(!(P.off<40&&(P.gs||0)>150&&P.d>15&&P.d<R.total-15)) return;
+  var tp=routeTAt(R,P.d);if(tp==null) return;
+  var off=tp+(R.adj||0)-now; // the plan's own time at this point, minus now
+  if(Math.abs(off-(R.adj||0))<15000&&mapS.adj&&mapS.adj.src==='gps'&&now-mapS.adj.at<60000) return;
+  posAdjSet(R,off,'gps');
+  if(!MV.adjSaved||now-MV.adjSaved>60000){MV.adjSaved=now;mapSaveS();}
+}
+// tap where you are on the route
+function hereBarHTML(){
+  return '<div><b>Where are you?</b><span>Tap your position on the route</span></div><button type="button" class="btn primary" data-m="hereOff">Cancel</button>';
+}
+function hereTap(x,y){
+  var R=MV.route,ll=scrLL(x,y);if(!R||!ll) return;
+  var p={la:ll.la,lo:((ll.lo+540)%360)-180},a=mapAlong(R,p);
+  if(a.off*pxPerNm()>60&&a.off>15){toast('Tap on the route line',2000);return;}
+  var t=routeTAt(R,a.d);if(t==null){toast('The route has no times to go by',2400);MV.here=false;mapPanels();return;}
+  posAdjSet(R,t+R.adj-Date.now(),'you');mapSaveS();MV.here=false;
+  mapRefresh(false);mapReq();toast('You’re '+adjTxt(R.adj),2400);
+}
+function posSectionHTML(){
+  var R=MV.route,P=MV.pos;if(!R||R.pts[0].t==null) return '';
+  var a=mapS.adj&&mapS.adj.k===R.akey?mapS.adj:null,off=R.adj||0,g=P&&P.gps,s;
+  if(g) s='GPS'+(Math.abs(off)>=30000?': '+adjTxt(off)+' of the plan':'');
+  else if(a&&a.src==='gps') s='Last GPS '+mapHmZ(a.at)+': '+adjTxt(off)+(Math.abs(off)>=30000?' of the plan':'')+'. The plan carries on from there';
+  else s=off?adjTxt(off)+' of the plan'+(a?' (set '+mapHmZ(a.at)+')':''):'By the plan’s times';
+  var h='<div class="rm-sh" style="margin-top:4px">Your position</div><p class="hint" style="margin:2px 0 8px">'+esc(s.charAt(0).toUpperCase()+s.slice(1))+'</p>';
+  if(!g){
+    h+='<div class="rm-adj"><button type="button" data-sact="adj:-300000">−5 min</button><button type="button" data-sact="adj:-60000">−1</button><span>'+(off?esc(adjTxt(off)):'Behind · Ahead')+'</span><button type="button" data-sact="adj:60000">+1</button><button type="button" data-sact="adj:300000">+5 min</button></div>'+
+      '<div class="menu"><button type="button" data-sact="here">'+MI.near+'<span class="mt">Show where you are on the map<small>Tap your position on the route, e.g. over a waypoint now</small></span></button>'+
+      (off||a?'<button type="button" data-sact="plan">'+IX.redo+'<span class="mt">Back to the plan’s times</span></button>':'')+'</div>';
+  }
+  return h;
+}
+
+/* ---------- load everything for the flight, at the gate: the weather layers for the whole route, the SIGMETs, the NAT
+   tracks and METAR/TAF for the airports along the way, kept on the device so it all works in the air without
+   internet ---------- */
+var PREP={busy:false,res:{}};
+function prepFk(){var R=MV.route;return R?R.akey||posAdjKey(R):'';}
+function prepDone(){var p=mapS.prep;return p&&p.fk===prepFk()?p:null;}
+// the airports worth having: the package's own and those you could divert to, every 150 NM along the route
+function prepAirports(R){
+  var o=wxIdsAll().slice(),L=mapRouteLine(R),last=-1e9;
+  L.forEach(function(p,i){
+    if(p.d-last<150&&i<L.length-1) return;last=p.d;
+    mapNearest(p,5,null).forEach(function(n){if(o.indexOf(n.ic)<0) o.push(n.ic);});
+  });
+  return o.slice(0,72);
+}
+function prepNat(R){return R.pts.some(function(p){return p.la>=40&&p.lo>-65&&p.lo<-5;});}
+function prepWait(test,ms){return new Promise(function(res){var t0=Date.now();(function k(){if(test()||Date.now()-t0>ms) res();else setTimeout(k,400);})();});}
+function flightPrep(){
+  var R=MV.route;if(!R){toast('No route yet: load the package or set the flight',2600);return;}
+  if(PREP.busy) return;
+  if(navigator.onLine===false){toast('No internet just now',2400);return;}
+  PREP.busy=true;PREP.res={};MV.card={k:'prep'};mapPanels();
+  var aoi=wxBoxPts(R.pts,10);aoi.route=true;
+  function step(k,f){PREP.res[k]={st:'busy'};mapPanels();return Promise.resolve().then(f).then(function(n){PREP.res[k]={st:'ok',n:n};},function(e){PREP.res[k]={st:'err',e:wxErrTxt(e)};}).then(function(){mapPanels();});}
+  var J=[];
+  if(wxRelay()){var ids=prepAirports(R);J.push(step('apwx',function(){return wxFetch(ids).then(function(){if(wxSt.err) throw new Error(wxSt.err);return ids.length;});}));}
+  else PREP.res.apwx={st:'skip',e:'Needs the app, or the weather relay in Safari'};
+  J.push(step('sig',function(){sigFetch(true);return prepWait(function(){return !sigOnline.busy;},30000).then(function(){if(sigOnline.err) throw new Error(sigOnline.err);if(Date.now()-sigOnline.at>120000) throw new Error('noway');return sigOnline.list.length;});}));
+  if(prepNat(R)) J.push(step('nat',function(){natFetch(true);return prepWait(function(){return !NAT.busy;},30000).then(function(){if(NAT.err) throw new Error(NAT.err);});}));
+  ['wind','sat','ltg','pirep','tc'].forEach(function(k){
+    J.push(step(k,function(){var S=mwSt(k);return prepWait(function(){return !S.busy;},40000).then(function(){return mwFetch(k,aoi);}).then(function(){if(S.err) throw new Error(S.err);});}));
+  });
+  Promise.all(J).then(function(){
+    PREP.busy=false;mapS.prep={fk:prepFk(),at:Date.now(),res:PREP.res};mapSaveS();mapPanels();mapReq();
+  });
+}
+var PREP_ROWS=[['apwx','METAR and TAF'],['sig','SIGMETs'],['nat','NAT tracks'],['wind','Winds aloft to landing'],['sat','Satellite clouds'],['ltg','Lightning'],['pirep','Pilot reports'],['tc','Tropical cyclones']];
+function mapPrepCard(){
+  var R=MV.route,d=prepDone(),res=PREP.busy?PREP.res:d?d.res:PREP.res;
+  var h=cardHead('Weather for the flight',esc((R?(R.fno?R.fno+' · ':'')+R.dep+'–'+R.dest:''))+(d&&!PREP.busy?' · loaded '+mapHmZ(d.at):''));
+  h+='<div class="rm-prep">'+PREP_ROWS.filter(function(r){return res[r[0]];}).map(function(r){
+    var x=res[r[0]],txt=x.st==='busy'?'Loading…':x.st==='ok'?prepOkTxt(r[0],x.n):x.e||'';
+    return '<div class="pr-'+x.st+'"><i>'+(x.st==='ok'?MI.check:x.st==='busy'?'':'!')+'</i><b>'+r[1]+'</b><span>'+esc(txt)+'</span></div>';
+  }).join('')+'</div>';
+  h+='<p class="rm-empty">'+(PREP.busy?'Keep the app open until it’s done.':'Kept on this device for the flight, so the map, Nearest and Compare work without internet. Load again just before you go for the latest.')+'</p>';
+  if(!PREP.busy) h+='<div class="rm-acts"><button type="button" class="btn primary" data-m="prep">'+(d?'Load again':'Load everything')+'</button></div>';
+  return h;
+}
+
+/* ---------- keeping the weather layers on the device (the route's area), for the flight ---------- */
+function wxKeep(k,aoi){
+  if(!aoi||!aoi.route) return;
+  var o={k:k,at:Date.now(),aoi:aoi,fk:prepFk()};
+  if(k==='wind') o.w=WXD.wind;else if(k==='sat') o.sat=WXD.sat;else if(k==='pirep') o.list=WXD.pirep;else if(k==='tc') o.list=WXD.tc;else if(k==='ltg'){o.list=WXD.ltg;o.t0=WXD.ltgT;}
+  mapKvSet('wx:'+k,o).catch(function(){});
+}
+function wxRestoreOne(k,o){
+  if(!o) return;if(typeof o==='string'){try{o=JSON.parse(o);}catch(_){return;}}
+  var now=Date.now(),at=o.at||(o.w&&o.w.at)||0,fk=prepFk(),mine=o.fk&&o.fk===fk&&now-at<30*3600000;
+  if(!mine&&now-at>MW_EVERY[k]) return;
+  var S=mwSt(k);if(S.at&&S.at>=at) return;
+  if(k==='wind'){if(!o.w||WXD.wind) return;WXD.wind=o.w;WXD.windC=null;}
+  else if(k==='sat'){if(!o.sat||WXD.sat) return;var s=o.sat;if(!(s.a instanceof Uint8Array)) s.a=new Uint8Array(s.a);WXD.sat=s;WXD.sat.v=(WXD.sat.v||0)+1000;}
+  else if(k==='pirep'){if(WXD.pirep.length) return;WXD.pirep=o.list||[];}
+  else if(k==='tc'){if(WXD.tc.length) return;WXD.tc=o.list||[];}
+  else if(k==='ltg'){if(WXD.ltg.length) return;WXD.ltg=o.list||[];WXD.ltgT=o.t0;}
+  S.at=at;S.aoi=o.aoi;mapReq();
+}
+function wxAgeTxt(t){var m=Math.round((Date.now()-t)/60000);return m<45?'':' ('+(m<90?m+' min':Math.round(m/6)/10+' h')+' ago)';}
+function prepOkTxt(k,n){
+  var D=WXD,S=mwSt(k);if(S.note) return S.note;
+  if(k==='apwx') return n+' airports along the route';
+  if(k==='sig') return n+' worldwide';
+  if(k==='nat') return 'The day’s tracks';
+  if(k==='wind') return 'FL300–FL420, until you land';
+  if(k==='sat') return D.sat?'Meteosat, '+mapHmZ(D.sat.t):'Loaded';
+  if(k==='ltg') return D.ltg.length?D.ltg.length+' strikes in the last 30 minutes':'None in the last 30 minutes';
+  if(k==='pirep') return D.pirep.length?D.pirep.length+' near your route':'None near your route';
+  if(k==='tc') return D.tc.length?D.tc.map(function(t){return t.name;}).join(', '):'None active';
+  return 'Loaded';
+}
+// a time from the moved plan: one already past is shown as planned (being ahead now doesn't move the takeoff)
+function adjShow(R,t){return t!=null&&R&&R.adj&&t<Date.now()?t+R.adj:t;}
 
 /* ===== end route map ===== */
 (function(){var b=$('#updBtn');if(b){b.innerHTML=I.reset+'<span>Update</span>';b.addEventListener('click',appRestart);}})();

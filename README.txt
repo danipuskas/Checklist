@@ -202,6 +202,24 @@ it uses Open-Meteo's model forecast and says so. Online, it loads a fresh one wh
 the last one stays on the device (12 airports) and keeps working offline, e.g. in flight: the columns start from the
 time now, up to about 3½ days after it was loaded, and the footer says when. Update on the package card loads it again. It needs no weather relay. Not in it yet: the cloud ceiling (Bright Sky doesn't give it),
 so there's no ceiling row or VFR/IFR bar.
+ROUTE MAP: LOAD EVERYTHING AT THE GATE; AHEAD OR BEHIND THE PLAN (v159):
+- Load everything for the flight: at the top of Weather in Layers, or the "Load the flight's weather" chip that shows
+  in the 4 hours before takeoff. One tap loads, for the whole route: METAR and TAF for the package's airports and
+  those you could divert to (about every 150 NM along the way), the SIGMETs, the NAT tracks when the route crosses
+  the Atlantic, the winds aloft until you land, the satellite clouds, lightning, pilot reports and cyclones. A card
+  ticks each one off. It all stays on the device for the flight, so the map, Nearest and Compare work in the air
+  without internet, even after the app is closed and opened again; Layers says how old each one is. Load again
+  just before you go for the latest. The METAR/TAF part needs the app, or the weather relay in Safari. The device
+  now keeps the weather of up to 120 airports (was 30).
+- Ahead or behind the plan, without GPS: tap the "to go" card. Your position: −5, −1, +1 or +5 minutes, or "Show
+  where you are on the map" and tap your position on the route (over a waypoint, say). Position, distance and time
+  to go, ETA, the times you enter the FIRs ahead and the thunderstorm warning all move with it; times already past
+  stay as planned. "Back to the plan's times" undoes it. Kept for this flight only. The event log's "(plan)"
+  positions use it too.
+- With GPS (the iPhone, or an iPad with cellular) the map uses it as before, and now also works out by itself how far
+  ahead or behind the plan you are once you're airborne and near the route. If the GPS goes, the plan carries on from
+  the last GPS position ("Last GPS 10:42Z · 3 min ahead").
+- Fixed: when the app was last left on the Route map, opening it again showed the checklist with Route map selected.
 ROUTE MAP, SMOOTHER CLOSE IN (v158): only the coastlines, borders, FIR boundaries, SIGMET outlines, NAT tracks and day/night
 line near the screen are drawn. Before, the whole world's were worked out every frame, dash by dash, more the closer in.
 ROUTE MAP, LESS CROWDED (v157): Grid MORA shows one number per box of the grid. Close in that is each 1° square; zoomed out
