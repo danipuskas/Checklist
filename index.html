@@ -3242,6 +3242,65 @@ html:not(.sb-hid) .sb-show,body.editing .sb-show{display:none!important}
 .rm-kvs>div.past{opacity:.5}
 .rm-kvs small{display:block;font-size:12.5px;color:var(--muted);margin-top:1px}
 .rm-kvs b{font-variant-numeric:tabular-nums;white-space:nowrap}
+/* your own areas */
+.rm-adot{display:inline-block;width:13px;height:13px;border-radius:4px;margin-right:7px;vertical-align:-1px;flex:none;box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.12)}
+.rm-ar{display:flex;align-items:flex-start;gap:8px;font-size:14px;font-weight:600;line-height:1.35;background:var(--danger-weak,rgba(214,58,58,.12));color:var(--text);border-radius:12px;padding:8px 11px}
+.rm-ar svg{width:17px;height:17px;flex:none;margin-top:1px;color:var(--danger,#d63a3a)}
+.rm-ar.ok{background:var(--surface2);font-weight:500;color:var(--muted)}
+.rm-ar.ok svg{color:var(--muted)}
+.rm-ad{font-size:14.5px;line-height:1.45;overflow-wrap:anywhere}
+.rm-ad a{color:var(--accent)}
+.rm-lks{display:flex;flex-direction:column;gap:6px}
+.rm-lk{display:flex;align-items:center;gap:10px;padding:8px 11px;border-radius:12px;background:var(--surface2);color:var(--text);text-decoration:none}
+.rm-lk>svg{width:17px;height:17px;flex:none;color:var(--accent)}
+.rm-lk span{flex:1;min-width:0}
+.rm-lk b{display:block;font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rm-lk small{display:block;font-size:12px;color:var(--muted)}
+.rm-acts .btn svg{width:16px;height:16px;margin-right:5px}
+.rm-alist{gap:2px;padding-top:0}
+.rm-ai{display:flex;align-items:center;gap:4px}
+.rm-ai>button:first-child{appearance:none;border:0;background:none;flex:1;min-width:0;display:flex;align-items:center;text-align:left;padding:6px 0;cursor:pointer;color:var(--text)}
+.rm-ai span{min-width:0}
+.rm-ai b{display:block;font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rm-ai small{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rm-ai .ib svg{width:18px;height:18px}
+.rm-ai.off b,.rm-ai.off .rm-adot{opacity:.45}
+.rm-anew{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;margin-top:4px}
+.rm-anew svg{width:15px;height:15px}
+.rm-edit{position:absolute;left:50%;top:12px;transform:translateX(-50%);width:min(560px,calc(100% - 24px));display:flex;align-items:center;gap:8px;background:var(--surface);border-radius:16px;box-shadow:var(--shadow);padding:10px 10px 10px 16px;z-index:6}
+.rm-edit>div{flex:1;min-width:0}
+.rm-edit b{display:block;font-size:15.5px}
+.rm-edit span{display:block;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rm-edit .btn{flex:none}
+.rm.editing .rm-tl,.rm.editing .rm-bot,.rm.editing .rm-card,.rm.editing .rm-leg,.rm.editing .rm-pop{display:none!important}
+.rm:not(.wide) .rm-edit{flex-wrap:wrap}
+.rm:not(.wide) .rm-edit>div{flex:1 1 100%}
+.rm:not(.wide) .rm-edit .btn{flex:1}
+/* the sheet for an area */
+.ar-sws{display:flex;flex-wrap:wrap;gap:10px}
+.ar-sw{appearance:none;width:34px;height:34px;border-radius:50%;border:0;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);cursor:pointer;position:relative}
+.ar-sw.on{box-shadow:0 0 0 2.5px var(--surface),0 0 0 4.5px var(--c)}
+.ar-seg{display:grid;grid-template-columns:1fr 1fr 1fr;width:100%;margin-bottom:10px}
+.ar-where input,.ar-where textarea{width:100%}
+.ar-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.ar-chip{display:inline-flex;align-items:center;gap:6px;background:var(--surface2);border-radius:10px;padding:5px 4px 5px 10px;font-size:14px}
+.ar-chip small{color:var(--muted);font-size:12.5px}
+.ar-chip button{appearance:none;border:0;background:none;color:var(--muted);padding:2px;display:inline-flex;cursor:pointer}
+.ar-chip svg{width:15px;height:15px}
+.ar-none{margin:0 0 8px;font-size:13.5px;color:var(--muted)}
+.ar-res{display:flex;flex-direction:column;margin:4px 0 6px}
+.ar-res button{appearance:none;border:0;background:none;text-align:left;font-size:14.5px;padding:8px 4px;border-bottom:var(--hair) solid var(--line-soft);color:var(--text);cursor:pointer}
+.ar-res button b{margin-right:8px}
+.ar-res:empty{display:none}
+.ar-map{display:inline-flex;align-items:center;gap:6px;margin-top:4px}
+.ar-map svg{width:17px;height:17px}
+.ar-lv{display:flex;align-items:center;gap:10px}
+.ar-lv input{flex:1;min-width:0;text-transform:uppercase}
+.ar-lv span{color:var(--muted)}
+.ar-lk{display:flex;gap:6px;align-items:center;margin-bottom:6px}
+.ar-lk input{flex:1;min-width:0}
+.ar-lk .arLn{flex:.8}
+.fld .fl em{font-style:normal;font-weight:500;opacity:.8;margin-left:6px}
 /* the scenario and the class key, in Layers; the nearest airports, in a card */
 .rm-lsh{font-size:13px;font-weight:700;color:var(--muted);margin:6px 0 0}
 .rm-scs{display:flex;flex-wrap:wrap;gap:6px}
@@ -3262,6 +3321,7 @@ html:not(.sb-hid) .sb-show,body.editing .sb-show{display:none!important}
 .rm-nrow small{display:block;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rm-nrow em{font-style:normal;font-weight:700;font-size:15px;text-align:right;font-variant-numeric:tabular-nums}
 .rm-nrow em small{font-weight:500}
+.rm-wx b{font-size:13.5px;font-weight:800;letter-spacing:.02em}
 
 /* ===== end route map css ===== */
 
@@ -3817,6 +3877,17 @@ function normDec(o,it){
   return o;
 }
 function normFirNotes(a){return Array.isArray(a)?a.filter(function(x){return x&&/^[A-Z0-9]{2,6}$/.test(str(x.f))&&str(x.t).trim();}).map(function(x){return {id:str(x.id)||uid(),f:x.f,t:str(x.t).slice(0,2000),at:+x.at||0};}).slice(0,300):[];}
+function normAreas(a){
+  var K=['red','orange','yellow','green','teal','blue','purple','grey'],LV=/^(SFC|GND|UNL|FL\d{2,3}|\d{3,5}(FT)?)$/;
+  return Array.isArray(a)?a.filter(function(x){return x&&typeof x==='object'&&str(x.t).trim();}).slice(0,80).map(function(x){
+    var pts=Array.isArray(x.pts)?x.pts.filter(function(p){return Array.isArray(p)&&isFinite(p[0])&&isFinite(p[1])&&Math.abs(p[0])<=90&&Math.abs(p[1])<=180;}).slice(0,300).map(function(p){return [+(+p[0]).toFixed(4),+(+p[1]).toFixed(4)];}):[];
+    var firs=Array.isArray(x.firs)?x.firs.map(function(f){return str(f).toUpperCase();}).filter(function(f,i,A){return /^[A-Z0-9]{2,8}$/.test(f)&&A.indexOf(f)===i;}).slice(0,40):[];
+    var lo=str(x.lo).toUpperCase().replace(/\s+/g,''),hi=str(x.hi).toUpperCase().replace(/\s+/g,'');
+    return {id:str(x.id)||uid(),t:str(x.t).trim().slice(0,60),c:K.indexOf(x.c)>=0?x.c:'red',d:str(x.d).slice(0,4000),
+      links:Array.isArray(x.links)?x.links.filter(function(l){return l&&/^https?:\/\/\S+$/i.test(str(l.u).trim());}).slice(0,12).map(function(l){return {n:str(l.n).trim().slice(0,80),u:str(l.u).trim().slice(0,600)};}):[],
+      firs:firs,pts:pts.length>=3?pts:[],lo:LV.test(lo)?lo:'',hi:LV.test(hi)?hi:'',until:+x.until>0?+x.until:0,off:!!x.off,at:+x.at||0};
+  }).filter(function(x){return x.firs.length||x.pts.length;}):[];
+}
 function normalize(o){
   if(!o||!Array.isArray(o.lists)||!o.lists.length) return null;
   var lists=o.lists.map(function(l){return {id:str(l.id)||uid(),title:str(l.title,'Checklist'),
@@ -3825,7 +3896,7 @@ function normalize(o){
   var current=lists.some(function(l){return l.id===o.current;})?o.current:lists[0].id;
   var secs=normApSecs(o.apSections),tools=normTools(o.tools);
   linkBlocks(lists,tools);
-  return {v:1,current:current,settings:normSettings(o.settings),tools:tools,apLog:normApLog(o.apLog,o.flights),apSections:secs,apNotes:normApNotes(o.apNotes,secs),lists:lists,events:normEvents(o.events),evFrom:typeof o.evFrom==='number'&&isFinite(o.evFrom)?o.evFrom:(o.handover&&+o.handover.from)||0,trips:normTrips(o.trips),prep:normPrep(o.prep),places:normPlaces(o.places),prepHidden:Array.isArray(o.prepHidden)?o.prepHidden.map(str).filter(Boolean).slice(-300):[],prepTpl:Array.isArray(o.prepTpl)?o.prepTpl.map(function(x){return str(x).slice(0,80);}).filter(Boolean).slice(0,30):null,firNotes:normFirNotes(o.firNotes)};
+  return {v:1,current:current,settings:normSettings(o.settings),tools:tools,apLog:normApLog(o.apLog,o.flights),apSections:secs,apNotes:normApNotes(o.apNotes,secs),lists:lists,events:normEvents(o.events),evFrom:typeof o.evFrom==='number'&&isFinite(o.evFrom)?o.evFrom:(o.handover&&+o.handover.from)||0,trips:normTrips(o.trips),prep:normPrep(o.prep),places:normPlaces(o.places),prepHidden:Array.isArray(o.prepHidden)?o.prepHidden.map(str).filter(Boolean).slice(-300):[],prepTpl:Array.isArray(o.prepTpl)?o.prepTpl.map(function(x){return str(x).slice(0,80);}).filter(Boolean).slice(0,30):null,firNotes:normFirNotes(o.firNotes),mapAreas:normAreas(o.mapAreas)};
 }
 function normEvents(a){
   return Array.isArray(a)?a.filter(function(e){return e&&typeof e.t==='number'&&isFinite(e.t);}).map(function(e){
@@ -3960,7 +4031,7 @@ function normDest(d){
   if(!d||typeof d!=='object'||typeof d.tz!=='string'||!d.tz) return null;
   return {icao:str(d.icao).toUpperCase().slice(0,4),tz:d.tz,name:str(d.name).slice(0,80)};
 }
-var APP_VERSION='153';
+var APP_VERSION='154';
 var TEXT_SIZES=[[0.7,'Extra small',10],[0.8,'Small',12],[0.9,'Medium',14],[1,'Default',16],[1.2,'Large',20]];
 var THEMES=[['auto','Auto','Follows the iPad, light or dark'],['light','Light','Always light'],['dark','Dark','Always dark'],['night','Night','Dimmed colours for the flight deck at night'],['red','Red','Red only, to keep your night vision']],themeMeta=null;
 function applyTheme(){
@@ -9830,6 +9901,7 @@ function synFlat(st){
   if(fs.wxWatch&&fs.wxWatch.length) fl('wxWatch',fs.wxWatch);if(st.evFrom) fl('evFrom',st.evFrom);
   (st.events||[]).forEach(function(x){var o=JSON.parse(JSON.stringify(x));delete o.id;put('E:'+x.id,'events',o);});
   (st.firNotes||[]).forEach(function(x){put('Z:'+x.id,'firn',{f:x.f,t:x.t,at:x.at||0});});
+  (st.mapAreas||[]).forEach(function(x){var o=JSON.parse(JSON.stringify(x));delete o.id;put('Y:'+x.id,'marea',o);});
   // the Briefing: which package (its NOTAMs and weather go in a file of their own), what you kept, the runways you set
   if(!brief&&syn&&syn.bWant){
     var bw=syn.bWant;Object.keys(bw.e).forEach(function(k){e[k]=JSON.parse(JSON.stringify(bw.e[k]));});
@@ -9973,6 +10045,7 @@ function synBuild(M,st){
   os.wxWatch=fv('wxWatch',[]);out.evFrom=fv('evFrom',st.evFrom||0);
   out.events=kidsOf('events').map(function(k){return Object.assign({id:idOf(k)},JSON.parse(JSON.stringify(M.e[k].o)));});
   out.firNotes=kidsOf('firn').map(function(k){var o=M.e[k].o;return {id:idOf(k),f:o.f,t:o.t,at:o.at||0};});
+  out.mapAreas=kidsOf('marea').map(function(k){return Object.assign({id:idOf(k)},JSON.parse(JSON.stringify(M.e[k].o)));});
   if(M.e.G) out.settings.wxUrl=M.e.G.o.wxUrl||'';
   // Prepare
   out.trips=kidsOf('trips').map(function(k){return Object.assign({id:idOf(k)},JSON.parse(JSON.stringify(M.e[k].o)));});
@@ -15797,7 +15870,7 @@ function mapLoadS(){
   o=o&&typeof o==='object'?o:{};
   var L=o.lay&&typeof o.lay==='object'?o.lay:{};
   function b(k){return L[k]!==false;}
-  return {lay:{cls:b('cls'),press:b('press'),sun:b('sun'),wx:b('wx'),fir:b('fir')},fleet:MAP_FLEETS.indexOf(o.fleet)>=0?o.fleet:'A380',
+  return {lay:{cls:b('cls'),press:b('press'),sun:b('sun'),wx:b('wx'),fir:b('fir'),areas:b('areas'),grid:b('grid')},fleet:MAP_FLEETS.indexOf(o.fleet)>=0?o.fleet:'A380',
     sc:/^(all|dire|ets|med|alt)$/.test(o.sc||'')?o.sc:'all',paste:o.paste&&Array.isArray(o.paste.pts)&&o.paste.pts.length>=2?o.paste:null,leg:o.leg===true};
 }
 var mapS=mapLoadS();
@@ -16207,9 +16280,12 @@ function mapDraw(){
   var cur=P?firAt(P.la,P.lo):null;MV.curFir=cur;
   if(lay.fir&&cur){ctx.fillStyle=pal.firFill;ctx.fill(firPath(cur));}
   if(lay.press) firNoted().forEach(function(f){ctx.save();ctx.clip(firPath(f));mapHatch(ctx,pal);ctx.restore();});
+  // your own areas
+  if(lay.areas||MV.edit) mapDrawAreas(ctx,pal,s);
   // night
   ctx.setTransform(dpr,0,0,dpr,0,0);
   if(lay.sun) mapNight(ctx,pal,now);
+  if(lay.grid) mapGrid(ctx,pal);
   prjXform(ctx);
   if(lay.fir){ctx.setLineDash([5/s,4/s]);ctx.lineWidth=1/s;ctx.strokeStyle=pal.fir;ctx.stroke(MV.paths.fir);ctx.setLineDash([]);
     if(cur){ctx.lineWidth=1.6/s;ctx.strokeStyle=pal.firTxt;ctx.stroke(firPath(cur));}}
@@ -16217,29 +16293,41 @@ function mapDraw(){
   if(lay.wx) wxDrawSig(ctx,pal,now);
   ctx.setTransform(dpr,0,0,dpr,0,0);
   var boxes=[];
-  // the route: flown faded, the rest solid
+  if(lay.areas) mapAreaLabels(ctx,pal,boxes);
+  // the route, LIDO style: amber, the flown part faded; the package's waypoints as triangles, names in yellow tags
   if(R){
-    var L=MV.rline||(MV.rline=mapRouteLine(R)),dNow=P&&P.d!=null?P.d:-1;
+    var L=MV.rline||(MV.rline=mapRouteLine(R)),dNow=P&&P.d!=null?P.d:-1,RC=pal.dark?'#f0b429':'#eb9c00';
     ctx.lineCap='round';ctx.lineJoin='round';
     [0,1].forEach(function(pass){
-      ctx.beginPath();var pen=false;
+      var path=new Path2D(),pen=false;
       L.forEach(function(p){
         var on=pass===0?p.d<=dNow+0.5:p.d>=dNow-0.5;
         if(!on){pen=false;return;}
         var q=scr(p.la,p.lo);if(!q.ok){pen=false;return;}
-        if(!pen){ctx.moveTo(q.x,q.y);pen=true;}else ctx.lineTo(q.x,q.y);
+        if(!pen){path.moveTo(q.x,q.y);pen=true;}else path.lineTo(q.x,q.y);
       });
-      if(pass===1&&P&&dNow>=0){var q0=scr(P.la,P.lo);}
-      ctx.lineWidth=pass?3.2:2.6;ctx.strokeStyle=pass?pal.route:pal.flown;ctx.stroke();
+      if(pass){ctx.lineWidth=5.6;ctx.strokeStyle=pal.dark?'rgba(0,0,0,.55)':'rgba(110,62,0,.5)';ctx.stroke(path);}
+      ctx.globalAlpha=pass?1:0.42;ctx.lineWidth=pass?3.6:3.2;ctx.strokeStyle=RC;ctx.stroke(path);ctx.globalAlpha=1;
     });
-    // the package's waypoints, when zoomed in enough to read them
-    if(R.src!=='set'&&pxPerNm()>0.9){
-      ctx.font='600 10px -apple-system,system-ui,sans-serif';ctx.textAlign='left';ctx.textBaseline='middle';
+    if(R.src!=='set'&&pxPerNm()>0.45){
+      var tagged=pxPerNm()>0.9;
+      ctx.font='700 10.5px -apple-system,system-ui,sans-serif';ctx.textBaseline='middle';ctx.textAlign='left';
       R.pts.forEach(function(p){
         if(p.ap) return;var q=scr(p.la,p.lo);if(!q.ok||q.x<-20||q.y<-20||q.x>MV.w+20||q.y>MV.h+20) return;
-        ctx.fillStyle=pal.dark?'#0d1821':'#fff';ctx.strokeStyle=pal.route;ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(q.x,q.y,2.8,0,7);ctx.fill();ctx.stroke();
-        var w=ctx.measureText(p.n).width,b=[q.x+5,q.y-6,q.x+7+w,q.y+6];
-        if(pxPerNm()>1.6&&!boxHit(boxes,b)){boxes.push(b);ctx.fillStyle=pal.muted;txtHalo(ctx,p.n,q.x+6,q.y,pal);}
+        var done=dNow>=0&&p.d!=null&&p.d<dNow-0.5;
+        ctx.globalAlpha=done?0.5:1;
+        ctx.beginPath();ctx.moveTo(q.x,q.y-6);ctx.lineTo(q.x+5.4,q.y+3.6);ctx.lineTo(q.x-5.4,q.y+3.6);ctx.closePath();
+        ctx.fillStyle=pal.dark?'#2b2210':'#fff6d6';ctx.fill();ctx.lineWidth=1.6;ctx.strokeStyle=pal.dark?RC:'#7a4b00';ctx.stroke();
+        if(tagged&&p.n){
+          var w=ctx.measureText(p.n).width+8,h=15,bx=q.x+8,by=q.y-h-3,b=[bx,by,bx+w,by+h];
+          if(boxHit(boxes,b)){bx=q.x-8-w;b=[bx,by,bx+w,by+h];}
+          if(!boxHit(boxes,b)){
+            boxes.push(b);ctx.fillStyle='#ffd23f';ctx.strokeStyle='rgba(90,60,0,.55)';ctx.lineWidth=1;
+            if(ctx.roundRect){ctx.beginPath();ctx.roundRect(bx+.5,by+.5,w,h,3);ctx.fill();ctx.stroke();}else{ctx.fillRect(bx,by,w,h);ctx.strokeRect(bx+.5,by+.5,w,h);}
+            ctx.fillStyle='#1a1200';ctx.fillText(p.n,bx+4,by+h/2+.5);
+          }
+        }
+        ctx.globalAlpha=1;
       });
     }
   }
@@ -16247,7 +16335,7 @@ function mapDraw(){
   if(MV.direct&&P){
     var dA=apLL(MV.direct);
     if(dA){
-      ctx.setLineDash([7,5]);ctx.lineWidth=2.2;ctx.strokeStyle='#d9771e';ctx.beginPath();
+      ctx.setLineDash([7,5]);ctx.lineWidth=2.4;ctx.strokeStyle='#c2338f';ctx.beginPath();
       var n=Math.max(2,Math.ceil(nmBetween(P,dA)/30));for(var k=0;k<=n;k++){var m=gcMid(P,dA,k/n),q=scr(m.la,m.lo);if(k) ctx.lineTo(q.x,q.y);else ctx.moveTo(q.x,q.y);}
       ctx.stroke();ctx.setLineDash([]);
     }
@@ -16268,23 +16356,30 @@ function mapDraw(){
   }
   if(MV.lp){var lq=scr(MV.lp.la,MV.lp.lo);if(lq.ok){ctx.fillStyle='#d9771e';ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(lq.x,lq.y,7,0,7);ctx.fill();ctx.stroke();boxes.push([lq.x-10,lq.y-10,lq.x+10,lq.y+10]);}}
   mapDrawAps(ctx,pal,boxes);
-  // FIR names last, where there's room
+  // FIR names last, where there's room: LIDO style, "Baghdad FIR ORBB", bigger for bigger FIRs
   if(lay.fir){
-    ctx.font='700 10.5px -apple-system,system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.textAlign='center';ctx.textBaseline='middle';
     GEO.fir.forEach(function(f){
       if(!f.ok) return;var fq=prjScr(f.x,f.y),x=fq.x,y=fq.y;if(x<30||y<40||x>MV.w-30||y>MV.h-20) return;
-      var span=(f.bb[2]-f.bb[0])*60*pxPerNm();if(span<70&&f!==cur) return;
-      var t=f.name.toUpperCase(),w=ctx.measureText(t).width,b=[x-w/2-3,y-7,x+w/2+3,y+7];
+      var span=Math.min((f.bb[2]-f.bb[0])*60,(f.bb[3]-f.bb[1])*60*Math.cos((f.bb[0]+f.bb[2])/2*D2R))*pxPerNm();
+      if(span<95&&f!==cur) return;
+      var fs=span>420?18:span>220?15.5:13.5,t=f.name+(f.oce?'':' FIR')+' '+f.id;
+      ctx.font='700 '+fs+'px -apple-system,system-ui,sans-serif';
+      var w=ctx.measureText(t).width;if(w>span*1.6&&f!==cur){t=f.name+' '+f.id;w=ctx.measureText(t).width;if(w>span*1.6) return;}
+      var b=[x-w/2-3,y-fs/2-1,x+w/2+3,y+fs/2+1];
       if(boxHit(boxes,b)) return;boxes.push(b);
-      ctx.fillStyle=pal.firTxt;txtHalo(ctx,t,x,y,pal);
-      if(lay.press&&firNotesOf(f.id).length){ctx.fillStyle='#d9771e';ctx.beginPath();ctx.arc(x+w/2+10,y,7,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.font='800 10px -apple-system,system-ui,sans-serif';ctx.fillText('!',x+w/2+10,y+0.5);ctx.font='700 10.5px -apple-system,system-ui,sans-serif';}
+      ctx.fillStyle=pal.dark?'#e8edf2':'#1c2430';ctx.lineWidth=3.5;ctx.strokeStyle=pal.halo;ctx.lineJoin='round';ctx.strokeText(t,x,y);ctx.fillText(t,x,y);
+      if(lay.press&&firNotesOf(f.id).length){var nx=x+w/2+11;ctx.fillStyle='#d9771e';ctx.beginPath();ctx.arc(nx,y,7.5,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.font='800 10.5px -apple-system,system-ui,sans-serif';ctx.fillText('!',nx,y+0.5);}
     });
   }
+  if(lay.grid) mapGridLabels(ctx,pal,boxes);
   if(MV.fade){ // the picture from before the map was centred again, fading out
     var fd=MV.fade,tn=performance.now();if(!fd.t0) fd.t0=tn;var al=1-(tn-fd.t0)/240;
     if(al<=0) MV.fade=null;else{ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=al;ctx.drawImage(fd.c,0,0);ctx.globalAlpha=1;mapReq();}
   }
+  mapEditOverlay(ctx,pal);
 }
+
 
 // north up on the map isn't straight up away from the centre: turn the chevron by the map's local rotation
 function mapRot(P){
@@ -16680,6 +16775,13 @@ var MI={
   moon:sv('<path d="M19.5 14.2A8 8 0 1 1 9.8 4.5a6.4 6.4 0 0 0 9.7 9.7z"/>'),
   warn:sv('<path d="M12 4l9 16H3z"/><path d="M12 10v4.5"/><path d="M12 17.5v.1" stroke-width="2.6"/>'),
   x:sv('<path d="M6 6l12 12M18 6L6 18"/>'),
+  link:sv('<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/>'),
+  edit:sv('<path d="M5 19.5l1-4L16.5 5a2.1 2.1 0 0 1 3 3L9 18.5z"/>'),
+  pen:sv('<path d="M4 20l4.5-1 10-10-3.5-3.5-10 10z"/><path d="M13 6.5l3.5 3.5"/>'),
+  tap:sv('<path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M12 10.5a1.5 1.5 0 0 1 3 0v1a1.5 1.5 0 0 1 3 0v3.5a6 6 0 0 1-6 6h-.5a6 6 0 0 1-5-2.7L4 15a1.5 1.5 0 0 1 2.4-1.8L9 15.5"/>'),
+  eye:sv('<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>'),
+  eyeOff:sv('<path d="M4 4l16 16"/><path d="M9.9 5.8A9.6 9.6 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-2.7 3.4M6.4 7.3A16 16 0 0 0 2.5 12S6 18.5 12 18.5a9 9 0 0 0 4-.9"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>'),
+  plus:sv('<path d="M12 5v14M5 12h14"/>'),
   near:sv('<circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="9.6" stroke-dasharray="2.6 2.6"/>'),
   note:sv('<path d="M5 19.5l1-4L16.5 5a2.1 2.1 0 0 1 3 3L9 18.5z"/>'),
   rwy:sv('<path d="M9 3.5L7 20.5M15 3.5l2 17"/><path d="M12 5v2.5M12 11v2.5M12 17v2.5"/>'),
@@ -16693,6 +16795,7 @@ function mapRootEl(){
   r.innerHTML='<canvas class="rm-cv" role="img" aria-label="Route map"></canvas>'+
     '<div class="rm-tl"></div>'+
     '<div class="rm-tr"><button type="button" class="rm-b" data-m="layers" aria-label="Layers">'+MI.layers+'</button>'+
+    '<button type="button" class="rm-b rm-wx" data-m="wx" aria-label="Weather on the map" aria-pressed="false"><b>WX</b></button>'+
     '<button type="button" class="rm-b" data-m="route" aria-label="Route">'+MI.route+'</button>'+
     '<button type="button" class="rm-b" data-m="me" aria-label="Show where I am">'+MI.me+'</button>'+
     '<button type="button" class="rm-b" data-m="fit" aria-label="Show the whole route">'+MI.fit+'</button>'+
@@ -16787,9 +16890,13 @@ function mapPanels(){
   r.style.setProperty('--rmbh',(bot.hidden?0:bot.offsetHeight)+'px');
   var leg=r.querySelector('.rm-leg'),lg=mapLegendHTML();leg.hidden=!lg||(!wide&&!!MV.card);if(lg) leg.innerHTML=lg;
   var card=r.querySelector('.rm-card'),ch=mapCardHTML();card.hidden=!ch;card.classList.toggle('ap',!!(MV.card&&MV.card.k==='ap'));
+  // drawing an area or choosing its FIRs: a bar at the top instead of the panels
+  var eb=r.querySelector('.rm-edit');if(!eb){eb=document.createElement('div');eb.className='rm-edit';r.appendChild(eb);}
+  r.classList.toggle('editing',!!MV.edit);eb.hidden=!MV.edit;if(MV.edit) eb.innerHTML=mapEditBarHTML();
   if(ch&&card._h!==ch){var same=card._k===mapCardKey(),top=card.scrollTop;card._h=ch;card.innerHTML=ch;card._k=mapCardKey();if(same) card.scrollTop=top;}
   r.querySelector('[data-m="me"]').classList.toggle('on',!!MV.follow);
   r.querySelector('[data-m="near"]').classList.toggle('on',!!(MV.card&&MV.card.k==='near'));
+  var wxb=r.querySelector('[data-m="wx"]');wxb.classList.toggle('on',!!mapS.lay.wx);wxb.setAttribute('aria-pressed',!!mapS.lay.wx);
   if(!r.querySelector('.rm-pop').hidden) r.querySelector('.rm-pop').innerHTML=mapLayersHTML();
 }
 function mapChipsHTML(){
@@ -16870,6 +16977,7 @@ function mapCardHTML(){
   if(c.k==='lp') return mapLpCard(c);
   if(c.k==='sig') return mapSigCard(c.id);
   if(c.k==='near') return mapNearCard();
+  if(c.k==='area') return mapAreaCard(c.id);
   return '';
 }
 function cardHead(title,sub){return '<div class="rm-ch"><div><b>'+title+'</b>'+(sub?'<span>'+sub+'</span>':'')+'</div><button type="button" class="ib round" data-m="close" aria-label="Close">'+MI.x+'</button></div>';}
@@ -16936,7 +17044,9 @@ function mapLayersHTML(){
     row('press','Long press and FIR notes','Hold the map: what’s there. FIRs with your notes are hatched')+
     row('sun','Day and night','Night shading, sunset and sunrise for you, moonrise')+
     row('wx','Weather: SIGMETs','From the package; fresh ones online. Warns when your route crosses one')+
-    row('fir','FIR boundaries','Your FIR shaded, names where there’s room')+
+    row('fir','FIR boundaries','Lines, and the names as LIDO writes them: Baghdad FIR ORBB')+
+    row('grid','Latitude and longitude','Lines every 1° to 30° as you zoom, labelled N50° and E10°')+
+    row('areas','Your areas','Airspace you mark in your colours, with a note and links')+(mapS.lay.areas?mapAreasLayerHTML():'')+
     '<p class="rm-attr">FIR boundaries: VATSIM VAT-Spy data (CC BY-SA 4.0), community-made. Countries: Natural Earth. For awareness, not for navigation.</p>';
 }
 /* ---------- taps on the panels ---------- */
@@ -16947,6 +17057,15 @@ function mapClick(e){
   switch(k){
     case 'layers': pop.hidden=!pop.hidden;if(!pop.hidden) pop.innerHTML=mapLayersHTML();break;
     case 'layersX': pop.hidden=true;break;
+    case 'areaNew': pop.hidden=true;areaSheet(areaNewW());break;
+    case 'areaEdit': var ae=areaById(v);if(ae) areaSheet(areaEditW(ae));break;
+    case 'areaEye': var ay=areaById(v);if(ay){ay.off=!ay.off;ay.at=Date.now();save();if(ay.off&&MV.card&&MV.card.id===v) MV.card=null;mapPanels();mapReq();}break;
+    case 'areaGo':
+      var ag=areaById(v);if(!ag) break;pop.hidden=true;if(ag.off){ag.off=false;save();}
+      var lb=areaLabel(ag);MV.card={k:'area',id:v};MV.sel=null;mapPanels();if(lb) mapEase(function(){mapCentreOn(lb,false);});mapReq();break;
+    case 'editUndo': if(MV.edit){MV.edit.W.pts.pop();mapPanels();mapReq();}break;
+    case 'editCancel': if(MV.edit){var E1=MV.edit;E1.W.firs=E1.was.firs;E1.W.pts=E1.was.pts;MV.edit=null;mapPanels();mapReq();areaSheet(E1.W);}break;
+    case 'editDone': if(MV.edit){var E2=MV.edit;if(E2.k==='draw'&&!E2.W.pts.length) E2.W.pts=E2.was.pts;E2.W.ptsTxt='';MV.edit=null;mapPanels();mapReq();areaSheet(E2.W);}break;
     case 'lay':
       mapS.lay[v]=!mapS.lay[v];mapSaveS();
       if(v==='wx'&&mapS.lay.wx) sigFetch(false);
@@ -16956,6 +17075,7 @@ function mapClick(e){
     case 'import': aeroPick();break;
     case 'aeroDel': confirmSheet('Remove the aerodrome table from this device? You can import it again.','Remove',function(){mapKvSet('aero',null).then(function(){aeroT=null;mapAps=null;mapAps=mapApsBuild();mapGeoDirty=true;mapPanels();mapReq();toast('Table removed');});});break;
     case 'sc': mapS.sc=v;mapSaveS();MV.conf=null;mapPanels();mapReq();break;
+    case 'wx': mapS.lay.wx=!mapS.lay.wx;mapSaveS();if(mapS.lay.wx) sigFetch(false);MV.conf=null;natHaptic('light');mapPanels();mapReq();break;
     case 'near': pop.hidden=true;MV.card=MV.card&&MV.card.k==='near'?null:{k:'near'};MV.sel=null;MV.lp=null;mapPanels();mapReq();break;
     case 'leg': mapS.leg=!mapS.leg;mapSaveS();mapPanels();break;
     case 'ap': mapSelAp(v,true);break;
@@ -17109,6 +17229,7 @@ function mapGestures(cv){
   cv.addEventListener('contextmenu',function(e){e.preventDefault();});
 }
 function mapTap(x,y){
+  if(MV.edit){mapEditTap(x,y);return;}
   // an airport near the finger, else a SIGMET label or area, else close the card
   var best=null,bd=24;
   (MV.apShown||[]).forEach(function(e){var d=Math.hypot(e.x-x,e.y-y);if(d<bd){bd=d;best=e.a.ic;}});
@@ -17119,9 +17240,15 @@ function mapTap(x,y){
     if(!hit) S.forEach(function(s){if(!hit&&sigHas(s,ll.la,ll.lo)) hit=s;});
     if(hit){MV.card={k:'sig',id:hit.id};MV.sel=null;MV.lp=null;mapPanels();mapReq();return;}
   }
+  if(mapS.lay.areas){
+    var al=scrLL(x,y),now=Date.now(),A=areasAll().filter(function(a){return areaShown(a,now)&&areaHas(a,al.la,al.lo);});
+    if(A.length){var cur=MV.card&&MV.card.k==='area'?A.map(function(a){return a.id;}).indexOf(MV.card.id):-1,a=A[(cur+1)%A.length];
+      MV.card={k:'area',id:a.id};MV.sel=null;MV.lp=null;mapPanels();mapReq();return;}
+  }
   if(MV.card){MV.card=null;MV.sel=null;MV.lp=null;mapPanels();mapReq();}
 }
 function mapLongPress(x,y){
+  if(MV.edit) return;
   var ll=scrLL(x,y),f=firAt(ll.la,ll.lo);
   MV.lp={la:ll.la,lo:ll.lo};MV.card={k:'lp',la:ll.la,lo:ll.lo,fir:f};MV.sel=null;
   mapPanels();mapReq();
@@ -17266,6 +17393,281 @@ function mapTileVals(){
   if(!R) return ['–','FIRs, your route'];
   var P=null;try{P=mapPos(R,Date.now());}catch(_){}
   return [R.dep+'–'+R.dest,P&&P.phase==='air'&&P.d!=null?nmFmt(R.total-P.d)+' to go':nmFmt(R.total)];
+}
+/* ---------- your own areas, like the coloured airspaces in LIDO: whole FIRs, or a shape you draw or paste, in your
+   colour, with a title, levels, a note and links. They sync with your other device ---------- */
+var AREA_COLS={red:['Red','#d8343a'],orange:['Orange','#ec7a1c'],yellow:['Yellow','#d9b10a'],green:['Green','#2a9a4b'],teal:['Teal','#0e98a0'],blue:['Blue','#2b6fd1'],purple:['Purple','#8447ca'],grey:['Grey','#6c7885']};
+function areasAll(){if(!Array.isArray(state.mapAreas)) state.mapAreas=[];return state.mapAreas;}
+function areaById(id){var L=areasAll();for(var i=0;i<L.length;i++) if(L[i].id===id) return L[i];return null;}
+function areaHex(a){return (AREA_COLS[a.c]||AREA_COLS.red)[1];}
+function hexRGB(h){return [parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];}
+function areaRGBA(a,al){var c=hexRGB(areaHex(a));return 'rgba('+c[0]+','+c[1]+','+c[2]+','+al+')';}
+function areaInk(a,dark){var c=hexRGB(areaHex(a)),k=dark?0.5:0.38,t=dark?255:0;return 'rgb('+c.map(function(v){return Math.round(v+(t-v)*k);}).join(',')+')';}
+function areaShown(a,now){return !a.off&&!(a.until&&a.until<now);}
+function lvFt(v){if(!v) return null;if(v==='SFC'||v==='GND') return 0;if(v==='UNL') return 99900;var m=/^FL(\d{2,3})$/.exec(v);if(m) return +m[1]*100;m=/^(\d{3,5})(FT)?$/.exec(v);return m?+m[1]:null;}
+function areaLvTxt(a){return a.lo||a.hi?(a.lo||'SFC')+'–'+(a.hi||'UNL'):'All levels';}
+function areaWhere(a){
+  var f=a.firs.map(function(id){var x=firById(id);return x?x.name+' '+id:id;});
+  if(a.pts.length>=3) f.push('your shape');
+  return f.length>2?f.slice(0,2).join(', ')+' and '+(f.length-2)+' more':f.join(', ');
+}
+function hostOf(u){try{return new URL(u).hostname.replace(/^www\./,'');}catch(_){return u;}}
+function areaRing(pts){var r=[];pts.forEach(function(p){r.push(p[0],p[1]);});if(pts.length) r.push(pts[0][0],pts[0][1]);return r;}
+function areaRings(a){
+  var R=[];
+  a.firs.forEach(function(id){var f=firById(id);if(f) f.rings.forEach(function(r){R.push(r);});});
+  if(a.pts.length>=3) R.push(areaRing(a.pts));
+  return R;
+}
+function areaKey(a){return MV.la0+','+MV.lo0+'|'+a.firs.join(',')+'|'+a.pts.map(function(p){return p[0]+' '+p[1];}).join(',');}
+function areaPathOf(a){
+  var p=new Path2D(),o=[0,0],n=0;
+  areaRings(a).forEach(function(r){
+    var A=0,m=r.length;for(var i=0;i<m-2;i+=2) A+=r[i+1]*r[i+2]-r[i+3]*r[i];
+    for(var j=0;j<m;j+=2){var i2=A<0?m-2-j:j;prj(r[i2],r[i2+1],o);if(j===0) p.moveTo(o[0],o[1]);else p.lineTo(o[0],o[1]);}
+    p.closePath();n++;
+  });
+  return n?p:null;
+}
+function areaPath(a){
+  var c=MV.apc||(MV.apc={}),k=areaKey(a);
+  if(!c[a.id]||c[a.id].k!==k) c[a.id]={k:k,p:areaPathOf(a)};
+  return c[a.id].p;
+}
+function areaHas(a,la,lo){
+  for(var i=0;i<a.firs.length;i++){var f=firById(a.firs[i]);if(f&&geoHas(f,la,lo)) return true;}
+  return a.pts.length>=3&&ringHas(areaRing(a.pts),la,lo);
+}
+// where its name goes: the label point of its biggest FIR, or the middle of your shape
+function areaLabel(a){
+  var c=MV.alc||(MV.alc={}),k=areaKey(a);if(c[a.id]&&c[a.id].k===k) return c[a.id].v;
+  var best=null,bs=0;
+  a.firs.forEach(function(id){var f=firById(id);if(!f) return;var b=f.bb,sz=(b[2]-b[0])*(b[3]-b[1])*Math.cos((b[0]+b[2])/2*D2R);
+    if(sz>bs){bs=sz;best={la:f.la,lo:f.lo,r:Math.min(b[2]-b[0],(b[3]-b[1])*Math.cos((b[0]+b[2])/2*D2R))*30};}});
+  if(a.pts.length>=3){
+    var A=0,x=0,y=0,P=a.pts,la0=1e9,la1=-1e9,lo0=1e9,lo1=-1e9;
+    for(var i=0;i<P.length;i++){var p=P[i],q=P[(i+1)%P.length],cr=p[1]*q[0]-q[1]*p[0];A+=cr;x+=(p[1]+q[1])*cr;y+=(p[0]+q[0])*cr;
+      la0=Math.min(la0,p[0]);la1=Math.max(la1,p[0]);lo0=Math.min(lo0,p[1]);lo1=Math.max(lo1,p[1]);}
+    var v=Math.abs(A)>1e-9?{la:y/(3*A),lo:x/(3*A)}:{la:(la0+la1)/2,lo:(lo0+lo1)/2};
+    if(!ringHas(areaRing(P),v.la,v.lo)) v={la:P.reduce(function(s,p){return s+p[0];},0)/P.length,lo:P.reduce(function(s,p){return s+p[1];},0)/P.length};
+    var sz=(la1-la0)*(lo1-lo0)*Math.cos((la0+la1)/2*D2R);
+    if(sz>bs){bs=sz;best={la:v.la,lo:v.lo,r:Math.min(la1-la0,(lo1-lo0)*Math.cos((la0+la1)/2*D2R))*30};}
+  }
+  c[a.id]={k:k,v:best};return best;
+}
+/* drawing: a light fill with a darker band along the inside of the edge, as in LIDO */
+function areaPaint(ctx,pal,s,a,p,sel){
+  if(!p) return;
+  ctx.fillStyle=areaRGBA(a,pal.dark?0.2:0.22);ctx.fill(p,'nonzero');
+  ctx.save();ctx.clip(p,'nonzero');ctx.lineWidth=(sel?16:10)/s;ctx.strokeStyle=areaRGBA(a,pal.dark?0.4:0.36);ctx.stroke(p);ctx.restore();
+  ctx.lineWidth=(sel?2.2:1.1)/s;ctx.strokeStyle=areaRGBA(a,0.95);ctx.stroke(p);
+}
+function mapDrawAreas(ctx,pal,s){
+  var now=Date.now(),sel=MV.card&&MV.card.k==='area'?MV.card.id:null,ed=MV.edit&&MV.edit.W;
+  areasAll().forEach(function(a){if(areaShown(a,now)&&!(ed&&ed.id===a.id)) areaPaint(ctx,pal,s,a,areaPath(a),a.id===sel);});
+  if(ed) areaPaint(ctx,pal,s,ed,areaPathOf(ed),true);
+}
+function mapAreaLabels(ctx,pal,boxes){
+  var now=Date.now(),ppn=pxPerNm(),ed=MV.edit&&MV.edit.W;
+  if(mapS.lay.wx) sigList().forEach(function(sg){if(sg._lx!=null) boxes.push([sg._lx-sg._lw/2-3,sg._ly-11,sg._lx+sg._lw/2+3,sg._ly+11]);});
+  areasAll().forEach(function(a){
+    if(!areaShown(a,now)||(ed&&ed.id===a.id)) return;
+    var L=areaLabel(a);if(!L||L.r*ppn<42) return; // too small on the screen for its name
+    var q=scr(L.la,L.lo);if(!q.ok||q.x<-160||q.y<-40||q.x>MV.w+160||q.y>MV.h+40) return;
+    var big=L.r*ppn>150,lv=a.lo||a.hi?areaLvTxt(a):'';
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.font='700 '+(big?17:14)+'px -apple-system,system-ui,sans-serif';
+    var w=ctx.measureText(a.t).width,y=q.y;
+    [0,36,-36,72].some(function(dy){var b=[q.x-w/2-4,q.y+dy-12,q.x+w/2+4,q.y+dy+(lv?24:10)];if(!boxHit(boxes,b)){y=q.y+dy;return true;}return false;});
+    ctx.fillStyle=areaInk(a,pal.dark);txtHalo(ctx,a.t,q.x,y,pal);
+    if(lv){ctx.font='600 '+(big?12:11)+'px -apple-system,system-ui,sans-serif';txtHalo(ctx,lv,q.x,y+(big?17:15),pal);}
+    boxes.push([q.x-w/2-4,y-12,q.x+w/2+4,y+(lv?24:10)]);
+  });
+}
+// while you draw: the corners so far
+function mapEditOverlay(ctx,pal){
+  var E=MV.edit;if(!E||E.k!=='draw') return;
+  var P=E.W.pts.map(function(p){return scr(p[0],p[1]);}),col=areaHex(E.W);
+  if(P.length>1&&P.length<3){ctx.beginPath();ctx.moveTo(P[0].x,P[0].y);ctx.lineTo(P[1].x,P[1].y);ctx.lineWidth=2;ctx.strokeStyle=col;ctx.stroke();}
+  P.forEach(function(q,i){ctx.beginPath();ctx.arc(q.x,q.y,i===0?7:5.5,0,7);ctx.fillStyle='#fff';ctx.fill();ctx.lineWidth=2.5;ctx.strokeStyle=col;ctx.stroke();});
+}
+/* your route through it, ahead of you */
+function areaRoute(a){
+  var R=MV.route,P=MV.pos;if(!R) return null;
+  var L=mapRouteLine(R),d0=P&&P.phase==='air'&&P.d!=null?P.d:0,tm=R.pts[0].t!=null,i0=null,i1=null,b0=null,b1=null;
+  for(var i=0;i<L.length;i++){
+    var p=L[i],h=areaHas(a,p.la,p.lo);
+    if(p.d<d0){if(h){if(b0==null) b0=p.d;b1=p.d;}continue;}
+    if(h&&i0==null) i0=p.d;if(h) i1=p.d;if(!h&&i0!=null) break;
+  }
+  function tAt(d){return tm?R.pts[0].t+(R.pts[R.pts.length-1].t-R.pts[0].t)*(R.total?d/R.total:0):null;}
+  if(i0==null) return b0!=null?{none:true,past:true,t0:tAt(b0),t1:tAt(b1)}:{none:true};
+  var fl=mapFL(),lo=lvFt(a.lo),hi=lvFt(a.hi);
+  return {d0:i0,d1:i1,t0:tAt(i0),t1:tAt(i1),now:i0<=d0&&d0>0,above:hi!=null&&fl>hi,below:lo!=null&&fl<lo,fl:fl};
+}
+/* the card when you tap one */
+function mapAreaCard(id){
+  var a=areaById(id);if(!a) return '';
+  var h=cardHead('<i class="rm-adot" style="background:'+areaHex(a)+'"></i>'+esc(a.t),esc(areaLvTxt(a))+' · '+esc(areaWhere(a)));
+  var x=areaRoute(a);
+  if(x&&x.none) h+='<div class="rm-ar ok">'+MI.route+'<span>'+(x.past?'Behind you: your route went through it'+(x.t0?' '+mapHmZ(x.t0)+'–'+mapHmZ(x.t1):''):'Your route doesn’t go through it')+'</span></div>';
+  else if(x){
+    var lv=x.above||x.below?' at FL'+Math.round(x.fl/100)+', '+(x.above?'above its top '+a.hi:'below its base '+a.lo):'';
+    h+='<div class="rm-ar'+(lv?' ok':'')+'">'+MI.route+'<span>'+(x.now?'You’re in it now':'Your route is in it')+
+      (x.t0?' '+(x.now?'until '+mapHmZ(x.t1):mapHmZ(x.t0)+'–'+mapHmZ(x.t1))+' · '+inMin(x.t1-(x.now?Date.now():x.t0)):' for '+nmFmt(x.d1-x.d0))+lv+'</span></div>';
+  }
+  if(a.d) h+='<div class="rm-ad">'+linkify(esc(a.d)).replace(/\n/g,'<br>')+'</div>';
+  if(a.links.length) h+='<div class="rm-lks">'+a.links.map(function(l){return '<a class="rm-lk" href="'+esc(safeUrl(l.u))+'" target="_blank" rel="noopener">'+MI.link+'<span><b>'+esc(l.n||hostOf(l.u))+'</b><small>'+esc(hostOf(l.u))+'</small></span>'+I.ext+'</a>';}).join('')+'</div>';
+  if(a.until) h+='<p class="rm-empty">Shown until '+new Date(a.until).toUTCString().slice(5,16)+'</p>';
+  h+='<div class="rm-acts"><button type="button" class="btn" data-m="areaEdit" data-v="'+esc(a.id)+'">'+MI.edit+'Edit</button><button type="button" class="btn" data-m="areaEye" data-v="'+esc(a.id)+'">'+MI.eyeOff+'Hide</button></div>';
+  return h;
+}
+/* the Layers panel: your areas, each to show or hide */
+function mapAreasLayerHTML(){
+  var L=areasAll();
+  return '<div class="rm-sub rm-alist">'+L.map(function(a){
+    return '<div class="rm-ai'+(a.off?' off':'')+'"><button type="button" data-m="areaGo" data-v="'+esc(a.id)+'"><i class="rm-adot" style="background:'+areaHex(a)+'"></i><span><b>'+esc(a.t)+'</b><small>'+esc(areaWhere(a))+' · '+esc(areaLvTxt(a))+'</small></span></button>'+
+      '<button type="button" class="ib" data-m="areaEye" data-v="'+esc(a.id)+'" aria-label="'+(a.off?'Show':'Hide')+' '+esc(a.t)+'">'+(a.off?MI.eyeOff:MI.eye)+'</button></div>';
+  }).join('')+'<button type="button" class="lnkbtn rm-anew" data-m="areaNew">'+MI.plus+'New area</button></div>';
+}
+/* drawing or choosing FIRs on the map: a bar at the top */
+function mapEditBarHTML(){
+  var E=MV.edit;if(!E) return '';
+  if(E.k==='draw') return '<div><b>Tap the corners of the area</b><span>'+(E.W.pts.length?E.W.pts.length+' point'+(E.W.pts.length===1?'':'s')+(E.W.pts.length<3?' · at least 3':''):'Pinch and slide the map as usual')+'</span></div>'+
+    '<button type="button" class="btn" data-m="editUndo"'+(E.W.pts.length?'':' disabled')+'>Undo</button><button type="button" class="btn" data-m="editCancel">Cancel</button><button type="button" class="btn primary" data-m="editDone"'+(E.W.pts.length>=3||!E.W.pts.length?'':' disabled')+'>Done</button>';
+  return '<div><b>Tap FIRs to add or remove them</b><span>'+(E.W.firs.length?E.W.firs.join(' · '):'None chosen yet')+'</span></div>'+
+    '<button type="button" class="btn" data-m="editCancel">Cancel</button><button type="button" class="btn primary" data-m="editDone">Done</button>';
+}
+function mapEditTap(x,y){
+  var E=MV.edit,ll=scrLL(x,y);
+  if(E.k==='draw') E.W.pts.push([+ll.la.toFixed(4),+((ll.lo+540)%360-180).toFixed(4)]);
+  else{var f=firAt(ll.la,ll.lo);if(f){var i=E.W.firs.indexOf(f.id);if(i>=0) E.W.firs.splice(i,1);else E.W.firs.push(f.id);}}
+  natHaptic('light');mapPanels();mapReq();
+}
+/* coordinates as a NOTAM or CZIB gives them: N3300 E04400, 3300N 04400E, N33°00' E044°00', 33.5 44.2 */
+function areaParsePts(t){
+  var out=[],s=String(t||'').toUpperCase().replace(/[°'’"]/g,' '),m;
+  var re=/([NS])\s*(\d{2})(\d{2})?(\d{2})?\s*([EW])\s*(\d{3})(\d{2})?(\d{2})?|(\d{2})(\d{2})(\d{2})?\s*([NS])\s*(\d{3})(\d{2})(\d{2})?\s*([EW])|([NS])\s*(\d{1,2})\s+(\d{1,2})\s*([EW])\s*(\d{1,3})\s+(\d{1,2})|(-?\d{1,2}\.\d+)\s*[, ]\s*(-?\d{1,3}\.\d+)/g;
+  while((m=re.exec(s))){
+    var la,lo;
+    if(m[1]){la=+m[2]+(m[3]?+m[3]/60:0)+(m[4]?+m[4]/3600:0);lo=+m[6]+(m[7]?+m[7]/60:0)+(m[8]?+m[8]/3600:0);if(m[1]==='S') la=-la;if(m[5]==='W') lo=-lo;}
+    else if(m[9]){la=+m[9]+(+m[10])/60+(m[11]?+m[11]/3600:0);lo=+m[13]+(+m[14])/60+(m[15]?+m[15]/3600:0);if(m[12]==='S') la=-la;if(m[16]==='W') lo=-lo;}
+    else if(m[17]){la=+m[18]+(+m[19])/60;lo=+m[21]+(+m[22])/60;if(m[17]==='S') la=-la;if(m[20]==='W') lo=-lo;}
+    else{la=+m[23];lo=+m[24];}
+    if(Math.abs(la)<=90&&Math.abs(lo)<=180) out.push([+la.toFixed(4),+lo.toFixed(4)]);
+  }
+  if(out.length>3&&out[0][0]===out[out.length-1][0]&&out[0][1]===out[out.length-1][1]) out.pop(); // closed back to the start
+  return out.slice(0,300);
+}
+/* adding or changing one */
+function areaNewW(){return {id:'',t:'',c:'red',firs:[],pts:[],lo:'',hi:'',d:'',links:[],until:0,off:false,mode:'fir',ptsTxt:''};}
+function areaSheet(W){
+  var isNew=!W.id||!areaById(W.id);
+  function sw(){return Object.keys(AREA_COLS).map(function(k){return '<button type="button" class="ar-sw'+(W.c===k?' on':'')+'" data-sact="c:'+k+'" style="--c:'+AREA_COLS[k][1]+'" aria-label="'+AREA_COLS[k][0]+'" aria-pressed="'+(W.c===k)+'"></button>';}).join('');}
+  function where(){
+    if(W.mode==='fir') return '<div class="ar-chips">'+(W.firs.length?W.firs.map(function(id){var f=firById(id);return '<span class="ar-chip"><b>'+esc(id)+'</b>'+(f?'<small>'+esc(f.name)+'</small>':'')+'<button type="button" data-sact="fx:'+esc(id)+'" aria-label="Remove '+esc(id)+'">'+MI.x+'</button></span>';}).join(''):'<span class="ar-none">No FIR yet</span>')+'</div>'+
+      '<input type="text" id="arQ" placeholder="Add a FIR: its code or name" autocomplete="off" autocorrect="off" spellcheck="false"><div class="ar-res" id="arR"></div>'+
+      '<button type="button" class="btn ar-map" data-sact="pick">'+MI.tap+'Tap FIRs on the map</button>';
+    if(W.mode==='draw') return '<p class="ar-none">'+(W.pts.length>=3?W.pts.length+' corners, drawn on the map':'Tap its corners on the map.')+'</p><button type="button" class="btn ar-map" data-sact="draw">'+MI.pen+(W.pts.length>=3?'Draw again':'Draw on the map')+'</button>';
+    return '<textarea id="arP" rows="3" placeholder="N3300 E04400 – N3130 E04700 – N2930 E04630 – N3000 E04300">'+esc(W.ptsTxt||W.pts.map(function(p){return fmtLL(p[0],p[1]);}).join(' – '))+'</textarea><p class="ar-none" id="arPn">'+ptsInfo(areaParsePts(W.ptsTxt||''))+'</p>';
+  }
+  function ptsInfo(P){return P.length?P.length+' point'+(P.length===1?'':'s')+' read'+(P.length<3?' · at least 3':''):'Paste them from a NOTAM or CZIB: N3300 E04400, 3300N04400E, 33.5 44.2';}
+  function links(){return W.links.map(function(l,i){return '<div class="ar-lk"><input type="text" class="arLn" placeholder="Name, e.g. EASA CZIB" value="'+esc(l.n)+'"><input type="text" inputmode="url" class="arLu" placeholder="https://…" value="'+esc(l.u)+'" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" class="ib" data-sact="lx:'+i+'" aria-label="Remove this link">'+MI.x+'</button></div>';}).join('');}
+  function read(){
+    var g=function(id){var e=document.getElementById(id);return e?e.value:null;};
+    if(g('arT')!=null) W.t=g('arT');
+    if(g('arLo')!=null) W.lo=g('arLo').toUpperCase().replace(/\s+/g,'');
+    if(g('arHi')!=null) W.hi=g('arHi').toUpperCase().replace(/\s+/g,'');
+    if(g('arD')!=null) W.d=g('arD');
+    if(g('arP')!=null){W.ptsTxt=g('arP');var P=areaParsePts(W.ptsTxt);if(P.length) W.pts=P;}
+    var u=g('arU');if(u!=null) W.until=u?Date.parse(u+'T23:59:59Z')||0:0;
+    var N=sheetEl.querySelectorAll('.arLn'),U=sheetEl.querySelectorAll('.arLu');
+    W.links=Array.prototype.map.call(N,function(n,i){return {n:n.value,u:(U[i]&&U[i].value||'').trim()};});
+  }
+  function paint(id,html){var e=document.getElementById(id);if(e) e.innerHTML=html;}
+  function wire(){
+    var q=document.getElementById('arQ');
+    if(q) q.addEventListener('input',function(){
+      var t=q.value.trim().toUpperCase(),R=[];
+      if(t.length>=2&&GEO.fir) GEO.fir.forEach(function(f){if(R.length<6&&W.firs.indexOf(f.id)<0&&(f.id.indexOf(t)===0||f.name.toUpperCase().indexOf(t)>=0)) R.push(f);});
+      paint('arR',R.map(function(f){return '<button type="button" data-sact="fa:'+esc(f.id)+'"><b>'+esc(f.id)+'</b>'+esc(f.name)+(f.oce?' · oceanic':'')+'</button>';}).join(''));
+    });
+    var p=document.getElementById('arP');
+    if(p) p.addEventListener('input',function(){paint('arPn',ptsInfo(areaParsePts(p.value)));});
+  }
+  var ud=W.until?new Date(W.until).toISOString().slice(0,10):'';
+  openSheet('<h3>'+(isNew?'New area':'Edit area')+'</h3>'+
+    '<label class="fld"><span class="fl">Title</span><input type="text" id="arT" maxlength="60" placeholder="e.g. Iraq · conflict zone" value="'+esc(W.t)+'"></label>'+
+    '<div class="fld"><span class="fl">Colour</span><div class="ar-sws" id="arC">'+sw()+'</div></div>'+
+    '<div class="fld"><span class="fl">Where</span><div class="seg big ar-seg">'+[['fir','FIRs'],['draw','Draw'],['pts','Coordinates']].map(function(m){return '<button type="button" data-sact="m:'+m[0]+'" class="'+(W.mode===m[0]?'on':'')+'">'+m[1]+'</button>';}).join('')+'</div><div class="ar-where" id="arW">'+where()+'</div></div>'+
+    '<div class="fld"><span class="fl">Levels <em>leave empty for all levels</em></span><div class="ar-lv"><input type="text" id="arLo" placeholder="SFC" value="'+esc(W.lo)+'" autocapitalize="characters" autocorrect="off" spellcheck="false"><span>to</span><input type="text" id="arHi" placeholder="FL320" value="'+esc(W.hi)+'" autocapitalize="characters" autocorrect="off" spellcheck="false"></div></div>'+
+    '<label class="fld"><span class="fl">Description</span><textarea id="arD" rows="4" placeholder="What it is and what to do. Web addresses become links.">'+esc(W.d)+'</textarea></label>'+
+    '<div class="fld"><span class="fl">Links</span><div id="arL">'+links()+'</div><button type="button" class="lnkbtn" data-sact="ladd">'+MI.plus+'Add a link</button></div>'+
+    '<label class="fld"><span class="fl">Show until <em>optional</em></span><input type="date" id="arU" value="'+ud+'"></label>'+
+    '<div class="sh-actions">'+(isNew?'':'<button type="button" class="btn danger" data-sact="del">'+I.trash+'Delete</button>')+'<button type="button" class="btn" data-sact="cancel">Cancel</button><button type="button" class="btn primary" data-sact="ok">Save</button></div>',
+  function(act,b){
+    var k=act.split(':')[0],v=act.slice(k.length+1);
+    if(k==='c'){W.c=v;sheetEl.querySelectorAll('.ar-sw').forEach(function(e){var on=e.getAttribute('data-sact')===act;e.classList.toggle('on',on);e.setAttribute('aria-pressed',on);});return;}
+    read();
+    if(k==='m'){W.mode=v;sheetEl.querySelectorAll('.ar-seg button').forEach(function(e){e.classList.toggle('on',e.getAttribute('data-sact')===act);});paint('arW',where());wire();return;}
+    if(k==='fx'){W.firs=W.firs.filter(function(x){return x!==v;});paint('arW',where());wire();return;}
+    if(k==='fa'){if(W.firs.indexOf(v)<0) W.firs.push(v);paint('arW',where());wire();var q=document.getElementById('arQ');if(q) q.focus();return;}
+    if(k==='ladd'){W.links.push({n:'',u:''});paint('arL',links());var L=sheetEl.querySelectorAll('.arLn');if(L.length) L[L.length-1].focus();return;}
+    if(k==='lx'){W.links.splice(+v,1);paint('arL',links());return;}
+    if(k==='pick'||k==='draw'){closeSheet();MV.edit={k:k==='pick'?'fir':'draw',W:W,was:{firs:W.firs.slice(),pts:W.pts.slice()}};if(k==='draw') W.pts=[];MV.card=null;mapPanels();mapReq();return;}
+    if(k==='del'){closeSheet();confirmSheet('Delete “'+esc(W.t||'this area')+'”? It goes from your other device too.','Delete',function(){state.mapAreas=areasAll().filter(function(x){return x.id!==W.id;});save();MV.card=null;mapPanels();mapReq();},function(){areaSheet(W);});return;}
+    if(k==='cancel'){closeSheet();return;}
+    if(k!=='ok') return;
+    if(!W.t.trim()){toast('Give it a title',2000);var t=document.getElementById('arT');if(t) t.focus();return;}
+    var o=normAreas([Object.assign({},W,{id:W.id||uid(),at:Date.now(),firs:W.mode==='fir'?W.firs:[],pts:W.mode==='fir'?[]:W.pts})])[0];
+    if(!o){toast(W.mode==='fir'?'Add at least one FIR':'It needs at least 3 corners',2400);return;}
+    var L=areasAll(),i=-1;L.forEach(function(x,j){if(x.id===o.id) i=j;});
+    if(i>=0) L[i]=o;else L.push(o);
+    save();closeSheet();mapS.lay.areas=true;mapSaveS();MV.card={k:'area',id:o.id};MV.sel=null;mapPanels();mapReq();
+  });
+  setTimeout(function(){wire();if(isNew&&!W.t){var t=document.getElementById('arT');if(t) t.focus();}},300);
+}
+function areaEditW(a){var W=JSON.parse(JSON.stringify(a));W.mode=a.firs.length?'fir':'draw';W.ptsTxt='';return W;}
+/* ---------- LIDO-style layers: the latitude/longitude grid ---------- */
+function mapViewLL(){ // the latitudes and longitudes the screen covers (longitudes around the middle one)
+  var c=scrLL(MV.w/2,MV.h/2),la0=90,la1=-90,d0=180,d1=-180;
+  for(var i=0;i<=6;i++) for(var j=0;j<=6;j++){
+    var p=scrLL(MV.w*i/6,MV.h*j/6);if(!isFinite(p.la)) continue;
+    la0=Math.min(la0,p.la);la1=Math.max(la1,p.la);var d=((p.lo-c.lo+540)%360)-180;d0=Math.min(d0,d);d1=Math.max(d1,d);
+  }
+  var pole=la1>84||la0<-84||d1-d0>300;
+  return {la0:la0,la1:la1,lo0:pole?-180:c.lo+d0,lo1:pole?180:c.lo+d1,c:c};
+}
+function gridStep(){var px=60*pxPerNm(),S=[1,2,5,10,15,30];for(var i=0;i<S.length;i++) if(S[i]*px>=110) return S[i];return 30;}
+function llTxt(v,lat){var a=Math.round(Math.abs(v));return (lat?(v<0?'S':'N'):(v<0?'W':'E'))+a+'°';}
+function mapGrid(ctx,pal){
+  var V=mapViewLL(),st=gridStep(),sm=Math.min(1,st/4);
+  var la0=Math.max(-88,Math.floor(V.la0/st)*st-st),la1=Math.min(88,Math.ceil(V.la1/st)*st+st),lo0=Math.floor(V.lo0/st)*st-st,lo1=Math.ceil(V.lo1/st)*st+st;
+  ctx.save();ctx.lineWidth=0.9;ctx.strokeStyle=pal.dark?'rgba(190,205,225,.22)':'rgba(55,70,90,.26)';ctx.beginPath();
+  function line(fn,a,b,step){var pen=false;for(var t=a;t<=b+1e-9;t+=step){var q=fn(t);if(!q.ok){pen=false;continue;}if(!pen){ctx.moveTo(q.x,q.y);pen=true;}else ctx.lineTo(q.x,q.y);}}
+  for(var lo=lo0;lo<=lo1;lo+=st) line(function(la){return scr(la,lo);},Math.max(-88,la0),Math.min(88,la1),sm);
+  for(var la=la0;la<=la1;la+=st) if(Math.abs(la)<88) line(function(x){return scr(la,x);},lo0,lo1,sm);
+  ctx.stroke();ctx.restore();
+  MV.gridL={st:st,la0:la0,la1:la1,lo0:lo0,lo1:lo1,c:V.c};
+}
+// the labels, as on a LIDO chart: N50° along the parallel and E10° along the meridian, where they cross near the middle
+function mapGridLabels(ctx,pal,boxes){
+  var G=MV.gridL;if(!G) return;
+  var st=G.st,mlo=Math.round(G.c.lo/st)*st,mla=Math.round(G.c.la/st)*st;
+  ctx.save();ctx.font='600 11px -apple-system,system-ui,sans-serif';ctx.fillStyle=pal.dark?'rgba(205,215,230,.8)':'rgba(55,68,85,.78)';ctx.textBaseline='bottom';
+  for(var la=G.la0;la<=G.la1;la+=st){
+    if(Math.abs(la)>=88) continue;var q=scr(la,mlo),q2=scr(la,mlo-0.5);if(!q.ok) continue;
+    var t=llTxt(la,true),w=ctx.measureText(t).width,a=Math.atan2(q.y-q2.y,q.x-q2.x),b=[q.x-w-8,q.y-16,q.x-2,q.y];
+    if(q.x<40||q.x>MV.w-40||q.y<30||q.y>MV.h-10||boxHit(boxes,b)) continue;boxes.push(b);
+    ctx.save();ctx.translate(q.x,q.y);ctx.rotate(a);ctx.textAlign='right';ctx.lineWidth=3;ctx.strokeStyle=pal.halo;ctx.strokeText(t,-5,-2);ctx.fillText(t,-5,-2);ctx.restore();
+  }
+  for(var lo=G.lo0;lo<=G.lo1;lo+=st){
+    var p=scr(mla,lo),p2=scr(mla+0.5,lo);if(!p.ok) continue;
+    var tt=llTxt(((lo+540)%360)-180,false),ww=ctx.measureText(tt).width,aa=Math.atan2(p2.y-p.y,p2.x-p.x),bb=[p.x-2,p.y-ww-8,p.x+16,p.y-2];
+    if(p.x<30||p.x>MV.w-30||p.y<60||p.y>MV.h-10||boxHit(boxes,bb)) continue;boxes.push(bb);
+    ctx.save();ctx.translate(p.x,p.y);ctx.rotate(aa);ctx.textAlign='left';ctx.lineWidth=3;ctx.strokeStyle=pal.halo;ctx.strokeText(tt,5,-3);ctx.fillText(tt,5,-3);ctx.restore();
+  }
+  ctx.restore();
 }
 
 /* ===== end route map ===== */

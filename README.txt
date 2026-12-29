@@ -202,6 +202,16 @@ it uses Open-Meteo's model forecast and says so. Online, it loads a fresh one wh
 the last one stays on the device (12 airports) and keeps working offline, e.g. in flight: the columns start from the
 time now, up to about 3½ days after it was loaded, and the footer says when. Update on the package card loads it again. It needs no weather relay. Not in it yet: the cloud ceiling (Bright Sky doesn't give it),
 so there's no ceiling row or VFR/IFR bar.
+ROUTE MAP, LIDO STYLE (v154): the route is drawn as in LIDO, amber with the package's waypoints as triangles and
+their names in yellow tags (the flown part faded); FIR names read "Baghdad FIR ORBB", bigger for bigger FIRs; a
+latitude/longitude grid every 1° to 30° as you zoom, labelled N50° and E10° where the lines cross near the middle; and a
+WX button at the top right turns the weather (SIGMETs) on and off.
+YOUR OWN AREAS ON THE MAP (v154): Layers, Your areas, New area. A title, a colour, levels or all levels, a description
+(web addresses become links), named links and a date to stop showing it. Where: whole FIRs (type a code or name, or tap
+them on the map), a shape you draw by tapping its corners, or coordinates pasted from a NOTAM or CZIB (N3300 E04400,
+3300N04400E, 33.5 44.2). Drawn LIDO style: a light fill, a band inside the edge, the name in the middle. Tap one: your
+route through it with times (or that you're above its top), the note and the links, Edit and Hide. They sync to your
+other device. The FIR shapes are community data (VAT-Spy) and neighbouring FIRs can overlap a little.
 ROUTE MAP TURNS AS IT SLIDES; NO BOTTOM PANEL (v153): as you slide the map it turns a little every frame so north
 stays up in the middle of the screen, as LIDO does, instead of turning in one jump afterwards. Once the map rests
 after 500 NM or more, its outlines are worked out again and the old picture fades into the new one. The panel at
