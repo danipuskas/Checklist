@@ -202,6 +202,11 @@ it uses Open-Meteo's model forecast and says so. Online, it loads a fresh one wh
 the last one stays on the device (12 airports) and keeps working offline, e.g. in flight: the columns start from the
 time now, up to about 3½ days after it was loaded, and the footer says when. Update on the package card loads it again. It needs no weather relay. Not in it yet: the cloud ceiling (Bright Sky doesn't give it),
 so there's no ceiling row or VFR/IFR bar.
+ROUTE MAP TURNS AS IT SLIDES; NO BOTTOM PANEL (v153): as you slide the map it turns a little every frame so north
+stays up in the middle of the screen, as LIDO does, instead of turning in one jump afterwards. Once the map rests
+after 500 NM or more, its outlines are worked out again and the old picture fades into the new one. The panel at
+the bottom is gone: the diversion scenario and the class key are in Layers under Aerodrome classes, a chip at the top
+shows a scenario other than All, and the nearest airports have their own button under the fit button.
 SMOOTHER ROUTE MAP (v152): the map keeps gliding after a swipe and slows down by itself, as in LIDO; a finger on it
 stops it. A double tap zooms in and a two-finger tap zooms out, both easing; the fit button, the aircraft button,
 following the aircraft and choosing an airport slide the map there instead of jumping. The night shading is worked out

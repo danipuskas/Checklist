@@ -3242,6 +3242,26 @@ html:not(.sb-hid) .sb-show,body.editing .sb-show{display:none!important}
 .rm-kvs>div.past{opacity:.5}
 .rm-kvs small{display:block;font-size:12.5px;color:var(--muted);margin-top:1px}
 .rm-kvs b{font-variant-numeric:tabular-nums;white-space:nowrap}
+/* the scenario and the class key, in Layers; the nearest airports, in a card */
+.rm-lsh{font-size:13px;font-weight:700;color:var(--muted);margin:6px 0 0}
+.rm-scs{display:flex;flex-wrap:wrap;gap:6px}
+.rm-scs button{appearance:none;border:0;background:var(--surface2);color:var(--text);font-size:13.5px;font-weight:600;padding:7px 11px;border-radius:999px;cursor:pointer}
+.rm-scs button.on{background:var(--accent);color:var(--on-accent)}
+.rm-lkey{display:flex;flex-direction:column;gap:5px;font-size:13.5px;color:var(--muted)}
+.rm-lkey span{display:flex;align-items:center;gap:8px}
+.rm-lkey span.off{opacity:.32}
+.rm-lkey i{width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.25);flex:none}
+.rm-lkey b{color:var(--text);min-width:22px}
+.rm-lkey em{font-style:normal;font-size:10.5px;font-weight:700;color:var(--warn);background:var(--warn-weak);padding:1px 5px;border-radius:5px}
+.rm-pop .rm-hint{margin:0}
+.rm-nlist{display:flex;flex-direction:column}
+.rm-nrow{appearance:none;border:0;background:none;display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 2px;border-top:var(--hair) solid var(--line-soft);cursor:pointer;color:var(--text)}
+.rm-nrow:first-child{border-top:0}
+.rm-nrow>span{flex:1;min-width:0}
+.rm-nrow b{display:flex;align-items:center;gap:6px;font-size:15.5px}
+.rm-nrow small{display:block;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rm-nrow em{font-style:normal;font-weight:700;font-size:15px;text-align:right;font-variant-numeric:tabular-nums}
+.rm-nrow em small{font-weight:500}
 
 /* ===== end route map css ===== */
 
@@ -3940,7 +3960,7 @@ function normDest(d){
   if(!d||typeof d!=='object'||typeof d.tz!=='string'||!d.tz) return null;
   return {icao:str(d.icao).toUpperCase().slice(0,4),tz:d.tz,name:str(d.name).slice(0,80)};
 }
-var APP_VERSION='152';
+var APP_VERSION='153';
 var TEXT_SIZES=[[0.7,'Extra small',10],[0.8,'Small',12],[0.9,'Medium',14],[1,'Default',16],[1.2,'Large',20]];
 var THEMES=[['auto','Auto','Follows the iPad, light or dark'],['light','Light','Always light'],['dark','Dark','Always dark'],['night','Night','Dimmed colours for the flight deck at night'],['red','Red','Red only, to keep your night vision']],themeMeta=null;
 function applyTheme(){
@@ -16041,10 +16061,11 @@ function mapPos(R,now){
 function mapFL(){var f=brief&&brief.flight,fl=f&&f.fls&&f.fls.length?Math.max.apply(null,f.fls):0;return fl?fl*100:37000;}
 
 /* ---------- the projection: stereographic around the middle of what you look at (any route, any part of the world) ---------- */
-var MV={root:null,cv:null,ctx:null,w:0,h:0,dpr:1,la0:25,lo0:55,sl0:0,cl0:1,s:900,ox:0,oy:0,built:false,paths:null,dirty:true,fitted:false,follow:false,
+var MV={root:null,cv:null,ctx:null,w:0,h:0,dpr:1,la0:25,lo0:55,sl0:0,cl0:1,s:900,ox:0,oy:0,th:0,cth:1,sth:0,built:false,paths:null,dirty:true,fitted:false,follow:false,
   route:null,pos:null,sel:null,card:null,lp:null,raf:0,tick:0,watch:null,dn:null,sunAt:0};
 var mapGeoDirty=true;
-function prjSet(la,lo){MV.la0=la;MV.lo0=lo;MV.sl0=Math.sin(la*D2R);MV.cl0=Math.cos(la*D2R);mapGeoDirty=true;}
+function prjSet(la,lo){MV.la0=la;MV.lo0=lo;MV.sl0=Math.sin(la*D2R);MV.cl0=Math.cos(la*D2R);mapGeoDirty=true;setTh(0);}
+function setTh(t){MV.th=t;MV.cth=Math.cos(t);MV.sth=Math.sin(t);}
 var PRJ_CUT=-0.6,PRJ_EDGE=4.0;
 // lat/lon -> projected units (sphere radius 1, y up). Far behind the centre a point is put on a far circle, so rings stay closed.
 function prj(la,lo,o){
@@ -16061,8 +16082,24 @@ function unprj(x,y){ // projected units -> lat/lon
   return {la:la/D2R,lo:((lo/D2R+540)%360)-180};
 }
 var PT=[0,0];
-function scr(la,lo){var ok=prj(la,lo,PT);return {x:MV.ox+PT[0]*MV.s,y:MV.oy-PT[1]*MV.s,ok:ok};}
-function scrLL(x,y){return unprj((x-MV.ox)/MV.s,(MV.oy-y)/MV.s);}
+// on the screen: projected units turned by MV.th (north up in the middle of the screen), scaled and moved
+function prjScr(X,Y){var c=MV.cth,n=MV.sth;return {x:MV.ox+MV.s*(c*X-n*Y),y:MV.oy-MV.s*(n*X+c*Y)};}
+function scrPrj(x,y){var u=(x-MV.ox)/MV.s,v=(MV.oy-y)/MV.s,c=MV.cth,n=MV.sth;return [c*u+n*v,c*v-n*u];}
+function scr(la,lo){var ok=prj(la,lo,PT),q=prjScr(PT[0],PT[1]);q.ok=ok;return q;}
+function scrLL(x,y){var p=scrPrj(x,y);return unprj(p[0],p[1]);}
+function prjXform(ctx){var d=MV.dpr,s=MV.s,c=MV.cth,n=MV.sth;ctx.setTransform(d*s*c,-d*s*n,-d*s*n,-d*s*c,d*MV.ox,d*MV.oy);}
+function viewPrjBB(m){ // the screen, and m px around it, in projected units
+  var P=[scrPrj(-m,-m),scrPrj(MV.w+m,-m),scrPrj(-m,MV.h+m),scrPrj(MV.w+m,MV.h+m)];
+  return {x0:Math.min(P[0][0],P[1][0],P[2][0],P[3][0]),x1:Math.max(P[0][0],P[1][0],P[2][0],P[3][0]),y0:Math.min(P[0][1],P[1][1],P[2][1],P[3][1]),y1:Math.max(P[0][1],P[1][1],P[2][1],P[3][1])};
+}
+function northTh(la,lo){var a=[0,0],b=[0,0];prj(la,lo,a);prj(Math.min(89.9,la+0.05),lo,b);return Math.PI/2-Math.atan2(b[1]-a[1],b[0]-a[0]);}
+// as the map slides, it turns a little each frame so north stays up in the middle, as LIDO does; no jump later
+function mapNorthUp(){
+  if(!MV.w) return;
+  var c=scrLL(MV.w/2,MV.h/2),t=northTh(c.la,c.lo);
+  if(!isFinite(t)||Math.abs(t-MV.th)<1e-6) return;
+  setTh(t);var q=scr(c.la,c.lo);MV.ox+=MV.w/2-q.x;MV.oy+=MV.h/2-q.y;
+}
 function pxPerNm(){return MV.s/3437.75;}
 // the outlines as paths in projected units, built again when the centre moves
 function mapBuildPaths(){
@@ -16111,9 +16148,9 @@ function mapFit(keep){
   // centre on the middle of the route, then scale it to fit beside the panels
   var mid=pts.length>1?gcMid(pts[0],pts[pts.length-1],0.5):pts[0];
   if(pts.length>2){var x=0,y=0,z=0;pts.forEach(function(p){var a=p.la*D2R,b=p.lo*D2R;x+=Math.cos(a)*Math.cos(b);y+=Math.cos(a)*Math.sin(b);z+=Math.sin(a);});mid={la:Math.atan2(z,Math.sqrt(x*x+y*y))/D2R,lo:Math.atan2(y,x)/D2R};}
-  if(!(keep&&nmBetween(mid,{la:MV.la0,lo:MV.lo0})<1500)) prjSet(mid.la,mid.lo);
-  var o=[0,0],x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
-  pts.forEach(function(p){prj(p.la,p.lo,o);x0=Math.min(x0,o[0]);x1=Math.max(x1,o[0]);y0=Math.min(y0,o[1]);y1=Math.max(y1,o[1]);});
+  if(!(keep&&nmBetween(mid,{la:MV.la0,lo:MV.lo0})<1200)) prjSet(mid.la,mid.lo);else setTh(northTh(mid.la,mid.lo));
+  var o=[0,0],x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,c=MV.cth,n=MV.sth;
+  pts.forEach(function(p){prj(p.la,p.lo,o);var X=c*o[0]-n*o[1],Y=n*o[0]+c*o[1];x0=Math.min(x0,X);x1=Math.max(x1,X);y0=Math.min(y0,Y);y1=Math.max(y1,Y);});
   var ins=mapInsets(),aw=Math.max(120,MV.w-ins.l-ins.r),ah=Math.max(120,MV.h-ins.t-ins.b);
   var sw=x1-x0,sh=y1-y0,s=Math.min(aw/Math.max(sw,1e-4),ah/Math.max(sh,1e-4));
   MV.s=Math.max(300,Math.min(s,60000));
@@ -16132,11 +16169,13 @@ function mapInsets(){
   return o;
 }
 // after a pan, move the projection's centre to the middle of the view, so the map stays true where you look
-function mapRecentre(){
+function mapRecentre(fade){
   // far from the centre the shapes stretch: centre the projection again (the outlines are drawn again, so not often),
   // keeping the size the same on the screen
   var c=scrLL(MV.w/2,MV.h/2),d=nmBetween({la:c.la,lo:c.lo},{la:MV.la0,lo:MV.lo0});
-  if(d<1500) return;
+  if(d<500) return; // the turn is already right; this only evens out the stretch
+  // at rest, the last picture fades into the new one, so nothing jumps
+  if(fade&&MV.cv&&MV.cv.width){var sn=document.createElement('canvas');sn.width=MV.cv.width;sn.height=MV.cv.height;sn.getContext('2d').drawImage(MV.cv,0,0);MV.fade={c:sn,t0:0};}
   prjSet(c.la,c.lo);MV.s*=2/(1+Math.cos(d/3437.75));MV.ox=MV.w/2;MV.oy=MV.h/2;
 }
 /* ---------- drawing ---------- */
@@ -16156,11 +16195,12 @@ function txtHalo(ctx,t,x,y,pal){ctx.lineWidth=3;ctx.strokeStyle=pal.halo;ctx.lin
 function boxHit(B,b){for(var i=0;i<B.length;i++){var q=B[i];if(b[0]<q[2]&&b[2]>q[0]&&b[1]<q[3]&&b[3]>q[1]) return true;}return false;}
 function mapDraw(){
   var ctx=MV.ctx;if(!ctx||!MV.w||!GEO.land) return;
+  mapNorthUp();
   if(mapGeoDirty||!MV.paths) mapBuildPaths();
   var pal=mapPal(),dpr=MV.dpr,s=MV.s,now=Date.now(),R=MV.route,P=MV.pos,lay=mapS.lay;
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle=pal.sea;ctx.fillRect(0,0,MV.w,MV.h);
   // countries
-  ctx.setTransform(dpr*s,0,0,-dpr*s,dpr*MV.ox,dpr*MV.oy);
+  prjXform(ctx);
   ctx.fillStyle=pal.land;ctx.fill(MV.paths.land,'evenodd');
   ctx.lineWidth=0.9/s;ctx.strokeStyle=pal.bord;ctx.stroke(MV.paths.bord);
   // your FIR, and those you keep notes for (hatched)
@@ -16170,7 +16210,7 @@ function mapDraw(){
   // night
   ctx.setTransform(dpr,0,0,dpr,0,0);
   if(lay.sun) mapNight(ctx,pal,now);
-  ctx.setTransform(dpr*s,0,0,-dpr*s,dpr*MV.ox,dpr*MV.oy);
+  prjXform(ctx);
   if(lay.fir){ctx.setLineDash([5/s,4/s]);ctx.lineWidth=1/s;ctx.strokeStyle=pal.fir;ctx.stroke(MV.paths.fir);ctx.setLineDash([]);
     if(cur){ctx.lineWidth=1.6/s;ctx.strokeStyle=pal.firTxt;ctx.stroke(firPath(cur));}}
   // SIGMETs
@@ -16232,7 +16272,7 @@ function mapDraw(){
   if(lay.fir){
     ctx.font='700 10.5px -apple-system,system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
     GEO.fir.forEach(function(f){
-      if(!f.ok) return;var x=MV.ox+f.x*s,y=MV.oy-f.y*s;if(x<30||y<40||x>MV.w-30||y>MV.h-20) return;
+      if(!f.ok) return;var fq=prjScr(f.x,f.y),x=fq.x,y=fq.y;if(x<30||y<40||x>MV.w-30||y>MV.h-20) return;
       var span=(f.bb[2]-f.bb[0])*60*pxPerNm();if(span<70&&f!==cur) return;
       var t=f.name.toUpperCase(),w=ctx.measureText(t).width,b=[x-w/2-3,y-7,x+w/2+3,y+7];
       if(boxHit(boxes,b)) return;boxes.push(b);
@@ -16240,14 +16280,19 @@ function mapDraw(){
       if(lay.press&&firNotesOf(f.id).length){ctx.fillStyle='#d9771e';ctx.beginPath();ctx.arc(x+w/2+10,y,7,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.font='800 10px -apple-system,system-ui,sans-serif';ctx.fillText('!',x+w/2+10,y+0.5);ctx.font='700 10.5px -apple-system,system-ui,sans-serif';}
     });
   }
+  if(MV.fade){ // the picture from before the map was centred again, fading out
+    var fd=MV.fade,tn=performance.now();if(!fd.t0) fd.t0=tn;var al=1-(tn-fd.t0)/240;
+    if(al<=0) MV.fade=null;else{ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=al;ctx.drawImage(fd.c,0,0);ctx.globalAlpha=1;mapReq();}
+  }
 }
+
 // north up on the map isn't straight up away from the centre: turn the chevron by the map's local rotation
 function mapRot(P){
   var a=scr(P.la,P.lo),b=scr(P.la+0.05,P.lo);return Math.atan2(b.x-a.x,a.y-b.y);
 }
 function mapHatch(ctx,pal){
   var s=MV.s,st=10/s;ctx.lineWidth=1.3/s;ctx.strokeStyle=pal.dark?'rgba(255,170,80,.30)':'rgba(217,119,30,.30)';ctx.beginPath();
-  var x0=(-MV.ox)/s,x1=(MV.w-MV.ox)/s,y0=(MV.oy-MV.h)/s,y1=MV.oy/s;
+  var B=viewPrjBB(0),x0=B.x0,x1=B.x1,y0=B.y0,y1=B.y1;
   for(var x=x0-(y1-y0);x<x1;x+=st){ctx.moveTo(x,y0);ctx.lineTo(x+(y1-y0),y1);}
   ctx.stroke();
 }
@@ -16264,7 +16309,7 @@ function mapDrawAps(ctx,pal,boxes){
   // zoomed out, only what matters; more as you zoom in
   var minRl=ppn<0.15?3400:ppn<0.35?3000:ppn<0.8?2600:1800,showN=!useCls||ppn>=0.9;
   mapAps.forEach(function(a){
-    if(!a.ok) return;var x=MV.ox+a.x*s,y=MV.oy-a.y*s;if(x<-10||y<-10||x>MV.w+10||y>MV.h+10) return;
+    if(!a.ok) return;var aq=prjScr(a.x,a.y),x=aq.x,y=aq.y;if(x<-10||y<-10||x>MV.w+10||y>MV.h+10) return;
     var lk=apLook(a),cls=lk.c&&lk.c!=='N',key=keyAp[a.ic]||MV.sel===a.ic;
     if(!key){
       if(cls){if(lk.st==='n'&&ppn<0.35) return;if(/^(CA|EA|X)$/.test(lk.c)&&ppn<0.15) return;}
@@ -16351,7 +16396,7 @@ function sunHor(ft){if(!ft||ft<1000) return -0.833;var h=ft*0.0003048;return -(M
 function mapNight(ctx,pal,now){
   var k=MV.w>900?9:7,sc=MV.s,mn=Math.floor(now/60000),C=MV.nc;
   // the screen in projected units (y up)
-  var vx0=-MV.ox/sc,vx1=(MV.w-MV.ox)/sc,vy1=MV.oy/sc,vy0=(MV.oy-MV.h)/sc;
+  var VB=viewPrjBB(0),vx0=VB.x0,vx1=VB.x1,vy1=VB.y1,vy0=VB.y0;
   var ok=C&&C.mn===mn&&C.la0===MV.la0&&C.lo0===MV.lo0&&C.col===String(pal.night)&&C.nk===pal.nightK&&
     vx0>=C.x0&&vx1<=C.x0+C.W*C.px&&vy1<=C.y1&&vy0>=C.y1-C.H*C.px&&C.px*sc>k/2.2&&C.px*sc<k*2.2;
   if(!ok){
@@ -16379,7 +16424,10 @@ function mapNight(ctx,pal,now){
     });
     MV.nc=C={c:cv,mn:mn,la0:MV.la0,lo0:MV.lo0,col:String(pal.night),nk:pal.nightK,x0:x0,y1:y1,W:W,H:H,px:px,T:T};
   }
-  ctx.save();ctx.imageSmoothingEnabled=true;ctx.drawImage(C.c,MV.ox+sc*C.x0,MV.oy-sc*C.y1,C.W*C.px*sc,C.H*C.px*sc);ctx.restore();
+  // image pixels -> projected units (y down from the top edge) -> the screen, turned
+  var d=MV.dpr,cc=MV.cth,nn=MV.sth,k=sc*C.px;
+  ctx.save();ctx.setTransform(d*k*cc,-d*k*nn,d*k*nn,d*k*cc,d*(MV.ox+sc*(cc*C.x0-nn*C.y1)),d*(MV.oy-sc*(nn*C.x0+cc*C.y1)));
+  ctx.imageSmoothingEnabled=true;ctx.drawImage(C.c,0,0);ctx.restore();
   ctx.save();ctx.setLineDash([7,5]);ctx.lineWidth=1.8;ctx.strokeStyle='rgba(242,164,58,.85)';
   C.T.forEach(function(L){
     ctx.beginPath();var pen=false;
@@ -16632,6 +16680,7 @@ var MI={
   moon:sv('<path d="M19.5 14.2A8 8 0 1 1 9.8 4.5a6.4 6.4 0 0 0 9.7 9.7z"/>'),
   warn:sv('<path d="M12 4l9 16H3z"/><path d="M12 10v4.5"/><path d="M12 17.5v.1" stroke-width="2.6"/>'),
   x:sv('<path d="M6 6l12 12M18 6L6 18"/>'),
+  near:sv('<circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="9.6" stroke-dasharray="2.6 2.6"/>'),
   note:sv('<path d="M5 19.5l1-4L16.5 5a2.1 2.1 0 0 1 3 3L9 18.5z"/>'),
   rwy:sv('<path d="M9 3.5L7 20.5M15 3.5l2 17"/><path d="M12 5v2.5M12 11v2.5M12 17v2.5"/>'),
   clk:sv('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),
@@ -16646,7 +16695,8 @@ function mapRootEl(){
     '<div class="rm-tr"><button type="button" class="rm-b" data-m="layers" aria-label="Layers">'+MI.layers+'</button>'+
     '<button type="button" class="rm-b" data-m="route" aria-label="Route">'+MI.route+'</button>'+
     '<button type="button" class="rm-b" data-m="me" aria-label="Show where I am">'+MI.me+'</button>'+
-    '<button type="button" class="rm-b" data-m="fit" aria-label="Show the whole route">'+MI.fit+'</button></div>'+
+    '<button type="button" class="rm-b" data-m="fit" aria-label="Show the whole route">'+MI.fit+'</button>'+
+    '<button type="button" class="rm-b" data-m="near" aria-label="Nearest airports">'+MI.near+'</button></div>'+
     '<div class="rm-pop" hidden></div><div class="rm-leg" hidden></div><div class="rm-bot" hidden></div><div class="rm-card" hidden></div>'+
     '<div class="rm-msg" hidden></div>';
   MV.root=r;MV.cv=r.querySelector('.rm-cv');MV.ctx=MV.cv.getContext('2d');
@@ -16739,6 +16789,7 @@ function mapPanels(){
   var card=r.querySelector('.rm-card'),ch=mapCardHTML();card.hidden=!ch;card.classList.toggle('ap',!!(MV.card&&MV.card.k==='ap'));
   if(ch&&card._h!==ch){var same=card._k===mapCardKey(),top=card.scrollTop;card._h=ch;card.innerHTML=ch;card._k=mapCardKey();if(same) card.scrollTop=top;}
   r.querySelector('[data-m="me"]').classList.toggle('on',!!MV.follow);
+  r.querySelector('[data-m="near"]').classList.toggle('on',!!(MV.card&&MV.card.k==='near'));
   if(!r.querySelector('.rm-pop').hidden) r.querySelector('.rm-pop').innerHTML=mapLayersHTML();
 }
 function mapChipsHTML(){
@@ -16756,6 +16807,9 @@ function mapChipsHTML(){
   if(mapS.lay.sun){var sc=sunChip();if(sc) h+=sc;}
   if(mapS.lay.wx){var n=sigList().filter(function(s){return s.area;}).length;
     h+='<button type="button" class="rm-chip sm" data-m="sigs"><b>'+(n?n+' SIGMET'+(n===1?'':'s'):'No SIGMETs')+'</b><span>'+esc(sigSrcTxt())+'</span></button>';}
+  // a scenario other than All: say so, as only some airports are coloured (change it in Layers)
+  if(mapS.lay.cls&&aeroT&&mapS.sc!=='all'){var sn=(AC_SCEN.filter(function(c){return c[0]===mapS.sc;})[0]||[])[1]||'';
+    h+='<button type="button" class="rm-chip sm" data-m="layers"><b>'+esc(sn)+'</b><span>'+esc(SC_SUB[mapS.sc])+'</span></button>';}
   return h;
 }
 function sigSrcTxt(){
@@ -16776,24 +16830,27 @@ function mapBannerHTML(){
   var now=Date.now(),hz=(HZ[c.sg.hz]||HZ.TS)[0].toLowerCase();
   return '<button type="button" class="rm-banb" data-m="sig" data-i="'+esc(c.sg.id)+'">'+MI.warn+'<span><b>Your route crosses '+esc(hz)+(c.t0>now?' in '+inMin(c.t0-now):' now')+'</b><small>'+mapHmZ(c.t0)+'–'+mapHmZ(c.t1)+' · '+esc(c.sg.firName||c.sg.fir)+(c.sg.lv.t<99900?' · tops FL'+Math.round(c.sg.lv.t/100):'')+'</small></span></button>';
 }
-function mapBottomHTML(){
-  var P=MV.pos,h='',cls=mapS.lay.cls;
-  if(cls&&aeroT){
-    h+='<div class="rm-seg" role="tablist" aria-label="Diversion scenario">'+AC_SCEN.map(function(c){return '<button type="button" role="tab" class="'+(mapS.sc===c[0]?'on':'')+'" aria-selected="'+(mapS.sc===c[0])+'" data-m="sc" data-v="'+c[0]+'">'+c[1]+'</button>';}).join('')+'</div>';
-    // the key: the classes, faded when the scenario can't use them
-    var al=AC_ALLOW[mapS.sc],wide=MV.w>=700,K=[['D','Destination'],['A1','Fully capable'],['A2','Fuel & go'],['CA','Critical'],['EA','Emergency only']];
-    h+='<div class="rm-key"><b>'+esc(mapS.fleet)+'</b>'+K.map(function(x){var st=al[x[0]];return '<span class="'+(st==='n'?'off':'')+'"><i style="background:'+(st==='note'?'transparent':AC_COL[x[0]])+(st==='note'?';box-shadow:inset 0 0 0 2.4px '+AC_COL.CA:'')+'"></i>'+x[0]+(wide?' <small>'+x[1]+'</small>':'')+(st==='note'?' <em>Note 2</em>':'')+'</span>';}).join('')+'</div>';
-    if(mapS.sc!=='all') h+='<p class="rm-hint">'+esc(AC_HINT[mapS.sc])+'</p>';
-  }else if(cls&&!aeroT){
-    h+='<div class="rm-imp"><span>Colour airports by their OM-C class: import the aerodrome table file.</span><button type="button" class="pill" data-m="import">Import</button></div>';
-  }
-  if(P){
-    var N=mapNearest(P,4,null),sub=cls&&aeroT?{all:'any class',dire:'D · A1 · A2 · CA · EA',ets:'D · A1 · A2 · CA',med:'D · A1 · A2',alt:'D · A1 · A2'}[mapS.sc]:'runway ≥ 2,700 m';
-    h+='<div class="rm-near"><div class="rm-nl"><b>Nearest</b><small>'+esc(sub)+'</small></div><div class="rm-nr">'+(N.length?N.map(function(n){
-      var c=cls&&aeroT?aeroCls(n.ic):'';
-      return '<button type="button" class="rm-nb'+(MV.sel===n.ic?' on':'')+'" data-m="ap" data-v="'+n.ic+'"><b>'+n.ic+(c&&c!=='N'?'<i class="rm-cl" style="background:'+AC_COL[c]+';color:'+AC_FG[c]+'">'+c+'</i>':'')+'</b><span>'+Math.round(n.d)+' NM · '+pad3(brgTo(P,n.a))+'°</span></button>';
-    }).join(''):'<span class="rm-nn">None near</span>')+'</div></div>';
-  }
+// the bottom panel is gone: the scenario and the class key are in Layers, the nearest airports behind a button
+function mapBottomHTML(){return '';}
+var SC_SUB={all:'any class',dire:'D · A1 · A2 · CA · EA',ets:'D · A1 · A2 · CA',med:'D · A1 · A2',alt:'D · A1 · A2'};
+function mapScenarioHTML(){
+  var h='<div class="rm-lsh">Diversion scenario</div><div class="rm-scs" role="radiogroup" aria-label="Diversion scenario">'+AC_SCEN.map(function(c){return '<button type="button" role="radio" class="'+(mapS.sc===c[0]?'on':'')+'" aria-checked="'+(mapS.sc===c[0])+'" data-m="sc" data-v="'+c[0]+'">'+c[1]+'</button>';}).join('')+'</div>';
+  // the key: the classes, faded when the scenario can't use them
+  var al=AC_ALLOW[mapS.sc],K=[['D','Destination'],['A1','Fully capable alternate'],['A2','Fuel & go alternate'],['CA','Critical'],['EA','Emergency only']];
+  h+='<div class="rm-lkey">'+K.map(function(x){var st=al[x[0]];return '<span class="'+(st==='n'?'off':'')+'"><i style="background:'+(st==='note'?'transparent':AC_COL[x[0]])+(st==='note'?';box-shadow:inset 0 0 0 2.4px '+AC_COL.CA:'')+'"></i><b>'+x[0]+'</b>'+x[1]+(st==='note'?' <em>Note 2</em>':'')+'</span>';}).join('')+'</div>';
+  return h+'<p class="rm-hint">'+esc(AC_HINT[mapS.sc])+'</p>';
+}
+function mapNearCard(){
+  var P=MV.pos,cls=mapS.lay.cls&&aeroT,sc=(AC_SCEN.filter(function(c){return c[0]===mapS.sc;})[0]||AC_SCEN[0])[1];
+  var h=cardHead('Nearest',cls?esc(mapS.fleet)+' · '+esc(mapS.sc==='all'?'any class':sc+': '+SC_SUB[mapS.sc]):'runway ≥ 2,700 m');
+  if(!P) return h+'<p class="rm-empty">Your position isn’t known yet: it follows the plan’s times once you’re off, or GPS.</p>';
+  var N=mapNearest(P,8,null),gs=P.gs&&P.gs>150?P.gs:460;
+  h+='<div class="rm-nlist">'+(N.length?N.map(function(n){
+    var c=cls?aeroCls(n.ic):'',ll=apLL(n.ic);
+    return '<button type="button" class="rm-nrow" data-m="ap" data-v="'+n.ic+'"><span><b>'+n.ic+(c&&c!=='N'?'<i class="rm-cl" style="background:'+AC_COL[c]+';color:'+AC_FG[c]+'">'+c+'</i>':'')+'</b><small>'+esc(apName(n.ic)||'')+'</small></span>'+
+      '<em>'+Math.round(n.d)+' NM<small>'+(ll?pad3(brgTo(P,ll))+'° · ':'')+inMin(n.d/gs*3600000)+'</small></em></button>';
+  }).join(''):'<p class="rm-empty">None near.</p>')+'</div>';
+  if(cls) h+='<p class="rm-empty">Change the scenario in Layers.</p>';
   return h;
 }
 function mapLegendHTML(){
@@ -16812,6 +16869,7 @@ function mapCardHTML(){
   if(c.k==='ap') return mapApCard(c.ic);
   if(c.k==='lp') return mapLpCard(c);
   if(c.k==='sig') return mapSigCard(c.id);
+  if(c.k==='near') return mapNearCard();
   return '';
 }
 function cardHead(title,sub){return '<div class="rm-ch"><div><b>'+title+'</b>'+(sub?'<span>'+sub+'</span>':'')+'</div><button type="button" class="ib round" data-m="close" aria-label="Close">'+MI.x+'</button></div>';}
@@ -16874,7 +16932,7 @@ function mapLayersHTML(){
   return '<div class="rm-ph"><b>Layers</b><button type="button" class="ib round" data-m="layersX" aria-label="Close">'+MI.x+'</button></div>'+
     row('cls','Aerodrome classes','D · A1 · A2 · CA · EA, from OM-C 12.2')+
     (mapS.lay.cls?'<div class="rm-sub"><label>Fleet <select data-m="fleet">'+MAP_FLEETS.map(function(f){return '<option'+(f===mapS.fleet?' selected':'')+'>'+f+'</option>';}).join('')+'</select></label>'+
-      '<div class="rm-tb"><span>'+tb+'</span><button type="button" class="lnkbtn" data-m="import">'+(aeroT?'Import a newer one':'Import')+'</button>'+(aeroT?'<button type="button" class="lnkbtn danger" data-m="aeroDel">Remove</button>':'')+'</div></div>':'')+
+      '<div class="rm-tb"><span>'+tb+'</span><button type="button" class="lnkbtn" data-m="import">'+(aeroT?'Import a newer one':'Import')+'</button>'+(aeroT?'<button type="button" class="lnkbtn danger" data-m="aeroDel">Remove</button>':'')+'</div>'+(aeroT?mapScenarioHTML():'')+'</div>':'')+
     row('press','Long press and FIR notes','Hold the map: what’s there. FIRs with your notes are hatched')+
     row('sun','Day and night','Night shading, sunset and sunrise for you, moonrise')+
     row('wx','Weather: SIGMETs','From the package; fresh ones online. Warns when your route crosses one')+
@@ -16897,7 +16955,8 @@ function mapClick(e){
       MV.conf=null;mapPanels();mapReq();break;
     case 'import': aeroPick();break;
     case 'aeroDel': confirmSheet('Remove the aerodrome table from this device? You can import it again.','Remove',function(){mapKvSet('aero',null).then(function(){aeroT=null;mapAps=null;mapAps=mapApsBuild();mapGeoDirty=true;mapPanels();mapReq();toast('Table removed');});});break;
-    case 'sc': mapS.sc=v;mapSaveS();mapPanels();mapReq();break;
+    case 'sc': mapS.sc=v;mapSaveS();MV.conf=null;mapPanels();mapReq();break;
+    case 'near': pop.hidden=true;MV.card=MV.card&&MV.card.k==='near'?null:{k:'near'};MV.sel=null;MV.lp=null;mapPanels();mapReq();break;
     case 'leg': mapS.leg=!mapS.leg;mapSaveS();mapPanels();break;
     case 'ap': mapSelAp(v,true);break;
     case 'apTab': MV.apTab=v;MV.cardTop=0;mapPanels();var cd=MV.root&&MV.root.querySelector('.rm-card');if(cd) cd.scrollTop=0;break;
@@ -16936,7 +16995,8 @@ function mapSelAp(ic,centre){
 /* ---------- gliding and easing: the map carries on after a swipe, and zooms and moves ease in and out ---------- */
 var MA={raf:0,k:'',touch:false};
 function mapAnimStop(){if(MA.raf) cancelAnimationFrame(MA.raf);MA.raf=0;MA.k='';}
-function mapIdleSoon(){clearTimeout(MA.it);MA.it=setTimeout(function(){if(!MA.raf&&!MA.touch){mapRecentre();mapReq();}},400);}
+function mapFarRecentre(){var c=scrLL(MV.w/2,MV.h/2);if(nmBetween(c,{la:MV.la0,lo:MV.lo0})>3000) mapRecentre();}
+function mapIdleSoon(){clearTimeout(MA.it);MA.it=setTimeout(function(){if(!MA.raf&&!MA.touch){mapRecentre(true);mapReq();}},400);}
 function mapGlide(vx,vy){ // px per ms, as the finger left the glass
   mapAnimStop();var v=Math.hypot(vx,vy);
   if(v<0.12){mapIdleSoon();return;}
@@ -16944,7 +17004,7 @@ function mapGlide(vx,vy){ // px per ms, as the finger left the glass
   var last=performance.now();MA.k='glide';
   MA.raf=requestAnimationFrame(function f(t){
     var dt=Math.max(1,Math.min(34,t-last)),dec=Math.pow(0.9962,dt);last=t;
-    MV.ox+=vx*dt;MV.oy+=vy*dt;vx*=dec;vy*=dec;mapDraw();
+    MV.ox+=vx*dt;MV.oy+=vy*dt;vx*=dec;vy*=dec;mapFarRecentre();mapDraw();
     if(Math.hypot(vx,vy)<0.015){MA.raf=0;MA.k='';mapIdleSoon();return;}
     MA.raf=requestAnimationFrame(f);
   });
@@ -16960,24 +17020,27 @@ function mapZoomAnim(f,x,y,ms){ // zooms about a point; another step while it ru
     if(u<1) MA.raf=requestAnimationFrame(g);else{MA.raf=0;MA.k='';MA.s1=0;mapIdleSoon();}
   });
 }
-function mapAnimView(to,ms){ // the centre slides and the size changes evenly
+function mapAnimView(to,ms){ // the middle of the screen slides along the great circle, the size changes evenly, north stays up
   mapAnimStop();
-  var w=MV.w/2,h=MV.h/2,s0=MV.s,X0=(w-MV.ox)/s0,Y0=(MV.oy-h)/s0,s1=to.s,X1=(w-to.ox)/s1,Y1=(to.oy-h)/s1,t0=performance.now();
+  var w=MV.w/2,h=MV.h/2,A=scrLL(w,h),sv={s:MV.s,ox:MV.ox,oy:MV.oy,th:MV.th};
+  MV.s=to.s;MV.ox=to.ox;MV.oy=to.oy;setTh(to.th);var B=scrLL(w,h);
+  MV.s=sv.s;MV.ox=sv.ox;MV.oy=sv.oy;setTh(sv.th);
+  var s0=MV.s,s1=to.s,t0=performance.now();
   ms=ms||340;MA.k='view';
   MA.raf=requestAnimationFrame(function f(t){
-    var u=Math.min(1,(t-t0)/ms),e=u<0.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2,s=s0*Math.pow(s1/s0,e);
-    MV.s=s;MV.ox=w-s*(X0+(X1-X0)*e);MV.oy=h+s*(Y0+(Y1-Y0)*e);mapDraw();
-    if(u<1) MA.raf=requestAnimationFrame(f);else{MA.raf=0;MA.k='';MV.s=to.s;MV.ox=to.ox;MV.oy=to.oy;mapIdleSoon();mapReq();}
+    var u=Math.min(1,(t-t0)/ms),e=u<0.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2,P=gcMid(A,B,e);
+    MV.s=s0*Math.pow(s1/s0,e);setTh(northTh(P.la,P.lo));var q=scr(P.la,P.lo);MV.ox+=w-q.x;MV.oy+=h-q.y;mapDraw();
+    if(u<1) MA.raf=requestAnimationFrame(f);else{MA.raf=0;MA.k='';mapIdleSoon();mapReq();}
   });
 }
 function mapEase(fn,ms){ // fn moves the view; the map then slides there instead of jumping
   if(!MV.w){fn();return;}
-  mapAnimStop();var a={s:MV.s,ox:MV.ox,oy:MV.oy,la:MV.la0,lo:MV.lo0};
+  mapAnimStop();var a={s:MV.s,ox:MV.ox,oy:MV.oy,th:MV.th,la:MV.la0,lo:MV.lo0};
   fn();
   if(MV.la0!==a.la||MV.lo0!==a.lo){mapReq();return;} // a new projection: nothing to ease across
-  var to={s:MV.s,ox:MV.ox,oy:MV.oy};
-  if(Math.abs(to.s-a.s)<1e-6&&Math.hypot(to.ox-a.ox,to.oy-a.oy)<0.5){mapReq();return;}
-  MV.s=a.s;MV.ox=a.ox;MV.oy=a.oy;mapAnimView(to,ms);
+  var to={s:MV.s,ox:MV.ox,oy:MV.oy,th:MV.th};
+  if(Math.abs(to.s-a.s)<1e-6&&Math.hypot(to.ox-a.ox,to.oy-a.oy)<0.5&&Math.abs(to.th-a.th)<1e-6){mapReq();return;}
+  MV.s=a.s;MV.ox=a.ox;MV.oy=a.oy;setTh(a.th);mapAnimView(to,ms);
 }
 function mapGestures(cv){
   var pts=new Map(),g=null,lastTap=0,lpT=0,trk=[];
@@ -16986,7 +17049,7 @@ function mapGestures(cv){
   cv.addEventListener('pointerdown',function(e){
     try{cv.setPointerCapture(e.pointerId);}catch(_){}
     var p=xy(e);pts.set(e.pointerId,p);
-    var gliding=MA.k==='glide';mapAnimStop();MA.touch=true;clearTimeout(MA.it); // a finger stops the map where it is
+    var gliding=MA.k==='glide';mapAnimStop();MA.touch=true;MV.fade=null;clearTimeout(MA.it); // a finger stops the map where it is
     var pop=MV.root.querySelector('.rm-pop');if(!pop.hidden) pop.hidden=true;
     if(pts.size===1){
       g={k:'pan',x:p.x,y:p.y,t:Date.now(),moved:false,lp:false,stop:gliding};trk=[{t:performance.now(),x:p.x,y:p.y}];
@@ -17003,7 +17066,7 @@ function mapGestures(cv){
     if(g.k==='pan'&&pts.size===1){
       if(!g.moved&&Math.hypot(p.x-g.x,p.y-g.y)>7){g.moved=true;clearTimeout(lpT);if(MV.follow){MV.follow=false;mapPanels();}}
       if(g.moved){
-        MV.ox+=p.x-o.x;MV.oy+=p.y-o.y;mapReq();
+        MV.ox+=p.x-o.x;MV.oy+=p.y-o.y;mapFarRecentre();mapReq();
         var t=performance.now();trk.push({t:t,x:p.x,y:p.y});while(trk.length>2&&t-trk[0].t>100) trk.shift();
       }
     }else if(pts.size===2){
