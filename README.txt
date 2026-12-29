@@ -202,6 +202,34 @@ it uses Open-Meteo's model forecast and says so. Online, it loads a fresh one wh
 the last one stays on the device (12 airports) and keeps working offline, e.g. in flight: the columns start from the
 time now, up to about 3½ days after it was loaded, and the footer says when. Update on the package card loads it again. It needs no weather relay. Not in it yet: the cloud ceiling (Bright Sky doesn't give it),
 so there's no ceiling row or VFR/IFR bar.
+ROUTE MAP: LIDO AIRPORT SYMBOLS, MEASURING, MORE WEATHER, DIVERSION HELPER (v156):
+- Airports are drawn as LIDO cogs, with the class for your fleet as the letter and colour inside; your route's
+  airports and the one you tap are bigger.
+- Measure: the ruler button. Tap a point, or near an airport to measure to it: distance, true track and the time at
+  your speed, from you. "From a point" measures between two places. Done ends it.
+- Diversion helper: tick two or three airports in Nearest (or Compare on an airport's card), then Compare. Side by
+  side, row by row: time, distance and bearing from you; arrival time (UTC and local) and day or night; weather now
+  and at your ETA from the TAF (with any TEMPO); the runway most into the wind with its crosswind and gusts; NOTAMs
+  from the package; whether it's inside one of your areas; the class when one of them can't be used. An orange dot
+  marks a row to look at; the quickest is outlined. On the iPhone, swipe sideways between them.
+- More weather, all under the WX button and each on or off in Layers, where each row says how it's doing (loaded at
+  what time, none near you, not covered here, or why it couldn't load). Fetched only while the map is open with the
+  layer on, for the area of your route (or where you're looking, if that's elsewhere):
+  - Winds and the jet stream: NOAA GFS through Open-Meteo (free, no key, CC BY 4.0). Barbs at FL300-FL420 (pick
+    the level in Layers or tap the Winds chip; between the model's levels it's worked out), and the jet cores of
+    80 kt or more with their top speed. For the hour nearest now; kept on the device for 3 hours.
+  - Pilot reports: turbulence and icing in the last 2 hours within 400 NM of your route, from aviationweather.gov's
+    file of all current PIREPs and AIREPs (mostly the US and the North Atlantic). Tap one for the report as sent.
+    In the iPhone/iPad app it comes through the app; in Safari it needs the weather relay, version 6.
+  - Satellite clouds: Meteosat infrared from EUMETSAT's EUMETView (MTG over Europe and Africa, MSG over the Indian
+    Ocean), the cold high clouds drawn grey-blue (white at night). Not covered: east of about 118°E and the Americas.
+  - Tropical cyclones: GDACS (UN/European Commission). The storm, its track so far, the forecast positions with
+    their times and wind, and the cone. Tap it for the forecast table.
+  - Lightning: Meteosat's Lightning Imager, the last 30 minutes (yellow the newest), over Europe, Africa, the Middle
+    East and the Atlantic.
+  These are for awareness, not for flight planning; the package and the company's sources come first.
+- The weather relay is version 6: ?get= passes on these files (only from those sites). Needed in Safari for pilot
+  reports, and for cyclones if GDACS doesn't answer the browser; deploy it again in Cloudflare.
 TERRAIN, GRID MORA AND NAT TRACKS ON THE ROUTE MAP (v155), each one on or off in Layers:
 - Terrain shading: mountains in brown relief, as in LIDO, from SRTM30 (NASA/USGS, public domain) at 2.5'. Drawn by
   the graphics chip, so it moves with the map. The relief (0.8 MB, relief-v1-*.webp) downloads once and stays on the
