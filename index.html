@@ -4110,7 +4110,7 @@ function normDest(d){
   if(!d||typeof d!=='object'||typeof d.tz!=='string'||!d.tz) return null;
   return {icao:str(d.icao).toUpperCase().slice(0,4),tz:d.tz,name:str(d.name).slice(0,80)};
 }
-var APP_VERSION='156';
+var APP_VERSION='157';
 var TEXT_SIZES=[[0.7,'Extra small',10],[0.8,'Small',12],[0.9,'Medium',14],[1,'Default',16],[1.2,'Large',20]];
 var THEMES=[['auto','Auto','Follows the iPad, light or dark'],['light','Light','Always light'],['dark','Dark','Always dark'],['night','Night','Dimmed colours for the flight deck at night'],['red','Red','Red only, to keep your night vision']],themeMeta=null;
 function applyTheme(){
@@ -17034,12 +17034,11 @@ function sigSrcTxt(){
   if(pk) return 'from the package, '+mapHmZ(pk);
   return natOn()||state.settings.wxUrl?'none loaded yet':'load the LIDO package';
 }
+// only while a sunset or sunrise is still ahead; the rest is in Layers, Day and night
 function sunChip(){
-  var S=sunInfo(),now=Date.now(),P=MV.pos;if(!S) return '';
-  var nx=S.ev.filter(function(e){return e.t>now&&(e.k==='set'||e.k==='rise');})[0],t1=S.t1,txt,sub,ic=MI.sun;
-  if(nx){txt=(nx.k==='set'?'Sunset':'Sunrise')+' for you '+mapHmZ(nx.t);sub='in '+inMin(nx.t-now);ic=nx.k==='set'?MI.set:MI.sun;}
-  else{var cur=P?sunAlt(now,P.la,P.lo).alt:null,day=cur!=null?cur>=S.hor:S.dayAtOff;txt=day?'Daylight to landing':'Night to landing';sub=S.night?'night '+durHM(S.night)+' for your logbook':'no night on this flight';ic=day?MI.sun:MI.moon;}
-  return '<button type="button" class="rm-chip" data-m="sun"><i class="rm-ci">'+ic+'</i><b>'+esc(txt)+'</b><span>'+esc(sub)+'</span></button>';
+  var S=sunInfo(),now=Date.now();if(!S) return '';
+  var nx=S.ev.filter(function(e){return e.t>now&&(e.k==='set'||e.k==='rise');})[0];if(!nx) return '';
+  return '<button type="button" class="rm-chip" data-m="sun"><i class="rm-ci">'+(nx.k==='set'?MI.set:MI.sun)+'</i><b>'+(nx.k==='set'?'Sunset':'Sunrise')+' for you '+mapHmZ(nx.t)+'</b><span>in '+esc(inMin(nx.t-now))+'</span></button>';
 }
 function mapBannerHTML(){
   var c=sigConflicts()[0];if(!c) return '';
@@ -17158,7 +17157,7 @@ function mapLayersHTML(){
     (mapS.lay.cls?'<div class="rm-sub"><label>Fleet <select data-m="fleet">'+MAP_FLEETS.map(function(f){return '<option'+(f===mapS.fleet?' selected':'')+'>'+f+'</option>';}).join('')+'</select></label>'+
       '<div class="rm-tb"><span>'+tb+'</span><button type="button" class="lnkbtn" data-m="import">'+(aeroT?'Import a newer one':'Import')+'</button>'+(aeroT?'<button type="button" class="lnkbtn danger" data-m="aeroDel">Remove</button>':'')+'</div>'+(aeroT?mapScenarioHTML():'')+'</div>':'')+
     row('press','Long press and FIR notes','Hold the map: what’s there. FIRs with your notes are hatched')+
-    row('sun','Day and night','Night shading, sunset and sunrise for you, moonrise')+
+    row('sun','Day and night','Night shading, sunset and sunrise for you, moonrise')+(mapS.lay.sun?'<div class="rm-sub"><div class="rm-tb"><button type="button" class="lnkbtn" data-m="sun">Times and logbook night</button></div></div>':'')+
     '<div class="rm-lsec"><b>Weather</b><span>All of it on or off with the WX button</span></div>'+
     row('sig','SIGMETs','From the package; fresh ones online. Warns when your route crosses one')+
     wrow('wind','Winds and the jet stream','Barbs at the level you pick, the jet cores (80 kt or more) and their speed. Forecast, online')+
@@ -17172,7 +17171,7 @@ function mapLayersHTML(){
     row('grid','Latitude and longitude','Lines every 1° to 30° as you zoom, labelled N50° and E10°')+
     row('terrain','Terrain shading',RLF.st==='loading'?'Downloading the relief (0.8 MB, once)…':RLF.st==='offline'?'Needs internet once to download the relief (0.8 MB)':RLF.st==='fail'?'Couldn’t load the relief: it tries again when you open the map':'Mountains in brown relief, as in LIDO (SRTM30)')+
     row('nat','NAT tracks',esc(natStatus()))+(mapS.lay.nat?'<div class="rm-sub"><div class="rm-tb"><button type="button" class="lnkbtn" data-m="natGet">Update online</button><button type="button" class="lnkbtn" data-m="natPaste">Paste the message</button></div></div>':'')+
-    row('mora','Grid MORA, approximate','Each 1° square, once you zoom in: the highest terrain + 1,000 ft (2,000 ft above 5,000 ft). Worked out from SRTM30 terrain, not the published values: no obstacles, and peaks can be higher')+
+    row('mora','Grid MORA, approximate','One number per grid box: each 1° square close in, the highest of the four when zoomed out to the 2° grid. The highest terrain + 1,000 ft (2,000 ft above 5,000 ft). Worked out from SRTM30 terrain, not the published values: no obstacles, and peaks can be higher')+
     row('areas','Your areas','Airspace you mark in your colours, with a note and links')+(mapS.lay.areas?mapAreasLayerHTML():'')+
     '<p class="rm-attr">FIR boundaries: VATSIM VAT-Spy data (CC BY-SA 4.0), community-made. Countries: Natural Earth. For awareness, not for navigation.</p>';
 }
@@ -17897,15 +17896,17 @@ function moraLoad(){
   }).catch(function(){moraP=null;});
 }
 function moraAt(la,lo){if(!MORA) return 0;var r=89-Math.floor(la),c=((Math.floor(lo)+180)%360+360)%360;return r<0||r>179?0:MORA[r*360+c];}
+// one number per box of the printed grid: each 1° square close in, the highest of its four squares on the 2° grid, none further out
+function moraBox(la,lo,st){var m=0;for(var i=0;i<st;i++) for(var j=0;j<st;j++) m=Math.max(m,moraAt(la+i+0.5,lo+j+0.5));return m;}
 function mapMora(ctx,pal){
   if(!MORA){moraLoad();return;}
-  var px=60*pxPerNm();if(px<52) return;
-  var V=mapViewLL(),la0=Math.max(-60,Math.floor(V.la0)-1),la1=Math.min(89,Math.ceil(V.la1)),lo0=Math.floor(V.lo0)-1,lo1=Math.ceil(V.lo1);
-  var big=px>110?17:14.5,sm=Math.round(big*0.68);
+  var st=gridStep();if(st>2) return;
+  var V=mapViewLL(),la0=Math.max(-60,Math.floor(V.la0/st)*st-st),la1=Math.min(90-st,Math.ceil(V.la1)),lo0=Math.floor(V.lo0/st)*st-st,lo1=Math.ceil(V.lo1);
+  var big=st===1?17:16,sm=Math.round(big*0.68);
   ctx.save();ctx.textBaseline='alphabetic';ctx.textAlign='left';ctx.lineJoin='round';
-  for(var la=la0;la<=la1;la++) for(var lo=lo0;lo<=lo1;lo++){
-    var v=moraAt(la+0.5,lo+0.5);if(!v) continue;
-    var q=scr(la+0.5,lo+0.5);if(!q.ok||q.x<-30||q.y<-30||q.x>MV.w+30||q.y>MV.h+30) continue;
+  for(var la=la0;la<=la1;la+=st) for(var lo=lo0;lo<=lo1;lo+=st){
+    var v=moraBox(la,lo,st);if(!v) continue;
+    var q=scr(la+st/2,lo+st/2);if(!q.ok||q.x<-30||q.y<-30||q.x>MV.w+30||q.y>MV.h+30) continue;
     var th=String(Math.floor(v/10)),hu=String(v%10),hi=v>=100;
     ctx.fillStyle=hi?(pal.dark?'#ff6b6b':'#d4202c'):(pal.dark?'#d79be0':'#8c2f7c');
     ctx.font='italic 700 '+big+'px -apple-system,system-ui,sans-serif';var w1=ctx.measureText(th).width;
