@@ -4105,7 +4105,7 @@ function normDest(d){
   if(!d||typeof d!=='object'||typeof d.tz!=='string'||!d.tz) return null;
   return {icao:str(d.icao).toUpperCase().slice(0,4),tz:d.tz,name:str(d.name).slice(0,80)};
 }
-var APP_VERSION='159';
+var APP_VERSION='160';
 var TEXT_SIZES=[[0.7,'Extra small',10],[0.8,'Small',12],[0.9,'Medium',14],[1,'Default',16],[1.2,'Large',20]];
 var THEMES=[['auto','Auto','Follows the iPad, light or dark'],['light','Light','Always light'],['dark','Dark','Always dark'],['night','Night','Dimmed colours for the flight deck at night'],['red','Red','Red only, to keep your night vision']],themeMeta=null;
 function applyTheme(){
@@ -5428,25 +5428,37 @@ function wxFetch(ids){
   wxSt.busy=true;wxPaint();
   var ac=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ac) ac.abort();},25000),parts=[];
   for(var i=0;i<ids.length;i+=12) parts.push(ids.slice(i,i+12));
-  return Promise.all(parts.map(function(q){
+  if(parts.length>1){clearTimeout(tm);tm=setTimeout(function(){if(ac) ac.abort();},25000*parts.length);}
+  // one batch of 12 at a time (the weather site gives up when asked for many at once), each tried twice;
+  // what came is kept even if a batch didn't
+  function one(q){
     return (natOn()?natWx(q):fetch(state.settings.wxUrl+'/?ids='+q.join(','),{cache:'no-store',signal:ac?ac.signal:undefined}).then(function(r){
       return r.json().catch(function(){return {ok:false,error:'The relay answered '+r.status};});
     })).then(function(j){
       if(!j||!j.ok) throw new Error(j&&j.error?j.error:'The relay didn’t answer properly');
       return j;
     });
-  })).then(function(js){
+  }
+  var got=[],bad=[],lastErr=null;
+  var run=parts.reduce(function(p,q){return p.then(function(){
+    return one(q).catch(function(e){if(ac&&ac.signal.aborted) throw e;return new Promise(function(r){setTimeout(r,2500);}).then(function(){return one(q);});})
+      .then(function(j){got.push(j);},function(e){if(ac&&ac.signal.aborted) throw e;lastErr=e;bad=bad.concat(q);});
+  });},Promise.resolve());
+  return run.then(function(){if(!got.length) throw lastErr||new Error('No answer');return got;}).then(function(js){
     var j={ok:true,metar:{},taf:{},hist:{},atis:js.every(function(x){return !!x.atis;})?{}:null};
     js.forEach(function(x){['metar','taf','atis','hist'].forEach(function(k){if(x[k]&&j[k]) for(var c in x[k]) j[k][c]=x[k][c];});});
     wxSt.relayV=Math.min.apply(null,js.map(function(x){return +x.v||1;}));
     var now=Date.now();
     ids.forEach(function(ic){
+      if(bad.indexOf(ic)>=0) return;
       var o=wx[ic]||{},m=j.metar&&j.metar[ic],t=j.taf&&j.taf[ic];
       wx[ic]={m:m&&m.raw?{raw:String(m.raw),time:+m.time||null,cat:str(m.cat)}:(o.m||null),t:t&&t.raw?{raw:String(t.raw),time:+t.time||null}:(o.t||null),f:now,a:wxAtisOf(j,ic,o)};
       if(m&&m.raw) wxhAdd(ic,String(m.raw),+m.time||null);
       (Array.isArray(j.hist[ic])?j.hist[ic]:[]).forEach(function(x){if(x&&x.raw) wxhAdd(ic,String(x.raw),+x.time||null);});
     });
-    wxSave();wxhSave();wxSt.err='';wxSt.ok=now;wxSt.retry=0;wxSt.oldRelay=!j.atis;wxSt.n=ids.length;
+    wxSave();wxhSave();wxSt.err='';wxSt.ok=now;wxSt.retry=0;wxSt.oldRelay=!j.atis;wxSt.n=ids.length-bad.length;
+    wxSt.part=bad.length?{bad:bad,of:ids.length,err:String(lastErr&&lastErr.message||lastErr||'')}:null;
+    if(bad.length) wxSt.retry=Date.now()+60000;
   }).catch(function(e){
     wxSt.err=navigator.onLine===false||(e&&e.name==='AbortError')||(e instanceof TypeError)?'No internet':String(e&&e.message||e);
     wxSt.retry=Date.now()+60000;
@@ -18404,6 +18416,7 @@ function wxErrTxt(e){
   if(navigator.onLine===false) return 'Offline';
   if(/HTTP 429/.test(m)) return 'The site is busy; trying again later';
   if(/HTTP/.test(m)) return 'The site answered '+m.replace('HTTP ','');
+  if(/answered \d{3}/.test(m)) return m.charAt(0).toUpperCase()+m.slice(1)+(/50[234]/.test(m)?': it was busy, load again in a minute':'');
   return 'Couldn’t load it'+(m&&m.length<60&&!/fetch|network|load/i.test(m)?' ('+m+')':'');
 }
 /* the area to fetch for: around your route, or where you're looking when that's elsewhere */
@@ -18817,9 +18830,12 @@ function flightPrep(){
   if(navigator.onLine===false){toast('No internet just now',2400);return;}
   PREP.busy=true;PREP.res={};MV.card={k:'prep'};mapPanels();
   var aoi=wxBoxPts(R.pts,10);aoi.route=true;
-  function step(k,f){PREP.res[k]={st:'busy'};mapPanels();return Promise.resolve().then(f).then(function(n){PREP.res[k]={st:'ok',n:n};},function(e){PREP.res[k]={st:'err',e:wxErrTxt(e)};}).then(function(){mapPanels();});}
+  function step(k,f){PREP.res[k]={st:'busy'};mapPanels();return Promise.resolve().then(f).then(function(n){PREP.res[k]={st:'ok',n:n};if(k==='apwx'&&PREP.warn) PREP.res[k].w=PREP.warn;},function(e){PREP.res[k]={st:'err',e:wxErrTxt(e)};}).then(function(){mapPanels();});}
   var J=[];
-  if(wxRelay()){var ids=prepAirports(R);J.push(step('apwx',function(){return wxFetch(ids).then(function(){if(wxSt.err) throw new Error(wxSt.err);return ids.length;});}));}
+  if(wxRelay()){var ids=prepAirports(R);J.push(step('apwx',function(){return wxFetch(ids).then(function(){
+    if(wxSt.err) throw new Error(wxSt.err);
+    var pt=wxSt.part;PREP.warn=pt?(pt.of-pt.bad.length)+' of '+pt.of+' airports. Not '+pt.bad.slice(0,6).join(' ')+(pt.bad.length>6?' …':'')+' ('+pt.err+'): load again for them':'';
+    return ids.length-(pt?pt.bad.length:0);});}));}
   else PREP.res.apwx={st:'skip',e:'Needs the app, or the weather relay in Safari'};
   J.push(step('sig',function(){sigFetch(true);return prepWait(function(){return !sigOnline.busy;},30000).then(function(){if(sigOnline.err) throw new Error(sigOnline.err);if(Date.now()-sigOnline.at>120000) throw new Error('noway');return sigOnline.list.length;});}));
   if(prepNat(R)) J.push(step('nat',function(){natFetch(true);return prepWait(function(){return !NAT.busy;},30000).then(function(){if(NAT.err) throw new Error(NAT.err);});}));
@@ -18836,6 +18852,7 @@ function mapPrepCard(){
   var h=cardHead('Weather for the flight',esc((R?(R.fno?R.fno+' · ':'')+R.dep+'–'+R.dest:''))+(d&&!PREP.busy?' · loaded '+mapHmZ(d.at):''));
   h+='<div class="rm-prep">'+PREP_ROWS.filter(function(r){return res[r[0]];}).map(function(r){
     var x=res[r[0]],txt=x.st==='busy'?'Loading…':x.st==='ok'?prepOkTxt(r[0],x.n):x.e||'';
+    if(r[0]==='apwx'&&x.st==='ok'&&x.w) return '<div class="pr-err"><i>!</i><b>'+r[1]+'</b><span>'+esc(x.w)+'</span></div>';
     return '<div class="pr-'+x.st+'"><i>'+(x.st==='ok'?MI.check:x.st==='busy'?'':'!')+'</i><b>'+r[1]+'</b><span>'+esc(txt)+'</span></div>';
   }).join('')+'</div>';
   h+='<p class="rm-empty">'+(PREP.busy?'Keep the app open until it’s done.':'Kept on this device for the flight, so the map, Nearest and Compare work without internet. Load again just before you go for the latest.')+'</p>';

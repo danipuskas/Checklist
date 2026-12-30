@@ -202,6 +202,13 @@ it uses Open-Meteo's model forecast and says so. Online, it loads a fresh one wh
 the last one stays on the device (12 airports) and keeps working offline, e.g. in flight: the columns start from the
 time now, up to about 3½ days after it was loaded, and the footer says when. Update on the package card loads it again. It needs no weather relay. Not in it yet: the cloud ceiling (Bright Sky doesn't give it),
 so there's no ceiling row or VFR/IFR bar.
+METAR AND TAF: ONE BUSY ANSWER NO LONGER LOSES THEM ALL (v160):
+- The airports' METAR and TAF are asked for 12 airports at a time, one batch after another, instead of all batches at
+  once. Loading the flight at the gate asks for up to 72 airports, and asked all together aviationweather.gov sometimes
+  answered 504 (it gave up); one such answer threw away every airport.
+- A batch that fails is tried again after a few seconds. If it still fails, the rest are kept: the card says e.g.
+  "25 of 37 airports. Not OEDF OERK … (aviationweather.gov answered 504): load again for them", and those airports keep
+  what they had. The Weather card's error says what to do: "it was busy, load again in a minute".
 ROUTE MAP: LOAD EVERYTHING AT THE GATE; AHEAD OR BEHIND THE PLAN (v159):
 - Load everything for the flight: at the top of Weather in Layers, or the "Load the flight's weather" chip that shows
   in the 4 hours before takeoff. One tap loads, for the whole route: METAR and TAF for the package's airports and
