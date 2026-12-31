@@ -3075,7 +3075,7 @@ html:not(.sb-hid) .sb-show,body.editing .sb-show{display:none!important}
 /* ---------- Route map (v149) ---------- */
 #toolWrap[data-kind="map"]{padding:0;overflow:hidden}
 #toolWrap[data-kind="map"] .tool-panel{max-width:none;height:100%;display:flex;flex-direction:column;padding:0}
-#toolWrap[data-kind="map"] .tp-head{flex:none;margin:0;padding:6px 12px 8px 16px}
+#toolWrap[data-kind="map"] .tp-head{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;flex:none;margin:0;padding:6px 12px 8px 16px}
 .rm{position:relative;flex:1;min-height:0;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;--rmb:12px;--rmbh:0px;background:var(--surface2)}
 .rm-cv{position:absolute;left:0;top:0;display:block;touch-action:none}
 .rm svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
@@ -4105,7 +4105,7 @@ function normDest(d){
   if(!d||typeof d!=='object'||typeof d.tz!=='string'||!d.tz) return null;
   return {icao:str(d.icao).toUpperCase().slice(0,4),tz:d.tz,name:str(d.name).slice(0,80)};
 }
-var APP_VERSION='160';
+var APP_VERSION='161';
 var TEXT_SIZES=[[0.7,'Extra small',10],[0.8,'Small',12],[0.9,'Medium',14],[1,'Default',16],[1.2,'Large',20]];
 var THEMES=[['auto','Auto','Follows the iPad, light or dark'],['light','Light','Always light'],['dark','Dark','Always dark'],['night','Night','Dimmed colours for the flight deck at night'],['red','Red','Red only, to keep your night vision']],themeMeta=null;
 function applyTheme(){
@@ -16254,12 +16254,18 @@ function viewPrjBB(m){ // the screen, and m px around it, in projected units
   return {x0:Math.min(P[0][0],P[1][0],P[2][0],P[3][0]),x1:Math.max(P[0][0],P[1][0],P[2][0],P[3][0]),y0:Math.min(P[0][1],P[1][1],P[2][1],P[3][1]),y1:Math.max(P[0][1],P[1][1],P[2][1],P[3][1])};
 }
 function northTh(la,lo){var a=[0,0],b=[0,0];prj(la,lo,a);prj(Math.min(89.9,la+0.05),lo,b);return Math.PI/2-Math.atan2(b[1]-a[1],b[0]-a[0]);}
-// as the map slides, it turns a little each frame so north stays up in the middle, as LIDO does; no jump later
+// as the map slides, it turns a little each frame so north stays up in the middle, as LIDO does; no jump later.
+// Over a pole north turns right round as you slide across it (half a turn in one step at the pole), so above 80°
+// the map keeps its turn, as a polar chart does. A bigger turn still owed (coming away from the pole) never happens
+// under your finger: once the map is still, it turns to north up smoothly, a few degrees a frame
 function mapNorthUp(){
   if(!MV.w) return;
-  var c=scrLL(MV.w/2,MV.h/2),t=northTh(c.la,c.lo);
-  if(!isFinite(t)||Math.abs(t-MV.th)<1e-6) return;
-  setTh(t);var q=scr(c.la,c.lo);MV.ox+=MV.w/2-q.x;MV.oy+=MV.h/2-q.y;
+  var c=scrLL(MV.w/2,MV.h/2);if(Math.abs(c.la)>80) return;
+  var t=northTh(c.la,c.lo);if(!isFinite(t)) return;
+  var d=t-MV.th;d=Math.atan2(Math.sin(d),Math.cos(d));
+  if(Math.abs(d)<1e-6) return;
+  if(Math.abs(d)>0.12){if(MA.touch||MA.raf) return;d=d>0?0.07:-0.07;mapReq();}
+  setTh(MV.th+d);var q=scr(c.la,c.lo);MV.ox+=MV.w/2-q.x;MV.oy+=MV.h/2-q.y;
 }
 function pxPerNm(){return MV.s/3437.75;}
 // the outlines as paths in projected units, built again when the centre moves
@@ -16414,7 +16420,8 @@ function mapRecentre(fade){
   if(d<500) return; // the turn is already right; this only evens out the stretch
   // at rest, the last picture fades into the new one, so nothing jumps
   if(fade&&MV.cv&&MV.cv.width){var sn=document.createElement('canvas');sn.width=MV.cv.width;sn.height=MV.cv.height;sn.getContext('2d').drawImage(MV.cv,0,0);MV.fade={c:sn,t0:0};}
-  prjSet(c.la,c.lo);MV.s*=2/(1+Math.cos(d/3437.75));MV.ox=MV.w/2;MV.oy=MV.h/2;
+  var a=mapRot({la:Math.min(89.9,c.la),lo:c.lo});
+  prjSet(c.la,c.lo);if(isFinite(a)) setTh(-a);MV.s*=2/(1+Math.cos(d/3437.75));MV.ox=MV.w/2;MV.oy=MV.h/2;
 }
 /* ---------- drawing ---------- */
 function mapDark(){
@@ -17881,7 +17888,12 @@ function mapGrid(ctx,pal){
   var la0=Math.max(-88,Math.floor(V.la0/st)*st-st),la1=Math.min(88,Math.ceil(V.la1/st)*st+st),lo0=Math.floor(V.lo0/st)*st-st,lo1=Math.ceil(V.lo1/st)*st+st;
   ctx.save();ctx.lineWidth=0.9;ctx.strokeStyle=pal.dark?'rgba(190,205,225,.22)':'rgba(55,70,90,.26)';ctx.beginPath();
   function line(fn,a,b,step){var pen=false;for(var t=a;t<=b+1e-9;t+=step){var q=fn(t);if(!q.ok){pen=false;continue;}if(!pen){ctx.moveTo(q.x,q.y);pen=true;}else ctx.lineTo(q.x,q.y);}}
-  for(var lo=lo0;lo<=lo1;lo+=st) line(function(la){return scr(la,lo);},Math.max(-88,la0),Math.min(88,la1),sm);
+  var px=60*pxPerNm()*st;
+  function reach(lo){ // how near the pole a meridian goes before it crowds its neighbours (under 26 px apart)
+    var l=Math.round(((lo%360)+360)%360);if(l%90===0) return 88;
+    var k=l%(st*3)===0?3:1,c=26/(px*k);return c>=1?0:Math.min(88,Math.acos(c)/D2R);
+  }
+  for(var lo=lo0;lo<=lo1;lo+=st){var rc=reach(lo);if(rc>0) line(function(la){return scr(la,lo);},Math.max(-88,la0,-rc),Math.min(88,la1,rc),sm);}
   for(var la=la0;la<=la1;la+=st) if(Math.abs(la)<88) line(function(x){return scr(la,x);},lo0,lo1,sm);
   ctx.stroke();ctx.restore();
   MV.gridL={st:st,la0:la0,la1:la1,lo0:lo0,lo1:lo1,c:V.c};
@@ -17891,15 +17903,21 @@ function mapGridLabels(ctx,pal,boxes){
   var G=MV.gridL;if(!G) return;
   var st=G.st,mlo=Math.round(G.c.lo/st)*st,mla=Math.round(G.c.la/st)*st;
   ctx.save();ctx.font='600 11px -apple-system,system-ui,sans-serif';ctx.fillStyle=pal.dark?'rgba(205,215,230,.8)':'rgba(55,68,85,.78)';ctx.textBaseline='bottom';
+  // the box a turned label takes on the screen
+  function rbox(x,y,a,x0,x1,y0,y1){var c=Math.cos(a),s=Math.sin(a),X=[],Y=[];[[x0,y0],[x1,y0],[x0,y1],[x1,y1]].forEach(function(p){X.push(x+p[0]*c-p[1]*s);Y.push(y+p[0]*s+p[1]*c);});return [Math.min.apply(null,X)-2,Math.min.apply(null,Y)-2,Math.max.apply(null,X)+2,Math.max.apply(null,Y)+2];}
   for(var la=G.la0;la<=G.la1;la+=st){
     if(Math.abs(la)>=88) continue;var q=scr(la,mlo),q2=scr(la,mlo-0.5);if(!q.ok) continue;
-    var t=llTxt(la,true),w=ctx.measureText(t).width,a=Math.atan2(q.y-q2.y,q.x-q2.x),b=[q.x-w-8,q.y-16,q.x-2,q.y];
+    var t=llTxt(la,true),w=ctx.measureText(t).width,a=Math.atan2(q.y-q2.y,q.x-q2.x),b=rbox(q.x,q.y,a,-5-w,-5,-14,-2);
     if(q.x<40||q.x>MV.w-40||q.y<30||q.y>MV.h-10||boxHit(boxes,b)) continue;boxes.push(b);
     ctx.save();ctx.translate(q.x,q.y);ctx.rotate(a);ctx.textAlign='right';ctx.lineWidth=3;ctx.strokeStyle=pal.halo;ctx.strokeText(t,-5,-2);ctx.fillText(t,-5,-2);ctx.restore();
   }
+  // the longitudes go on a parallel where the meridians are at least 34 px apart (near the pole that’s further out),
+  // and not on the same crossing as the latitudes
+  var gap=60*pxPerNm()*st,lim=gap>34?Math.acos(Math.min(1,34/gap))/D2R:0,lla=mla+(mla>=0?-st/2:st/2);
+  if(Math.abs(lla)>lim) lla=lla<0?-lim:lim;
   for(var lo=G.lo0;lo<=G.lo1;lo+=st){
-    var p=scr(mla,lo),p2=scr(mla+0.5,lo);if(!p.ok) continue;
-    var tt=llTxt(((lo+540)%360)-180,false),ww=ctx.measureText(tt).width,aa=Math.atan2(p2.y-p.y,p2.x-p.x),bb=[p.x-2,p.y-ww-8,p.x+16,p.y-2];
+    var p=scr(lla,lo),p2=scr(lla+0.5,lo);if(!p.ok) continue;
+    var tt=llTxt(((lo+540)%360)-180,false),ww=ctx.measureText(tt).width,aa=Math.atan2(p2.y-p.y,p2.x-p.x),bb=rbox(p.x,p.y,aa,5,5+ww,-14,-3);
     if(p.x<30||p.x>MV.w-30||p.y<60||p.y>MV.h-10||boxHit(boxes,bb)) continue;boxes.push(bb);
     ctx.save();ctx.translate(p.x,p.y);ctx.rotate(aa);ctx.textAlign='left';ctx.lineWidth=3;ctx.strokeStyle=pal.halo;ctx.strokeText(tt,5,-3);ctx.fillText(tt,5,-3);ctx.restore();
   }

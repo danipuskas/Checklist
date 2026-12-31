@@ -202,6 +202,17 @@ it uses Open-Meteo's model forecast and says so. Online, it loads a fresh one wh
 the last one stays on the device (12 airports) and keeps working offline, e.g. in flight: the columns start from the
 time now, up to about 3½ days after it was loaded, and the footer says when. Update on the package card loads it again. It needs no weather relay. Not in it yet: the cloud ceiling (Bright Sky doesn't give it),
 so there's no ceiling row or VFR/IFR bar.
+ROUTE MAP OVER THE POLE (v161):
+- Sliding the map over the North (or South) Pole no longer spins it round. The map turns so north is up in the
+  middle; at the pole north swings right round, so it flipped half a turn and back as you slid across. Now, above
+  80°, the map keeps its turn, as a polar chart does. Coming away from the pole, the turn it still owes waits until
+  your finger is off the map, then it turns to north up smoothly. Away from the poles nothing changes: north stays up
+  as you slide.
+- Moving the map's centre after a slide (done so shapes stay true) keeps the turn you see, instead of putting north up
+  in one step.
+- Near the pole the meridians thin out as on a polar chart: every 10° stops where they crowd, every 30° goes further,
+  every 90° reaches the pole. Their labels sit in one ring where they have room, not piled up round the pole.
+- The "Route map" title can't be selected by a long press any more (the Copy / Look Up menu came up over the map).
 METAR AND TAF: ONE BUSY ANSWER NO LONGER LOSES THEM ALL (v160):
 - The airports' METAR and TAF are asked for 12 airports at a time, one batch after another, instead of all batches at
   once. Loading the flight at the gate asks for up to 72 airports, and asked all together aviationweather.gov sometimes
