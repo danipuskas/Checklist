@@ -1,4 +1,4 @@
-// Weather relay for Flight Checklists (version 6).
+// Weather relay for Flight Checklists (version 7).
 // METAR and TAF from aviationweather.gov (NOAA), and D-ATIS for US airports from atis.info (FAA data).
 // Version 3 also sends the METARs of the last 3 hours, for the weather trend.
 // Version 4: ?isigmet=1 sends the international SIGMETs, for the route map.
@@ -6,6 +6,7 @@
 // Version 6: ?get=<address> passes on a few weather files the map needs, as they are (only these sites):
 //   aviationweather.gov's file of current pilot reports, GDACS's cyclone list and tracks, EUMETSAT's Meteosat
 //   pictures, Open-Meteo's winds aloft.
+// Version 7: RainViewer's rain radar (its list of frames and the radar pictures), for the rain layer.
 const AWC = 'https://aviationweather.gov/api/data/';
 const DATIS = 'https://atis.info/api/';
 const UA = { 'User-Agent': 'FlightChecklists-weather-relay' };
@@ -14,7 +15,9 @@ const ALLOW = [
   ['www.gdacs.org', '/gdacsapi/api/events/geteventlist/'],
   ['www.gdacs.org', '/contentdata/resources/TC/'],
   ['view.eumetsat.int', '/geoserver/'],
-  ['api.open-meteo.com', '/v1/gfs']
+  ['api.open-meteo.com', '/v1/gfs'],
+  ['api.rainviewer.com', '/public/weather-maps.json'],
+  ['tilecache.rainviewer.com', '/v2/']
 ];
 const HEAD = {
   'Access-Control-Allow-Origin': '*',
@@ -34,7 +37,7 @@ export default {
       if (u.protocol !== 'https:' || !ALLOW.some(a => u.hostname === a[0] && u.pathname.startsWith(a[1])))
         return json({ ok: false, error: 'Not a site this relay passes on' }, 403);
       try {
-        const r = await fetch(u.toString(), { headers: UA, cf: { cacheTtl: 120, cacheEverything: true } });
+        const r = await fetch(u.toString(), { headers: UA, cf: { cacheTtl: u.hostname === 'api.rainviewer.com' ? 60 : 120, cacheEverything: true } });
         const h = new Headers({ 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-store',
           'Content-Type': r.headers.get('Content-Type') || 'application/octet-stream' });
         return new Response(r.body, { status: r.status, headers: h });
@@ -44,11 +47,11 @@ export default {
       try {
         const r = await fetch('https://notams.aim.faa.gov/nat.html', { headers: UA, cf: { cacheTtl: 600 } });
         if (!r.ok) throw new Error('FAA ' + r.status);
-        return json({ ok: true, v: 6, at: Date.now(), nat: (await r.text()).slice(0, 200000) }, 200);
+        return json({ ok: true, v: 7, at: Date.now(), nat: (await r.text()).slice(0, 200000) }, 200);
       } catch (e) { return json({ ok: false, error: String((e && e.message) || e) }, 502); }
     }
     if (url.searchParams.get('isigmet')) {
-      try { return json({ ok: true, v: 6, at: Date.now(), isigmet: await get(AWC + 'isigmet?format=json', 300) }, 200); }
+      try { return json({ ok: true, v: 7, at: Date.now(), isigmet: await get(AWC + 'isigmet?format=json', 300) }, 200); }
       catch (e) { return json({ ok: false, error: String((e && e.message) || e) }, 502); }
     }
     const ids = (url.searchParams.get('ids') || '').toUpperCase().split(/[\s,]+/)
@@ -62,7 +65,7 @@ export default {
         get(AWC + 'taf?' + q, 600),
         Promise.all(us.map(id => getAtis(id)))
       ]);
-      const out = { ok: true, v: 6, at: Date.now(), metar: {}, taf: {}, atis: {}, hist: {} };
+      const out = { ok: true, v: 7, at: Date.now(), metar: {}, taf: {}, atis: {}, hist: {} };
       for (const r of m) {
         const id = r.icaoId || r.stationId, raw = r.rawOb || r.rawText || r.raw_text;
         if (!id || !raw) continue;

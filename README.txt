@@ -202,6 +202,23 @@ it uses Open-Meteo's model forecast and says so. Online, it loads a fresh one wh
 the last one stays on the device (12 airports) and keeps working offline, e.g. in flight: the columns start from the
 time now, up to about 3½ days after it was loaded, and the footer says when. Update on the package card loads it again. It needs no weather relay. Not in it yet: the cloud ceiling (Bright Sky doesn't give it),
 so there's no ceiling row or VFR/IFR bar.
+ROUTE MAP: RAIN RADAR (v162):
+- A new weather layer, Rain (Layers → Weather; the WX button turns it on and off with the others). Radar from
+  RainViewer.com in its blue colours where a country shares its radar (Europe, Turkey, the Gulf, Saudi Arabia, the
+  US…). Where there's no radar (Iraq, Egypt, the open sea…) EUMETSAT's satellite rain rate (H SAF, H60B: up to 67°N,
+  80°W–80°E), recoloured to the same blues and drawn hatched: it's rougher and misses light rain.
+- Blue is rain; yellow and orange heavy; red very heavy, a thunderstorm likely; pink extreme. Drizzle is faint.
+- The bar at the bottom left: ▶ plays the last 2 hours, every 10 minutes, so you see which way the cells move (the
+  loop is a zoom coarser; the satellite shows with the latest picture only). Tap a step to stop on it.
+- Tap the rain: how heavy (about how many dBZ), radar or satellite, how old, and how far it is from your route with the
+  time you'll be there.
+- "Load the flight's weather" also loads the latest rain over the whole route and keeps it on the device, so it's
+  there without internet (one picture, no loop).
+- RainViewer's free radar: personal use only, at most zoom 7 (fine for cruise, soft when you zoom into one airport),
+  80 requests a minute from the app (their limit is 100). Radar data by RainViewer.
+- If the app can't load RainViewer directly it goes through the weather relay, which needs version 7 (it says so in
+  the rain bar): open your Worker in Cloudflare, Edit code, select all, paste the new weather-relay-worker.js, Deploy.
+
 ROUTE MAP OVER THE POLE (v161):
 - Sliding the map over the North (or South) Pole no longer spins it round. The map turns so north is up in the
   middle; at the pole north swings right round, so it flipped half a turn and back as you slid across. Now, above
@@ -269,7 +286,7 @@ ROUTE MAP: LIDO AIRPORT SYMBOLS, MEASURING, MORE WEATHER, DIVERSION HELPER (v156
   - Lightning: Meteosat's Lightning Imager, the last 30 minutes (yellow the newest), over Europe, Africa, the Middle
     East and the Atlantic.
   These are for awareness, not for flight planning; the package and the company's sources come first.
-- The weather relay is version 6: ?get= passes on these files (only from those sites). Needed in Safari for pilot
+- The weather relay is version 7 (version 6 plus RainViewer's radar): ?get= passes on these files (only from those sites). Needed in Safari for pilot
   reports, and for cyclones if GDACS doesn't answer the browser; deploy it again in Cloudflare.
 TERRAIN, GRID MORA AND NAT TRACKS ON THE ROUTE MAP (v155), each one on or off in Layers:
 - Terrain shading: mountains in brown relief, as in LIDO, from SRTM30 (NASA/USGS, public domain) at 2.5'. Drawn by
