@@ -202,6 +202,16 @@ it uses Open-Meteo's model forecast and says so. Online, it loads a fresh one wh
 the last one stays on the device (12 airports) and keeps working offline, e.g. in flight: the columns start from the
 time now, up to about 3½ days after it was loaded, and the footer says when. Update on the package card loads it again. It needs no weather relay. Not in it yet: the cloud ceiling (Bright Sky doesn't give it),
 so there's no ceiling row or VFR/IFR bar.
+ROUTE MAP: RAIN FIXES (v163):
+- The satellite's rain is left out for now. EUMETSAT draws it in its own colours (and paints a colour where it found no
+  rain); the app couldn't read their colour legend, so it showed their colours as they were: pale hatched areas that
+  looked like rain. It comes back once its colours can be read and turned into the radar's blues. The radar is as
+  before; Layers says "no satellite rain for now".
+- With GPS on the ground days before the flight (at home, at the airport) the map said "7,732 NM to go · 100:59".
+  Standing or taxiing (under 50 kt) at the departure airport or before takeoff time is now "Before departure", landed
+  at the destination "Landed". Times a day or more away show the day: "Off Mon 04:50Z · in 3 d 12 h", and the same for
+  sunset and sunrise.
+
 ROUTE MAP: RAIN RADAR (v162):
 - A new weather layer, Rain (Layers → Weather; the WX button turns it on and off with the others). Radar from
   RainViewer.com in its blue colours where a country shares its radar (Europe, Turkey, the Gulf, Saudi Arabia, the

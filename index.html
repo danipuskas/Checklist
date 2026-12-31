@@ -4128,7 +4128,7 @@ function normDest(d){
   if(!d||typeof d!=='object'||typeof d.tz!=='string'||!d.tz) return null;
   return {icao:str(d.icao).toUpperCase().slice(0,4),tz:d.tz,name:str(d.name).slice(0,80)};
 }
-var APP_VERSION='162';
+var APP_VERSION='163';
 var TEXT_SIZES=[[0.7,'Extra small',10],[0.8,'Small',12],[0.9,'Medium',14],[1,'Default',16],[1.2,'Large',20]];
 var THEMES=[['auto','Auto','Follows the iPad, light or dark'],['light','Light','Always light'],['dark','Dark','Always dark'],['night','Night','Dimmed colours for the flight deck at night'],['red','Red','Red only, to keep your night vision']],themeMeta=null;
 function applyTheme(){
@@ -16231,7 +16231,11 @@ function mapPos(R,now){
   var g=gpsFresh(now);
   if(g){
     var o={la:g.la,lo:g.lo,gps:true,trk:g.trk,gs:g.spd,alt:g.alt,phase:'air'};
-    if(R){var a=mapAlong(R,o);o.d=a.d;o.off=a.off;}
+    if(R){var a=mapAlong(R,o);o.d=a.d;o.off=a.off;
+      // standing or taxiing (under 50 kt): not flying yet, or landed
+      if(g.spd==null||g.spd<50){var P0=R.pts[0],P1=R.pts[R.pts.length-1];
+        if(nmBetween(o,P1)<30&&nmBetween(o,P0)>=30) o.phase='post';
+        else if(nmBetween(o,P0)<30||(P0.t!=null&&now<P0.t)) o.phase='pre';}}
     return o;
   }
   if(!R) return null;
@@ -17129,7 +17133,7 @@ function mapChipsHTML(){
   var R=MV.route,P=MV.pos,now=Date.now(),h='';
   if(!R&&!P) return '<div class="rm-chip rm-none"><b>No route yet</b><span>Load the LIDO package in the Briefing, set From and To, or <button type="button" class="lnkbtn" data-m="paste">paste a route</button>.</span></div>';
   var line1='',line2='';
-  if(P&&P.phase==='pre'){line1='Before departure';line2=R&&R.pts[0].t?'Off '+mapHmZ(R.pts[0].t)+' · in '+inMin(R.pts[0].t-now):'';}
+  if(P&&P.phase==='pre'){line1='Before departure';line2=R&&R.pts[0].t?'Off '+dayZ(R.pts[0].t,now)+mapHmZ(R.pts[0].t)+' · in '+inLong(R.pts[0].t-now):'';}
   else if(P&&P.phase==='post'){line1='Landed'+(R?' · '+R.dest:'');line2='';}
   else if(P){
     var togo=R&&P.d!=null?R.total-P.d:null,eta=R?R.pts[R.pts.length-1].t:null;
@@ -17156,10 +17160,14 @@ function sigSrcTxt(){
   return natOn()||state.settings.wxUrl?'none loaded yet':'load the LIDO package';
 }
 // only while a sunset or sunrise is still ahead; the rest is in Layers, Day and night
+// a time a day or more away: with its weekday; how long: in days and hours
+var WDAY=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+function dayZ(t,now){return t-now>=20*3600000?WDAY[new Date(t).getUTCDay()]+' ':'';}
+function inLong(ms){if(ms<20*3600000) return inMin(ms);var h=Math.round(ms/3600000);return Math.floor(h/24)+' d '+(h%24)+' h';}
 function sunChip(){
   var S=sunInfo(),now=Date.now();if(!S) return '';
   var nx=S.ev.filter(function(e){return e.t>now&&(e.k==='set'||e.k==='rise');})[0];if(!nx) return '';
-  return '<button type="button" class="rm-chip" data-m="sun"><i class="rm-ci">'+(nx.k==='set'?MI.set:MI.sun)+'</i><b>'+(nx.k==='set'?'Sunset':'Sunrise')+' for you '+mapHmZ(nx.t)+'</b><span>in '+esc(inMin(nx.t-now))+'</span></button>';
+  return '<button type="button" class="rm-chip" data-m="sun"><i class="rm-ci">'+(nx.k==='set'?MI.set:MI.sun)+'</i><b>'+(nx.k==='set'?'Sunset':'Sunrise')+' for you '+dayZ(nx.t,now)+mapHmZ(nx.t)+'</b><span>in '+esc(inLong(nx.t-now))+'</span></button>';
 }
 function mapBannerHTML(){
   var c=sigConflicts()[0];if(!c) return '';
@@ -17284,7 +17292,7 @@ function mapLayersHTML(){
     '<div class="rm-lsec"><b>Weather</b><span>All of it on or off with the WX button</span></div>'+
     (function(){var pd=prepDone();return '<button type="button" class="rm-prepb" data-m="prepShow"><b>'+(PREP.busy?'Loading the flight’s weather…':pd?'Loaded for the flight at '+mapHmZ(pd.at):'Load everything for the flight')+'</b><span>'+(pd?'Kept on this device · load again':'At the gate: the whole route, kept for use without internet')+'</span></button>';})()+
     row('sig','SIGMETs','From the package; fresh ones online. Warns when your route crosses one')+
-    wrow('rain','Rain','Radar where there is one, the past 2 hours to play; the satellite’s estimate elsewhere, hatched. Online')+
+    wrow('rain','Rain','Radar where there is one, the past 2 hours to play. Online')+
     wrow('wind','Winds and the jet stream','Barbs at the level you pick, the jet cores (80 kt or more) and their speed. Forecast, online')+
     (mapS.lay.wx&&mapS.lay.wind?'<div class="rm-lv">'+WIND_FL.map(function(f){return '<button type="button" data-m="windFL" data-v="'+f+'"'+(f===windFl()?' class="on" aria-pressed="true"':' aria-pressed="false"')+'>FL'+f+'</button>';}).join('')+'</div>':'')+
     wrow('pirep','Pilot reports','Turbulence and icing reported in the last 2 hours, near your route. Mostly the US and the North Atlantic. Online')+
@@ -18766,7 +18774,7 @@ function wxStatus(k){
   if(k==='pirep') return S.at?(D.pirep.length?D.pirep.length+' near your route in the last 2 hours':'None near your route in the last 2 hours')+' · aviationweather.gov'+e:(S.err||'Not loaded yet');
   if(k==='sat') return D.sat?'Meteosat infrared, '+ago(D.sat.t)+' · © EUMETSAT'+e:(S.err||'Not loaded yet');
   if(k==='tc') return S.at?(D.tc.length?D.tc.map(function(t){return t.name;}).join(', ')+' · GDACS':'None active now · GDACS')+e:(S.err||'Not loaded yet');
-  if(k==='rain'){var F=rvFrames(),M=F.length?RAIN.fr[F[F.length-1].time]:null;return M||RAIN.sat?(M?'Radar '+mapHmZ(M.t)+wxAgeTxt(M.t):'No radar here')+(RAIN.sat?' · satellite '+mapHmZ(RAIN.sat.t):'')+' · RainViewer, EUMETSAT'+(S.err?' · couldn’t update just now':''):(S.err||'Not loaded yet');}
+  if(k==='rain'){var F=rvFrames(),M=F.length?RAIN.fr[F[F.length-1].time]:null;return M||RAIN.sat?(M?'Radar '+mapHmZ(M.t)+wxAgeTxt(M.t):'No radar here')+(RAIN.sat&&RAIN.sat.rc?' · satellite '+mapHmZ(RAIN.sat.t):RAIN.satNo?' · no satellite rain for now':'')+' · RainViewer'+(RAIN.sat&&RAIN.sat.rc?', EUMETSAT':'')+(S.err?' · couldn’t update just now':''):(S.err||'Not loaded yet');}
   if(k==='ltg') return S.at?(D.ltg.length?'Last 30 minutes, to '+ago(D.ltgT+300000):'None in the last 30 minutes')+' · Meteosat Lightning Imager © EUMETSAT'+e:(S.err||'Not loaded yet');
   return '';
 }
@@ -18947,7 +18955,7 @@ function prepOkTxt(k,n){
   if(k==='nat') return 'The day’s tracks';
   if(k==='wind') return 'FL300–FL420, until you land';
   if(k==='sat') return D.sat?'Meteosat, '+mapHmZ(D.sat.t):'Loaded';
-  if(k==='rain'){var F=rvFrames(),M=F.length?RAIN.fr[F[F.length-1].time]:null;return (M?'Radar '+mapHmZ(M.t):'No radar on the route')+(RAIN.sat?' · satellite '+mapHmZ(RAIN.sat.t):'');}
+  if(k==='rain'){var F=rvFrames(),M=F.length?RAIN.fr[F[F.length-1].time]:null;return (M?'Radar '+mapHmZ(M.t):'No radar on the route')+(RAIN.sat&&RAIN.sat.rc?' · satellite '+mapHmZ(RAIN.sat.t):'');}
   if(k==='ltg') return D.ltg.length?D.ltg.length+' strikes in the last 30 minutes':'None in the last 30 minutes';
   if(k==='pirep') return D.pirep.length?D.pirep.length+' near your route':'None near your route';
   if(k==='tc') return D.tc.length?D.tc.map(function(t){return t.name;}).join(', '):'None active';
@@ -19084,7 +19092,12 @@ function rainSatPal(){
 function rainSat(aoi){
   var b=eumBox(aoi,HSAF_COV);if(!b){RAIN.sat=null;return Promise.resolve();}
   var pal=null;
-  return rainSatPal().then(function(L){pal=L;},function(){}).then(function(){return eumLatest(HSAF.ws,HSAF.ly,HSAF.step);}).then(function(t){
+  // the legend: tried again at most every 30 minutes
+  if(!RAIN.pal&&RAIN.palTry&&Date.now()-RAIN.palTry<1800000){RAIN.sat=null;RAIN.satNo=true;return Promise.resolve();}
+  RAIN.palTry=Date.now();
+  return rainSatPal().then(function(L){pal=L;},function(){}).then(function(){
+    if(!pal){RAIN.sat=null;RAIN.satNo=true;throw new Error('no legend');}
+    RAIN.satNo=false;return eumLatest(HSAF.ws,HSAF.ly,HSAF.step);}).then(function(t){
     return wxGet(eumMap(HSAF.ws+':'+HSAF.ly,'',b,t),['direct','relay']).then(wxImg).then(function(im){
       var c=document.createElement('canvas');c.width=b.w;c.height=b.h;var x=c.getContext('2d');x.drawImage(im,0,0,b.w,b.h);if(im.close) im.close();
       if(pal){var D=x.getImageData(0,0,b.w,b.h),p=D.data;
@@ -19167,7 +19180,7 @@ function rainRestore(o){
   var J=[];
   if(o.fr) J.push(rainPic(o.fr.png,o.fr.g.nx*512,o.fr.g.ny*512).then(function(c){var g=o.fr.g;RAIN.fr[Math.round(g.t/1000)]={z:g.z,x0:g.x0,y0:g.y0,nx:g.nx,ny:g.ny,t:g.t,cv:c,v:1,n:1};RAIN.want=g;}));
   if(o.cov) J.push(rainPic(o.cov.png,o.cov.g.nx*512,o.cov.g.ny*512).then(function(c){var g=o.cov.g;RAIN.cov={z:g.z,x0:g.x0,y0:g.y0,nx:g.nx,ny:g.ny,cv:c,v:1,n:1};}));
-  if(o.sat) J.push(rainPic(o.sat.png,o.sat.b.w,o.sat.b.h).then(function(c){RAIN.sat={cv:c,b:o.sat.b,t:o.sat.t,rc:o.sat.rc,v:1};}));
+  if(o.sat&&o.sat.rc) J.push(rainPic(o.sat.png,o.sat.b.w,o.sat.b.h).then(function(c){RAIN.sat={cv:c,b:o.sat.b,t:o.sat.t,rc:o.sat.rc,v:1};}));
   Promise.all(J).then(function(){
     var t=o.fr?Math.round(o.fr.g.t/1000):0;
     RAIN.meta=o.meta&&o.meta.radar?{host:o.meta.host,radar:{past:(o.meta.radar.past||[]).filter(function(f){return f.time===t;})}}:null;
@@ -19228,7 +19241,7 @@ function mapRain(ctx,pal){
   gl.uniform1f(U.uC,MV.cth);gl.uniform1f(U.uN,MV.sth);gl.uniform1f(U.uSl0,MV.sl0);gl.uniform1f(U.uCl0,MV.cl0);gl.uniform1f(U.uLo0,MV.lo0*D2R);
   gl.uniform1i(U.uT,0);gl.uniform1i(U.uK,1);gl.uniform1f(U.uDz,pal.dark?0.15:0.35);
   // the satellite: only with the latest radar (it isn't in the loop)
-  if(S&&RAIN.fi<0){
+  if(S&&S.rc&&RAIN.fi<0){
     var b=S.b;rainTex(gl,2,S);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,RAING.t[2]);
     if(RAIN.cov&&RAIN.cov.n){rainTex(gl,1,RAIN.cov);var kb=rvBounds(RAIN.cov);gl.uniform4f(U.uKB,kb[0],kb[1],kb[2],kb[3]);gl.uniform1f(U.uKOn,1);}else gl.uniform1f(U.uKOn,0);
     gl.uniform4f(U.uB,b.lo0*D2R,b.lo1*D2R,b.la1*D2R,b.la0*D2R);gl.uniform1f(U.uM,0);gl.uniform1f(U.uH,1);gl.uniform1f(U.uA,pal.dark?0.85:0.8);
@@ -19248,7 +19261,7 @@ function rainAt(x,y){
   if(M&&M.n){var n=Math.pow(2,M.z),gx=(p.lo+180)/360*n-M.x0;gx=((gx%n)+n)%n;var px=gx*512,s=Math.sin(p.la*D2R),py=((0.5-Math.log((1+s)/(1-s))/(4*Math.PI))*n-M.y0)*512;
     if(px>=0&&py>=0&&px<M.cv.width&&py<M.cv.height){var d=M.cv.getContext('2d').getImageData(Math.floor(px),Math.floor(py),1,1).data,z=rvDbz(d[0],d[1],d[2],d[3]);if(z!=null) return {k:'rain',z:z,src:'radar',t:M.t,la:p.la,lo:p.lo};}}
   var S=RAIN.sat;
-  if(S&&RAIN.fi<0){var b=S.b,lo=p.lo;while(lo<b.lo0) lo+=360;while(lo>b.lo0+360) lo-=360;var sx=(lo-b.lo0)/(b.lo1-b.lo0)*b.w,sy=(b.la1-p.la)/(b.la1-b.la0)*b.h;
+  if(S&&S.rc&&RAIN.fi<0){var b=S.b,lo=p.lo;while(lo<b.lo0) lo+=360;while(lo>b.lo0+360) lo-=360;var sx=(lo-b.lo0)/(b.lo1-b.lo0)*b.w,sy=(b.la1-p.la)/(b.la1-b.la0)*b.h;
     if(sx>=0&&sy>=0&&sx<b.w&&sy<b.h){var e=S.cv.getContext('2d').getImageData(Math.floor(sx),Math.floor(sy),1,1).data;
       if(e[3]>40) return {k:'rain',z:S.rc?rvDbz(e[0],e[1],e[2],e[3]):null,src:'sat',t:S.t,la:p.la,lo:p.lo};}}
   return null;
@@ -19275,7 +19288,7 @@ function mapRainBarHTML(){
     rainLegHTML()+
   '</div>';
 }
-function rainLegHTML(){return '<div class="rr-l"><span>light</span><i class="rr-g"></i><span>storm</span><i class="rr-h"></i><span>satellite</span></div><a class="rr-a" href="https://www.rainviewer.com/" target="_blank" rel="noopener">Radar data by RainViewer</a>';}
+function rainLegHTML(){return '<div class="rr-l"><span>light</span><i class="rr-g"></i><span>storm</span>'+(RAIN.sat&&RAIN.sat.rc?'<i class="rr-h"></i><span>satellite</span>':'')+'</div><a class="rr-a" href="https://www.rainviewer.com/" target="_blank" rel="noopener">Radar data by RainViewer</a>';}
 /* ===== end rain ===== */
 
 /* ===== end route map ===== */
