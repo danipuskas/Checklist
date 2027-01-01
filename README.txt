@@ -202,6 +202,15 @@ it uses Open-Meteo's model forecast and says so. Online, it loads a fresh one wh
 the last one stays on the device (12 airports) and keeps working offline, e.g. in flight: the columns start from the
 time now, up to about 3½ days after it was loaded, and the footer says when. Update on the package card loads it again. It needs no weather relay. Not in it yet: the cloud ceiling (Bright Sky doesn't give it),
 so there's no ceiling row or VFR/IFR bar.
+ROUTE MAP: GRID MORA NOT CROWDED (v165):
+- One MORA figure per block, at least about 110 × 90 points apart on the screen. Where the one-degree cells are small
+  (zoomed out, or far north or south, where a degree of longitude shrinks) the blocks get bigger: 2 × 2, 2 × 3, 2 × 5 …
+  and each shows the highest MORA in its block, so it's never lower than any cell in it.
+- The figures give way: none on the route or its waypoint tags, on an airport or its name, a FIR name, a grid label, or
+  under the strip, buttons, scale bar or a card. A little smaller and lighter.
+- Before departure with a package whose takeoff time has already passed (an older package), the strip says "IN past ·
+  older package?" instead of counting below zero (-2249 min), and doesn't offer to load that flight's weather.
+
 ROUTE MAP: LIDO-LIKE AND TIDY (v164):
 - The chart first, little on top of it. The LIDO look stays (amber route with yellow waypoint tags, airport symbols,
   purple FIRs, grid, MORA).
