@@ -3272,7 +3272,7 @@ html:not(.sb-hid) .sb-show,body.editing .sb-show{display:none!important}
 .rm-edit b{display:block;font-size:15.5px}
 .rm-edit span{display:block;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rm-edit .btn{flex:none}
-.rm.editing .rm-tl,.rm.editing .rm-bot,.rm.editing .rm-card,.rm.editing .rm-leg,.rm.editing .rm-pop{display:none!important}
+.rm.editing .rm-tl,.rm.editing .rm-bot,.rm.editing .rm-card,.rm.editing .rm-leg,.rm.editing .rm-pop,.rm.editing .rm-strip,.rm.editing .rm-tools,.rm.editing .rm-bl,.rm.editing .rm-rc{display:none!important}
 .rm:not(.wide) .rm-edit{flex-wrap:wrap}
 .rm:not(.wide) .rm-edit>div{flex:1 1 100%}
 .rm:not(.wide) .rm-edit .btn{flex:1}
@@ -3419,6 +3419,60 @@ html:not(.sb-hid) .sb-show,body.editing .sb-show{display:none!important}
 .rm-rain .rr-a{grid-column:1/3;font-size:10.5px;color:var(--muted);text-decoration:none;margin-top:-2px}
 .rm-rain.rr-none{grid-template-columns:1fr}
 .rm-rain.rr-none .rr-l,.rm-rain.rr-none .rr-a{grid-column:1}
+
+/* LIDO-like, tidy (prototype) */
+.rm-tl{display:none}
+.rm-strip{position:absolute;left:12px;top:12px;right:76px;z-index:3;display:flex;flex-direction:column;align-items:flex-start;gap:6px;pointer-events:none}
+.rm-strip>*{pointer-events:auto}
+.rs-in{appearance:none;border:0;display:flex;align-items:stretch;border-radius:14px;background:var(--menu-bg);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 2px 12px rgba(0,0,0,.14);padding:0;cursor:pointer;text-align:left;max-width:100%;overflow:hidden}
+.rs-f{display:flex;flex-direction:column;justify-content:center;padding:7px 14px;min-width:0}
+.rs-f+.rs-f{border-left:var(--hair,.5px) solid var(--line)}
+.rs-f span{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.rs-f b{font-size:15.5px;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25}
+.rs-f b small{font-size:12px;font-weight:600;color:var(--muted);margin-left:3px}
+.rs-id b{font-size:14px}
+.rs-none{flex-direction:column;padding:9px 13px}
+.rs-none b{font-size:14.5px}.rs-none span{font-size:12.5px;color:var(--muted)}
+.rs-al{appearance:none;border:0;display:flex;align-items:center;gap:9px;padding:7px 13px 7px 11px;border-radius:12px;background:#c8313b;color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.18);cursor:pointer;text-align:left;max-width:100%}
+.rs-al svg{width:18px;height:18px;flex:none}
+.rs-al span{display:flex;flex-direction:column;min-width:0}
+.rs-al b{font-size:13.5px;font-weight:700;white-space:nowrap}
+.rs-al small{font-size:11.5px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rs-al.rs-act{background:var(--accent)}
+.rm:not(.wide) .rm-strip{right:68px;left:10px;top:10px}
+.rm:not(.wide) .rs-in{width:100%}
+.rm:not(.wide) .rs-f{flex:1;padding:6px 9px}
+.rm:not(.wide) .rs-f b{font-size:14.5px}
+.rm:not(.wide) .rs-opt{display:none}
+.rm-tr{gap:10px}
+.rm-grp{display:flex;flex-direction:column;border-radius:22px;background:var(--menu-bg);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 2px 10px rgba(0,0,0,.14);overflow:hidden}
+.rm-grp .rm-b{background:none;box-shadow:none;border-radius:0;-webkit-backdrop-filter:none;backdrop-filter:none;position:relative}
+.rm-grp .rm-b+.rm-b{border-top:var(--hair,.5px) solid var(--line)}
+.rm-grp .rm-b.on{background:var(--accent);color:var(--on-accent,#fff)}
+.rm-bdg{position:absolute;right:2px;top:1px;min-width:14px;height:14px;padding:0 3px;border-radius:7px;background:#8a94a3;color:#fff;font:800 9.5px/14px -apple-system,system-ui,sans-serif;font-style:normal;text-align:center;box-sizing:border-box}
+.rm-bdg.hot{background:#d6303a}
+.rm-bdg[hidden]{display:none}
+.rm-tools{position:absolute;right:12px;top:168px;z-index:6;width:270px;padding:6px;border-radius:16px;background:var(--surface);box-shadow:0 10px 36px rgba(0,0,0,.22);display:flex;flex-direction:column}
+.rm-tools[hidden]{display:none}
+.rt-i{appearance:none;border:0;background:none;display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:11px;text-align:left;cursor:pointer;color:var(--text)}
+.rt-i+.rt-i{margin-top:1px}
+.rt-i i{width:30px;height:30px;border-radius:9px;background:var(--surface2);display:flex;align-items:center;justify-content:center;flex:none;color:var(--accent)}
+.rt-i i svg{width:18px;height:18px}
+.rt-i.on i{background:var(--accent);color:var(--on-accent,#fff)}
+.rt-i span{display:flex;flex-direction:column}
+.rt-i b{font-size:15px;font-weight:600}
+.rt-i small{font-size:12px;color:var(--muted)}
+.rm-rc{position:absolute;right:12px;bottom:calc(var(--rmb) + var(--rmbh) + 12px);z-index:3;appearance:none;border:0;width:44px;height:44px;border-radius:22px;background:var(--menu-bg);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 2px 10px rgba(0,0,0,.14);color:var(--accent);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.rm-rc svg{width:20px;height:20px}
+.rm-rc[hidden]{display:none}
+.rm-scale{position:absolute;right:66px;bottom:calc(var(--rmb) + var(--rmbh) + 22px);z-index:2;display:flex;align-items:center;gap:6px;pointer-events:none}
+.rm-scale i{display:block;height:5px;border:1.5px solid var(--text);border-top:0;opacity:.7}
+.rm-scale span{font-size:11px;font-weight:700;color:var(--text);opacity:.75;text-shadow:0 0 3px var(--bg,#fff)}
+.rm-bl{position:absolute;left:12px;bottom:calc(var(--rmb) + var(--rmbh) + 10px);display:flex;gap:6px;z-index:2}
+.rm-bl[hidden]{display:none}
+.rm-pill{appearance:none;border:0;display:flex;align-items:baseline;gap:5px;padding:5px 10px;border-radius:13px;background:var(--menu-bg);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 1px 6px rgba(0,0,0,.12);cursor:pointer}
+.rm-pill b{font-size:12.5px;font-weight:800}
+.rm-pill span{font-size:11.5px;color:var(--muted)}
 
 /* ===== end route map css ===== */
 
@@ -4128,7 +4182,7 @@ function normDest(d){
   if(!d||typeof d!=='object'||typeof d.tz!=='string'||!d.tz) return null;
   return {icao:str(d.icao).toUpperCase().slice(0,4),tz:d.tz,name:str(d.name).slice(0,80)};
 }
-var APP_VERSION='163';
+var APP_VERSION='164';
 var TEXT_SIZES=[[0.7,'Extra small',10],[0.8,'Small',12],[0.9,'Medium',14],[1,'Default',16],[1.2,'Large',20]];
 var THEMES=[['auto','Auto','Follows the iPad, light or dark'],['light','Light','Always light'],['dark','Dark','Always dark'],['night','Night','Dimmed colours for the flight deck at night'],['red','Red','Red only, to keep your night vision']],themeMeta=null;
 function applyTheme(){
@@ -16467,7 +16521,7 @@ function txtHalo(ctx,t,x,y,pal){ctx.lineWidth=3;ctx.strokeStyle=pal.halo;ctx.lin
 function boxHit(B,b){for(var i=0;i<B.length;i++){var q=B[i];if(b[0]<q[2]&&b[2]>q[0]&&b[1]<q[3]&&b[3]>q[1]) return true;}return false;}
 function mapDraw(){
   var ctx=MV.ctx;if(!ctx||!MV.w||!GEO.land) return;
-  mapNorthUp();wxTick();
+  mapNorthUp();wxTick();mapScaleUpd();
   if(mapGeoDirty||!MV.paths) mapBuildPaths();
   var pal=mapPal(),dpr=MV.dpr,s=MV.s,now=Date.now(),R=MV.route,P=MV.pos,lay=mapS.lay;
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle=pal.sea;ctx.fillRect(0,0,MV.w,MV.h);
@@ -16572,12 +16626,15 @@ function mapDraw(){
       if(!f.ok) return;var fq=prjScr(f.x,f.y),x=fq.x,y=fq.y;if(x<30||y<40||x>MV.w-30||y>MV.h-20) return;
       var span=Math.min((f.bb[2]-f.bb[0])*60,(f.bb[3]-f.bb[1])*60*Math.cos((f.bb[0]+f.bb[2])/2*D2R))*pxPerNm();
       if(span<95&&f!==cur) return;
-      var fs=span>420?18:span>220?15.5:13.5,t=f.name+(f.oce?'':' FIR')+' '+f.id;
-      ctx.font='700 '+fs+'px -apple-system,system-ui,sans-serif';
+      if(MV.route&&pxPerNm()<0.45&&f!==cur&&!routeFirIds()[f.id]) return;
+      var fs=span>420?15:span>220?13.5:12,t=f.name+(f.oce?'':' FIR')+' '+f.id;
+      ctx.font='600 '+fs+'px -apple-system,system-ui,sans-serif';
       var w=ctx.measureText(t).width;if(w>span*1.6&&f!==cur){t=f.name+' '+f.id;w=ctx.measureText(t).width;if(w>span*1.6) return;}
       var b=[x-w/2-3,y-fs/2-1,x+w/2+3,y+fs/2+1];
-      if(boxHit(boxes,b)) return;boxes.push(b);
-      ctx.fillStyle=pal.dark?'#e8edf2':'#1c2430';ctx.lineWidth=3.5;ctx.strokeStyle=pal.halo;ctx.lineJoin='round';ctx.strokeText(t,x,y);ctx.fillText(t,x,y);
+      if(boxHit(boxes,b)) return;
+      if(sigOn()&&sigList().some(function(s){return s._lx!=null&&boxHit([[s._lx-s._lw/2-4,s._ly-12,s._lx+s._lw/2+4,s._ly+12]],b);})) return;
+      boxes.push(b);
+      ctx.fillStyle=pal.dark?'#c9bff0':'#4b3d7a';ctx.lineWidth=3;ctx.strokeStyle=pal.halo;ctx.lineJoin='round';ctx.strokeText(t,x,y);ctx.fillText(t,x,y);
       if(lay.press&&firNotesOf(f.id).length){var nx=x+w/2+11;ctx.fillStyle='#d9771e';ctx.beginPath();ctx.arc(nx,y,7.5,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.font='800 10.5px -apple-system,system-ui,sans-serif';ctx.fillText('!',nx,y+0.5);}
     });
   }
@@ -16621,6 +16678,21 @@ function apCog(ctx,pal,x,y,r,c,letter,key){
   }else if(key){ctx.beginPath();ctx.arc(0,0,inner*0.7,0,7);ctx.fillStyle=pal.route;ctx.fill();}
   ctx.restore();
 }
+function routeKey(){var R=MV.route;return R?R.dep+R.dest+R.pts.length+'|'+Math.round(R.total):'';}
+function routeNm(la,lo){
+  var R=MV.route;if(!R||!R.pts||R.pts.length<2) return 0;
+  var best=1e9,P=R.pts;
+  function dl(x){var d=x-lo;return d>180?d-360:d<-180?d+360:d;}
+  for(var i=1;i<P.length;i++){
+    var a=P[i-1],b=P[i],cl=Math.cos((a.la+b.la+2*la)/4*D2R)*60;
+    var ax=dl(a.lo)*cl,ay=(a.la-la)*60,bx=dl(b.lo)*cl,by=(b.la-la)*60,dx=bx-ax,dy=by-ay,L=dx*dx+dy*dy,t=L?Math.max(0,Math.min(1,-(ax*dx+ay*dy)/L)):0;
+    var px=ax+t*dx,py=ay+t*dy,d=Math.sqrt(px*px+py*py);if(d<best) best=d;
+  }
+  return best;
+}
+function apRouteNm(a){var k=routeKey();if(a._rk!==k){a._rk=k;a._rd=k?routeNm(a.la!=null?a.la:apLL(a.ic).la,a.lo!=null?a.lo:apLL(a.ic).lo):0;}return a._rd;}
+var RFIR={k:'',ids:{}};
+function routeFirIds(){var k=routeKey();if(RFIR.k!==k){RFIR.k=k;RFIR.ids={};if(MV.route&&GEO.fir) mapFirSeq(MV.route).forEach(function(f){RFIR.ids[f.id]=1;});}return RFIR.ids;}
 function mapDrawAps(ctx,pal,boxes){
   if(!mapAps) return;
   var s=MV.s,ppn=pxPerNm(),R=MV.route,keyAp={},list=[],useCls=mapS.lay.cls&&aeroT;
@@ -16636,7 +16708,10 @@ function mapDrawAps(ctx,pal,boxes){
       else{if(!showN||a.rl<minRl) return;}
     }
     var lab=key||(cls?(/^(D|A1|A2)$/.test(lk.c)?ppn>=0.12:ppn>=0.45):ppn>=1.0);
-    list.push({a:a,x:x,y:y,lk:lk,lab:lab,small:cls&&!key&&/^(CA|EA|X)$/.test(lk.c)&&ppn<0.45,pr:(MV.sel===a.ic?0:keyAp[a.ic]?1:cls&&lk.st!=='n'?2+['D','A1','A2','CA','EA','X'].indexOf(lk.c)*0.1:5)});
+    if(lab&&!key&&R&&ppn<0.6&&apRouteNm(a)>(ppn<0.3?220:320)) lab=false;
+    var far=!key&&R&&ppn<0.6&&apRouteNm(a)>450;
+    if(far&&cls&&/^(CA|EA|X)$/.test(lk.c)) return;
+    list.push({a:a,x:x,y:y,lk:lk,lab:lab&&!far,far:far,small:(cls&&!key&&/^(CA|EA|X)$/.test(lk.c)&&ppn<0.45)||far,pr:(MV.sel===a.ic?0:keyAp[a.ic]?1:cls&&lk.st!=='n'?2+['D','A1','A2','CA','EA','X'].indexOf(lk.c)*0.1:5)});
   });
   list.sort(function(p,q){return p.pr-q.pr;});
   ctx.font='600 10.5px -apple-system,system-ui,sans-serif';ctx.textBaseline='middle';
@@ -16645,7 +16720,7 @@ function mapDrawAps(ctx,pal,boxes){
   for(var i=list.length-1;i>=0;i--){
     var e=list[i],a=e.a,lk=e.lk,x=e.x,y=e.y,r;
     if(lk.c&&lk.st==='n'){ctx.fillStyle=pal.apNo;ctx.beginPath();ctx.arc(x,y,2.4,0,7);ctx.fill();e.nol=true;continue;}
-    var full=ppn>=0.3||keyAp[a.ic]||MV.sel===a.ic;
+    var full=(ppn>=0.3&&!e.far)||keyAp[a.ic]||MV.sel===a.ic;if(e.far) ctx.globalAlpha=0.55;
     if(lk.c&&lk.c!=='N'){
       r=e.small?5:full?(/^(D|A1|A2)$/.test(lk.c)?9:8):6;
       apCog(ctx,pal,x,y,r,lk.st==='note'?'note':lk.c,full&&!e.small,keyAp[a.ic]);
@@ -16653,11 +16728,13 @@ function mapDrawAps(ctx,pal,boxes){
       r=keyAp[a.ic]?8:full?6:4.6;
       apCog(ctx,pal,x,y,r,'',false,keyAp[a.ic]);
     }
+    ctx.globalAlpha=1;
     if(MV.sel===a.ic){ctx.beginPath();ctx.arc(x,y,r+5.5,0,7);ctx.lineWidth=2.6;ctx.strokeStyle=pal.txt;ctx.stroke();}
-    e.r=r;
+    e.r=r;if(!e.far) boxes.push([x-r-2,y-r-2,x+r+2,y+r+2]);
   }
   list.forEach(function(e){
     if(e.nol||!e.lab) return;var t=e.a.ic,w=ctx.measureText(t).width,x=e.x,y=e.y,r=(e.r||4)*1.3;
+    var own=boxes.filter(function(b){return b[0]===x-e.r-2&&b[1]===y-e.r-2;})[0];if(own) boxes.splice(boxes.indexOf(own),1);
     var tries=[[x+r+4,y,'left'],[x-r-4-w,y,'left'],[x-w/2,y-r-9,'left'],[x-w/2,y+r+9,'left']];
     for(var k=0;k<tries.length;k++){
       var bx=tries[k][0],by=tries[k][1],b=[bx-1,by-7,bx+w+1,by+7];
@@ -16667,6 +16744,7 @@ function mapDrawAps(ctx,pal,boxes){
       ctx.font=(e.pr<=1?'800':'600')+' 10.5px -apple-system,system-ui,sans-serif';
       txtHalo(ctx,t,bx,by,pal);break;
     }
+    if(own) boxes.push(own);
   });
   MV.apShown=list;
 }
@@ -17009,6 +17087,8 @@ var MI={
   clk:sv('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),
   play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>',
   pause:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5.5" width="4" height="13" rx="1" fill="currentColor"/><rect x="13.5" y="5.5" width="4" height="13" rx="1" fill="currentColor"/></svg>',
+  more:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.9" fill="currentColor"/><circle cx="12" cy="12" r="1.9" fill="currentColor"/><circle cx="18.5" cy="12" r="1.9" fill="currentColor"/></svg>',
+  dl:sv('<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/>'),
   gps:sv('<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22"/>')
 };
 function mapOpen(){if(toolOpen&&toolKind==='map'){mapRefresh(true);return;}openTool('map');}
@@ -17016,14 +17096,13 @@ function mapRootEl(){
   if(MV.root) return MV.root;
   var r=document.createElement('div');r.className='rm';
   r.innerHTML='<canvas class="rm-cv" role="img" aria-label="Route map"></canvas>'+
-    '<div class="rm-tl"></div>'+
-    '<div class="rm-tr"><button type="button" class="rm-b" data-m="layers" aria-label="Layers">'+MI.layers+'</button>'+
-    '<button type="button" class="rm-b rm-wx" data-m="wx" aria-label="Weather on the map" aria-pressed="false"><b>WX</b></button>'+
-    '<button type="button" class="rm-b" data-m="route" aria-label="Route">'+MI.route+'</button>'+
-    '<button type="button" class="rm-b" data-m="me" aria-label="Show where I am">'+MI.me+'</button>'+
-    '<button type="button" class="rm-b" data-m="fit" aria-label="Show the whole route">'+MI.fit+'</button>'+
-    '<button type="button" class="rm-b" data-m="near" aria-label="Nearest airports">'+MI.near+'</button>'+
-    '<button type="button" class="rm-b" data-m="meas" aria-label="Measure">'+MI.ruler+'</button></div>'+
+    '<div class="rm-tl"></div><div class="rm-strip"></div>'+
+    '<div class="rm-tr"><div class="rm-grp"><button type="button" class="rm-b" data-m="layers" aria-label="Layers">'+MI.layers+'</button>'+
+    '<button type="button" class="rm-b rm-wx" data-m="wx" aria-label="Weather on the map" aria-pressed="false"><b>WX</b><i class="rm-bdg" hidden></i></button>'+
+    '<button type="button" class="rm-b" data-m="tools" aria-label="More">'+MI.more+'</button></div></div>'+
+    '<div class="rm-tools" hidden></div>'+
+    '<button type="button" class="rm-rc" data-m="me" aria-label="Follow where I am" hidden>'+MI.me+'</button>'+
+    '<div class="rm-scale"><i></i><span></span></div><div class="rm-bl"></div>'+
     '<div class="rm-pop" hidden></div><div class="rm-leg" hidden></div><div class="rm-rainb" hidden></div><div class="rm-bot" hidden></div><div class="rm-card" hidden></div>'+
     '<div class="rm-msg" hidden></div>';
   MV.root=r;MV.cv=r.querySelector('.rm-cv');MV.ctx=MV.cv.getContext('2d');
@@ -17111,47 +17190,85 @@ function apLocal(ic,t){var r=apRecOf(ic),i=r&&r.tz?tzInfo(r.tz,t):null;return i?
 function mapPanels(){
   if(!MV.root) return;
   var r=MV.root,wide=MV.w>=700;r.classList.toggle('wide',wide);
-  r.querySelector('.rm-tl').innerHTML=(sigOn()?mapBannerHTML():'')+'<div class="rm-chips">'+mapChipsHTML()+'</div>';
+  r.querySelector('.rm-tl').innerHTML='';
+  var st=r.querySelector('.rm-strip'),sh=mapStripHTML();if(st._h!==sh){st._h=sh;st.innerHTML=sh;}
+  var bl=r.querySelector('.rm-bl'),blh=mapBlHTML();bl.hidden=!blh||(!wide&&!!MV.card);if(bl._h!==blh){bl._h=blh;bl.innerHTML=blh;}
+  var bd=r.querySelector('.rm-bdg'),sn=sigOn()?sigList().filter(function(s){return s.area;}).length:0;
+  bd.hidden=!sn||!mapS.lay.wx;bd.textContent=sn;bd.classList.toggle('hot',!!(sigOn()&&sigConflicts().length));
+  var rc=r.querySelector('.rm-rc');rc.hidden=!!MV.follow||!MV.pos||(!wide&&!!MV.card);
+  var tl=r.querySelector('.rm-tools');if(!tl.hidden) tl.innerHTML=mapToolsHTML();
   var bot=r.querySelector('.rm-bot'),b=mapBottomHTML();bot.hidden=!b||(!wide&&!!MV.card);if(b) bot.innerHTML=b;
   r.classList.toggle('card-open',!!MV.card);
   r.style.setProperty('--rmbh',(bot.hidden?0:bot.offsetHeight)+'px');
   var leg=r.querySelector('.rm-leg'),lg=mapLegendHTML();leg.hidden=!lg||(!wide&&!!MV.card);if(lg) leg.innerHTML=lg;
   var rb=r.querySelector('.rm-rainb'),rh=mapRainBarHTML();rb.hidden=!rh||(!wide&&!!MV.card);if(rh&&rb.innerHTML!==rh) rb.innerHTML=rh;
   rb.style.marginBottom=!leg.hidden?(leg.offsetHeight+10)+'px':'';
+  var blx=r.querySelector('.rm-bl');if(blx) blx.style.marginBottom=!rb.hidden?(rb.offsetHeight+(leg.hidden?0:leg.offsetHeight+10)+8)+'px':'';
   var card=r.querySelector('.rm-card'),ch=mapCardHTML();card.hidden=!ch;card.classList.toggle('ap',!!(MV.card&&MV.card.k==='ap'));card.classList.toggle('cmpw',!!(MV.card&&MV.card.k==='cmp'));
   // drawing an area or choosing its FIRs: a bar at the top instead of the panels
   var eb=r.querySelector('.rm-edit');if(!eb){eb=document.createElement('div');eb.className='rm-edit';r.appendChild(eb);}
   r.classList.toggle('editing',!!(MV.edit||MV.meas||MV.here));eb.hidden=!(MV.edit||MV.meas||MV.here);if(MV.edit) eb.innerHTML=mapEditBarHTML();else if(MV.here) eb.innerHTML=hereBarHTML();else if(MV.meas) eb.innerHTML=measBarHTML();
-  r.querySelector('[data-m="meas"]').classList.toggle('on',!!MV.meas);
+  function tg(sel,on){var x=r.querySelector(sel);if(x) x.classList.toggle('on',on);}
+  tg('.rm-tools [data-m="meas"]',!!MV.meas);
   if(ch&&card._h!==ch){var same=card._k===mapCardKey(),top=card.scrollTop;card._h=ch;card.innerHTML=ch;card._k=mapCardKey();if(same) card.scrollTop=top;}
-  r.querySelector('[data-m="me"]').classList.toggle('on',!!MV.follow);
-  r.querySelector('[data-m="near"]').classList.toggle('on',!!(MV.card&&MV.card.k==='near'));
+  tg('.rm-tools [data-m="near"]',!!(MV.card&&MV.card.k==='near'));
   var wxb=r.querySelector('[data-m="wx"]');wxb.classList.toggle('on',!!mapS.lay.wx);wxb.setAttribute('aria-pressed',!!mapS.lay.wx);
   if(!r.querySelector('.rm-pop').hidden) r.querySelector('.rm-pop').innerHTML=mapLayersHTML();
 }
-function mapChipsHTML(){
-  var R=MV.route,P=MV.pos,now=Date.now(),h='';
-  if(!R&&!P) return '<div class="rm-chip rm-none"><b>No route yet</b><span>Load the LIDO package in the Briefing, set From and To, or <button type="button" class="lnkbtn" data-m="paste">paste a route</button>.</span></div>';
-  var line1='',line2='';
-  if(P&&P.phase==='pre'){line1='Before departure';line2=R&&R.pts[0].t?'Off '+dayZ(R.pts[0].t,now)+mapHmZ(R.pts[0].t)+' · in '+inLong(R.pts[0].t-now):'';}
-  else if(P&&P.phase==='post'){line1='Landed'+(R?' · '+R.dest:'');line2='';}
+// the strip at the top, as LIDO's data fields: what you need at a glance, one tap for the route sheet
+function mapStripHTML(){
+  var R=MV.route,P=MV.pos,now=Date.now(),wide=MV.w>=700,F=[],alert='';
+  if(!R&&!P) return '<div class="rs-in rs-none"><b>No route yet</b><span>Load the LIDO package in the Briefing, set From and To, or <button type="button" class="lnkbtn" data-m="paste">paste a route</button>.</span></div>';
+  function f(l,v,cl){F.push('<div class="rs-f'+(cl?' '+cl:'')+'"><span>'+l+'</span><b>'+v+'</b></div>');}
+  var fno=brief&&brief.flight&&brief.flight.fno?String(brief.flight.fno).replace(/^UAE/,'EK'):'';
+  if(wide&&R) f(esc(fno||'Route'),esc(R.dep)+' → '+esc(R.dest),'rs-id');
+  if(P&&P.phase==='pre'){
+    f('Off',R&&R.pts[0].t?dayZ(R.pts[0].t,now)+mapHmZ(R.pts[0].t):'–');
+    f('In',R&&R.pts[0].t?esc(inLong(R.pts[0].t-now)):'–');
+    if(R&&R.pts[0].t!=null&&R.pts[R.pts.length-1].t!=null) f('Flight',esc(inMin(R.pts[R.pts.length-1].t-R.pts[0].t)));
+  }else if(P&&P.phase==='post'){f('Landed',esc(R?R.dest:''));}
   else if(P){
-    var togo=R&&P.d!=null?R.total-P.d:null,eta=R?R.pts[R.pts.length-1].t:null;
-    line1=(togo!=null?nmFmt(togo)+' to go':'')+(eta&&eta>now?' · '+inMin(eta-now):'');
-    var ao=R&&R.adj||0,aa=mapS.adj&&R&&mapS.adj.k===R.akey?mapS.adj:null;
-    line2=(MV.curFir?MV.curFir.name+' FIR · ':'')+(P.gps?'GPS'+(P.gs?' · '+Math.round(P.gs)+' kt':''):aa&&aa.src==='gps'?'Last GPS '+mapHmZ(aa.at):'By the plan')+(Math.abs(ao)>=30000?' · '+adjTxt(ao):P.gps?'':'’s times');
-  }else{line1=R.dep+' → '+R.dest;line2='No times: GPS shows where you are';}
-  h+='<button type="button" class="rm-chip" data-m="routeInfo"><b>'+esc(line1)+'</b>'+(line2?'<span>'+esc(line2)+'</span>':'')+'</button>';
-  if(R&&R.pts[0].t!=null&&(!P||P.phase==='pre')&&R.pts[0].t-now<4*3600000&&!PREP.busy){var pd=prepDone();if(!pd||now-pd.at>3*3600000) h+='<button type="button" class="rm-chip sm rm-prepc" data-m="prepShow"><b>Load the flight’s weather</b><span>for the whole route, to use without internet</span></button>';}
-  if(mapS.lay.sun){var sc=sunChip();if(sc) h+=sc;}
-  if(sigOn()){var n=sigList().filter(function(s){return s.area;}).length;
-    h+='<button type="button" class="rm-chip sm" data-m="sigs"><b>'+(n?n+' SIGMET'+(n===1?'':'s'):'No SIGMETs')+'</b><span>'+esc(sigSrcTxt())+'</span></button>';}
-  // winds aloft: which level is shown (tap for the next one)
-  if(wxOn('wind')){var WD=windNow();h+='<button type="button" class="rm-chip sm" data-m="windLv"><b>Winds FL'+windFl()+'</b><span>'+(WD?'for '+mapHmZ(WD.t)+' · tap for another level':mwSt('wind').busy?'loading…':esc(mwSt('wind').err||'not loaded yet'))+'</span></button>';}
-  // a scenario other than All: say so, as only some airports are coloured (change it in Layers)
-  if(mapS.lay.cls&&aeroT&&mapS.sc!=='all'){var sn=(AC_SCEN.filter(function(c){return c[0]===mapS.sc;})[0]||[])[1]||'';
-    h+='<button type="button" class="rm-chip sm" data-m="layers"><b>'+esc(sn)+'</b><span>'+esc(SC_SUB[mapS.sc])+'</span></button>';}
+    var togo=R&&P.d!=null?R.total-P.d:null,eta=R?R.pts[R.pts.length-1].t:null,ao=R&&R.adj||0;
+    if(togo!=null) f('To go',esc(nmFmt(togo)));
+    if(eta) f('ETA',mapHmZ(eta)+(eta>now?' <small>'+esc(inMin(eta-now))+'</small>':''));
+    if(MV.curFir) f('FIR',esc(MV.curFir.name));
+    f(P.gps?'GPS':'Position',P.gps?(P.gs?Math.round(P.gs)+' kt':'–'):(Math.abs(ao)>=30000?esc(adjTxt(ao)):'By plan'),wide?'':'rs-opt');
+  }else f('Route',esc(R.dep)+' → '+esc(R.dest));
+  if(mapS.lay.sun&&wide){var S=sunInfo(),nx=S?S.ev.filter(function(e){return e.t>now&&(e.k==='set'||e.k==='rise');})[0]:null;if(nx) f(nx.k==='set'?'Sunset':'Sunrise',dayZ(nx.t,now)+mapHmZ(nx.t));}
+  // what needs you now: a hazard on the route; the flight's weather to load
+  var c=sigOn()?sigConflicts()[0]:null;
+  if(c){var hz=(HZ[c.sg.hz]||HZ.TS)[0];
+    alert='<button type="button" class="rs-al" data-m="sig" data-i="'+esc(c.sg.id)+'">'+MI.warn+'<span><b>'+esc(hz)+' on route'+(c.t0>now?' in '+inMin(c.t0-now):' now')+'</b><small>'+mapHmZ(c.t0)+'–'+mapHmZ(c.t1)+' · '+esc(c.sg.firName||c.sg.fir)+(c.sg.lv.t<99900?' · FL'+Math.round(c.sg.lv.t/100):'')+'</small></span></button>';}
+  else if(R&&R.pts[0].t!=null&&(!P||P.phase==='pre')&&R.pts[0].t-now<4*3600000&&!PREP.busy){var pd=prepDone();if(!pd||now-pd.at>3*3600000) alert='<button type="button" class="rs-al rs-act" data-m="prepShow">'+MI.dl+'<span><b>Load the flight’s weather</b><small>to use without internet</small></span></button>';}
+  return '<button type="button" class="rs-in" data-m="routeInfo" aria-label="Route">'+F.join('')+'</button>'+alert;
+}
+// the ⋯ menu: everything else, with words
+function mapToolsHTML(){
+  var R=MV.route,P=MV.pos,now=Date.now(),I=[];
+  function it(m,ic,t,s,on){I.push('<button type="button" class="rt-i'+(on?' on':'')+'" data-m="'+m+'"><i>'+ic+'</i><span><b>'+t+'</b>'+(s?'<small>'+s+'</small>':'')+'</span></button>');}
+  if(R) it('fit',MI.fit,'Whole route','');
+  if(MV.pos) it('me',MI.me,'Follow where I am',MV.follow?'On':'',!!MV.follow);
+  if(R) it('route',MI.route,'Route and FIRs','Times, FIRs, ahead or behind');
+  it('near',MI.near,'Nearest airports','Diversion: compare them');
+  it('meas',MI.ruler,'Measure','Distance, track and time',!!MV.meas);
+  if(sigOn()){var n=sigList().filter(function(s){return s.area;}).length;it('sigs',MI.warn,n?n+' SIGMET'+(n===1?'':'s'):'No SIGMETs',esc(sigSrcTxt()));}
+  if(mapS.lay.sun&&sunInfo()) it('sun',MI.sun,'Day and night','Sunset and sunrise for you');
+  if(R&&R.pts[0].t!=null&&(!P||P.phase==='pre')) it('prepShow',MI.dl,'Load the flight’s weather','For the whole route, offline');
+  return I.join('');
+}
+// bottom left, small: the wind level when winds are on
+function mapBlHTML(){
+  var h='';
+  if(wxOn('wind')){var WD=windNow();h+='<button type="button" class="rm-pill" data-m="windLv"><b>FL'+windFl()+'</b><span>winds'+(WD?' '+mapHmZ(WD.t):mwSt('wind').busy?' loading':'')+'</span></button>';}
+  if(mapS.lay.cls&&aeroT&&mapS.sc!=='all'){var sn=(AC_SCEN.filter(function(c){return c[0]===mapS.sc;})[0]||[])[1]||'';h+='<button type="button" class="rm-pill" data-m="layers"><b>'+esc(sn)+'</b><span>'+esc(SC_SUB[mapS.sc])+'</span></button>';}
   return h;
+}
+// the scale: a round number of NM, about 90 px
+function mapScaleUpd(){
+  if(!MV.root||!MV.w) return;var ppn=pxPerNm();if(!(ppn>0)) return;
+  var S=[1,2,5,10,20,25,50,100,200,250,500,1000,2000],nm=S[0];for(var i=0;i<S.length;i++){if(S[i]*ppn<=110) nm=S[i];}
+  var k=nm+'|'+Math.round(nm*ppn);if(MV.scK===k) return;MV.scK=k;
+  var e=MV.root.querySelector('.rm-scale');if(!e) return;e.querySelector('i').style.width=Math.round(nm*ppn)+'px';e.querySelector('span').textContent=nm+' NM';
 }
 function sigSrcTxt(){
   var pk=brief&&brief.wxMade,now=Date.now(),on=sigOnline.at&&now-sigOnline.at<6*3600000;
@@ -17159,21 +17276,10 @@ function sigSrcTxt(){
   if(pk) return 'from the package, '+mapHmZ(pk);
   return natOn()||state.settings.wxUrl?'none loaded yet':'load the LIDO package';
 }
-// only while a sunset or sunrise is still ahead; the rest is in Layers, Day and night
 // a time a day or more away: with its weekday; how long: in days and hours
 var WDAY=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 function dayZ(t,now){return t-now>=20*3600000?WDAY[new Date(t).getUTCDay()]+' ':'';}
 function inLong(ms){if(ms<20*3600000) return inMin(ms);var h=Math.round(ms/3600000);return Math.floor(h/24)+' d '+(h%24)+' h';}
-function sunChip(){
-  var S=sunInfo(),now=Date.now();if(!S) return '';
-  var nx=S.ev.filter(function(e){return e.t>now&&(e.k==='set'||e.k==='rise');})[0];if(!nx) return '';
-  return '<button type="button" class="rm-chip" data-m="sun"><i class="rm-ci">'+(nx.k==='set'?MI.set:MI.sun)+'</i><b>'+(nx.k==='set'?'Sunset':'Sunrise')+' for you '+dayZ(nx.t,now)+mapHmZ(nx.t)+'</b><span>in '+esc(inLong(nx.t-now))+'</span></button>';
-}
-function mapBannerHTML(){
-  var c=sigConflicts()[0];if(!c) return '';
-  var now=Date.now(),hz=(HZ[c.sg.hz]||HZ.TS)[0].toLowerCase();
-  return '<button type="button" class="rm-banb" data-m="sig" data-i="'+esc(c.sg.id)+'">'+MI.warn+'<span><b>Your route crosses '+esc(hz)+(c.t0>now?' in '+inMin(c.t0-now):' now')+'</b><small>'+mapHmZ(c.t0)+'–'+mapHmZ(c.t1)+' · '+esc(c.sg.firName||c.sg.fir)+(c.sg.lv.t<99900?' · tops FL'+Math.round(c.sg.lv.t/100):'')+'</small></span></button>';
-}
 // the bottom panel is gone: the scenario and the class key are in Layers, the nearest airports behind a button
 function mapBottomHTML(){return '';}
 var SC_SUB={all:'any class',dire:'D · A1 · A2 · CA · EA',ets:'D · A1 · A2 · CA',med:'D · A1 · A2',alt:'D · A1 · A2'};
@@ -17313,8 +17419,10 @@ function mapClick(e){
   var b=e.target.closest('[data-m]');if(!b||!MV.root.contains(b)) return;
   var k=b.getAttribute('data-m'),v=b.getAttribute('data-v'),pop=MV.root.querySelector('.rm-pop');
   if(b.tagName==='SELECT') return;
+  if(k!=='tools'){var tlx=MV.root.querySelector('.rm-tools');if(tlx&&!tlx.hidden) tlx.hidden=true;}
   switch(k){
-    case 'layers': pop.hidden=!pop.hidden;if(!pop.hidden) pop.innerHTML=mapLayersHTML();break;
+    case 'layers': MV.root.querySelector('.rm-tools').hidden=true;pop.hidden=!pop.hidden;if(!pop.hidden) pop.innerHTML=mapLayersHTML();break;
+    case 'tools': var tlm=MV.root.querySelector('.rm-tools');pop.hidden=true;tlm.hidden=!tlm.hidden;if(!tlm.hidden) tlm.innerHTML=mapToolsHTML();break;
     case 'layersX': pop.hidden=true;break;
     case 'areaNew': pop.hidden=true;areaSheet(areaNewW());break;
     case 'areaEdit': var ae=areaById(v);if(ae) areaSheet(areaEditW(ae));break;
@@ -18034,7 +18142,7 @@ function mapRelief(ctx,pal){
   gl.viewport(0,0,W,H);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
   gl.uniform2f(U.uRes,W,H);gl.uniform1f(U.uDpr,MV.dpr);gl.uniform1f(U.uS,MV.s);gl.uniform1f(U.uOx,MV.ox);gl.uniform1f(U.uOy,MV.oy);
   gl.uniform1f(U.uC,MV.cth);gl.uniform1f(U.uN,MV.sth);gl.uniform1f(U.uSl0,MV.sl0);gl.uniform1f(U.uCl0,MV.cl0);gl.uniform1f(U.uLo0,MV.lo0*D2R);
-  if(pal.dark){gl.uniform3f(U.uCol,0.78,0.62,0.44);gl.uniform1f(U.uA,0.42);}else{gl.uniform3f(U.uCol,0.48,0.31,0.14);gl.uniform1f(U.uA,0.8);}
+  if(pal.dark){gl.uniform3f(U.uCol,0.78,0.62,0.44);gl.uniform1f(U.uA,0.26);}else{gl.uniform3f(U.uCol,0.48,0.31,0.14);gl.uniform1f(U.uA,0.45);}
   gl.uniform1i(U.uT,0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
   ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(c,0,0);ctx.restore();
 }
@@ -18271,10 +18379,12 @@ function mapWinds(ctx,pal,boxes){
     ctx.restore();
   });
   // barbs where there's room
-  var put=[];
+  var put=[],near=MV.route&&pxPerNm()<0.6,gx=near?120:96,gy=near?96:80;
   (W.grid||[]).forEach(function(g){
     var q=scr(g.la,g.lo);if(!q.ok||q.x<10||q.y<10||q.x>MV.w-10||q.y>MV.h-10) return;
-    for(var i=0;i<put.length;i++) if(Math.abs(put[i][0]-q.x)<96&&Math.abs(put[i][1]-q.y)<80) return;
+    if(near){if(g._rk!==routeKey()){g._rk=routeKey();g._rd=routeNm(g.la,g.lo);}if(g._rd>300) return;}
+    for(var i=0;i<put.length;i++) if(Math.abs(put[i][0]-q.x)<gx&&Math.abs(put[i][1]-q.y)<gy) return;
+    if(boxHit(boxes,[q.x-16,q.y-16,q.x+16,q.y+16])) return;
     put.push([q.x,q.y]);windBarb(ctx,q.x,q.y,g.d,g.s,mapRot({la:g.la,lo:g.lo}),col);
   });
 }

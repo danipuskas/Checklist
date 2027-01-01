@@ -202,6 +202,24 @@ it uses Open-Meteo's model forecast and says so. Online, it loads a fresh one wh
 the last one stays on the device (12 airports) and keeps working offline, e.g. in flight: the columns start from the
 time now, up to about 3½ days after it was loaded, and the footer says when. Update on the package card loads it again. It needs no weather relay. Not in it yet: the cloud ceiling (Bright Sky doesn't give it),
 so there's no ceiling row or VFR/IFR bar.
+ROUTE MAP: LIDO-LIKE AND TIDY (v164):
+- The chart first, little on top of it. The LIDO look stays (amber route with yellow waypoint tags, airport symbols,
+  purple FIRs, grid, MORA).
+- One strip at the top, like LIDO's data fields: flight and route, TO GO, ETA with the time left, FIR, position (GPS
+  speed, or by the plan / ahead or behind). Before departure: OFF, IN, FLIGHT. Landed: LANDED. Tap it for the route
+  sheet. On the iPhone: TO GO, ETA, FIR.
+- Under it, only what needs you now: a hazard on your route (red, tap for the SIGMET), or before departure "Load the
+  flight's weather".
+- Three buttons instead of seven, in one group: Layers, WX (with the number of SIGMETs, red when one crosses your
+  route) and ⋯. The ⋯ menu has Whole route, Follow where I am, Route and FIRs, Nearest airports, Measure, the SIGMET
+  list (with weather on), Day and night (with it shown) and, before departure, Load the flight's weather.
+- The recentre arrow (bottom right) only shows when the map isn't following you.
+- A scale bar at the bottom right. The wind level and a diversion scenario other than All are small pills at the
+  bottom left.
+- Zoomed out with a route: airport names only within about 220 NM of it, airports far from it small and faint, FIR
+  names only for the FIRs you fly through (zoom in and it's all there), in a lighter purple; wind barbs only along the
+  route; no label on a SIGMET label or a barb. Terrain shading lighter.
+
 ROUTE MAP: RAIN FIXES (v163):
 - The satellite's rain is left out for now. EUMETSAT draws it in its own colours (and paints a colour where it found no
   rain); the app couldn't read their colour legend, so it showed their colours as they were: pale hatched areas that
