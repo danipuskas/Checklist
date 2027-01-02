@@ -4028,6 +4028,17 @@ function normDec(o,it){
   return o;
 }
 function normFirNotes(a){return Array.isArray(a)?a.filter(function(x){return x&&/^[A-Z0-9]{2,6}$/.test(str(x.f))&&str(x.t).trim();}).map(function(x){return {id:str(x.id)||uid(),f:x.f,t:str(x.t).slice(0,2000),at:+x.at||0};}).slice(0,300):[];}
+// a link as typed: www.x.com or x.com/page gets https:// in front; a web address pasted into the name box moves across
+function areaLinkFix(l){
+  l=l&&typeof l==='object'?l:{};var n=str(l.n).trim(),u=str(l.u).trim();
+  function fix(v){
+    var m=v.match(/https?:\/\/[^\s<>"]+/i);if(m) return m[0];
+    v=v.replace(/^[<(]+|[>).,;]+$/g,'');
+    return /^(www\.)?[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}([\/?#:][^\s<>"]*)?$/i.test(v)?'https://'+v:'';
+  }
+  var f=u?fix(u):'';if(!u&&n){f=fix(n);if(f) n='';}
+  return {n:n.slice(0,80),u:f.slice(0,600)};
+}
 function normAreas(a){
   var K=['red','orange','yellow','green','teal','blue','purple','grey'],LV=/^(SFC|GND|UNL|FL\d{2,3}|\d{3,5}(FT)?)$/;
   return Array.isArray(a)?a.filter(function(x){return x&&typeof x==='object'&&str(x.t).trim();}).slice(0,80).map(function(x){
@@ -4035,7 +4046,7 @@ function normAreas(a){
     var firs=Array.isArray(x.firs)?x.firs.map(function(f){return str(f).toUpperCase();}).filter(function(f,i,A){return /^[A-Z0-9]{2,8}$/.test(f)&&A.indexOf(f)===i;}).slice(0,40):[];
     var lo=str(x.lo).toUpperCase().replace(/\s+/g,''),hi=str(x.hi).toUpperCase().replace(/\s+/g,'');
     return {id:str(x.id)||uid(),t:str(x.t).trim().slice(0,60),c:K.indexOf(x.c)>=0?x.c:'red',d:str(x.d).slice(0,4000),
-      links:Array.isArray(x.links)?x.links.filter(function(l){return l&&/^https?:\/\/\S+$/i.test(str(l.u).trim());}).slice(0,12).map(function(l){return {n:str(l.n).trim().slice(0,80),u:str(l.u).trim().slice(0,600)};}):[],
+      links:Array.isArray(x.links)?x.links.map(areaLinkFix).filter(function(l){return l.u;}).slice(0,12):[],
       firs:firs,pts:pts.length>=3?pts:[],lo:LV.test(lo)?lo:'',hi:LV.test(hi)?hi:'',until:+x.until>0?+x.until:0,off:!!x.off,at:+x.at||0};
   }).filter(function(x){return x.firs.length||x.pts.length;}):[];
 }
@@ -4182,7 +4193,7 @@ function normDest(d){
   if(!d||typeof d!=='object'||typeof d.tz!=='string'||!d.tz) return null;
   return {icao:str(d.icao).toUpperCase().slice(0,4),tz:d.tz,name:str(d.name).slice(0,80)};
 }
-var APP_VERSION='165';
+var APP_VERSION='166';
 var TEXT_SIZES=[[0.7,'Extra small',10],[0.8,'Small',12],[0.9,'Medium',14],[1,'Default',16],[1.2,'Large',20]];
 var THEMES=[['auto','Auto','Follows the iPad, light or dark'],['light','Light','Always light'],['dark','Dark','Always dark'],['night','Night','Dimmed colours for the flight deck at night'],['red','Red','Red only, to keep your night vision']],themeMeta=null;
 function applyTheme(){
@@ -4521,11 +4532,11 @@ function iconLinksHTML(links){
 }
 // anything in square brackets in a check, like [FCOM] or [QRH 2.3], shows as a small tag
 function refTags(h){return h.replace(/\[([^\[\]<>\n]{1,30})\]/g,function(m,x){x=x.trim();return x?'<span class="rtag">'+x+'</span>':m;});}
-function linkify(escaped){
-  return escaped.replace(/\b([a-z][a-z0-9+.-]{1,24}:\/\/[^\s<]+)/gi,function(m){
+function linkify(escaped){ // web addresses with a scheme, and www. ones without
+  return escaped.replace(/\b([a-z][a-z0-9+.-]{1,24}:\/\/[^\s<]+|www\.[a-z0-9-]+\.[^\s<]+)/gi,function(m){
     if(/^(javascript|data|vbscript):/i.test(m)) return m;
     var t=m.match(/[.,;:!?)\]]+$/),tail=t?t[0]:'',u=tail?m.slice(0,-tail.length):m;
-    return '<a href="'+u+'" target="_blank" rel="noopener">'+u+'</a>'+tail;
+    return '<a href="'+(/^www\./i.test(u)?'https://':'')+u+'" target="_blank" rel="noopener">'+u+'</a>'+tail;
   });
 }
 
@@ -16550,7 +16561,6 @@ function mapDraw(){
   if(sigOn()) wxDrawSig(ctx,pal,now);
   ctx.setTransform(dpr,0,0,dpr,0,0);
   var boxes=[];
-  if(lay.areas) mapAreaLabels(ctx,pal,boxes);
   if(lay.nat) mapNat(ctx,pal,boxes);
   if(wxOn('wind')) mapWinds(ctx,pal,boxes);
   if(wxOn('tc')) mapCyclones(ctx,pal,boxes);
@@ -16618,6 +16628,7 @@ function mapDraw(){
   }
   if(MV.lp){var lq=scr(MV.lp.la,MV.lp.lo);if(lq.ok){ctx.fillStyle='#d9771e';ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(lq.x,lq.y,7,0,7);ctx.fill();ctx.stroke();boxes.push([lq.x-10,lq.y-10,lq.x+10,lq.y+10]);}}
   mapDrawAps(ctx,pal,boxes);
+  if(lay.areas) mapAreaLabels(ctx,pal,boxes); // after the airports, so the names go where there's room
   // FIR names last, where there's room: LIDO style, "Baghdad FIR ORBB", bigger for bigger FIRs
   if(lay.fir){
     ctx.textAlign='center';ctx.textBaseline='middle';
@@ -17839,22 +17850,72 @@ function areaHas(a,la,lo){
   for(var i=0;i<a.firs.length;i++){var f=firById(a.firs[i]);if(f&&geoHas(f,la,lo)) return true;}
   return a.pts.length>=3&&ringHas(areaRing(a.pts),la,lo);
 }
-// where its name goes: the label point of its biggest FIR, or the middle of your shape
-function areaLabel(a){
-  var c=MV.alc||(MV.alc={}),k=areaKey(a);if(c[a.id]&&c[a.id].k===k) return c[a.id].v;
-  var best=null,bs=0;
-  a.firs.forEach(function(id){var f=firById(id);if(!f) return;var b=f.bb,sz=(b[2]-b[0])*(b[3]-b[1])*Math.cos((b[0]+b[2])/2*D2R);
-    if(sz>bs){bs=sz;best={la:f.la,lo:f.lo,r:Math.min(b[2]-b[0],(b[3]-b[1])*Math.cos((b[0]+b[2])/2*D2R))*30};}});
-  if(a.pts.length>=3){
-    var A=0,x=0,y=0,P=a.pts,la0=1e9,la1=-1e9,lo0=1e9,lo1=-1e9;
-    for(var i=0;i<P.length;i++){var p=P[i],q=P[(i+1)%P.length],cr=p[1]*q[0]-q[1]*p[0];A+=cr;x+=(p[1]+q[1])*cr;y+=(p[0]+q[0])*cr;
-      la0=Math.min(la0,p[0]);la1=Math.max(la1,p[0]);lo0=Math.min(lo0,p[1]);lo1=Math.max(lo1,p[1]);}
-    var v=Math.abs(A)>1e-9?{la:y/(3*A),lo:x/(3*A)}:{la:(la0+la1)/2,lo:(lo0+lo1)/2};
-    if(!ringHas(areaRing(P),v.la,v.lo)) v={la:P.reduce(function(s,p){return s+p[0];},0)/P.length,lo:P.reduce(function(s,p){return s+p[1];},0)/P.length};
-    var sz=(la1-la0)*(lo1-lo0)*Math.cos((la0+la1)/2*D2R);
-    if(sz>bs){bs=sz;best={la:v.la,lo:v.lo,r:Math.min(la1-la0,(lo1-lo0)*Math.cos((la0+la1)/2*D2R))*30};}
+// where its name goes: the point furthest inside its biggest outline (the visual middle, not the FIR's own label point,
+// which can sit off to one side), and how much room there is round it (NM)
+function ringLabel(r){
+  var n=r.length/2,k=0;for(var i=0;i<r.length;i+=2) k+=r[i];k=Math.cos(k/n*D2R)||1;
+  var P=[],x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,pl=null;
+  for(var i=0;i<r.length;i+=2){var lo=r[i+1];if(pl!=null) lo=pl+((lo-pl+540)%360)-180;pl=lo;var x=lo*k,y=r[i];P.push(x,y);
+    x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);}
+  function dist(x,y){ // + inside, − outside
+    var ins=false,m=Infinity;
+    for(var i=0,j=P.length-2;i<P.length;j=i,i+=2){
+      var ax=P[i],ay=P[i+1],bx=P[j],by=P[j+1];
+      if((ay>y)!==(by>y)&&x<(bx-ax)*(y-ay)/(by-ay)+ax) ins=!ins;
+      var dx=bx-ax,dy=by-ay,L=dx*dx+dy*dy,t=L?Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/L)):0,ex=ax+t*dx-x,ey=ay+t*dy-y;m=Math.min(m,ex*ex+ey*ey);
+    }
+    return (ins?1:-1)*Math.sqrt(m);
   }
+  function cell(x,y,h){var d=dist(x,y);return {x:x,y:y,h:h,d:d,mx:d+h*Math.SQRT2};}
+  var w=x1-x0,h=y1-y0,cs=Math.min(w,h);if(!(cs>0)) return {la:(y0+y1)/2,lo:(x0+x1)/2/k,d:0};
+  var Q=[],best=cell(x0+w/2,y0+h/2,0),prec=Math.max(w,h)/150,guard=0;
+  for(var x=x0;x<x1;x+=cs) for(var y=y0;y<y1;y+=cs) Q.push(cell(x+cs/2,y+cs/2,cs/2));
+  while(Q.length&&guard++<4000){
+    var bi=0;for(var i=1;i<Q.length;i++) if(Q[i].mx>Q[bi].mx) bi=i;
+    var c=Q[bi];Q[bi]=Q[Q.length-1];Q.pop();
+    if(c.d>best.d) best=c;
+    if(c.mx-best.d<=prec) continue;
+    var hh=c.h/2;Q.push(cell(c.x-hh,c.y-hh,hh),cell(c.x+hh,c.y-hh,hh),cell(c.x-hh,c.y+hh,hh),cell(c.x+hh,c.y+hh,hh));
+  }
+  return {la:best.y,lo:((best.x/k+540)%360)-180,d:Math.max(0,best.d)};
+}
+function areaLabel(a){
+  var c=MV.alc||(MV.alc={}),k=a.firs.join(',')+'|'+a.pts.map(function(p){return p[0]+' '+p[1];}).join(',');if(c[a.id]&&c[a.id].k===k) return c[a.id].v;
+  var best=null,bs=0;
+  areaRings(a).forEach(function(r){
+    var la0=1e9,la1=-1e9,lo0=1e9,lo1=-1e9,pl=null;
+    for(var i=0;i<r.length;i+=2){var lo=r[i+1];if(pl!=null) lo=pl+((lo-pl+540)%360)-180;pl=lo;la0=Math.min(la0,r[i]);la1=Math.max(la1,r[i]);lo0=Math.min(lo0,lo);lo1=Math.max(lo1,lo);}
+    var cl=Math.cos((la0+la1)/2*D2R),sz=(la1-la0)*(lo1-lo0)*cl;
+    if(sz>bs){bs=sz;best={ring:r,r:Math.min(la1-la0,(lo1-lo0)*cl)*30};}
+  });
+  if(best){var L=ringLabel(best.ring);best={la:L.la,lo:L.lo,r:best.r,ri:L.d*60};}
   c[a.id]={k:k,v:best};return best;
+}
+// zoomed in, the middle of the whole area can be off the screen or at its edge: the name then goes to the middle of the
+// part you see, and stays there while that is still a good place (so it doesn't hop about as you slide the map)
+function areaSpot(a,L,ov){
+  var vk=[MV.ox,MV.oy,MV.s,MV.th,MV.la0,MV.lo0,MV.w,MV.h,ov.length,L.la,L.lo].join(),C=MV.asc||(MV.asc={});
+  if(C[a.id]&&C[a.id].k===vk) return C[a.id].v; // the map hasn't moved
+  var v=areaSpot0(a,L,ov);C[a.id]={k:vk,v:v};return v;
+}
+function areaSpot0(a,L,ov){
+  var X0=28,X1=MV.w-28,Y0=MV.w>=700?96:84,Y1=MV.h-52,NX=MV.w>=700?13:8,NY=MV.h>=600?9:8,dx=(X1-X0)/(NX-1),dy=(Y1-Y0)/(NY-1);
+  function inOv(x,y){for(var i=0;i<ov.length;i++){var b=ov[i];if(x>b[0]-8&&x<b[2]+8&&y>b[1]-8&&y<b[3]+8) return true;}return false;}
+  var In=[],any=false;
+  for(var j=0;j<NY;j++) for(var i=0;i<NX;i++){var x=X0+i*dx,y=Y0+j*dy,p=scrLL(x,y),h=isFinite(p.la)&&!inOv(x,y)&&areaHas(a,p.la,p.lo);In.push(h);if(h) any=true;}
+  if(!any) return null;
+  function room(x,y){ // px to the nearest sample outside it, or to the edge
+    var m=Math.min(x-X0,X1-x,y-Y0,Y1-y)+Math.min(dx,dy)/2;
+    for(var k=0;k<In.length;k++) if(!In[k]){var ex=X0+(k%NX)*dx-x,ey=Y0+Math.floor(k/NX)*dy-y,d=ex*ex+ey*ey;if(d<m*m) m=Math.sqrt(d);}
+    return m;
+  }
+  var bx=0,by=0,br=-1;
+  for(var k=0;k<In.length;k++) if(In[k]){var x=X0+(k%NX)*dx,y=Y0+Math.floor(k/NX)*dy,rr=room(x,y);if(rr>br+0.5||(Math.abs(rr-br)<=0.5&&Math.abs(x-MV.w/2)+Math.abs(y-MV.h/2)<Math.abs(bx-MV.w/2)+Math.abs(by-MV.h/2))){br=rr;bx=x;by=y;}}
+  function ok(la,lo){var q=scr(la,lo);return q.ok&&q.x>=X0&&q.x<=X1&&q.y>=Y0&&q.y<=Y1&&!inOv(q.x,q.y)&&areaHas(a,la,lo)&&room(q.x,q.y)>=Math.min(0.6*br,140)?q:null;}
+  var G=MV.als||(MV.als={}),s=G[a.id],q;
+  if(s&&(q=ok(s.la,s.lo))) return {x:q.x,y:q.y,room:br};
+  if((q=ok(L.la,L.lo))){G[a.id]={la:L.la,lo:L.lo};return {x:q.x,y:q.y,room:br};}
+  var p=scrLL(bx,by);G[a.id]={la:p.la,lo:p.lo};return {x:bx,y:by,room:br};
 }
 /* drawing: a light fill with a darker band along the inside of the edge, as in LIDO */
 function areaPaint(ctx,pal,s,a,p,sel){
@@ -17874,15 +17935,18 @@ function mapAreaLabels(ctx,pal,boxes){
   areasAll().forEach(function(a){
     if(!areaShown(a,now)||(ed&&ed.id===a.id)) return;
     var L=areaLabel(a);if(!L||L.r*ppn<42) return; // too small on the screen for its name
-    var q=scr(L.la,L.lo);if(!q.ok||q.x<-160||q.y<-40||q.x>MV.w+160||q.y>MV.h+40) return;
+    var q;
+    if(L.ri*ppn>=150){q=areaSpot(a,L,MV.ovl||[]);if(!q||q.room<34) return;} // big on the screen: the middle of the part you see
+    else{q=scr(L.la,L.lo);if(!q.ok||q.x<-160||q.y<-40||q.x>MV.w+160||q.y>MV.h+40) return;}
     var big=L.r*ppn>150,lv=a.lo||a.hi?areaLvTxt(a):'';
     ctx.textAlign='center';ctx.textBaseline='middle';
     ctx.font='700 '+(big?17:14)+'px -apple-system,system-ui,sans-serif';
     var w=ctx.measureText(a.t).width,y=q.y;
-    [0,36,-36,72].some(function(dy){var b=[q.x-w/2-4,q.y+dy-12,q.x+w/2+4,q.y+dy+(lv?24:10)];if(!boxHit(boxes,b)){y=q.y+dy;return true;}return false;});
-    ctx.fillStyle=areaInk(a,pal.dark);txtHalo(ctx,a.t,q.x,y,pal);
-    if(lv){ctx.font='600 '+(big?12:11)+'px -apple-system,system-ui,sans-serif';txtHalo(ctx,lv,q.x,y+(big?17:15),pal);}
-    boxes.push([q.x-w/2-4,y-12,q.x+w/2+4,y+(lv?24:10)]);
+    var x=q.x,y=q.y,T=[[0,0],[0,30],[0,-30],[w/2+24,0],[-w/2-24,0],[0,60],[0,-60],[w/2+24,30],[-w/2-24,-30]];
+    T.some(function(d){var b=[q.x+d[0]-w/2-4,q.y+d[1]-12,q.x+d[0]+w/2+4,q.y+d[1]+(lv?24:10)];if(!boxHit(boxes,b)){x=q.x+d[0];y=q.y+d[1];return true;}return false;});
+    ctx.fillStyle=areaInk(a,pal.dark);txtHalo(ctx,a.t,x,y,pal);
+    if(lv){ctx.font='600 '+(big?12:11)+'px -apple-system,system-ui,sans-serif';txtHalo(ctx,lv,x,y+(big?17:15),pal);}
+    boxes.push([x-w/2-4,y-12,x+w/2+4,y+(lv?24:10)]);
   });
 }
 // while you draw: the corners so far
@@ -18022,6 +18086,8 @@ function areaSheet(W){
     if(!W.t.trim()){toast('Give it a title',2000);var t=document.getElementById('arT');if(t) t.focus();return;}
     var o=normAreas([Object.assign({},W,{id:W.id||uid(),at:Date.now(),firs:W.mode==='fir'?W.firs:[],pts:W.mode==='fir'?[]:W.pts})])[0];
     if(!o){toast(W.mode==='fir'?'Add at least one FIR':'It needs at least 3 corners',2400);return;}
+    var bad=W.links.filter(function(l){return (l.u||l.n||'').trim();}).length-o.links.length;
+    if(bad>0){toast(bad===1?'A link isn’t a web address. Check it, or remove it':'Some links aren’t web addresses. Check them',2800);var B=sheetEl.querySelectorAll('.arLu');if(B.length) B[0].focus();return;}
     var L=areasAll(),i=-1;L.forEach(function(x,j){if(x.id===o.id) i=j;});
     if(i>=0) L[i]=o;else L.push(o);
     save();closeSheet();mapS.lay.areas=true;mapSaveS();MV.card={k:'area',id:o.id};MV.sel=null;mapPanels();mapReq();
@@ -18169,37 +18235,35 @@ function moraLoad(){
 function moraAt(la,lo){if(!MORA) return 0;var r=89-Math.floor(la),c=((Math.floor(lo)+180)%360+360)%360;return r<0||r>179?0:MORA[r*360+c];}
 // one number per box of the printed grid: each 1° square close in, the highest of its four squares on the 2° grid, none further out
 function moraBox(la,lo,st){var m=0;for(var i=0;i<st;i++) for(var j=0;j<st;j++) m=Math.max(m,moraAt(la+i+0.5,lo+j+0.5));return m;}
-// the highest MORA in a block of sy × sx one-degree cells (from la, lo)
-function moraBlock(la,lo,sy,sx){var m=0;for(var i=0;i<sy;i++) for(var j=0;j<sx;j++) m=Math.max(m,moraAt(la+i+0.5,lo+j+0.5));return m;}
-// Grid MORA, as on the chart: one figure a block, at least ~110 × 90 px apart. Where the one-degree cells are too small on
-// the screen (zoomed out, or far north or south, where a degree of longitude shrinks) the blocks get bigger, 2 × 2,
-// 1 × 3, 1 × 5 … and show the highest MORA in the block, so it's never lower than any cell in it. None on top of the route.
+// Grid MORA, as on the chart: one figure in the middle of each box of the grid drawn on the map, the highest MORA in
+// that box. Far north and south a degree of longitude shrinks and the boxes get narrow: then every other box (or every
+// third) has its figure, in a regular pattern, so they don't crowd; zoom in for all of them. None on top of the route.
 function mapMora(ctx,pal,boxes){
   if(!MORA){moraLoad();return;}
-  if(gridStep()>2) return;
-  var degPx=60*pxPerNm(),SY=[1,2,3,5],sy=0;
-  for(var i=0;i<SY.length;i++) if(SY[i]*degPx>=90){sy=SY[i];break;}
-  if(!sy) return;
-  var V=mapViewLL(),la0=Math.max(-60,Math.floor(V.la0/sy)*sy-sy),la1=Math.min(88-sy,Math.ceil(V.la1));
-  // the route on the screen, to keep the figures off it and its waypoint tags
+  var st=gridStep();if(st>2) return;
+  var degPx=60*pxPerNm(),V=mapViewLL(),la0=Math.max(-60,Math.floor(V.la0/st)*st-st),la1=Math.min(90-st,Math.ceil(V.la1/st)*st);
+  // the route on the screen, to keep the figures off the line itself
   var RS=[];if(MV.route){var L=MV.rline||(MV.rline=mapRouteLine(MV.route)),pv=null;L.forEach(function(p){var q=scr(p.la,p.lo);if(q.ok&&pv) RS.push([pv.x,pv.y,q.x,q.y]);pv=q.ok?q:null;});}
   function nearRoute(x,y,r){for(var k=0;k<RS.length;k++){var s=RS[k],dx=s[2]-s[0],dy=s[3]-s[1],L2=dx*dx+dy*dy,t=L2?Math.max(0,Math.min(1,((x-s[0])*dx+(y-s[1])*dy)/L2)):0,ex=s[0]+t*dx-x,ey=s[1]+t*dy-y;if(ex*ex+ey*ey<r*r) return true;}return false;}
-  var big=sy===1?15:14,sm=Math.round(big*0.7),SX=[1,2,3,5,10,15,30,45,90];
+  var big=st===1&&degPx>=150?16:15,sm=Math.round(big*0.7);
+  // 1 box in n across has its figure: the same n for every row on the screen (from the narrowest boxes, up to 82°), so the
+  // pattern is even; closer to the pole, rows get sparser still
+  function need(la){var cw=st*degPx*Math.cos(Math.min(89,Math.abs(la+st/2))*D2R),n=1;while(n*cw<80&&n<12) n++;return n;}
+  var nv=1;for(var la=la0;la<=la1;la+=st){var c=scr(la+st/2,V.c.lo);if(!c.ok||c.y<-40||c.y>MV.h+40) continue;if(Math.abs(la+st/2)<=82) nv=Math.max(nv,need(la));}
   ctx.save();ctx.textBaseline='alphabetic';ctx.textAlign='left';ctx.lineJoin='round';
-  for(var la=la0;la<=la1;la+=sy){
-    var lonPx=degPx*Math.cos((la+sy/2)*D2R),sx=SX[SX.length-1];
-    for(var j=0;j<SX.length;j++) if(SX[j]>=sy&&SX[j]*lonPx>=110){sx=SX[j];break;}
-    var lo0=Math.floor(V.lo0/sx)*sx-sx,lo1=V.lo1>=V.lo0+359?lo0+360+sx:Math.ceil(V.lo1);
-    for(var lo=lo0;lo<=lo1;lo+=sx){
-      var v=moraBlock(la,lo,sy,sx);if(!v) continue;
-      var q=scr(la+sy/2,lo+sx/2);if(!q.ok||q.x<-30||q.y<-30||q.x>MV.w+30||q.y>MV.h+30) continue;
-      if(nearRoute(q.x,q.y,26)) continue;
+  for(var la=la0;la<=la1;la+=st){
+    var row=Math.round(la/st),n=Math.max(nv,need(la));
+    var lo0=Math.floor(V.lo0/st)*st-st,lo1=V.lo1>=V.lo0+359?lo0+360+st:Math.ceil(V.lo1/st)*st;
+    for(var lo=lo0;lo<=lo1;lo+=st){
+      if(n>1&&(((Math.round(lo/st)+row)%n)+n)%n) continue;
+      var v=moraBox(la,lo,st);if(!v) continue;
+      var q=scr(la+st/2,lo+st/2);if(!q.ok||q.x<-30||q.y<-30||q.x>MV.w+30||q.y>MV.h+30) continue;
       var th=String(Math.floor(v/10)),hu=String(v%10),hi=v>=100;
-      ctx.fillStyle=hi?(pal.dark?'rgba(255,120,120,.9)':'rgba(200,32,44,.9)'):(pal.dark?'rgba(200,150,212,.78)':'rgba(140,47,124,.8)');
       ctx.font='italic 600 '+big+'px -apple-system,system-ui,sans-serif';var w1=ctx.measureText(th).width;
       ctx.font='italic 600 '+sm+'px -apple-system,system-ui,sans-serif';var w2=ctx.measureText(hu).width;
-      var x=q.x-(w1+w2)/2,y=q.y+big*0.35,bb=[x-3,y-big-1,x+w1+w2+4,y+5];
-      if(boxes&&boxHit(boxes,bb)) continue;
+      var x=q.x-(w1+w2)/2,y=q.y+big*0.35,bb=[x-2,y-big+2,x+w1+w2+3,y+3];
+      if(nearRoute(q.x,q.y-big*0.15,13)||(boxes&&boxHit(boxes,bb))) continue;
+      ctx.fillStyle=hi?(pal.dark?'rgba(255,120,120,.9)':'rgba(200,32,44,.9)'):(pal.dark?'rgba(205,155,218,.82)':'rgba(140,47,124,.84)');
       ctx.lineWidth=2.6;ctx.strokeStyle=pal.halo;
       ctx.font='italic 600 '+big+'px -apple-system,system-ui,sans-serif';ctx.strokeText(th,x,y);ctx.fillText(th,x,y);
       ctx.font='italic 600 '+sm+'px -apple-system,system-ui,sans-serif';ctx.strokeText(hu,x+w1+0.5,y+2);ctx.fillText(hu,x+w1+0.5,y+2);

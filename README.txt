@@ -202,6 +202,20 @@ it uses Open-Meteo's model forecast and says so. Online, it loads a fresh one wh
 the last one stays on the device (12 airports) and keeps working offline, e.g. in flight: the columns start from the
 time now, up to about 3½ days after it was loaded, and the footer says when. Update on the package card loads it again. It needs no weather relay. Not in it yet: the cloud ceiling (Bright Sky doesn't give it),
 so there's no ceiling row or VFR/IFR bar.
+ROUTE MAP: AREA NAMES, AREA LINKS, GRID MORA ON THE GRID (v166):
+- Your areas: the name now sits in the visual middle of the area, not at the FIR's own label point (which could be off to
+  one side). Zoomed in, when the middle is off the screen or at its edge, the name moves to the middle of the part you
+  see, and stays put as you slide the map while that's still a good place. Names now go after the airports, so they
+  find a clear spot instead of sitting under an airport symbol.
+- Links: a link typed without https:// (www.faa.gov/…, faa.gov) was dropped when you saved the area, with no warning.
+  It now gets https:// added. A web address pasted into the name box is moved to the address box, and a link that
+  still isn't a web address stops the save with a message, so nothing disappears. In the description, www. addresses
+  become links too (before, only ones starting with https:// did). Taps open in Safari, as before.
+- Grid MORA: each figure is back in the middle of a box of the grid drawn on the map, showing the highest MORA in that
+  box (v165 used blocks that didn't match the drawn grid, so figures sat on lines and in odd places). Where the boxes
+  get narrow, far north and south, every other box (or every third) has its figure, in an even pattern across the whole
+  screen; zoom in for all of them. Figures give way only to the route line itself, labels and panels.
+
 ROUTE MAP: GRID MORA NOT CROWDED (v165):
 - One MORA figure per block, at least about 110 × 90 points apart on the screen. Where the one-degree cells are small
   (zoomed out, or far north or south, where a degree of longitude shrinks) the blocks get bigger: 2 × 2, 2 × 3, 2 × 5 …
