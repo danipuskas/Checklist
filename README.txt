@@ -202,6 +202,13 @@ it uses Open-Meteo's model forecast and says so. Online, it loads a fresh one wh
 the last one stays on the device (12 airports) and keeps working offline, e.g. in flight: the columns start from the
 time now, up to about 3½ days after it was loaded, and the footer says when. Update on the package card loads it again. It needs no weather relay. Not in it yet: the cloud ceiling (Bright Sky doesn't give it),
 so there's no ceiling row or VFR/IFR bar.
+ROUTE MAP: APP LINKS IN YOUR AREAS (v167):
+- An area's links can now be an app's own link, not only a web address: a document in DocuNet, a file in Files, or
+  any link that starts with the app's name and a colon. It's kept exactly as pasted (spaces become %20), the card
+  shows "Opens in …" under its name, and a tap opens that app straight away (web links still open in Safari).
+- The message when a link can't be opened now says what to paste. App links in a description are tappable too, if
+  they have :// in them.
+
 ROUTE MAP: AREA NAMES, AREA LINKS, GRID MORA ON THE GRID (v166):
 - Your areas: the name now sits in the visual middle of the area, not at the FIR's own label point (which could be off to
   one side). Zoomed in, when the middle is off the screen or at its edge, the name moves to the middle of the part you

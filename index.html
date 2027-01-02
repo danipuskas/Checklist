@@ -4028,16 +4028,20 @@ function normDec(o,it){
   return o;
 }
 function normFirNotes(a){return Array.isArray(a)?a.filter(function(x){return x&&/^[A-Z0-9]{2,6}$/.test(str(x.f))&&str(x.t).trim();}).map(function(x){return {id:str(x.id)||uid(),f:x.f,t:str(x.t).slice(0,2000),at:+x.at||0};}).slice(0,300):[];}
-// a link as typed: www.x.com or x.com/page gets https:// in front; a web address pasted into the name box moves across
+// a link as typed: www.x.com or x.com/page gets https:// in front; an app's own link (a document in DocuNet, say:
+// anything that starts with its name and a colon) is kept as it is; a link pasted into the name box moves across
 function areaLinkFix(l){
   l=l&&typeof l==='object'?l:{};var n=str(l.n).trim(),u=str(l.u).trim();
   function fix(v){
+    v=v.replace(/^[<"'\s]+|[>"'\s]+$/g,'');
+    if(/^(javascript|data|vbscript|blob|about):/i.test(v)) return '';
+    if(/^[a-z][a-z0-9+.-]{1,40}:\S/i.test(v)&&!/^[a-z0-9-]+\.[a-z]{2,}:\d/i.test(v)) return v.replace(/\s/g,'%20'); // app or web link
     var m=v.match(/https?:\/\/[^\s<>"]+/i);if(m) return m[0];
-    v=v.replace(/^[<(]+|[>).,;]+$/g,'');
+    v=v.replace(/^[(]+|[).,;]+$/g,'');
     return /^(www\.)?[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}([\/?#:][^\s<>"]*)?$/i.test(v)?'https://'+v:'';
   }
   var f=u?fix(u):'';if(!u&&n){f=fix(n);if(f) n='';}
-  return {n:n.slice(0,80),u:f.slice(0,600)};
+  return {n:n.slice(0,80),u:f.slice(0,1500)};
 }
 function normAreas(a){
   var K=['red','orange','yellow','green','teal','blue','purple','grey'],LV=/^(SFC|GND|UNL|FL\d{2,3}|\d{3,5}(FT)?)$/;
@@ -4193,7 +4197,7 @@ function normDest(d){
   if(!d||typeof d!=='object'||typeof d.tz!=='string'||!d.tz) return null;
   return {icao:str(d.icao).toUpperCase().slice(0,4),tz:d.tz,name:str(d.name).slice(0,80)};
 }
-var APP_VERSION='166';
+var APP_VERSION='167';
 var TEXT_SIZES=[[0.7,'Extra small',10],[0.8,'Small',12],[0.9,'Medium',14],[1,'Default',16],[1.2,'Large',20]];
 var THEMES=[['auto','Auto','Follows the iPad, light or dark'],['light','Light','Always light'],['dark','Dark','Always dark'],['night','Night','Dimmed colours for the flight deck at night'],['red','Red','Red only, to keep your night vision']],themeMeta=null;
 function applyTheme(){
@@ -4536,7 +4540,8 @@ function linkify(escaped){ // web addresses with a scheme, and www. ones without
   return escaped.replace(/\b([a-z][a-z0-9+.-]{1,24}:\/\/[^\s<]+|www\.[a-z0-9-]+\.[^\s<]+)/gi,function(m){
     if(/^(javascript|data|vbscript):/i.test(m)) return m;
     var t=m.match(/[.,;:!?)\]]+$/),tail=t?t[0]:'',u=tail?m.slice(0,-tail.length):m;
-    return '<a href="'+(/^www\./i.test(u)?'https://':'')+u+'" target="_blank" rel="noopener">'+u+'</a>'+tail;
+    var web=/^(https?:|www\.)/i.test(u); // a web page opens in Safari; an app's own link opens the app
+    return '<a href="'+(/^www\./i.test(u)?'https://':'')+u+'"'+(web?' target="_blank" rel="noopener"':'')+'>'+u+'</a>'+tail;
   });
 }
 
@@ -17823,7 +17828,8 @@ function areaWhere(a){
   if(a.pts.length>=3) f.push('your shape');
   return f.length>2?f.slice(0,2).join(', ')+' and '+(f.length-2)+' more':f.join(', ');
 }
-function hostOf(u){try{return new URL(u).hostname.replace(/^www\./,'');}catch(_){return u;}}
+// under a link's name: the website, or the app it opens in
+function hostOf(u){if(!/^https?:/i.test(u)){var sc=(String(u).match(/^([a-z][a-z0-9+.-]*):/i)||[])[1];if(sc){var K={shareddocuments:'Files',ibooks:'Books','itms-books':'Books',mailto:'Mail',tel:'Phone'};return 'Opens in '+(K[sc.toLowerCase()]||sc.replace(/[-.+]/g,' '));}}try{return new URL(u).hostname.replace(/^www\./,'');}catch(_){return u;}}
 function areaRing(pts){var r=[];pts.forEach(function(p){r.push(p[0],p[1]);});if(pts.length) r.push(pts[0][0],pts[0][1]);return r;}
 function areaRings(a){
   var R=[];
@@ -17982,7 +17988,7 @@ function mapAreaCard(id){
       (x.t0?' '+(x.now?'until '+mapHmZ(x.t1):mapHmZ(x.t0)+'–'+mapHmZ(x.t1))+' · '+inMin(x.t1-(x.now?Date.now():x.t0)):' for '+nmFmt(x.d1-x.d0))+lv+'</span></div>';
   }
   if(a.d) h+='<div class="rm-ad">'+linkify(esc(a.d)).replace(/\n/g,'<br>')+'</div>';
-  if(a.links.length) h+='<div class="rm-lks">'+a.links.map(function(l){return '<a class="rm-lk" href="'+esc(safeUrl(l.u))+'" target="_blank" rel="noopener">'+MI.link+'<span><b>'+esc(l.n||hostOf(l.u))+'</b><small>'+esc(hostOf(l.u))+'</small></span>'+I.ext+'</a>';}).join('')+'</div>';
+  if(a.links.length) h+='<div class="rm-lks">'+a.links.map(function(l){return '<a class="rm-lk" href="'+esc(safeUrl(l.u))+'"'+(/^https?:/i.test(l.u)?' target="_blank" rel="noopener"':'')+'>'+MI.link+'<span><b>'+esc(l.n||hostOf(l.u))+'</b><small>'+esc(hostOf(l.u))+'</small></span>'+I.ext+'</a>';}).join('')+'</div>';
   if(a.until) h+='<p class="rm-empty">Shown until '+new Date(a.until).toUTCString().slice(5,16)+'</p>';
   h+='<div class="rm-acts"><button type="button" class="btn" data-m="areaEdit" data-v="'+esc(a.id)+'">'+MI.edit+'Edit</button><button type="button" class="btn" data-m="areaEye" data-v="'+esc(a.id)+'">'+MI.eyeOff+'Hide</button></div>';
   return h;
@@ -18037,7 +18043,7 @@ function areaSheet(W){
     return '<textarea id="arP" rows="3" placeholder="N3300 E04400 – N3130 E04700 – N2930 E04630 – N3000 E04300">'+esc(W.ptsTxt||W.pts.map(function(p){return fmtLL(p[0],p[1]);}).join(' – '))+'</textarea><p class="ar-none" id="arPn">'+ptsInfo(areaParsePts(W.ptsTxt||''))+'</p>';
   }
   function ptsInfo(P){return P.length?P.length+' point'+(P.length===1?'':'s')+' read'+(P.length<3?' · at least 3':''):'Paste them from a NOTAM or CZIB: N3300 E04400, 3300N04400E, 33.5 44.2';}
-  function links(){return W.links.map(function(l,i){return '<div class="ar-lk"><input type="text" class="arLn" placeholder="Name, e.g. EASA CZIB" value="'+esc(l.n)+'"><input type="text" inputmode="url" class="arLu" placeholder="https://…" value="'+esc(l.u)+'" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" class="ib" data-sact="lx:'+i+'" aria-label="Remove this link">'+MI.x+'</button></div>';}).join('');}
+  function links(){return W.links.map(function(l,i){return '<div class="ar-lk"><input type="text" class="arLn" placeholder="Name, e.g. EASA CZIB" value="'+esc(l.n)+'"><input type="text" inputmode="url" class="arLu" placeholder="https://… or an app’s link" value="'+esc(l.u)+'" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" class="ib" data-sact="lx:'+i+'" aria-label="Remove this link">'+MI.x+'</button></div>';}).join('');}
   function read(){
     var g=function(id){var e=document.getElementById(id);return e?e.value:null;};
     if(g('arT')!=null) W.t=g('arT');
@@ -18087,7 +18093,7 @@ function areaSheet(W){
     var o=normAreas([Object.assign({},W,{id:W.id||uid(),at:Date.now(),firs:W.mode==='fir'?W.firs:[],pts:W.mode==='fir'?[]:W.pts})])[0];
     if(!o){toast(W.mode==='fir'?'Add at least one FIR':'It needs at least 3 corners',2400);return;}
     var bad=W.links.filter(function(l){return (l.u||l.n||'').trim();}).length-o.links.length;
-    if(bad>0){toast(bad===1?'A link isn’t a web address. Check it, or remove it':'Some links aren’t web addresses. Check them',2800);var B=sheetEl.querySelectorAll('.arLu');if(B.length) B[0].focus();return;}
+    if(bad>0){toast(bad===1?'The iPad can’t open that link. Paste the whole link: https://…, or the app’s own (name:…)':'The iPad can’t open some links. Paste the whole link: https://…, or the app’s own (name:…)',3600);var B=sheetEl.querySelectorAll('.arLu');if(B.length) B[0].focus();return;}
     var L=areasAll(),i=-1;L.forEach(function(x,j){if(x.id===o.id) i=j;});
     if(i>=0) L[i]=o;else L.push(o);
     save();closeSheet();mapS.lay.areas=true;mapSaveS();MV.card={k:'area',id:o.id};MV.sel=null;mapPanels();mapReq();
