@@ -4197,7 +4197,7 @@ function normDest(d){
   if(!d||typeof d!=='object'||typeof d.tz!=='string'||!d.tz) return null;
   return {icao:str(d.icao).toUpperCase().slice(0,4),tz:d.tz,name:str(d.name).slice(0,80)};
 }
-var APP_VERSION='168';
+var APP_VERSION='169';
 var TEXT_SIZES=[[0.7,'Extra small',10],[0.8,'Small',12],[0.9,'Medium',14],[1,'Default',16],[1.2,'Large',20]];
 var THEMES=[['auto','Auto','Follows the iPad, light or dark'],['light','Light','Always light'],['dark','Dark','Always dark'],['night','Night','Dimmed colours for the flight deck at night'],['red','Red','Red only, to keep your night vision']],themeMeta=null;
 function applyTheme(){
@@ -17993,6 +17993,8 @@ function mapDrawAreas(ctx,pal,s){
 function mapAreaLabels(ctx,pal,boxes){
   var now=Date.now(),ppn=pxPerNm(),ed=MV.edit&&MV.edit.W;
   if(sigOn()) sigList().forEach(function(sg){if(sg._lx!=null) boxes.push([sg._lx-sg._lw/2-3,sg._ly-11,sg._lx+sg._lw/2+3,sg._ly+11]);});
+  // zoomed out, only the coloured areas: their names come in at 14 px a degree (the grid follows at 20)
+  if(gridPx()<14) return;
   areasAll().forEach(function(a){
     if(!areaShown(a,now)||(ed&&ed.id===a.id)) return;
     var L=areaLabel(a);if(!L||L.r*ppn<42) return; // too small on the screen for its name

@@ -202,6 +202,10 @@ it uses Open-Meteo's model forecast and says so. Online, it loads a fresh one wh
 the last one stays on the device (12 airports) and keeps working offline, e.g. in flight: the columns start from the
 time now, up to about 3½ days after it was loaded, and the footer says when. Update on the package card loads it again. It needs no weather relay. Not in it yet: the cloud ceiling (Bright Sky doesn't give it),
 so there's no ceiling row or VFR/IFR bar.
+ROUTE MAP: AREA NAMES ONLY WHEN ZOOMED IN (v169):
+- Zoomed out, your restricted areas show just their colour, without names. The names come back as you zoom in, from
+  about 14 px a degree (a bit before the grid, which comes in at 20). Tap an area for its card at any zoom.
+
 ROUTE MAP: LIDO'S PROJECTION, GRID ONLY WHEN ZOOMED IN (v168):
 - The map is now drawn as LIDO draws its chart: Mercator, north always straight up, the latitude and longitude lines
   straight and square, the route a curve where it follows a great circle. Zoomed out it's a flat world map (no more
