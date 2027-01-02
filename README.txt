@@ -202,6 +202,17 @@ it uses Open-Meteo's model forecast and says so. Online, it loads a fresh one wh
 the last one stays on the device (12 airports) and keeps working offline, e.g. in flight: the columns start from the
 time now, up to about 3½ days after it was loaded, and the footer says when. Update on the package card loads it again. It needs no weather relay. Not in it yet: the cloud ceiling (Bright Sky doesn't give it),
 so there's no ceiling row or VFR/IFR bar.
+ROUTE MAP: LIDO'S PROJECTION, GRID ONLY WHEN ZOOMED IN (v168):
+- The map is now drawn as LIDO draws its chart: Mercator, north always straight up, the latitude and longitude lines
+  straight and square, the route a curve where it follows a great circle. Zoomed out it's a flat world map (no more
+  globe), and it never turns as you slide it.
+- Mercator can't show the poles, so over the far north and south the map becomes a polar chart: above 75° once the map
+  is still (or 80° while you slide it), and back to Mercator below 68°, the last picture fading into the new one. A
+  route that goes over 80° opens on the polar chart.
+- The grid (and the grid MORA) only shows zoomed in, as on LIDO: from about 20 px a degree. Zoomed out there are no
+  grid lines. Grid MORA now also shows on the 5° and 10° grid, one figure a box, as LIDO does.
+- Terrain, rain, satellite and night shading follow the new projection.
+
 ROUTE MAP: APP LINKS IN YOUR AREAS (v167):
 - An area's links can now be an app's own link, not only a web address: a document in DocuNet, a file in Files, or
   any link that starts with the app's name and a colon. It's kept exactly as pasted (spaces become %20), the card

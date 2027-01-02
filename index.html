@@ -4197,7 +4197,7 @@ function normDest(d){
   if(!d||typeof d!=='object'||typeof d.tz!=='string'||!d.tz) return null;
   return {icao:str(d.icao).toUpperCase().slice(0,4),tz:d.tz,name:str(d.name).slice(0,80)};
 }
-var APP_VERSION='167';
+var APP_VERSION='168';
 var TEXT_SIZES=[[0.7,'Extra small',10],[0.8,'Small',12],[0.9,'Medium',14],[1,'Default',16],[1.2,'Large',20]];
 var THEMES=[['auto','Auto','Follows the iPad, light or dark'],['light','Light','Always light'],['dark','Dark','Always dark'],['night','Night','Dimmed colours for the flight deck at night'],['red','Red','Red only, to keep your night vision']],themeMeta=null;
 function applyTheme(){
@@ -16318,21 +16318,30 @@ function mapPos(R,now){
 // the planned cruise level (feet), for SIGMET levels and how far you see the sun
 function mapFL(){var f=brief&&brief.flight,fl=f&&f.fls&&f.fls.length?Math.max.apply(null,f.fls):0;return fl?fl*100:37000;}
 
-/* ---------- the projection: stereographic around the middle of what you look at (any route, any part of the world) ---------- */
-var MV={root:null,cv:null,ctx:null,w:0,h:0,dpr:1,la0:25,lo0:55,sl0:0,cl0:1,s:900,ox:0,oy:0,th:0,cth:1,sth:0,built:false,paths:null,dirty:true,fitted:false,follow:false,
+/* ---------- the projection, as LIDO draws its chart: Mercator, north always up, the grid straight and square (pm 'm').
+   Mercator can't reach the poles, so over the far north and south (above 75°, back below 68°) it's stereographic around
+   the middle of what you look at (pm 's'), as a polar chart ---------- */
+var MV={root:null,cv:null,ctx:null,w:0,h:0,dpr:1,pm:'m',la0:25,lo0:55,sl0:0,cl0:1,s:900,ox:0,oy:0,th:0,cth:1,sth:0,built:false,paths:null,dirty:true,fitted:false,follow:false,
   route:null,pos:null,sel:null,card:null,lp:null,raf:0,tick:0,watch:null,dn:null,sunAt:0};
 var mapGeoDirty=true;
-function prjSet(la,lo){MV.la0=la;MV.lo0=lo;MV.sl0=Math.sin(la*D2R);MV.cl0=Math.cos(la*D2R);mapGeoDirty=true;setTh(0);}
+var MERC_LA=85.05;
+function mercY(la){la=Math.max(-MERC_LA,Math.min(MERC_LA,la));return Math.log(Math.tan(Math.PI/4+la*D2R/2));}
+function prjKey(){return MV.pm+MV.la0+','+MV.lo0;}
+function prjSet(la,lo,pm){if(pm) MV.pm=pm;MV.la0=la;MV.lo0=lo;MV.sl0=Math.sin(la*D2R);MV.cl0=Math.cos(la*D2R);mapGeoDirty=true;setTh(0);}
 function setTh(t){MV.th=t;MV.cth=Math.cos(t);MV.sth=Math.sin(t);}
 var PRJ_CUT=-0.6,PRJ_EDGE=4.0;
 // lat/lon -> projected units (sphere radius 1, y up). Far behind the centre a point is put on a far circle, so rings stay closed.
 function prj(la,lo,o){
+  if(MV.pm==='m'){ // x: the longitude from the middle one (−180…180°), so the far side is 180° away; y: Mercator
+    var d=((lo-MV.lo0)%360+540)%360-180;o[0]=d*D2R;o[1]=mercY(la);return Math.abs(d)<176&&Math.abs(la)<=MERC_LA;
+  }
   var p=la*D2R,l=(lo-MV.lo0)*D2R,cp=Math.cos(p),sp=Math.sin(p),cl=Math.cos(l),sl=Math.sin(l);
   var cc=MV.sl0*sp+MV.cl0*cp*cl,x=cp*sl,y=MV.cl0*sp-MV.sl0*cp*cl;
   if(cc<PRJ_CUT){var r=Math.sqrt(x*x+y*y)||1;o[0]=x/r*PRJ_EDGE;o[1]=y/r*PRJ_EDGE;return false;}
   var k=2/(1+cc);o[0]=k*x;o[1]=k*y;return true;
 }
 function unprj(x,y){ // projected units -> lat/lon
+  if(MV.pm==='m') return {la:(2*Math.atan(Math.exp(y))-Math.PI/2)/D2R,lo:((MV.lo0+x/D2R)%360+540)%360-180};
   var r=Math.sqrt(x*x+y*y);if(r<1e-12) return {la:MV.la0,lo:MV.lo0};
   var c=2*Math.atan(r/2),sc=Math.sin(c),cc=Math.cos(c);
   var la=Math.asin(Math.max(-1,Math.min(1,cc*MV.sl0+y*sc*MV.cl0/r)));
@@ -16340,6 +16349,15 @@ function unprj(x,y){ // projected units -> lat/lon
   return {la:la/D2R,lo:((lo/D2R+540)%360)-180};
 }
 var PT=[0,0];
+// Mercator: a ring or line that crosses the far side (where x jumps by a whole turn) is kept in one piece, on the side
+// where most of it is, so it never streaks across the map. p: x,y pairs in projected units (changed in place)
+function prjUnwrap(p,n){
+  if(MV.pm!=='m') return p;n=n==null?p.length:n;if(n<4) return p;
+  var T=2*Math.PI,sx=p[0];
+  for(var i=2;i<n;i+=2){var d=p[i-2]-p[i];if(d>Math.PI||d<-Math.PI) p[i]+=T*Math.round(d/T);sx+=p[i];}
+  var k=Math.round(sx/(n/2)/T);if(k) for(var j=0;j<n;j+=2) p[j]-=k*T;
+  return p;
+}
 // on the screen: projected units turned by MV.th (north up in the middle of the screen), scaled and moved
 function prjScr(X,Y){var c=MV.cth,n=MV.sth;return {x:MV.ox+MV.s*(c*X-n*Y),y:MV.oy-MV.s*(n*X+c*Y)};}
 function scrPrj(x,y){var u=(x-MV.ox)/MV.s,v=(MV.oy-y)/MV.s,c=MV.cth,n=MV.sth;return [c*u+n*v,c*v-n*u];}
@@ -16357,6 +16375,7 @@ function northTh(la,lo){var a=[0,0],b=[0,0];prj(la,lo,a);prj(Math.min(89.9,la+0.
 // under your finger: once the map is still, it turns to north up smoothly, a few degrees a frame
 function mapNorthUp(){
   if(!MV.w) return;
+  if(MV.pm==='m'){if(MV.th) setTh(0);return;}
   var c=scrLL(MV.w/2,MV.h/2);if(Math.abs(c.la)>80) return;
   var t=northTh(c.la,c.lo);if(!isFinite(t)) return;
   var d=t-MV.th;d=Math.atan2(Math.sin(d),Math.cos(d));
@@ -16364,18 +16383,20 @@ function mapNorthUp(){
   if(Math.abs(d)>0.12){if(MA.touch||MA.raf) return;d=d>0?0.07:-0.07;mapReq();}
   setTh(MV.th+d);var q=scr(c.la,c.lo);MV.ox+=MV.w/2-q.x;MV.oy+=MV.h/2-q.y;
 }
-function pxPerNm(){return MV.s/3437.75;}
+// px a nautical mile in the middle of the screen (in Mercator that depends on the latitude there)
+function pxPerNm(){if(MV.pm==='m'){var Y=MV.h?(MV.oy-MV.h/2)/MV.s:0;return MV.s*Math.cosh(Math.max(-3.2,Math.min(3.2,Y)))/3437.75;}return MV.s/3437.75;}
 // the outlines as paths in projected units, built again when the centre moves
 function mapBuildPaths(){
   var land=[],bord=[],fir=[],o=[0,0];
   GEO.land.forEach(function(c){c.rings.forEach(function(r){
     var n=r.length,p=new Float64Array(n),L=null,lastSeam=false;
+    for(var i=0;i<n;i+=2){prj(r[i],r[i+1],o);p[i]=o[0];p[i+1]=o[1];}
+    prjUnwrap(p);
     for(var i=0;i<n;i+=2){
-      prj(r[i],r[i+1],o);p[i]=o[0];p[i+1]=o[1];
       // the countries are cut at ±180°: no line along that cut
       var seam=Math.abs(r[i+1])>=179.95;
       if(!L||(seam&&lastSeam)){L=[];bord.push(L);}
-      L.push(o[0],o[1]);lastSeam=seam;
+      L.push(p[i],p[i+1]);lastSeam=seam;
     }
     land.push(p);
     if(L&&!(Math.abs(r[1])>=179.95&&lastSeam)) L.push(p[0],p[1]);
@@ -16383,7 +16404,7 @@ function mapBuildPaths(){
   GEO.fir.forEach(function(f){f.rings.forEach(function(r){
     var n=r.length,p=new Float64Array(n+2);
     for(var i=0;i<n;i+=2){prj(r[i],r[i+1],o);p[i]=o[0];p[i+1]=o[1];}
-    p[n]=p[0];p[n+1]=p[1];fir.push(p);
+    prjUnwrap(p,n);p[n]=p[0];p[n+1]=p[1];fir.push(p);
   });f._p=null;});
   MV.paths={land:mapShape(land),bord:mapShape(bord.filter(function(L){return L.length>2;})),fir:mapShape(fir)};MV.rg=null;
   if(mapAps) mapAps.forEach(function(a){a.ok=prj(a.la,a.lo,o);a.x=o[0];a.y=o[1];});
@@ -16470,7 +16491,8 @@ function dashLine(ctx,Q,per){
 function firPath(f){
   if(f._p) return f._p;
   var p=new Path2D(),o=[0,0];
-  f.rings.forEach(function(r){for(var i=0;i<r.length;i+=2){prj(r[i],r[i+1],o);if(i===0) p.moveTo(o[0],o[1]);else p.lineTo(o[0],o[1]);}p.closePath();});
+  f.rings.forEach(function(r){var a=[];for(var i=0;i<r.length;i+=2){prj(r[i],r[i+1],o);a.push(o[0],o[1]);}prjUnwrap(a);
+    for(var j=0;j<a.length;j+=2){if(j===0) p.moveTo(a[j],a[j+1]);else p.lineTo(a[j],a[j+1]);}p.closePath();});
   return (f._p=p);
 }
 // the route as points along the great circles (each leg in steps of at most 40 NM)
@@ -16485,13 +16507,15 @@ function mapRouteLine(R){
 function mapFit(keep){
   var R=MV.route,P=MV.pos,pts=[];
   if(R) pts=mapRouteLine(R);else if(P) pts=[P];
-  if(!pts.length){prjSet(25.25,55.36);MV.s=Math.min(MV.w,MV.h)*2.2;MV.ox=MV.w/2;MV.oy=MV.h/2;return;}
+  if(!pts.length){prjSet(25.25,55.36,'m');MV.s=Math.min(MV.w,MV.h)*2.2;MV.ox=MV.w/2;MV.oy=MV.h/2;var q0=scr(25.25,55.36);MV.oy+=MV.h/2-q0.y;return;}
   // centre on the middle of the route, then scale it to fit beside the panels
   var mid=pts.length>1?gcMid(pts[0],pts[pts.length-1],0.5):pts[0];
   if(pts.length>2){var x=0,y=0,z=0;pts.forEach(function(p){var a=p.la*D2R,b=p.lo*D2R;x+=Math.cos(a)*Math.cos(b);y+=Math.cos(a)*Math.sin(b);z+=Math.sin(a);});mid={la:Math.atan2(z,Math.sqrt(x*x+y*y))/D2R,lo:Math.atan2(y,x)/D2R};}
-  if(!(keep&&nmBetween(mid,{la:MV.la0,lo:MV.lo0})<1200)) prjSet(mid.la,mid.lo);else setTh(northTh(mid.la,mid.lo));
-  var o=[0,0],x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,c=MV.cth,n=MV.sth;
-  pts.forEach(function(p){prj(p.la,p.lo,o);var X=c*o[0]-n*o[1],Y=n*o[0]+c*o[1];x0=Math.min(x0,X);x1=Math.max(x1,X);y0=Math.min(y0,Y);y1=Math.max(y1,Y);});
+  // Mercator, unless the route goes over the far north or south (80° and more): then the polar chart
+  var mxl=0;pts.forEach(function(p){mxl=Math.max(mxl,Math.abs(p.la));});var pm=mxl>=80?'s':'m';
+  if(!(keep&&MV.pm===pm&&nmBetween(mid,{la:MV.la0,lo:MV.lo0})<1200)) prjSet(mid.la,mid.lo,pm);else setTh(northTh(mid.la,mid.lo));
+  var o=[0,0],x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,c=MV.cth,n=MV.sth,pvx=null,T=2*Math.PI;
+  pts.forEach(function(p){prj(p.la,p.lo,o);if(MV.pm==='m'){if(pvx!=null) o[0]+=T*Math.round((pvx-o[0])/T);pvx=o[0];}var X=c*o[0]-n*o[1],Y=n*o[0]+c*o[1];x0=Math.min(x0,X);x1=Math.max(x1,X);y0=Math.min(y0,Y);y1=Math.max(y1,Y);});
   var ins=mapInsets(),aw=Math.max(120,MV.w-ins.l-ins.r),ah=Math.max(120,MV.h-ins.t-ins.b);
   var sw=x1-x0,sh=y1-y0,s=Math.min(aw/Math.max(sw,1e-4),ah/Math.max(sh,1e-4));
   MV.s=Math.max(300,Math.min(s,60000));
@@ -16509,14 +16533,38 @@ function mapInsets(){
   if(card&&!card.hidden){if(wide) o.r=Math.max(o.r,MV.w-card.offsetLeft+12);else o.b=Math.max(o.b,MV.h-card.offsetTop+12);}
   return o;
 }
+// which projection suits a view centred at this latitude (with a margin, so it doesn't flip back and forth)
+function prjFor(la){var a=Math.abs(la);return MV.pm==='m'?(a>75?'s':'m'):(a<68?'m':'s');}
+// a new centre (and kind) of projection, keeping the size on the screen where you look, and that point in the middle
+// px a nautical mile where you look (the middle of the screen), whatever the projection
+function viewPpn(){if(MV.pm==='m') return pxPerNm();var c=scrLL(MV.w/2,MV.h/2);return MV.s*2/(1+Math.cos(nmBetween(c,{la:MV.la0,lo:MV.lo0})/3437.75))/3437.75;}
+// the smallest zoom: on the Mercator chart the world just fills the width
+function mapMinS(){return MV.pm==='m'?Math.max(250,MV.w/6):250;}
+function prjTo(pm,c,k){
+  k=k||viewPpn();
+  prjSet(c.la,c.lo,pm);
+  MV.s=pm==='m'?k*3437.75/Math.cosh(mercY(c.la)):k*3437.75;
+  MV.ox=MV.w/2;MV.oy=MV.h/2;var q=scr(c.la,c.lo);MV.ox+=MV.w/2-q.x;MV.oy+=MV.h/2-q.y;
+}
 // after a pan, move the projection's centre to the middle of the view, so the map stays true where you look
 function mapRecentre(fade){
+  var c=scrLL(MV.w/2,MV.h/2);if(!isFinite(c.la)||!isFinite(c.lo)) return;
+  var pm=prjFor(c.la);
+  function snap(){if(fade&&MV.cv&&MV.cv.width){var sn=document.createElement('canvas');sn.width=MV.cv.width;sn.height=MV.cv.height;sn.getContext('2d').drawImage(MV.cv,0,0);MV.fade={c:sn,t0:0};}}
+  // Mercator -> polar (over 75°, or 80° under your finger): both north up in the middle, so it carries on smoothly.
+  // Polar -> Mercator only once the map is still: past the pole the polar chart may be turned, Mercator never is,
+  // so the last picture fades into the new one
+  if(pm!==MV.pm&&(pm==='s'||fade)){snap();prjTo(pm,{la:Math.max(-89.9,Math.min(89.9,c.la)),lo:c.lo});return;}
+  if(MV.pm==='m'){ // only the far side (180° away) moves: nothing changes on the screen
+    if(Math.abs(((c.lo-MV.lo0)%360+540)%360-180)<60) return;
+    var k=MV.s;prjSet(MV.la0,c.lo,'m');MV.s=k;var q=scr(c.la,c.lo);MV.ox+=MV.w/2-q.x;MV.oy+=MV.h/2-q.y;return;
+  }
   // far from the centre the shapes stretch: centre the projection again (the outlines are drawn again, so not often),
   // keeping the size the same on the screen
-  var c=scrLL(MV.w/2,MV.h/2),d=nmBetween({la:c.la,lo:c.lo},{la:MV.la0,lo:MV.lo0});
+  var d=nmBetween({la:c.la,lo:c.lo},{la:MV.la0,lo:MV.lo0});
   if(d<500) return; // the turn is already right; this only evens out the stretch
   // at rest, the last picture fades into the new one, so nothing jumps
-  if(fade&&MV.cv&&MV.cv.width){var sn=document.createElement('canvas');sn.width=MV.cv.width;sn.height=MV.cv.height;sn.getContext('2d').drawImage(MV.cv,0,0);MV.fade={c:sn,t0:0};}
+  snap();
   var a=mapRot({la:Math.min(89.9,c.la),lo:c.lo});
   prjSet(c.la,c.lo);if(isFinite(a)) setTh(-a);MV.s*=2/(1+Math.cos(d/3437.75));MV.ox=MV.w/2;MV.oy=MV.h/2;
 }
@@ -16809,7 +16857,7 @@ function mapNight(ctx,pal,now){
   var k=MV.w>900?9:7,sc=MV.s,mn=Math.floor(now/60000),C=MV.nc;
   // the screen in projected units (y up)
   var VB=viewPrjBB(0),vx0=VB.x0,vx1=VB.x1,vy1=VB.y1,vy0=VB.y0;
-  var ok=C&&C.mn===mn&&C.la0===MV.la0&&C.lo0===MV.lo0&&C.col===String(pal.night)&&C.nk===pal.nightK&&
+  var ok=C&&C.mn===mn&&C.pk===prjKey()&&C.col===String(pal.night)&&C.nk===pal.nightK&&
     vx0>=C.x0&&vx1<=C.x0+C.W*C.px&&vy1<=C.y1&&vy0>=C.y1-C.H*C.px&&C.px*sc>k/2.2&&C.px*sc<k*2.2;
   if(!ok){
     // shaded a third of the screen beyond each edge, so the map can slide without doing it again
@@ -16834,7 +16882,7 @@ function mapNight(ctx,pal,now){
       }
       T.push(L);
     });
-    MV.nc=C={c:cv,mn:mn,la0:MV.la0,lo0:MV.lo0,col:String(pal.night),nk:pal.nightK,x0:x0,y1:y1,W:W,H:H,px:px,T:T};
+    MV.nc=C={c:cv,mn:mn,pk:prjKey(),col:String(pal.night),nk:pal.nightK,x0:x0,y1:y1,W:W,H:H,px:px,T:T};
   }
   // image pixels -> projected units (y down from the top edge) -> the screen, turned
   var d=MV.dpr,cc=MV.cth,nn=MV.sth,k=sc*C.px;
@@ -17019,11 +17067,12 @@ function sigFetch(force){
 }
 function sigList(){var now=Date.now();if(!MV.sigs||now-MV.sigsAt>60000){MV.sigs=sigAll(now);MV.sigsAt=now;MV.conf=null;}return MV.sigs;}
 function sigPath(sg){
-  if(sg._p&&sg._pk===MV.la0+','+MV.lo0) return sg._p;
+  if(sg._p&&sg._pk===prjKey()) return sg._p;
   var p=new Path2D(),o=[0,0];
-  (sg.area||[]).forEach(function(r){r.forEach(function(q,i){prj(q[0],q[1],o);if(i) p.lineTo(o[0],o[1]);else p.moveTo(o[0],o[1]);});p.closePath();});
-  sg._sh=mapShape((sg.area||[]).map(function(r){var a=[];r.concat(r.slice(0,1)).forEach(function(q){prj(q[0],q[1],o);a.push(o[0],o[1]);});return a;}));
-  sg._pk=MV.la0+','+MV.lo0;return (sg._p=p);
+  var R=(sg.area||[]).map(function(r){var a=[];r.concat(r.slice(0,1)).forEach(function(q){prj(q[0],q[1],o);a.push(o[0],o[1]);});return prjUnwrap(a);});
+  R.forEach(function(a){for(var i=0;i<a.length-2;i+=2){if(i) p.lineTo(a[i],a[i+1]);else p.moveTo(a[i],a[i+1]);}p.closePath();});
+  sg._sh=mapShape(R);
+  sg._pk=prjKey();return (sg._p=p);
 }
 function wxDrawSig(ctx,pal,now){
   var s=MV.s,conf=sigConflicts();
@@ -17193,7 +17242,7 @@ function mapRefresh(full){
   if(mapS.lay.nat) natFetch(false);
 }
 function mapCentreOn(p,zoom){
-  var q=scr(p.la,p.lo);if(!q.ok){prjSet(p.la,p.lo);MV.ox=MV.w/2;MV.oy=MV.h/2;q=scr(p.la,p.lo);}
+  var q=scr(p.la,p.lo);if(!q.ok){prjTo(Math.abs(p.la)>78?'s':'m',p);q=scr(p.la,p.lo);}
   var ins=mapInsets(),cx=ins.l+(MV.w-ins.l-ins.r)/2,cy=ins.t+(MV.h-ins.t-ins.b)/2;
   if(zoom&&pxPerNm()<0.5){var f=0.5/pxPerNm();MV.s*=f;q=scr(p.la,p.lo);}
   MV.ox+=cx-q.x;MV.oy+=cy-q.y;
@@ -17526,7 +17575,12 @@ function mapSelAp(ic,centre){
 /* ---------- gliding and easing: the map carries on after a swipe, and zooms and moves ease in and out ---------- */
 var MA={raf:0,k:'',touch:false};
 function mapAnimStop(){if(MA.raf) cancelAnimationFrame(MA.raf);MA.raf=0;MA.k='';}
-function mapFarRecentre(){var c=scrLL(MV.w/2,MV.h/2);if(nmBetween(c,{la:MV.la0,lo:MV.lo0})>3000) mapRecentre();}
+function mapFarRecentre(){
+  var c=scrLL(MV.w/2,MV.h/2);
+  // Mercator: moving the far side along is invisible; over 80° it has to become the polar chart, even under your finger
+  if(MV.pm==='m'){if(Math.abs(c.la)>80||Math.abs(((c.lo-MV.lo0)%360+540)%360-180)>90) mapRecentre();return;}
+  if(nmBetween(c,{la:MV.la0,lo:MV.lo0})>3000) mapRecentre();
+}
 function mapIdleSoon(){clearTimeout(MA.it);MA.it=setTimeout(function(){if(!MA.raf&&!MA.touch){mapRecentre(true);mapReq();}},400);}
 function mapGlide(vx,vy){ // px per ms, as the finger left the glass
   mapAnimStop();var v=Math.hypot(vx,vy);
@@ -17541,7 +17595,7 @@ function mapGlide(vx,vy){ // px per ms, as the finger left the glass
   });
 }
 function mapZoomAnim(f,x,y,ms){ // zooms about a point; another step while it runs adds to it
-  var to=Math.max(250,Math.min(90000,(MA.k==='zoom'&&MA.s1?MA.s1:MV.s)*f));
+  var to=Math.max(mapMinS(),Math.min(90000,(MA.k==='zoom'&&MA.s1?MA.s1:MV.s)*f));
   mapAnimStop();
   var s0=MV.s,F=to/s0,ox0=MV.ox,oy0=MV.oy,t0=performance.now();if(Math.abs(F-1)<1e-3) return;
   ms=ms||280;MA.k='zoom';MA.s1=to;
@@ -17576,7 +17630,7 @@ function mapEase(fn,ms){ // fn moves the view; the map then slides there instead
 function mapGestures(cv){
   var pts=new Map(),g=null,lastTap=0,lpT=0,trk=[];
   function xy(e){var b=cv.getBoundingClientRect();return {x:e.clientX-b.left,y:e.clientY-b.top};}
-  function zoomAt(f,x,y){var s2=Math.max(250,Math.min(90000,MV.s*f));f=s2/MV.s;MV.ox=x-(x-MV.ox)*f;MV.oy=y-(y-MV.oy)*f;MV.s=s2;}
+  function zoomAt(f,x,y){var s2=Math.max(mapMinS(),Math.min(90000,MV.s*f));f=s2/MV.s;MV.ox=x-(x-MV.ox)*f;MV.oy=y-(y-MV.oy)*f;MV.s=s2;}
   cv.addEventListener('pointerdown',function(e){
     try{cv.setPointerCapture(e.pointerId);}catch(_){}
     var p=xy(e);pts.set(e.pointerId,p);
@@ -17837,12 +17891,13 @@ function areaRings(a){
   if(a.pts.length>=3) R.push(areaRing(a.pts));
   return R;
 }
-function areaKey(a){return MV.la0+','+MV.lo0+'|'+a.firs.join(',')+'|'+a.pts.map(function(p){return p[0]+' '+p[1];}).join(',');}
+function areaKey(a){return prjKey()+'|'+a.firs.join(',')+'|'+a.pts.map(function(p){return p[0]+' '+p[1];}).join(',');}
 function areaPathOf(a){
   var p=new Path2D(),o=[0,0],n=0;
   areaRings(a).forEach(function(r){
     var A=0,m=r.length;for(var i=0;i<m-2;i+=2) A+=r[i+1]*r[i+2]-r[i+3]*r[i];
-    for(var j=0;j<m;j+=2){var i2=A<0?m-2-j:j;prj(r[i2],r[i2+1],o);if(j===0) p.moveTo(o[0],o[1]);else p.lineTo(o[0],o[1]);}
+    var q=[];for(var j=0;j<m;j+=2){var i2=A<0?m-2-j:j;prj(r[i2],r[i2+1],o);q.push(o[0],o[1]);}prjUnwrap(q);
+    for(var j2=0;j2<q.length;j2+=2){if(j2===0) p.moveTo(q[j2],q[j2+1]);else p.lineTo(q[j2],q[j2+1]);}
     p.closePath();n++;
   });
   return n?p:null;
@@ -17900,7 +17955,7 @@ function areaLabel(a){
 // zoomed in, the middle of the whole area can be off the screen or at its edge: the name then goes to the middle of the
 // part you see, and stays there while that is still a good place (so it doesn't hop about as you slide the map)
 function areaSpot(a,L,ov){
-  var vk=[MV.ox,MV.oy,MV.s,MV.th,MV.la0,MV.lo0,MV.w,MV.h,ov.length,L.la,L.lo].join(),C=MV.asc||(MV.asc={});
+  var vk=[MV.ox,MV.oy,MV.s,MV.th,prjKey(),MV.w,MV.h,ov.length,L.la,L.lo].join(),C=MV.asc||(MV.asc={});
   if(C[a.id]&&C[a.id].k===vk) return C[a.id].v; // the map hasn't moved
   var v=areaSpot0(a,L,ov);C[a.id]={k:vk,v:v};return v;
 }
@@ -18111,16 +18166,21 @@ function mapViewLL(){ // the latitudes and longitudes the screen covers (longitu
   var pole=la1>84||la0<-84||d1-d0>300;
   return {la0:la0,la1:la1,lo0:pole?-180:c.lo+d0,lo1:pole?180:c.lo+d1,c:c};
 }
-function gridStep(){var px=60*pxPerNm(),S=[1,2,5,10,15,30];for(var i=0;i<S.length;i++) if(S[i]*px>=110) return S[i];return 30;}
+// px a degree: of longitude on the Mercator chart (the same at every latitude), of latitude on the polar one
+function gridPx(){return MV.pm==='m'?MV.s*D2R:60*pxPerNm();}
+// as on LIDO, zoomed out there's no grid (and no grid MORA): it comes in when a degree is 20 px or more
+function gridShown(){return gridPx()>=20;}
+function gridStep(){var px=gridPx(),S=[1,2,5,10,15,30];for(var i=0;i<S.length;i++) if(S[i]*px>=110) return S[i];return 30;}
 function llTxt(v,lat){var a=Math.round(Math.abs(v));return (lat?(v<0?'S':'N'):(v<0?'W':'E'))+a+'°';}
 function mapGrid(ctx,pal){
+  if(!gridShown()){MV.gridL=null;return;}
   var V=mapViewLL(),st=gridStep(),sm=Math.min(1,st/4);
   var la0=Math.max(-88,Math.floor(V.la0/st)*st-st),la1=Math.min(88,Math.ceil(V.la1/st)*st+st),lo0=Math.floor(V.lo0/st)*st-st,lo1=Math.ceil(V.lo1/st)*st+st;
   ctx.save();ctx.lineWidth=0.9;ctx.strokeStyle=pal.dark?'rgba(190,205,225,.22)':'rgba(55,70,90,.26)';ctx.beginPath();
   function line(fn,a,b,step){var pen=false;for(var t=a;t<=b+1e-9;t+=step){var q=fn(t);if(!q.ok){pen=false;continue;}if(!pen){ctx.moveTo(q.x,q.y);pen=true;}else ctx.lineTo(q.x,q.y);}}
   var px=60*pxPerNm()*st;
   function reach(lo){ // how near the pole a meridian goes before it crowds its neighbours (under 26 px apart)
-    var l=Math.round(((lo%360)+360)%360);if(l%90===0) return 88;
+    var l=Math.round(((lo%360)+360)%360);if(l%90===0||MV.pm==='m') return 88; // Mercator: the meridians never close up
     var k=l%(st*3)===0?3:1,c=26/(px*k);return c>=1?0:Math.min(88,Math.acos(c)/D2R);
   }
   for(var lo=lo0;lo<=lo1;lo+=st){var rc=reach(lo);if(rc>0) line(function(la){return scr(la,lo);},Math.max(-88,la0,-rc),Math.min(88,la1,rc),sm);}
@@ -18143,7 +18203,7 @@ function mapGridLabels(ctx,pal,boxes){
   }
   // the longitudes go on a parallel where the meridians are at least 34 px apart (near the pole that’s further out),
   // and not on the same crossing as the latitudes
-  var gap=60*pxPerNm()*st,lim=gap>34?Math.acos(Math.min(1,34/gap))/D2R:0,lla=mla+(mla>=0?-st/2:st/2);
+  var gap=60*pxPerNm()*st,lim=MV.pm==='m'?84:gap>34?Math.acos(Math.min(1,34/gap))/D2R:0,lla=mla+(mla>=0?-st/2:st/2);
   if(Math.abs(lla)>lim) lla=lla<0?-lim:lim;
   for(var lo=G.lo0;lo<=G.lo1;lo+=st){
     var p=scr(lla,lo),p2=scr(lla+0.5,lo);if(!p.ok) continue;
@@ -18184,13 +18244,14 @@ function reliefGL(P){
   var vs=sh(gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}');
   var fs=sh(gl.FRAGMENT_SHADER,[
     'precision highp float;',
-    'uniform vec2 uRes;uniform float uDpr,uS,uOx,uOy,uC,uN,uSl0,uCl0,uLo0,uA;uniform vec3 uCol;uniform sampler2D uT;',
+    'uniform vec2 uRes;uniform float uDpr,uS,uOx,uOy,uC,uN,uSl0,uCl0,uLo0,uPm,uA;uniform vec3 uCol;uniform sampler2D uT;',
     'void main(){',
     ' float x=gl_FragCoord.x/uDpr,y=(uRes.y-gl_FragCoord.y)/uDpr;',
     ' float u=(x-uOx)/uS,v=(uOy-y)/uS,X=uC*u+uN*v,Y=uC*v-uN*u,r=sqrt(X*X+Y*Y);',
-    ' if(r>4.0) discard;',
+    ' if(uPm<0.5&&r>4.0) discard;if(uPm>0.5&&abs(Y)>3.1313) discard;',
     ' float la=asin(uSl0),lo=uLo0;',
-    ' if(r>1e-7){float c=2.0*atan(r*0.5),sc=sin(c),cc=cos(c);la=asin(clamp(cc*uSl0+Y*sc*uCl0/r,-1.0,1.0));lo=uLo0+atan(X*sc,r*uCl0*cc-Y*uSl0*sc);}',
+    ' if(uPm>0.5){la=2.0*atan(exp(Y))-1.5707963;lo=uLo0+X;}', // Mercator
+    ' else if(r>1e-7){float c=2.0*atan(r*0.5),sc=sin(c),cc=cos(c);la=asin(clamp(cc*uSl0+Y*sc*uCl0/r,-1.0,1.0));lo=uLo0+atan(X*sc,r*uCl0*cc-Y*uSl0*sc);}',
     ' vec2 t=vec2(fract(lo/6.2831853+0.5),0.5-la/3.1415927);',
     ' float a=texture2D(uT,t).r*uA;',
     ' gl_FragColor=vec4(uCol*a,a);',
@@ -18212,7 +18273,7 @@ function reliefGL(P){
     gl.texSubImage2D(gl.TEXTURE_2D,0,x,y,gl.LUMINANCE,gl.UNSIGNED_BYTE,src);
     if(im.close) im.close();
   });
-  var U={};['uRes','uDpr','uS','uOx','uOy','uC','uN','uSl0','uCl0','uLo0','uA','uCol','uT'].forEach(function(n){U[n]=gl.getUniformLocation(pr,n);});
+  var U={};['uRes','uDpr','uS','uOx','uOy','uC','uN','uSl0','uCl0','uLo0','uPm','uA','uCol','uT'].forEach(function(n){U[n]=gl.getUniformLocation(pr,n);});
   RLF.gl=gl;RLF.cv=c;RLF.prog=pr;RLF.tex=tx;RLF.u=U;
   c.addEventListener('webglcontextlost',function(e){e.preventDefault();RLF.st='';RLF.gl=null;});
   return true;
@@ -18223,7 +18284,7 @@ function mapRelief(ctx,pal){
   if(c.width!==W||c.height!==H){c.width=W;c.height=H;}
   gl.viewport(0,0,W,H);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
   gl.uniform2f(U.uRes,W,H);gl.uniform1f(U.uDpr,MV.dpr);gl.uniform1f(U.uS,MV.s);gl.uniform1f(U.uOx,MV.ox);gl.uniform1f(U.uOy,MV.oy);
-  gl.uniform1f(U.uC,MV.cth);gl.uniform1f(U.uN,MV.sth);gl.uniform1f(U.uSl0,MV.sl0);gl.uniform1f(U.uCl0,MV.cl0);gl.uniform1f(U.uLo0,MV.lo0*D2R);
+  gl.uniform1f(U.uC,MV.cth);gl.uniform1f(U.uN,MV.sth);gl.uniform1f(U.uSl0,MV.sl0);gl.uniform1f(U.uCl0,MV.cl0);gl.uniform1f(U.uLo0,MV.lo0*D2R);gl.uniform1f(U.uPm,MV.pm==='m'?1:0);
   if(pal.dark){gl.uniform3f(U.uCol,0.78,0.62,0.44);gl.uniform1f(U.uA,0.26);}else{gl.uniform3f(U.uCol,0.48,0.31,0.14);gl.uniform1f(U.uA,0.45);}
   gl.uniform1i(U.uT,0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
   ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(c,0,0);ctx.restore();
@@ -18246,7 +18307,7 @@ function moraBox(la,lo,st){var m=0;for(var i=0;i<st;i++) for(var j=0;j<st;j++) m
 // third) has its figure, in a regular pattern, so they don't crowd; zoom in for all of them. None on top of the route.
 function mapMora(ctx,pal,boxes){
   if(!MORA){moraLoad();return;}
-  var st=gridStep();if(st>2) return;
+  if(!gridShown()) return;var st=gridStep();if(st>10) return;
   var degPx=60*pxPerNm(),V=mapViewLL(),la0=Math.max(-60,Math.floor(V.la0/st)*st-st),la1=Math.min(90-st,Math.ceil(V.la1/st)*st);
   // the route on the screen, to keep the figures off the line itself
   var RS=[];if(MV.route){var L=MV.rline||(MV.rline=mapRouteLine(MV.route)),pv=null;L.forEach(function(p){var q=scr(p.la,p.lo);if(q.ok&&pv) RS.push([pv.x,pv.y,q.x,q.y]);pv=q.ok?q:null;});}
@@ -18254,7 +18315,10 @@ function mapMora(ctx,pal,boxes){
   var big=st===1&&degPx>=150?16:15,sm=Math.round(big*0.7);
   // 1 box in n across has its figure: the same n for every row on the screen (from the narrowest boxes, up to 82°), so the
   // pattern is even; closer to the pole, rows get sparser still
-  function need(la){var cw=st*degPx*Math.cos(Math.min(89,Math.abs(la+st/2))*D2R),n=1;while(n*cw<80&&n<12) n++;return n;}
+  function need(la){ // a box's width on the screen, at this latitude, where you look
+    var a=scr(la+st/2,V.c.lo),b=scr(la+st/2,V.c.lo+st);if(!a.ok||!b.ok) return 12;
+    var cw=Math.hypot(b.x-a.x,b.y-a.y),n=1;while(n*cw<80&&n<12) n++;return n;
+  }
   var nv=1;for(var la=la0;la<=la1;la+=st){var c=scr(la+st/2,V.c.lo);if(!c.ok||c.y<-40||c.y>MV.h+40) continue;if(Math.abs(la+st/2)<=82) nv=Math.max(nv,need(la));}
   ctx.save();ctx.textBaseline='alphabetic';ctx.textAlign='left';ctx.lineJoin='round';
   for(var la=la0;la<=la1;la+=st){
@@ -18519,7 +18583,7 @@ function mapSat(ctx,pal){
   if(c.width!==W||c.height!==H){c.width=W;c.height=H;}
   gl.viewport(0,0,W,H);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
   gl.uniform2f(U.uRes,W,H);gl.uniform1f(U.uDpr,MV.dpr);gl.uniform1f(U.uS,MV.s);gl.uniform1f(U.uOx,MV.ox);gl.uniform1f(U.uOy,MV.oy);
-  gl.uniform1f(U.uC,MV.cth);gl.uniform1f(U.uN,MV.sth);gl.uniform1f(U.uSl0,MV.sl0);gl.uniform1f(U.uCl0,MV.cl0);gl.uniform1f(U.uLo0,MV.lo0*D2R);
+  gl.uniform1f(U.uC,MV.cth);gl.uniform1f(U.uN,MV.sth);gl.uniform1f(U.uSl0,MV.sl0);gl.uniform1f(U.uCl0,MV.cl0);gl.uniform1f(U.uLo0,MV.lo0*D2R);gl.uniform1f(U.uPm,MV.pm==='m'?1:0);
   gl.uniform4f(U.uB,b.lo0*D2R,b.lo1*D2R,b.la0*D2R,b.la1*D2R);gl.uniform1i(U.uT,0);
   if(pal.dark){gl.uniform3f(U.uCol,0.82,0.86,0.92);gl.uniform1f(U.uA,0.62);}else{gl.uniform3f(U.uCol,0.56,0.62,0.71);gl.uniform1f(U.uA,0.8);}
   gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
@@ -18879,13 +18943,14 @@ function satGL(){
   function sh(t,src){var s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);return gl.getShaderParameter(s,gl.COMPILE_STATUS)?s:null;}
   var vs=sh(gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'),fs=sh(gl.FRAGMENT_SHADER,[
     'precision highp float;',
-    'uniform vec2 uRes;uniform float uDpr,uS,uOx,uOy,uC,uN,uSl0,uCl0,uLo0,uA;uniform vec3 uCol;uniform vec4 uB;uniform sampler2D uT;',
+    'uniform vec2 uRes;uniform float uDpr,uS,uOx,uOy,uC,uN,uSl0,uCl0,uLo0,uPm,uA;uniform vec3 uCol;uniform vec4 uB;uniform sampler2D uT;',
     'void main(){',
     ' float x=gl_FragCoord.x/uDpr,y=(uRes.y-gl_FragCoord.y)/uDpr;',
     ' float u=(x-uOx)/uS,v=(uOy-y)/uS,X=uC*u+uN*v,Y=uC*v-uN*u,r=sqrt(X*X+Y*Y);',
-    ' if(r>4.0) discard;',
+    ' if(uPm<0.5&&r>4.0) discard;if(uPm>0.5&&abs(Y)>3.1313) discard;',
     ' float la=asin(uSl0),lo=uLo0;',
-    ' if(r>1e-7){float c=2.0*atan(r*0.5),sc=sin(c),cc=cos(c);la=asin(clamp(cc*uSl0+Y*sc*uCl0/r,-1.0,1.0));lo=uLo0+atan(X*sc,r*uCl0*cc-Y*uSl0*sc);}',
+    ' if(uPm>0.5){la=2.0*atan(exp(Y))-1.5707963;lo=uLo0+X;}', // Mercator
+    ' else if(r>1e-7){float c=2.0*atan(r*0.5),sc=sin(c),cc=cos(c);la=asin(clamp(cc*uSl0+Y*sc*uCl0/r,-1.0,1.0));lo=uLo0+atan(X*sc,r*uCl0*cc-Y*uSl0*sc);}',
     ' float d=lo-uB.x;d=d-6.2831853*floor(d/6.2831853);float s=d/(uB.y-uB.x);if(s>1.0) discard;',
     ' float t=(uB.w-la)/(uB.w-uB.z);if(t<0.0||t>1.0) discard;',
     ' float a=texture2D(uT,vec2(s,t)).r*uA;',
@@ -18899,7 +18964,7 @@ function satGL(){
   var tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
-  var U={};['uRes','uDpr','uS','uOx','uOy','uC','uN','uSl0','uCl0','uLo0','uA','uCol','uB','uT'].forEach(function(n){U[n]=gl.getUniformLocation(pr,n);});
+  var U={};['uRes','uDpr','uS','uOx','uOy','uC','uN','uSl0','uCl0','uLo0','uPm','uA','uCol','uB','uT'].forEach(function(n){U[n]=gl.getUniformLocation(pr,n);});
   c.addEventListener('webglcontextlost',function(e){e.preventDefault();SATG.gl=null;SATG.v=-1;});
   SATG.gl=gl;SATG.cv=c;SATG.pr=pr;SATG.tex=tx;SATG.u=U;
   return gl;
@@ -19407,14 +19472,15 @@ function rainGL(){
   function sh(t,src){var s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);return gl.getShaderParameter(s,gl.COMPILE_STATUS)?s:null;}
   var vs=sh(gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'),fs=sh(gl.FRAGMENT_SHADER,[
     'precision highp float;',
-    'uniform vec2 uRes;uniform float uDpr,uS,uOx,uOy,uC,uN,uSl0,uCl0,uLo0,uA,uM,uH,uKOn,uDz;uniform vec4 uB,uKB;uniform sampler2D uT,uK;',
+    'uniform vec2 uRes;uniform float uDpr,uS,uOx,uOy,uC,uN,uSl0,uCl0,uLo0,uPm,uA,uM,uH,uKOn,uDz;uniform vec4 uB,uKB;uniform sampler2D uT,uK;',
     'float merc(float la){return log(tan(0.7853982+clamp(la,-1.48,1.48)*0.5));}',
     'void main(){',
     ' float x=gl_FragCoord.x/uDpr,y=(uRes.y-gl_FragCoord.y)/uDpr;',
     ' float u=(x-uOx)/uS,v=(uOy-y)/uS,X=uC*u+uN*v,Y=uC*v-uN*u,r=sqrt(X*X+Y*Y);',
-    ' if(r>4.0) discard;',
+    ' if(uPm<0.5&&r>4.0) discard;if(uPm>0.5&&abs(Y)>3.1313) discard;',
     ' float la=asin(uSl0),lo=uLo0;',
-    ' if(r>1e-7){float c=2.0*atan(r*0.5),sc=sin(c),cc=cos(c);la=asin(clamp(cc*uSl0+Y*sc*uCl0/r,-1.0,1.0));lo=uLo0+atan(X*sc,r*uCl0*cc-Y*uSl0*sc);}',
+    ' if(uPm>0.5){la=2.0*atan(exp(Y))-1.5707963;lo=uLo0+X;}', // Mercator
+    ' else if(r>1e-7){float c=2.0*atan(r*0.5),sc=sin(c),cc=cos(c);la=asin(clamp(cc*uSl0+Y*sc*uCl0/r,-1.0,1.0));lo=uLo0+atan(X*sc,r*uCl0*cc-Y*uSl0*sc);}',
     ' float d=lo-uB.x;d=d-6.2831853*floor(d/6.2831853);float s=d/(uB.y-uB.x);if(s>1.0) discard;',
     ' float yy=uM>0.5?merc(la):la;float t=(uB.z-yy)/(uB.z-uB.w);if(t<0.0||t>1.0) discard;',
     ' if(uKOn>0.5){float dk=lo-uKB.x;dk=dk-6.2831853*floor(dk/6.2831853);float sk=dk/(uKB.y-uKB.x);float tk=(uKB.z-merc(la))/(uKB.z-uKB.w);',
@@ -19428,7 +19494,7 @@ function rainGL(){
   if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){RAING.bad=true;return null;}
   gl.useProgram(pr);var bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
   var lp=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
-  var U={};['uRes','uDpr','uS','uOx','uOy','uC','uN','uSl0','uCl0','uLo0','uA','uM','uH','uKOn','uDz','uB','uKB','uT','uK'].forEach(function(n){U[n]=gl.getUniformLocation(pr,n);});
+  var U={};['uRes','uDpr','uS','uOx','uOy','uC','uN','uSl0','uCl0','uLo0','uPm','uA','uM','uH','uKOn','uDz','uB','uKB','uT','uK'].forEach(function(n){U[n]=gl.getUniformLocation(pr,n);});
   for(var i=0;i<3;i++){var tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);RAING.t.push(tx);}
@@ -19446,7 +19512,7 @@ function mapRain(ctx,pal){
   if(c.width!==W||c.height!==H){c.width=W;c.height=H;}
   gl.viewport(0,0,W,H);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.useProgram(RAING.pr);
   gl.uniform2f(U.uRes,W,H);gl.uniform1f(U.uDpr,MV.dpr);gl.uniform1f(U.uS,MV.s);gl.uniform1f(U.uOx,MV.ox);gl.uniform1f(U.uOy,MV.oy);
-  gl.uniform1f(U.uC,MV.cth);gl.uniform1f(U.uN,MV.sth);gl.uniform1f(U.uSl0,MV.sl0);gl.uniform1f(U.uCl0,MV.cl0);gl.uniform1f(U.uLo0,MV.lo0*D2R);
+  gl.uniform1f(U.uC,MV.cth);gl.uniform1f(U.uN,MV.sth);gl.uniform1f(U.uSl0,MV.sl0);gl.uniform1f(U.uCl0,MV.cl0);gl.uniform1f(U.uLo0,MV.lo0*D2R);gl.uniform1f(U.uPm,MV.pm==='m'?1:0);
   gl.uniform1i(U.uT,0);gl.uniform1i(U.uK,1);gl.uniform1f(U.uDz,pal.dark?0.15:0.35);
   // the satellite: only with the latest radar (it isn't in the loop)
   if(S&&S.rc&&RAIN.fi<0){
